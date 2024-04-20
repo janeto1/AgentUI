@@ -1,0 +1,37 @@
+test_shop_login:
+  - desc: 店长正常登录
+    data:
+      userName: weixl8
+      passWord: test.1234
+    expect:
+      title: 魏秀丽
+
+
+test_agent_login:
+  - desc: 经纪人正常登录
+    data:
+      userName: chengyong5
+      passWord: test.1234
+    expect:
+      title: 程勇
+
+
+test_login_fail:
+  - desc: 用户名为空，登录失败
+    data:
+      userName:
+      passWord: test.1234
+    expect:
+      title: 请输入账号
+  - desc: 密码为空，登录失败
+    data:
+      userName: chengyong5
+      passWord:
+    expect:
+      title: 请输入密码
+  - desc: 用户名和密码均为空
+    data:
+      userName:
+      passWord:
+    expect:
+      title: 请输入账号

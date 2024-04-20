@@ -1,0 +1,12 @@
+.idea/
+__pycache__/
+.pytest_cache/
+venv/
+allure-results/
+*.iml
+*.pyc
+*.pyo
+*.log
+*-result.json
+*-container.json
+*-attachment.txt
