@@ -19,7 +19,7 @@ logger = GlobalLoggingDriver.get_instance().get_logger()
 @pytest.fixture(scope="session")
 def context_chrome():
     p = sync_playwright().start()
-    browser = p.chromium.launch(headless=False)
+    browser = p.chromium.launch(headless=True)
     context = browser.new_context()
     yield context
     context.close()
@@ -47,7 +47,6 @@ def pytest_sessionstart():
     os.makedirs(allure_report_dir, exist_ok=True)
 
     yield
-
 
 # def pytest_terminal_summary(terminalreporter, exitstatus, config):
 #     """
