@@ -48,20 +48,22 @@ class PropertyDetail:
         return upShelfPage.value
 
     @UIlogging
-    def fill_property_upshelf(self, newPage: Page) -> None:
+    def fill_property_upshelf(self, tradeType: str, newPage: Page) -> None:
         """
         提交上架房源信息
         :param newPage:
         :return:
         """
+        newPage.pause()
         newPage.get_by_placeholder("请选择登盘号码").click()
         newPage.locator("ul").filter(has_text="测试 185****").click()
         newPage.get_by_placeholder("请选择来源").click()
         newPage.locator("li").filter(has_text="驻守").click()
         newPage.get_by_placeholder("挂牌价格(6位以内正整数)").click()
         newPage.get_by_placeholder("挂牌价格(6位以内正整数)").fill("200")
-        newPage.get_by_placeholder("售底价(6位以内正整数)").click()
-        newPage.get_by_placeholder("售底价(6位以内正整数)").fill("200")
+        if tradeType == 'sale':
+            newPage.get_by_placeholder("售底价(6位以内正整数)").click()
+            newPage.get_by_placeholder("售底价(6位以内正整数)").fill("200")
         newPage.get_by_role("button", name="提交").click()
         newPage.get_by_role("dialog").get_by_role("button", name="提交").click()
 

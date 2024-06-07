@@ -165,6 +165,8 @@ class Login:
         newPage.close()
 
 
+
+
 if __name__ == '__main__':
     p = sync_playwright().start()
     browser = p.chromium.launch(headless=False)

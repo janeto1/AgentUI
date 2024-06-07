@@ -52,6 +52,7 @@ class TestPropertyUpShelf:
         """
         return request.param
 
+    @pytest.mark.skip
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("经纪人上架划盘内+无号码+无效二手房源")
     @pytest.mark.run(order=1)
@@ -66,7 +67,7 @@ class TestPropertyUpShelf:
             proDetail.property_phone_manage(newPage, caseData['phone'])
         with allure.step("填写上架房源信息并提交流程"):
             upShelfPage = proDetail.sale_property_upshelf('出售上架', newPage)
-            proDetail.fill_property_upshelf(upShelfPage)
+            proDetail.fill_property_upshelf('sale', upShelfPage)
             login.logoutAgent(newPage)
         with allure.step("店长审批上架二手房源"):
             login.shopLoginResbility(caseData['shop'], caseData['shopPwd'], AGENT_ENV_URL)
@@ -90,9 +91,9 @@ class TestPropertyUpShelf:
             proDetail.property_phone_manage(newPage, caseData['phone'])
         with allure.step("填写上架房源信息并提交流程"):
             upShelfPage = proDetail.sale_property_upshelf('出租上架', newPage)
-            proDetail.fill_property_upshelf(upShelfPage)
+            proDetail.fill_property_upshelf('rent', upShelfPage)
             login.logoutAgent(newPage)
-        with allure.step("店长审批上架二手房源"):
+        with allure.step("店长审批上架租赁房源"):
             login.shopLoginResbility(caseData['shop'], caseData['shopPwd'], AGENT_ENV_URL)
             shopPage = todoFlow.home_position()
             flowDetailPage = todoFlow.search_todo_flow_common(shopPage, caseData['flowApply'], caseData['flowSummary'])

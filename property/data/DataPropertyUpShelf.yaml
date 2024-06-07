@@ -1,11 +1,11 @@
 propertyUpShelf:
   - desc: 经纪人、店长账号、房源号码
-    agent: chengyong5
-    agentName: 程勇
+    agent: sunmd3
+    agentName: 孙梦丹
     agentPwd: test.1234
-    shop: weixl8
-    shopName: 魏秀丽
+    shop: wujy12
+    shopName: 吴佳颖
     shopPwd: test.1234
     phone: "18501799722"
-    flowApply: 程勇
+    flowApply: 孙梦丹
     flowSummary: 交易类型:出售
