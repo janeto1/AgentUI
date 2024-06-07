@@ -21,5 +21,5 @@ class YamlParse:
 
 
 if __name__ == '__main__':
-    test = YamlParse.read_yaml(r'D:\code\AgentUI\login\data\DataLogin.yaml', 'test_login')
+    test = YamlParse.read_yaml(r'D:\code\AgentUI\property\data\DataPropertyUpShelf.yaml', 'test_login_msg')
     print(test)

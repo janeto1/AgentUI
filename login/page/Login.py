@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 # @Time : 2024/4/15 19:25
 # @Author : ruanyf1
+from playwright.async_api import Browser
 from playwright.sync_api import Page, Locator, sync_playwright
 
 from utils.LoggerDecorator import UIlogging, UIloggingTest
@@ -56,9 +57,24 @@ class Login:
         关闭责任盘弹框
         :return:
         """
-        loc = self.page.get_by_role("button", name="Close")
-        if loc:
+        try:
+            loc = self.page.wait_for_selector("xpath=//span[text()='责任盘待分配提醒']/following-sibling::button",
+                                              timeout=2000)
             loc.click()
+        except TimeoutError:
+            print("2秒找不到责任盘弹框继续执行")
+
+    @UIlogging
+    def closePopWin(self, ) -> None:
+        """
+        关闭系统默认上线推广弹框
+        :return:
+        """
+        try:
+            loc = self.page.wait_for_selector('text="暂不处理，跳过"', timeout=2000)
+            loc.click()
+        except TimeoutError:
+            print("2秒找不到推广弹框继续执行")
 
     @UIlogging
     def closeRecommendPop(self, ) -> None:
@@ -83,6 +99,7 @@ class Login:
         self.inputUserName(userName)
         self.inputPassword(password)
         self.clickLoginBtn()
+        self.closePopWin()
         self.closeResposiblityPop()
 
     @UIlogging
@@ -98,6 +115,7 @@ class Login:
         self.inputUserName(userName)
         self.inputPassword(password)
         self.clickLoginBtn()
+        self.closePopWin()
 
     @UIlogging
     def logoutAgent(self, page: Page) -> None:
@@ -108,6 +126,7 @@ class Login:
         page.locator("xpath=//span[@class='agent-header-username va-middle']").click()
         page.get_by_text("安全退出").click()
         page.get_by_role("button", name="确定").click()
+        page.close()
 
     @UIlogging
     def getLoginSuccessFlag(self, ) -> Locator:
@@ -126,12 +145,24 @@ class Login:
         return self.page.locator("form")
 
     @UIlogging
-    def closePage(self, ):
+    def closeOtherPage(self, newPage: Page, browser: Browser):
+        """
+        关闭非当前页面的其他窗口
+        :return:
+        """
+        currTitle = newPage.title()
+        for page in browser.contexts()[0].pages:
+            # 检查页面标识符，如果不是当前页面的标识符，则关闭该页面
+            if currTitle != page.title():
+                page.close()
+
+    @UIlogging
+    def closePage(self, newPage: Page):
         """
         关闭当前页面
         :return:
         """
-        self.page.close()
+        newPage.close()
 
 
 if __name__ == '__main__':

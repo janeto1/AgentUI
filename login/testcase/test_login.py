@@ -25,6 +25,7 @@ class TestLogin:
         :return:
         """
         page = context_chrome.new_page()
+        page.set_viewport_size({"width": None, "height": None})
         yield page
         page.close()
 

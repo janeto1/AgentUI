@@ -11,12 +11,15 @@ from property.page.AllEstates import AllEstates
 class TestAllEstates:
 
     @pytest.fixture(scope="class")
-    def page(self, context_chrome) -> None:
-        page = context_chrome.new_page()
+    def page(self, browser_chrome) -> None:
+        context = browser_chrome.new_context()
+        page = context.new_page()
+        page.set_viewport_size({"width": None, "height": None})
         login = Login(page)
         login.shopLoginResbility("weixl8", "test.1234", "https://testagent.taiwu.com/")
         yield page
         page.close()
+        context.close()
 
     @pytest.fixture(scope="class")
     def assgin(self, page):

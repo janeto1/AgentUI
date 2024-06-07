@@ -1,31 +1,27 @@
 # -*- coding: utf-8 -*-
 # @Time : 2024/4/15 20:11
 # @Author : ruanyf1
-import json
 
-import requests
 from playwright.sync_api import sync_playwright
 import pytest
 from utils.LoggerDecorator import GlobalLoggingDriver
 import os
 import shutil
 
-from utils.SendMsg import send_wechat_msg
-
 # 初始化全局日志对象
 logger = GlobalLoggingDriver.get_instance().get_logger()
 
 
 @pytest.fixture(scope="session")
-def context_chrome():
+def browser_chrome():
     p = sync_playwright().start()
-    browser = p.chromium.launch(headless=True)
-    context = browser.new_context()
-    yield context
-    context.close()
+    browser = p.chromium.launch(headless=False)
+    yield browser
+    # context = browser.new_context()
+    # yield context
+    # context.close()
     browser.close()
     p.stop()
-
 
 #
 # @pytest.hookimpl(hookwrapper=True)

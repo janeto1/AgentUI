@@ -1,0 +1,10 @@
+commonEntrust:
+  - desc: 经纪人、店长账号、房源号码
+    agent: zhujy8
+    agentName: 朱佳怡
+    agentPwd: test.1234
+    shop: xuww
+    shopName: 徐文文
+    shopPwd: test.1234
+    flowApply: 朱佳怡
+    flowSummary: 挂牌委托书

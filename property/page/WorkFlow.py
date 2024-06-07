@@ -23,18 +23,21 @@ class WorkFlow:
         return flowPage.value
 
     @UIlogging
-    def search_todo_flow_common(self, newPage: Page) -> Page:
+    def search_todo_flow_common(self, newPage: Page, flowUser: str, flowMsg: str) -> Page:
         """
-        查询我的待办并点击第一条
+        根据申请人、流程摘要查询第一条待办流程
         :param newPage:
+        :param flowUser:
+        :param flowMsg:
         :return:
         """
-        newPage.locator("div").filter(has_text=re.compile(r"^申请人：$")).get_by_role("textbox").click()
-        newPage.locator("div").filter(has_text=re.compile(r"^申请人：$")).get_by_role("textbox").fill("朱佳怡")
-        newPage.locator("div").filter(has_text=re.compile(r"^流程摘要：$")).get_by_role("textbox").click()
-        newPage.locator("div").filter(has_text=re.compile(r"^流程摘要：$")).get_by_role("textbox").fill("交易类型:出售")
-        newPage.get_by_role("button", name="搜索").click()
         # newPage.pause()
+
+        newPage.locator("div").filter(has_text=re.compile(r"^申请人：$")).get_by_role("textbox").click()
+        newPage.locator("div").filter(has_text=re.compile(r"^申请人：$")).get_by_role("textbox").fill(flowUser)
+        newPage.locator("div").filter(has_text=re.compile(r"^流程摘要：$")).get_by_role("textbox").click()
+        newPage.locator("div").filter(has_text=re.compile(r"^流程摘要：$")).get_by_role("textbox").fill(flowMsg)
+        newPage.get_by_role("button", name="搜索").click()
         with newPage.expect_popup() as flowDetailPage:
             newPage.locator("xpath=//tbody/tr/td[1]").first.click()
         return flowDetailPage.value
@@ -48,13 +51,30 @@ class WorkFlow:
         """
         newPage.wait_for_timeout(2000)
         newPage.get_by_role("button", name="拨打").click()
-        newPage.locator("section div").filter(has_text="即将呼叫").nth(1).click()
+        newPage.locator(".key-entrustment > div:nth-child(3)").click()
         newPage.get_by_placeholder("请填写本次上架跟进内容,上架后会生成一条跟进记录").click()
-        newPage.get_by_placeholder("请填写本次上架跟进内容,上架后会生成一条跟进记录").fill("测试测试测试测试")
+        newPage.get_by_placeholder("请填写本次上架跟进内容,上架后会生成一条跟进记录").fill(
+            "上架成功，自动化测试流程上架成功，自动化测试流程上架成功，自动化测试流程上架成功，自动化测试流程")
         newPage.get_by_role("radio", name="通过").click()
         newPage.get_by_placeholder("请填写审批意见").click()
-        newPage.get_by_placeholder("请填写审批意见").fill("测试测试测试测试")
+        newPage.get_by_placeholder("请填写审批意见").fill(
+            "上架成功，自动化测试流程上架成功，自动化测试流程上架成功，自动化测试流程上架成功，自动化测试流程")
         newPage.get_by_role("button", name="提交").click()
+        newPage.wait_for_timeout(1000)
+
+    @UIlogging
+    def submit_common_entrust(self, newPage: Page) -> None:
+        """
+        店长审核一般委托
+        :param newPage:
+        :return:
+        """
+        newPage.wait_for_timeout(2000)
+        newPage.get_by_role("radio", name="通过").click()
+        newPage.get_by_placeholder("请填写审批意见").click()
+        newPage.get_by_placeholder("请填写审批意见").fill("店长信息审核通过")
+        newPage.get_by_role("button", name="提交").click()
+        newPage.wait_for_timeout(1000)
 
     @UIlogging
     def close_flow_page(self, newPage: Page) -> None:
