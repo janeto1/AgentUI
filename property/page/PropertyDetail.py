@@ -4,7 +4,7 @@
 import re
 
 from playwright.async_api import Page, Locator
-
+from property.page.ServerApi import ServerApi
 from utils.LoggerDecorator import UIlogging
 
 """
@@ -48,13 +48,13 @@ class PropertyDetail:
         return upShelfPage.value
 
     @UIlogging
-    def fill_property_upshelf(self, tradeType: str, newPage: Page) -> None:
+    def submit_property_upshelf(self, tradeType: str, newPage: Page) -> None:
         """
         提交上架房源信息
         :param newPage:
         :return:
         """
-        newPage.pause()
+        # newPage.pause()
         newPage.get_by_placeholder("请选择登盘号码").click()
         newPage.locator("ul").filter(has_text="测试 185****").click()
         newPage.get_by_placeholder("请选择来源").click()
@@ -75,3 +75,22 @@ class PropertyDetail:
         """
         newPage.get_by_text("出售上架").click()
         return newPage.locator(".el-message__content")
+
+    @UIlogging
+    def property_verify(self, newPage: Page, headers: dict, propertyEffectiveNo: str) -> Locator:
+        """
+        房源验真
+        :param newPage:
+        :return:
+        """
+        api = ServerApi()
+        smsCode = api.sms_code(newPage, headers, propertyEffectiveNo)
+        newPage.get_by_text("房源维护").click()
+        newPage.get_by_text("申请验真").click()
+        newPage.get_by_role("button", name="发送").first.click()
+        newPage.get_by_placeholder("请输入").click()
+        newPage.get_by_placeholder("请输入").fill(smsCode)
+        newPage.get_by_role("button", name="提交").click()
+        # expect(newPage.get_by_role("dialog")).to_contain_text("短信验真成功")
+        newPage.get_by_role("button", name="我知道了").click()
+        return newPage.get_by_role("dialog")

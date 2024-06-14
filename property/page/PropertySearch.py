@@ -3,7 +3,6 @@
 # @Author : ruanyf1
 import re
 from playwright.async_api import Page
-
 from utils.LoggerDecorator import UIlogging
 
 """
@@ -37,7 +36,6 @@ class PropertySearch:
         二手筛选无效房源+划盘内+无电话
         :return:
         """
-        # self.page.get_by_role("menuitem", name="全部房源").click()
         self.page.get_by_role("button", name="状态 ").click()
         self.page.locator("div").filter(has_text=re.compile(r"^无效$")).nth(2).click()
         self.page.get_by_role("button", name="电话状态 ").click()
@@ -56,6 +54,20 @@ class PropertySearch:
         self.page.get_by_role("menuitem", name="我的房源").click()
 
     @UIlogging
+    def select_property_byNo(self, newPage: Page, propertyEfftiveNo: str) -> None:
+        """
+        我的房源-根据房源编号查询
+        :param newPage:
+        :param propertyEfftiveNo:
+        :return:
+        """
+        newPage.get_by_text("房源管理").click()
+        newPage.get_by_role("menuitem", name="我的房源").click()
+        newPage.get_by_placeholder("房源编号").click()
+        newPage.get_by_placeholder("房源编号").fill(propertyEfftiveNo)
+        newPage.get_by_role("button", name="搜索").click()
+
+    @UIlogging
     def select_noEntrust_property(self, ) -> None:
         """
         我的房源选择无委托房源
@@ -69,7 +81,7 @@ class PropertySearch:
     @UIlogging
     def choice_first_property(self, ) -> Page:
         """
-        房源列表选择默认选择第一条房源
+        选择列表第一套房源，并打开房源详情
         :return:
         """
         with self.page.expect_popup() as newPage:

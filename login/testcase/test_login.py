@@ -24,7 +24,7 @@ class TestLogin:
         :param context_chrome:
         :return:
         """
-        page = context_chrome.new_page()
+        page = context_chrome.new_page(ignore_https_errors=True)
         page.set_viewport_size({"width": None, "height": None})
         yield page
         page.close()

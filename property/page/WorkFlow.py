@@ -2,9 +2,10 @@
 # @Time : 2024/4/16 22:06
 # @Author : ruanyf1
 import re
+import time
 
 from playwright.sync_api import Page
-
+from property.page.ServerApi import ServerApi
 from utils.LoggerDecorator import UIlogging
 
 
@@ -43,7 +44,7 @@ class WorkFlow:
         return flowDetailPage.value
 
     @UIlogging
-    def submit_flow_upshelf(self, newPage: Page) -> None:
+    def submit_flow_upshelf(self, newPage: Page, headers: dict, roomNo: str) -> None:
         """
         店长上架审核
         :param newPage:
@@ -60,7 +61,11 @@ class WorkFlow:
         newPage.get_by_placeholder("请填写审批意见").fill(
             "上架成功，自动化测试流程上架成功，自动化测试流程上架成功，自动化测试流程上架成功，自动化测试流程")
         newPage.get_by_role("button", name="提交").click()
-        newPage.wait_for_timeout(1000)
+        newPage.wait_for_timeout(2000)  # 等待页面提价成功及数据回写
+
+        api = ServerApi()
+        newProperty = api.propertysearch(newpage=newPage, headers=headers, tradeType=1, roomNo=roomNo)
+        return newProperty
 
     @UIlogging
     def submit_common_entrust(self, newPage: Page) -> None:

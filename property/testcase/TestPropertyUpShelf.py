@@ -2,12 +2,16 @@
 # @Time : 2024/4/16 15:46
 # @Author : ruanyf1
 import os
+import time
+
 import allure
 import pytest
 from login.page.Login import Login
 from property.page.PropertyDetail import PropertyDetail
 from property.page.PropertySearch import PropertySearch
+from property.page.ServerApi import ServerApi
 from property.page.WorkFlow import WorkFlow
+from utils.ReMatch import match_value
 from utils.YamlParse import YamlParse as yp
 from setting import AGENT_ENV_URL
 
@@ -32,19 +36,19 @@ class TestPropertyUpShelf:
         return Login(page)
 
     @pytest.fixture(scope="class")
-    def proDetail(self, page):
+    def property_detail(self, page):
         return PropertyDetail(page)
 
     @pytest.fixture(scope="class")
-    def proSearch(self, page):
+    def property_search(self, page):
         return PropertySearch(page)
 
     @pytest.fixture(scope="class")
-    def todoFlow(self, page):
+    def flow(self, page):
         return WorkFlow(page)
 
     @pytest.fixture(scope="class", params=yp.read_yaml(case_path, 'propertyUpShelf'))
-    def caseData(self, request):
+    def case_data(self, request):
         """
         加载yaml测试数据
         :param request:
@@ -52,52 +56,75 @@ class TestPropertyUpShelf:
         """
         return request.param
 
-    @pytest.mark.skip
+    # @pytest.mark.skip
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("经纪人上架划盘内+无号码+无效二手房源")
     @pytest.mark.run(order=1)
-    def test_sale_Upshelf(self, login, caseData, proSearch, proDetail, todoFlow) -> None:
+    def test_sale_Upshelf(self, login, case_data, property_search, property_detail, flow) -> None:
+        """
+        上架二手房源
+        :param login: 登录
+        :param property_detail: 房源详情
+        :param property_search: 房源搜索
+        :param case_data:测试数据
+        :param flow:流程
+        :return:
+        """
+        api = ServerApi()
         with allure.step("打开二手无效房源"):
-            login.agentLoginResbility(caseData['agent'], caseData['agentPwd'], AGENT_ENV_URL)
-            proSearch.click_property_title('房源管理')
+            login.agentLoginResbility(case_data['agent'], case_data['agentPwd'], AGENT_ENV_URL)
+            property_search.click_property_title('房源管理')
         with allure.step("选择第一套房源，完善号码信息"):
-            proSearch.select_all_property(0)
-            proSearch.select_invalid_property()
-            newPage = proSearch.choice_first_property()
-            proDetail.property_phone_manage(newPage, caseData['phone'])
+            property_search.select_all_property(0)
+            property_search.select_invalid_property()
+            newPage = property_search.choice_first_property()
+            currUrl = login.get_curr_url(newPage)
+            pattern = r'roomNo=(R[0-9]+)'
+            roomNo = match_value(pattern, currUrl)
+            property_detail.property_phone_manage(newPage, case_data['phone'])
         with allure.step("填写上架房源信息并提交流程"):
-            upShelfPage = proDetail.sale_property_upshelf('出售上架', newPage)
-            proDetail.fill_property_upshelf('sale', upShelfPage)
+            upShelfPage = property_detail.sale_property_upshelf('出售上架', newPage)
+            property_detail.submit_property_upshelf('sale', upShelfPage)
             login.logoutAgent(newPage)
         with allure.step("店长审批上架二手房源"):
-            login.shopLoginResbility(caseData['shop'], caseData['shopPwd'], AGENT_ENV_URL)
-            shopPage = todoFlow.home_position()
-            flowDetailPage = todoFlow.search_todo_flow_common(shopPage, caseData['flowApply'], caseData['flowSummary'])
-            todoFlow.submit_flow_upshelf(flowDetailPage)
+            login.shopLoginResbility(case_data['shop'], case_data['shopPwd'], AGENT_ENV_URL)
+            shopPage = flow.home_position()
+            headers = login.api_headers(shopPage, 'agent')
+            scanDetail = api.property_scan_detail(newpage=shopPage, headers=headers, roomNo=roomNo)
+            estateName = scanDetail.json().get('data').get('estateName')
+            flowDetailPage = flow.search_todo_flow_common(shopPage, case_data['flowApply'], estateName)
+            propertyList = flow.submit_flow_upshelf(newpage=flowDetailPage, headers=headers, roomNo=roomNo)
+            assert roomNo in propertyList.text()  # 断言新增房源成功
             login.logoutAgent(shopPage)
 
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("经纪人上架划盘内+无号码+无效租赁房源")
     @pytest.mark.run(order=2)
-    def test_rent_Upshelf(self, login, caseData, proSearch, proDetail, todoFlow) -> None:
+    def test_rent_Upshelf(self, login, case_data, property_search, property_detail, flow) -> None:
+        api = ServerApi()
         with allure.step("打开租赁无效房源"):
-            login.agentLoginResbility(caseData['agent'], caseData['agentPwd'], AGENT_ENV_URL)
-            proSearch.click_property_title('房源管理')
-            proSearch.click_property_title('租赁房源')
+            login.agentLoginResbility(case_data['agent'], case_data['agentPwd'], AGENT_ENV_URL)
+            property_search.click_property_title('房源管理')
+            property_search.click_property_title('租赁房源')
         with allure.step("选择第一套房源，完善号码信息"):
-            proSearch.select_all_property(1)
-            proSearch.select_invalid_property()
-            newPage = proSearch.choice_first_property()
-            proDetail.property_phone_manage(newPage, caseData['phone'])
+            property_search.select_all_property(1)
+            property_search.select_invalid_property()
+            newPage = property_search.choice_first_property()
+            currUrl = login.get_curr_url(newPage)
+            pattern = r'roomNo=(R[0-9]+)'
+            roomNo = match_value(pattern, currUrl)
+            property_detail.property_phone_manage(newPage, case_data['phone'])
         with allure.step("填写上架房源信息并提交流程"):
-            upShelfPage = proDetail.sale_property_upshelf('出租上架', newPage)
-            proDetail.fill_property_upshelf('rent', upShelfPage)
+            upShelfPage = property_detail.sale_property_upshelf('出租上架', newPage)
+            property_detail.submit_property_upshelf('rent', upShelfPage)
             login.logoutAgent(newPage)
         with allure.step("店长审批上架租赁房源"):
-            login.shopLoginResbility(caseData['shop'], caseData['shopPwd'], AGENT_ENV_URL)
-            shopPage = todoFlow.home_position()
-            flowDetailPage = todoFlow.search_todo_flow_common(shopPage, caseData['flowApply'], caseData['flowSummary'])
-            todoFlow.submit_flow_upshelf(flowDetailPage)
+            login.shopLoginResbility(case_data['shop'], case_data['shopPwd'], AGENT_ENV_URL)
+            shopPage = flow.home_position()
+            headers = login.api_headers(shopPage, 'agent')
+            flowDetailPage = flow.search_todo_flow_common(shopPage, case_data['flowApply'], case_data['flowSummary'])
+            propertyList = flow.submit_flow_upshelf(newpage=flowDetailPage, headers=headers, roomNo=roomNo)
+            assert roomNo in propertyList.text()  # 断言新增房源成功
             login.logoutAgent(shopPage)
 
     @pytest.mark.skip

@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 # @Time : 2024/4/15 19:25
 # @Author : ruanyf1
+import json
+
 from playwright.async_api import Browser
 from playwright.sync_api import Page, Locator, sync_playwright
 
@@ -73,7 +75,7 @@ class Login:
         try:
             loc = self.page.wait_for_selector('text="暂不处理，跳过"', timeout=2000)
             loc.click()
-        except TimeoutError:
+        except Exception:
             print("2秒找不到推广弹框继续执行")
 
     @UIlogging
@@ -164,15 +166,42 @@ class Login:
         """
         newPage.close()
 
+    @UIlogging
+    def api_headers(self, newPage: Page, source: str):
+        """
+        返回不同系统的请求头
+        :param newPage:
+        :param source: 经纪人空间 agent 管理后台 mananger
+        :return:
+        """
+        context = newPage.context.cookies()
+        # context = self.page.context.cookies()
+        token = context[0]['value']
+        headers = {"accessToken": token, "source": source, "channel": "1"}
+        return headers
 
+    @UIlogging
+    def get_curr_url(self, newPage: Page):
+        """
+        获取当前页面url
+        :param newPage:
+        :return:
+        """
+        return newPage.evaluate('() => window.location.href')
 
 
 if __name__ == '__main__':
     p = sync_playwright().start()
     browser = p.chromium.launch(headless=False)
-    context = browser.new_context()
+    context = browser.new_context(ignore_https_errors=True)
+
     lg = Login(context.new_page())
     lg.openPage("https://testagent.taiwu.com/")
     lg.inputUserName("weixl8")
     lg.inputPassword("test.1234")
+    cookies = context.cookies(urls="https://testagent.taiwu.com/")
+    for cookie in cookies:
+        print(cookie)
+    # print(context.cookies())
     lg.closePage()
+    # lg.api_test()
