@@ -71,7 +71,7 @@ class TestCommonPropertyEntrust:
         :param proEntrust: 委托流程
         :return:
         """
-        login.agentLoginResbility(caseData['agent'], caseData['agentPwd'], AGENT_ENV_URL)
+        login.agent_login_resbility(caseData['agent'], caseData['agentPwd'], AGENT_ENV_URL)
         proSearch.click_property_title('房源管理')
         proSearch.select_my_property()
         with allure.step("我的房源列表，选择第一套房源"):
@@ -85,8 +85,8 @@ class TestCommonPropertyEntrust:
             proEntrust.common_entrust(makePage)
             proEntrust.common_entrust_upload(makePage, file_path)
         with allure.step("关闭业务操作窗口"):
-            login.closePage(newPage)
-            login.closePage(makePage)
+            login.close_page(newPage)
+            login.close_page(makePage)
 
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("二手房源-经纪人发起挂牌委托-打印空白协议")
@@ -100,7 +100,7 @@ class TestCommonPropertyEntrust:
         :param proEntrust: 委托流程
         :return:
         """
-        login.agentLoginResbility(caseData['agent'], caseData['agentPwd'], AGENT_ENV_URL)
+        login.agent_login_resbility(caseData['agent'], caseData['agentPwd'], AGENT_ENV_URL)
         proSearch.click_property_title('房源管理')
         proSearch.select_my_property()
         with allure.step("我的房源列表，选择第一套房源"):
@@ -116,8 +116,8 @@ class TestCommonPropertyEntrust:
             proEntrust.common_entrust(makePage)
             proEntrust.common_entrust_upload(makePage, file_path)
         with allure.step("关闭业务操作窗口"):
-            login.closePage(newPage)
-            login.closePage(makePage)
+            login.close_page(newPage)
+            login.close_page(makePage)
 
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("二手房源-店长审核挂牌委托")
@@ -134,12 +134,12 @@ class TestCommonPropertyEntrust:
         :return:
         """
         with allure.step("店长审批挂牌委托流程"):
-            login.shopLoginResbility(caseData['shop'], caseData['shopPwd'], AGENT_ENV_URL)
+            login.shop_login_resbility(caseData['shop'], caseData['shopPwd'], AGENT_ENV_URL)
             shopPage = todoFlow.home_position()
             flowDetailPage = todoFlow.search_todo_flow_common(shopPage, caseData['flowApply'], caseData['flowSummary'])
             todoFlow.submit_common_entrust(flowDetailPage)
         with allure.step("关闭业务操作窗口"):
-            login.closePage(flowDetailPage)
+            login.close_page(flowDetailPage)
 
 
 if __name__ == '__main__':

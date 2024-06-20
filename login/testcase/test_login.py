@@ -74,15 +74,15 @@ class TestLogin:
         :param test_case:
         :return:
         """
-        login.openPage("https://testagent.taiwu.com/")
+        login.open_page("https://testagent.taiwu.com/")
         param = case_shopLogin['data']
         expectTitle = case_shopLogin['expect']['title']
-        login.inputUserName(param['userName'])
-        login.inputPassword(param['passWord'])
-        login.clickLoginBtn()
-        login.closeResposiblityPop()
-        expect(login.getLoginSuccessFlag()).to_contain_text(expectTitle)
-        login.logoutAgent(page)
+        login.input_user_name(param['userName'])
+        login.input_password(param['passWord'])
+        login.click_login_btn()
+        login.close_resposiblity_pop()
+        expect(login.get_login_success_flag()).to_contain_text(expectTitle)
+        login.logout_agent(page)
 
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("经纪人登录系统")
@@ -93,15 +93,15 @@ class TestLogin:
         :param test_case:
         :return:
         """
-        login.openPage("https://testagent.taiwu.com/")
+        login.open_page("https://testagent.taiwu.com/")
         param = case_agentLogin['data']
         expectTitle = case_agentLogin['expect']['title']
-        login.inputUserName(param['userName'])
-        login.inputPassword(param['passWord'])
-        login.clickLoginBtn()
+        login.input_user_name(param['userName'])
+        login.input_password(param['passWord'])
+        login.click_login_btn()
         # login.closeRecommendPop()
-        expect(login.getLoginSuccessFlag()).to_contain_text(expectTitle)
-        login.logoutAgent(page)
+        expect(login.get_login_success_flag()).to_contain_text(expectTitle)
+        login.logout_agent(page)
 
     @allure.severity(allure.severity_level.CRITICAL)
     @allure.story("域账号密码为空测试")
@@ -110,13 +110,13 @@ class TestLogin:
         登录失败异常提示
         :return:
         """
-        login.openPage("https://testagent.taiwu.com/")
+        login.open_page("https://testagent.taiwu.com/")
         param = case_loginFail['data']
         expectTitle = case_loginFail['expect']['title']
-        login.inputUserName(ifnull(param.get('userName'), 'str'))
-        login.inputPassword(ifnull(param.get('passWord'), 'str'))
-        login.clickLoginBtn()
-        expect(login.getLoginErrMsg()).to_contain_text(expectTitle)
+        login.input_user_name(ifnull(param.get('userName'), 'str'))
+        login.input_password(ifnull(param.get('passWord'), 'str'))
+        login.click_login_btn()
+        expect(login.get_login_err_msg()).to_contain_text(expectTitle)
 
 
 if __name__ == '__main__':

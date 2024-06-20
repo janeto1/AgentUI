@@ -3,6 +3,8 @@
 # @Author : ruanyf1
 import re
 from playwright.async_api import Page
+from playwright.sync_api import Locator
+
 from utils.LoggerDecorator import UIlogging
 
 """
@@ -22,6 +24,7 @@ class PropertySearch:
         """
         self.page.get_by_text(menu).click()
 
+    @UIlogging
     def select_all_property(self, index: int) -> None:
         """
         选择全部房源菜单
@@ -68,6 +71,24 @@ class PropertySearch:
         newPage.get_by_role("button", name="搜索").click()
 
     @UIlogging
+    def select_property_isVerify(self, newPage: Page, propertyEfftiveNo: str) -> Locator:
+        """
+        我的房源-根据房源编号查询+验真
+        :param newPage:
+        :param propertyEfftiveNo:
+        :return:
+        """
+        newPage.get_by_text("房源管理").click()
+        newPage.get_by_role("menuitem", name="我的房源").click()
+        newPage.get_by_placeholder("房源编号").click()
+        newPage.get_by_placeholder("房源编号").fill(propertyEfftiveNo)
+        newPage.get_by_text("展开").click()
+        newPage.get_by_role("button", name="验真 ").click()
+        newPage.locator("#el-popover-7520").get_by_text("已验真").click()
+        newPage.get_by_role("button", name="搜索").click()
+        return newPage.locator("#listWrapper")
+
+    @UIlogging
     def select_noEntrust_property(self, ) -> None:
         """
         我的房源选择无委托房源
@@ -87,3 +108,4 @@ class PropertySearch:
         with self.page.expect_popup() as newPage:
             self.page.locator("css=#listWrapper section").get_by_role("img").first.click()
         return newPage.value
+

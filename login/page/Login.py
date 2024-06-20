@@ -15,7 +15,7 @@ class Login:
         self.page = page
 
     @UIlogging
-    def openPage(self, url: str) -> None:
+    def open_page(self, url: str) -> None:
         """
         打开登录页面
         :param url:
@@ -24,7 +24,7 @@ class Login:
         self.page.goto(url)
 
     @UIlogging
-    def inputUserName(self, user: str) -> None:
+    def input_user_name(self, user: str) -> None:
         """
         输入用户名
         :param user:
@@ -35,7 +35,7 @@ class Login:
         loc.fill(user)
 
     @UIlogging
-    def inputPassword(self, password: str) -> None:
+    def input_password(self, password: str) -> None:
         """
         输入密码
         :param password:
@@ -46,7 +46,7 @@ class Login:
         loc.fill(password)
 
     @UIlogging
-    def clickLoginBtn(self, ) -> None:
+    def click_login_btn(self, ) -> None:
         """
         点击登录按钮
         :return:
@@ -54,7 +54,7 @@ class Login:
         self.page.get_by_role("button", name="立即登录").click()
 
     @UIlogging
-    def closeResposiblityPop(self, ) -> None:
+    def close_resposiblity_pop(self, ) -> None:
         """
         关闭责任盘弹框
         :return:
@@ -67,7 +67,7 @@ class Login:
             print("2秒找不到责任盘弹框继续执行")
 
     @UIlogging
-    def closePopWin(self, ) -> None:
+    def close_pop_win(self, ) -> None:
         """
         关闭系统默认上线推广弹框
         :return:
@@ -79,7 +79,7 @@ class Login:
             print("2秒找不到推广弹框继续执行")
 
     @UIlogging
-    def closeRecommendPop(self, ) -> None:
+    def close_recommend_pop(self, ) -> None:
         """
         关闭首页主推盘
         :return:
@@ -89,7 +89,7 @@ class Login:
             loc.click()
 
     @UIlogging
-    def shopLoginResbility(self, userName: str, password: str, url: str) -> None:
+    def shop_login_resbility(self, userName: str, password: str, url: str) -> None:
         """
         责任盘店长登录用户空间
         :param userName: 用户名
@@ -97,15 +97,15 @@ class Login:
         :param url: url
         :return:
         """
-        self.openPage(url)
-        self.inputUserName(userName)
-        self.inputPassword(password)
-        self.clickLoginBtn()
-        self.closePopWin()
-        self.closeResposiblityPop()
+        self.open_page(url)
+        self.input_user_name(userName)
+        self.input_password(password)
+        self.click_login_btn()
+        self.close_pop_win()
+        self.close_resposiblity_pop()
 
     @UIlogging
-    def agentLoginResbility(self, userName: str, password: str, url: str) -> None:
+    def agent_login_resbility(self, userName: str, password: str, url: str) -> None:
         """
         责任盘经纪人登录用户空间
         :param userName: 用户名
@@ -113,14 +113,14 @@ class Login:
         :param url: url
         :return:
         """
-        self.openPage(url)
-        self.inputUserName(userName)
-        self.inputPassword(password)
-        self.clickLoginBtn()
-        self.closePopWin()
+        self.open_page(url)
+        self.input_user_name(userName)
+        self.input_password(password)
+        self.click_login_btn()
+        self.close_pop_win()
 
     @UIlogging
-    def logoutAgent(self, page: Page) -> None:
+    def logout_agent(self, page: Page) -> None:
         """
         当前页面句柄退出经纪人空间
         :return:
@@ -131,7 +131,7 @@ class Login:
         page.close()
 
     @UIlogging
-    def getLoginSuccessFlag(self, ) -> Locator:
+    def get_login_success_flag(self, ) -> Locator:
         """
         获取成功登录标识
         :return:
@@ -139,7 +139,7 @@ class Login:
         return self.page.get_by_role("banner")
 
     @UIlogging
-    def getLoginErrMsg(self, ) -> Locator:
+    def get_login_err_msg(self, ) -> Locator:
         """
         用户名错误信息
         :return:
@@ -147,7 +147,7 @@ class Login:
         return self.page.locator("form")
 
     @UIlogging
-    def closeOtherPage(self, newPage: Page, browser: Browser):
+    def close_other_page(self, newPage: Page, browser: Browser):
         """
         关闭非当前页面的其他窗口
         :return:
@@ -159,7 +159,7 @@ class Login:
                 page.close()
 
     @UIlogging
-    def closePage(self, newPage: Page):
+    def close_page(self, newPage: Page):
         """
         关闭当前页面
         :return:
@@ -196,12 +196,12 @@ if __name__ == '__main__':
     context = browser.new_context(ignore_https_errors=True)
 
     lg = Login(context.new_page())
-    lg.openPage("https://testagent.taiwu.com/")
-    lg.inputUserName("weixl8")
-    lg.inputPassword("test.1234")
+    lg.open_page("https://testagent.taiwu.com/")
+    lg.input_user_name("weixl8")
+    lg.input_password("test.1234")
     cookies = context.cookies(urls="https://testagent.taiwu.com/")
     for cookie in cookies:
         print(cookie)
     # print(context.cookies())
-    lg.closePage()
+    lg.close_page()
     # lg.api_test()

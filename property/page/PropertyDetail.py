@@ -2,6 +2,7 @@
 # @Time : 2024/4/16 22:04
 # @Author : ruanyf1
 import re
+import time
 
 from playwright.async_api import Page, Locator
 from property.page.ServerApi import ServerApi
@@ -16,6 +17,7 @@ class PropertyDetail:
 
     def __init__(self, page: Page):
         self.page = page
+        self.api = ServerApi()
 
     @UIlogging
     def property_phone_manage(self, newPage: Page, phone: str) -> None:
@@ -34,6 +36,14 @@ class PropertyDetail:
         newPage.locator("li").filter(has_text=re.compile(r"^业主$")).click()
         newPage.get_by_role("button", name="保存").click()
         newPage.get_by_role("button", name="关闭").click()
+
+    @UIlogging
+    def api_scan_detail(self, newPage: Page, headers: dict, roomNo: str) -> dict:
+        """
+        返回扫盘详情接口
+        """
+        scanDetail = self.api.property_scan_detail(newpage=newPage, headers=headers, roomNo=roomNo)
+        return scanDetail.json().get('data')
 
     @UIlogging
     def sale_property_upshelf(self, menu: str, newPage: Page) -> Page:
@@ -83,14 +93,13 @@ class PropertyDetail:
         :param newPage:
         :return:
         """
-        api = ServerApi()
-        smsCode = api.sms_code(newPage, headers, propertyEffectiveNo)
         newPage.get_by_text("房源维护").click()
         newPage.get_by_text("申请验真").click()
         newPage.get_by_role("button", name="发送").first.click()
         newPage.get_by_placeholder("请输入").click()
+        time.sleep(3)  # 等待验证码落库
+        smsCode = self.api.sms_code(newPage, headers, propertyEffectiveNo)
         newPage.get_by_placeholder("请输入").fill(smsCode)
         newPage.get_by_role("button", name="提交").click()
-        # expect(newPage.get_by_role("dialog")).to_contain_text("短信验真成功")
         newPage.get_by_role("button", name="我知道了").click()
         return newPage.get_by_role("dialog")

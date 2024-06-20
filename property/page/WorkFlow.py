@@ -64,7 +64,7 @@ class WorkFlow:
         newPage.wait_for_timeout(2000)  # 等待页面提价成功及数据回写
 
         api = ServerApi()
-        newProperty = api.propertysearch(newpage=newPage, headers=headers, tradeType=1, roomNo=roomNo)
+        newProperty = api.property_search(newpage=newPage, headers=headers, tradeType=1, roomNo=roomNo)
         return newProperty
 
     @UIlogging

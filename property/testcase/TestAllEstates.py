@@ -16,7 +16,7 @@ class TestAllEstates:
         page = context.new_page()
         page.set_viewport_size({"width": None, "height": None})
         login = Login(page)
-        login.shopLoginResbility("weixl8", "test.1234", "https://testagent.taiwu.com/")
+        login.shop_login_resbility("weixl8", "test.1234", "https://testagent.taiwu.com/")
         yield page
         page.close()
         context.close()
