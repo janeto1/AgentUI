@@ -3,6 +3,8 @@
 # @Author : ruanyf1
 import traceback
 from urllib.parse import urlencode
+
+import requests
 from playwright.async_api import Page
 from utils.LoggerDecorator import UIlogging, GlobalLoggingDriver
 from property.page.SelectDataFromDb import MysqlDB
@@ -18,7 +20,7 @@ logger = logging.getLogger(__name__)
 class ServerApi:
 
     @UIlogging
-    def property_search(self, newpage: Page, headers: dict, tradeType: str, roomNo: str):
+    def property_search(self, headers: dict, tradeType: str, roomNo: str) -> str:
         """
         房源查询接口
         :param page:
@@ -36,9 +38,9 @@ class ServerApi:
                       'roomNo': roomNo}
             queryStr = urlencode(params)
             fullUrl = f'{baseUrl}{url}?{queryStr}'
-            resp = newpage.request.get(url=fullUrl, headers=headers)
-            logger.info(f"Starting func propertysearch\n apiRequest: {fullUrl}\n apiReponse: {resp.text()} \n")
-            return resp
+            resp = requests.get(url=fullUrl, headers=headers)
+            logger.info(f"Starting func propertysearch\n apiRequest: {fullUrl}\n apiReponse: {resp.json()} \n")
+            return resp.json()
         except Exception as e:
             logger.error(
                 f"Func propertysearch\n apiRequest: {fullUrl}\n failed with an exception: {e}")
@@ -46,10 +48,9 @@ class ServerApi:
             raise
 
     @UIlogging
-    def property_scan_detail(self, newpage: Page, headers: dict, roomNo: str):
+    def property_scan_detail(self, headers: dict, roomNo: str) -> dict:
         """
         无效房源详情
-        :param page:
         :param headers:
         :param roomNo:
         :return:
@@ -57,17 +58,17 @@ class ServerApi:
         try:
             url = f'agent/api/v1/scan/rooms/detail/{roomNo}/1'
             fullUrl = f'{baseUrl}{url}'
-            resp = newpage.request.get(url=fullUrl, headers=headers)
+            resp = requests.get(url=fullUrl, headers=headers)
             logger.info(
-                f"Starting func property_scan_detail\n apiRequest: {fullUrl}\n apiReponse: {resp.text()} \n")
-            return resp
+                f"Starting func property_scan_detail\n apiRequest: {fullUrl}\n apiReponse: {resp.json()} \n")
+            return resp.json()
         except Exception as e:
             logger.error(f"Func property_scan_detail\n apiRequest: {fullUrl}\n failed with an exception: {e}")
             logger.error(f"Stack trace: {traceback.format_exc()}")
             raise
 
     @UIlogging
-    def sms_code(self, newpage: Page, headers: dict, propertyEffectiveNo: str) -> str:
+    def sms_code(self, headers: dict, propertyEffectiveNo: str) -> str:
         """
          获取房源验真手机号码,并查询第一个号码已下发的验证码
         :param page:
@@ -78,13 +79,13 @@ class ServerApi:
         try:
             url = f'agent/api/v1/smsCheckController/getSendSmsInfo/{propertyEffectiveNo}'
             fullUrl = f'{baseUrl}{url}'
-            resp = newpage.request.get(url=fullUrl, headers=headers)
+            resp = requests.get(url=fullUrl, headers=headers)
             respJson = resp.json().get('data')
             if len(respJson) > 0:
                 ownerID = respJson[0]['ownerId']
                 db = MysqlDB()
                 smsCode = db.select_sms_code(ownerID)
-                logger.info(f"Starting func sms_code\n apiRequest: {fullUrl}\n apiReponse: {resp.text()} \n")
+                logger.info(f"Starting func sms_code\n apiRequest: {fullUrl}\n apiReponse: {resp.json()} \n")
                 return smsCode
             else:
                 raise ValueError('房源验真号码为空！！！')

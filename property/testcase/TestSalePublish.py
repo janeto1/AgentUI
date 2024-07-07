@@ -17,7 +17,7 @@ from utils.ReMatch import match_value
 
 
 """
-上架二手房源+房源验真+房源实勘+房源发布
+房源发布外网：上架二手房源+房源验真+房源实勘+房源发布
 """
 
 currentDir = os.path.dirname(os.path.abspath(__file__))
@@ -87,7 +87,7 @@ class TestSaleProperty:
             proSearch.select_all_property(0)
             proSearch.select_invalid_property()
             newPage = proSearch.choice_first_property()
-            proSearch.property_phone_manage(newPage, caseData['phone'])
+            proDetail.property_phone_manage(newPage, caseData['phone'])
         with allure.step("从接口获取室号、楼盘名称"):
             currUrl = login.get_curr_url(newPage)
             pattern = r'roomNo=(R[0-9]+)'
@@ -108,8 +108,8 @@ class TestSaleProperty:
 
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("二手房源验真")
-    @pytest.mark.run(order=1)
-    def test_check_verify(self, page, login, proDetail, proSearch, flow, caseData):
+    @pytest.mark.run(order=2)
+    def test_check_verify(self,  login, proDetail, proSearch, flow, caseData):
         """
         二手房源验真
         :param login:
@@ -121,7 +121,7 @@ class TestSaleProperty:
         """
         with allure.step("通过新增房源编号搜索房源"):
             login.agent_login_resbility(caseData['agent'], caseData['agentPwd'], AGENT_ENV_URL)
-            proSearch.select_property_byNo(page, 'TWS2024061300011')
+            proSearch.select_property_byNo('TWS2024061300011')
             newPage = proSearch.choice_first_property()
         with allure.step("房源详情进行验真，断言验证成功"):
             headers = login.api_headers(newPage, 'agent')
@@ -129,7 +129,7 @@ class TestSaleProperty:
             expect(loc).to_contain_text("短信验真成功")
             login.close_page(newPage)
         with allure.step("列表房源验真标签，并断言列表一定包含验真房源"):
-            locVerify = proSearch.select_property_isVerify(page)
+            locVerify = proSearch.select_property_isVerify('TWS2024061300011')
             expect(locVerify).to_contain_text('TWS2024061300011')
 
     @pytest.mark.skip

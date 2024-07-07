@@ -5,14 +5,14 @@ import re
 import time
 
 from playwright.sync_api import Page
-from property.page.ServerApi import ServerApi
+from base.BasePage import BasePage
 from utils.LoggerDecorator import UIlogging
 
 
-class WorkFlow:
+class WorkFlow(BasePage):
 
     def __init__(self, page: Page):
-        self.page = page
+        super().__init__(page)
 
     @UIlogging
     def home_position(self, ) -> Page:
@@ -32,8 +32,6 @@ class WorkFlow:
         :param flowMsg:
         :return:
         """
-        # newPage.pause()
-
         newPage.locator("div").filter(has_text=re.compile(r"^申请人：$")).get_by_role("textbox").click()
         newPage.locator("div").filter(has_text=re.compile(r"^申请人：$")).get_by_role("textbox").fill(flowUser)
         newPage.locator("div").filter(has_text=re.compile(r"^流程摘要：$")).get_by_role("textbox").click()
@@ -44,11 +42,13 @@ class WorkFlow:
         return flowDetailPage.value
 
     @UIlogging
-    def submit_flow_upshelf(self, newPage: Page, headers: dict, roomNo: str) -> None:
+    def submit_flow_upshelf(self, newPage: Page) -> None:
         """
-        店长上架审核
+        店长上架审批
         :param newPage:
-        :return:
+        :param headers:
+        :param roomNo:
+        :return: 返回房源列表
         """
         newPage.wait_for_timeout(2000)
         newPage.get_by_role("button", name="拨打").click()
@@ -61,25 +61,56 @@ class WorkFlow:
         newPage.get_by_placeholder("请填写审批意见").fill(
             "上架成功，自动化测试流程上架成功，自动化测试流程上架成功，自动化测试流程上架成功，自动化测试流程")
         newPage.get_by_role("button", name="提交").click()
-        newPage.wait_for_timeout(2000)  # 等待页面提价成功及数据回写
-
-        api = ServerApi()
-        newProperty = api.property_search(newpage=newPage, headers=headers, tradeType=1, roomNo=roomNo)
-        return newProperty
 
     @UIlogging
-    def submit_common_entrust(self, newPage: Page) -> None:
+    def submit_common_entrust(self, newPage: Page, role: str) -> None:
         """
-        店长审核一般委托
+        店长审核一般委托(不区分一般委托和VIP委托)
         :param newPage:
         :return:
         """
         newPage.wait_for_timeout(2000)
         newPage.get_by_role("radio", name="通过").click()
         newPage.get_by_placeholder("请填写审批意见").click()
-        newPage.get_by_placeholder("请填写审批意见").fill("店长信息审核通过")
-        newPage.get_by_role("button", name="提交").click()
+        newPage.get_by_placeholder("请填写审批意见").fill(f"{role}信息审核通过")
         newPage.wait_for_timeout(1000)
+        newPage.get_by_role("button", name="提交").click()
+
+    @UIlogging
+    def manager_flow_center(self, propertyEfftiveNo: str) -> Page:
+        """
+        管理后台-流程中心
+        :param newPage:
+        :return:
+        """
+        self.page.locator("#app div").filter(has_text="流程中心").click()
+        self.page.get_by_role("menuitem", name="待我处理").click()
+        self.page.wait_for_timeout(1000)
+        self.page.get_by_placeholder("请输入流程摘要").click()
+        self.page.get_by_placeholder("请输入流程摘要").fill(propertyEfftiveNo)
+        self.page.wait_for_timeout(1000)
+        self.page.get_by_role("button", name=" 查询").click()
+        self.page.wait_for_timeout(1000)
+        with self.page.expect_popup() as flowDetailPage:
+            self.page.locator("xpath=//tbody/tr/td[1]").first.click()
+        return flowDetailPage.value
+
+    @UIlogging
+    def manager_submit_entrust(self, newPage: Page, role: str) -> None:
+        """
+         管理后台审核一般委托(不区分一般委托和VIP委托)
+        :param newPage:
+        :return:
+        """
+        newPage.wait_for_timeout(1000)
+        newPage.get_by_role("radio", name="通过").click()
+        newPage.wait_for_timeout(1000)
+        newPage.get_by_role("textbox", name="请填写审批意见").click()
+        newPage.wait_for_timeout(1000)
+        newPage.get_by_role("textbox", name="请填写审批意见").fill(f"{role}流程审核通过")
+        newPage.wait_for_timeout(1000)
+        newPage.get_by_role("button", name="提交").click()
+        self.wait_for_alert(newPage, '提交成功')  # 等待流程页面提交成功
 
     @UIlogging
     def close_flow_page(self, newPage: Page) -> None:

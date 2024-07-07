@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # @Time : 2024/4/15 20:11
 # @Author : ruanyf1
-
+import allure
 from playwright.sync_api import sync_playwright
 import pytest
 from utils.LoggerDecorator import GlobalLoggingDriver
@@ -23,6 +23,7 @@ def browser_chrome():
     browser.close()
     p.stop()
 
+
 #
 # @pytest.hookimpl(hookwrapper=True)
 # def pytest_sessionstart():
@@ -43,6 +44,34 @@ def pytest_sessionstart():
     os.makedirs(allure_report_dir, exist_ok=True)
 
     yield
+
+
+@pytest.hookimpl(tryfirst=True, hookwrapper=True)
+def pytest_runtest_makereport(item, call):
+    """
+    失败截图存于allure报告中
+    :param item:
+    :param call:
+    :return:
+    """
+    # 获取结果
+    outcome = yield
+    report = outcome.get_result()
+
+    if report.when == 'call' and report.failed:
+        # 获取 page 对象
+        page = item.funcargs.get('browser_context')
+        if page:
+            # 确保截图目录存在
+            screenshot_dir = "./screenshots"
+            os.makedirs(screenshot_dir, exist_ok=True)
+
+            # 截图
+            screenshot_path = f"{screenshot_dir}/{item.nodeid.replace('::', '_')}.png"
+            page.screenshot(path=screenshot_path)
+
+            # 将截图添加到 Allure 报告中
+            allure.attach.file(screenshot_path, name="Screenshot", attachment_type=allure.attachment_type.PNG)
 
 # def pytest_terminal_summary(terminalreporter, exitstatus, config):
 #     """

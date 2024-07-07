@@ -4,7 +4,8 @@
 import re
 from playwright.async_api import Page
 from playwright.sync_api import Locator
-
+from property.page.ServerApi import ServerApi
+from base.BasePage import BasePage
 from utils.LoggerDecorator import UIlogging
 
 """
@@ -12,9 +13,9 @@ from utils.LoggerDecorator import UIlogging
 """
 
 
-class PropertySearch:
+class PropertySearch(BasePage):
     def __init__(self, page: Page):
-        self.page = page
+        super().__init__(page)
 
     @UIlogging
     def click_property_title(self, menu: str) -> None:
@@ -57,36 +58,36 @@ class PropertySearch:
         self.page.get_by_role("menuitem", name="我的房源").click()
 
     @UIlogging
-    def select_property_byNo(self, newPage: Page, propertyEfftiveNo: str) -> None:
+    def select_property_byNo(self, propertyEfftiveNo: str) -> None:
         """
         我的房源-根据房源编号查询
         :param newPage:
         :param propertyEfftiveNo:
         :return:
         """
-        newPage.get_by_text("房源管理").click()
-        newPage.get_by_role("menuitem", name="我的房源").click()
-        newPage.get_by_placeholder("房源编号").click()
-        newPage.get_by_placeholder("房源编号").fill(propertyEfftiveNo)
-        newPage.get_by_role("button", name="搜索").click()
+        self.page.get_by_text("房源管理").click()
+        self.page.get_by_role("menuitem", name="我的房源").click()
+        self.page.get_by_placeholder("房源编号").click()
+        self.page.get_by_placeholder("房源编号").fill(propertyEfftiveNo)
+        self.page.get_by_role("button", name="搜索").click()
 
     @UIlogging
-    def select_property_isVerify(self, newPage: Page, propertyEfftiveNo: str) -> Locator:
+    def select_property_isVerify(self, propertyEfftiveNo: str) -> Locator:
         """
         我的房源-根据房源编号查询+验真
         :param newPage:
         :param propertyEfftiveNo:
         :return:
         """
-        newPage.get_by_text("房源管理").click()
-        newPage.get_by_role("menuitem", name="我的房源").click()
-        newPage.get_by_placeholder("房源编号").click()
-        newPage.get_by_placeholder("房源编号").fill(propertyEfftiveNo)
-        newPage.get_by_text("展开").click()
-        newPage.get_by_role("button", name="验真 ").click()
-        newPage.locator("#el-popover-7520").get_by_text("已验真").click()
-        newPage.get_by_role("button", name="搜索").click()
-        return newPage.locator("#listWrapper")
+        self.page.get_by_text("房源管理").click()
+        self.page.get_by_role("menuitem", name="我的房源").click()
+        self.page.get_by_placeholder("房源编号").click()
+        self.page.get_by_placeholder("房源编号").fill(propertyEfftiveNo)
+        self.page.get_by_text("展开").click()
+        self.page.get_by_role("button", name="验真 ").click()
+        self.page.locator("#el-popover-7520").get_by_text("已验真").click()
+        self.page.get_by_role("button", name="搜索").click()
+        return self.page.locator("#listWrapper")
 
     @UIlogging
     def select_noEntrust_property(self, ) -> None:
@@ -109,3 +110,8 @@ class PropertySearch:
             self.page.locator("css=#listWrapper section").get_by_role("img").first.click()
         return newPage.value
 
+    @UIlogging
+    def api_property_search(self, headers: dict, roomNo: str) -> dict:
+        api = ServerApi()
+        newProperty = api.property_search(headers=headers, tradeType=1, roomNo=roomNo)
+        return newProperty

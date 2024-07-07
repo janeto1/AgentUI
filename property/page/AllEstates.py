@@ -3,13 +3,14 @@
 # @Author : ruanyf1
 from playwright.sync_api import Page, Locator
 
+from base.BasePage import BasePage
 from utils.LoggerDecorator import UIlogging
 
 
-class AllEstates:
+class AllEstates(BasePage):
 
     def __init__(self, page: Page):
-        self.page = page
+        super().__init__(page)
 
     @UIlogging
     def click_estate_title(self, ) -> None:

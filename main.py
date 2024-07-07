@@ -4,7 +4,9 @@ import pytest
 def main():
     # 定义要执行的测试目录列表
     test_dirs = [
-        'property/testcase/TestPropertyUpShelf.py'
+        'property/testcase/TestSaleCommonEntrust.py',
+        'property/testcase/TestSaleVipEntrust.py'
+
     ]
 
     # 将测试目录作为命令行参数传递给 pytest.main

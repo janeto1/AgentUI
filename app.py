@@ -4,7 +4,7 @@
 from flask import Flask
 
 """
-启动主进程
+启动主进程（docker守护进程）
 """
 app = Flask(__name__)
 

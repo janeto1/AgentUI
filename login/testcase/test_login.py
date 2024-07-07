@@ -79,7 +79,7 @@ class TestLogin:
         expectTitle = case_shopLogin['expect']['title']
         login.input_user_name(param['userName'])
         login.input_password(param['passWord'])
-        login.click_login_btn()
+        login.click_login_btn('立即登录')
         login.close_resposiblity_pop()
         expect(login.get_login_success_flag()).to_contain_text(expectTitle)
         login.logout_agent(page)
@@ -98,7 +98,7 @@ class TestLogin:
         expectTitle = case_agentLogin['expect']['title']
         login.input_user_name(param['userName'])
         login.input_password(param['passWord'])
-        login.click_login_btn()
+        login.click_login_btn('立即登录')
         # login.closeRecommendPop()
         expect(login.get_login_success_flag()).to_contain_text(expectTitle)
         login.logout_agent(page)
@@ -115,7 +115,7 @@ class TestLogin:
         expectTitle = case_loginFail['expect']['title']
         login.input_user_name(ifnull(param.get('userName'), 'str'))
         login.input_password(ifnull(param.get('passWord'), 'str'))
-        login.click_login_btn()
+        login.click_login_btn('立即登录')
         expect(login.get_login_err_msg()).to_contain_text(expectTitle)
 
 

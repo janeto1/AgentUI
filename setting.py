@@ -4,4 +4,4 @@
 
 # Test
 AGENT_ENV_URL = r'https://testagent.taiwu.com/'
-MANAGER_ENV_URL = r'https://testmanager.taiwu.com/login'
+MANAGER_ENV_URL = r'https://testmanager.taiwu.com/'

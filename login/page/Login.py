@@ -1,18 +1,15 @@
 # -*- coding: utf-8 -*-
 # @Time : 2024/4/15 19:25
 # @Author : ruanyf1
-import json
-
-from playwright.async_api import Browser
 from playwright.sync_api import Page, Locator, sync_playwright
+from base.BasePage import BasePage
+from utils.LoggerDecorator import UIlogging
 
-from utils.LoggerDecorator import UIlogging, UIloggingTest
 
-
-class Login:
+class Login(BasePage):
 
     def __init__(self, page: Page):
-        self.page = page
+        super().__init__(page)
 
     @UIlogging
     def open_page(self, url: str) -> None:
@@ -46,12 +43,12 @@ class Login:
         loc.fill(password)
 
     @UIlogging
-    def click_login_btn(self, ) -> None:
+    def click_login_btn(self, btnName: str) -> None:
         """
         点击登录按钮
         :return:
         """
-        self.page.get_by_role("button", name="立即登录").click()
+        self.page.get_by_role("button", name=btnName).click()
 
     @UIlogging
     def close_resposiblity_pop(self, ) -> None:
@@ -100,7 +97,7 @@ class Login:
         self.open_page(url)
         self.input_user_name(userName)
         self.input_password(password)
-        self.click_login_btn()
+        self.click_login_btn('立即登录')
         self.close_pop_win()
         self.close_resposiblity_pop()
 
@@ -116,8 +113,33 @@ class Login:
         self.open_page(url)
         self.input_user_name(userName)
         self.input_password(password)
-        self.click_login_btn()
+        self.click_login_btn('立即登录')
         self.close_pop_win()
+
+    @UIlogging
+    def manager_login(self, userName: str, password: str, url: str) -> None:
+        """
+        管理后台登录
+        :param userName: 用户名
+        :param password: 密码
+        :param url: url
+        :return:
+        """
+        self.open_page(url)
+        self.input_user_name(userName)
+        self.input_password(password)
+        self.click_login_btn('登录')
+
+    @UIlogging
+    def logout_manager(self, page: Page) -> None:
+        """
+        退出管理后台登录
+        :return:
+        """
+        page.locator("xpath=//li[@class='submenu el-submenu']").click()
+        page.get_by_role("menuitem", name="退出").click()
+        page.get_by_role("button", name="确定").click()
+        page.close()
 
     @UIlogging
     def logout_agent(self, page: Page) -> None:
@@ -145,49 +167,6 @@ class Login:
         :return:
         """
         return self.page.locator("form")
-
-    @UIlogging
-    def close_other_page(self, newPage: Page, browser: Browser):
-        """
-        关闭非当前页面的其他窗口
-        :return:
-        """
-        currTitle = newPage.title()
-        for page in browser.contexts()[0].pages:
-            # 检查页面标识符，如果不是当前页面的标识符，则关闭该页面
-            if currTitle != page.title():
-                page.close()
-
-    @UIlogging
-    def close_page(self, newPage: Page):
-        """
-        关闭当前页面
-        :return:
-        """
-        newPage.close()
-
-    @UIlogging
-    def api_headers(self, newPage: Page, source: str):
-        """
-        返回不同系统的请求头
-        :param newPage:
-        :param source: 经纪人空间 agent 管理后台 mananger
-        :return:
-        """
-        context = newPage.context.cookies()
-        # context = self.page.context.cookies()
-        token = context[0]['value']
-        headers = {"accessToken": token, "source": source, "channel": "1"}
-        return headers
-
-    @UIlogging
-    def get_curr_url(self, newPage: Page):
-        """
-        获取当前页面url
-        :param newPage:
-        :return:
-        """
-        return newPage.evaluate('() => window.location.href')
 
 
 if __name__ == '__main__':

@@ -5,6 +5,8 @@ import re
 import time
 
 from playwright.async_api import Page, Locator
+
+from base.BasePage import BasePage
 from property.page.ServerApi import ServerApi
 from utils.LoggerDecorator import UIlogging
 
@@ -13,10 +15,10 @@ from utils.LoggerDecorator import UIlogging
 """
 
 
-class PropertyDetail:
+class PropertyDetail(BasePage):
 
     def __init__(self, page: Page):
-        self.page = page
+        super().__init__(page)
         self.api = ServerApi()
 
     @UIlogging
@@ -38,12 +40,12 @@ class PropertyDetail:
         newPage.get_by_role("button", name="关闭").click()
 
     @UIlogging
-    def api_scan_detail(self, newPage: Page, headers: dict, roomNo: str) -> dict:
+    def api_scan_detail(self,  headers: dict, roomNo: str) -> dict:
         """
         返回扫盘详情接口
         """
-        scanDetail = self.api.property_scan_detail(newpage=newPage, headers=headers, roomNo=roomNo)
-        return scanDetail.json().get('data')
+        scanDetail = self.api.property_scan_detail(headers=headers, roomNo=roomNo)
+        return scanDetail.get('data')
 
     @UIlogging
     def sale_property_upshelf(self, menu: str, newPage: Page) -> Page:
@@ -76,6 +78,7 @@ class PropertyDetail:
             newPage.get_by_placeholder("售底价(6位以内正整数)").fill("200")
         newPage.get_by_role("button", name="提交").click()
         newPage.get_by_role("dialog").get_by_role("button", name="提交").click()
+        self.wait_for_alert(newPage, '申请成功')  # 等待流程页面提交成功
 
     @UIlogging
     def check_sucess_submit(self, newPage: Page) -> Locator:
@@ -98,7 +101,7 @@ class PropertyDetail:
         newPage.get_by_role("button", name="发送").first.click()
         newPage.get_by_placeholder("请输入").click()
         time.sleep(3)  # 等待验证码落库
-        smsCode = self.api.sms_code(newPage, headers, propertyEffectiveNo)
+        smsCode = self.api.sms_code(headers, propertyEffectiveNo)
         newPage.get_by_placeholder("请输入").fill(smsCode)
         newPage.get_by_role("button", name="提交").click()
         newPage.get_by_role("button", name="我知道了").click()

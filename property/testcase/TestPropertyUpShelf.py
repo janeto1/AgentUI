@@ -2,8 +2,6 @@
 # @Time : 2024/4/16 15:46
 # @Author : ruanyf1
 import os
-import time
-
 import allure
 import pytest
 from login.page.Login import Login
@@ -18,6 +16,10 @@ from setting import AGENT_ENV_URL
 current_dir = os.path.dirname(os.path.abspath(__file__))
 sibling_dir = os.path.join(current_dir, "..")
 case_path = os.path.join(sibling_dir, "data", "DataPropertyUpShelf.yaml")
+
+"""
+房源上架
+"""
 
 
 @allure.feature("二手房源上架")
@@ -90,8 +92,8 @@ class TestPropertyUpShelf:
             login.shop_login_resbility(case_data['shop'], case_data['shopPwd'], AGENT_ENV_URL)
             shopPage = flow.home_position()
             headers = login.api_headers(shopPage, 'agent')
-            scanDetail = api.property_scan_detail(newpage=shopPage, headers=headers, roomNo=roomNo)
-            estateName = scanDetail.json().get('data').get('estateName')
+            scanDetail = api.property_scan_detail(headers=headers, roomNo=roomNo)
+            estateName = scanDetail.get('data').get('estateName')
             flowDetailPage = flow.search_todo_flow_common(shopPage, case_data['flowApply'], estateName)
             propertyList = flow.submit_flow_upshelf(newpage=flowDetailPage, headers=headers, roomNo=roomNo)
             assert roomNo in propertyList.text()  # 断言新增房源成功
