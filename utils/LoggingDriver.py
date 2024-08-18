@@ -8,7 +8,8 @@ from pathlib import Path
 import logging
 import logging.handlers
 import zipfile
-
+from setting import LOG_PATH, APP_TITLE
+from pathlib import Path
 """
 日志配置
 """
@@ -21,8 +22,9 @@ class LoggingDriver:
         self.logger = None
 
         # 确定项目的根目录
-        self.project_root = Path(__file__).resolve().parents[1]
-        self.log_dir = self.project_root / "log"
+        # self.project_root = Path(__file__).resolve().parents[1]
+        # self.log_dir = self.project_root / "log"
+        self.log_dir = Path(LOG_PATH)
 
     def setup_logging(self):
         # 确保日志目录存在
@@ -30,7 +32,7 @@ class LoggingDriver:
 
         # 创建日志文件名，包含时间戳
         timestamp = datetime.now().strftime("%Y%m%d-%H%M%S")
-        log_file = self.log_dir / f"AgentUI-{timestamp}.log"
+        log_file = self.log_dir / f"{APP_TITLE}-{timestamp}.log"
         # log_file = self.log_dir / f"AgentUI.log"
 
         # 配置RotatingFileHandler

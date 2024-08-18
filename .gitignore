@@ -3,6 +3,10 @@ __pycache__/
 .pytest_cache/
 venv/
 allure-results/
+allure-results_*/
+screenshot/
+report/
+log/
 *.iml
 *.pyc
 *.pyo

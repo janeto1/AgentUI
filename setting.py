@@ -3,6 +3,8 @@
 # @Author : ruanyf1
 
 # Test Env
+# 项目名称
+APP_TITLE = 'AgentUI'
 # UI经纪人空间
 AGENT_ENV_URL = r'https://testagent.taiwu.com/'
 # UI管理后台
@@ -32,3 +34,11 @@ MANAGER_PHOTOGRAPHER_NAME = '廖丽艳'
 
 # 企微 webhook
 WEBHOOK = 'https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=d07fad25-c83d-4e24-a24c-944c073c75c7'
+
+# 日志路径
+LOG_PATH = r'C:\autoTesting\log'
+LOG_PATH_DEV = r'D:\code\AgentUI\log'
+
+# Allure报告地址
+REPORT_PATH = r'C:\autoTesting\report'
+REPORT_PATH_DEV = r'D:\code\AgentUI\report'
