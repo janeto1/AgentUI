@@ -41,8 +41,8 @@ def upshelf_property(login, proDetail, proSearch, flow, caseData):
     with allure.step("店长审批上架二手房源"):
         login.shop_login_resbility(caseData['shop'], caseData['shopPwd'], AGENT_ENV_URL)
         shopPage = flow.home_position()
+        headers = login.api_headers(shopPage, 'agent')
         flowDetailPage = flow.search_todo_flow_common(shopPage, caseData['flowApply'], estateName)
-        headers = login.api_headers(flowDetailPage, 'agent')
         flow.submit_flow_upshelf(newPage=flowDetailPage)
         time.sleep(10)  # 等待数据回写至ES
         propertyList = proSearch.api_property_search(headers=headers, roomNo=roomNo)

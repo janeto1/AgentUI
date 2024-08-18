@@ -40,6 +40,10 @@ class PropertySearch(BasePage):
         二手筛选无效房源+划盘内+无电话
         :return:
         """
+        # self.page.pause()
+        self.page.wait_for_timeout(timeout=2000)
+        # self.page.wait_for_selector("xpath=//span[contains(text(),'状态')]", timeout=2000)
+        # self.page.get_by_role("button", name="重置").click()
         self.page.get_by_role("button", name="状态 ").click()
         self.page.locator("div").filter(has_text=re.compile(r"^无效$")).nth(2).click()
         self.page.get_by_role("button", name="电话状态 ").click()
@@ -54,6 +58,7 @@ class PropertySearch(BasePage):
         房源管理-二手房源-我的房源
         :return:
         """
+        # self.page.pause()
         self.page.get_by_text("房源管理").click()
         self.page.get_by_role("menuitem", name="我的房源").click()
 

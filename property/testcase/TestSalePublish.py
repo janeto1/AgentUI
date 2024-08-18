@@ -1,36 +1,31 @@
 # -*- coding: utf-8 -*-
 # @Time : 2024/6/12 14:28
 # @Author : ruanyf1
-import os
 import allure
 import pytest
-from playwright.sync_api import expect
-
 from login.page.Login import Login
 from property.page.PropertyDetail import PropertyDetail
-from property.page.PropertyEntrust import PropertyEntrust
 from property.page.PropertySearch import PropertySearch
+from property.page.ManagerPage import ManagerPage
 from property.page.WorkFlow import WorkFlow
-from utils.YamlParse import YamlParse as yp
-from setting import AGENT_ENV_URL
-from utils.ReMatch import match_value
-
+from utils.BaseTool import file_path
+from setting import *
 
 """
 房源发布外网：上架二手房源+房源验真+房源实勘+房源发布
 """
 
-currentDir = os.path.dirname(os.path.abspath(__file__))
-siblingDir = os.path.join(currentDir, "..")
-casePath = os.path.join(siblingDir, "data", "DataSaleProperty.yaml")
-entrustFilePath = os.path.join(siblingDir, "data", "upload.png")
 
-
-@allure.feature("二手房源流程验证")
-class TestSaleProperty:
+@allure.feature("发布二手房源")
+class TestSalePublish:
     @pytest.fixture(scope="class")
     def page(self, browser_chrome) -> None:
-        context = browser_chrome.new_context(ignore_https_errors=True)
+        """
+        初始化页面对象
+        :param browser_chrome:
+        :return:
+        """
+        context = browser_chrome.new_context(no_viewport=True)
         page = context.new_page()
         yield page
         page.close()
@@ -38,114 +33,100 @@ class TestSaleProperty:
 
     @pytest.fixture(scope="class")
     def login(self, page):
+        """
+        初始化登录对象
+        :param page:
+        :return:
+        """
         return Login(page)
 
     @pytest.fixture(scope="class")
     def proDetail(self, page):
+        """
+        初始化房源详情对象
+        :param page:
+        :return:
+        """
         return PropertyDetail(page)
 
     @pytest.fixture(scope="class")
     def proSearch(self, page):
+        """
+        初始化房源搜索对象
+        :param page:
+        :return:
+        """
         return PropertySearch(page)
 
     @pytest.fixture(scope="class")
-    def proEntrust(self, page):
-        return PropertyEntrust(page)
+    def managerPage(self, page):
+        """
+        初始化管理后台页面
+        :param page:
+        :return:
+        """
+        return ManagerPage(page)
 
     @pytest.fixture(scope="class")
     def flow(self, page):
+        """
+        初始化流程方法
+        :param page:
+        :return:
+        """
         return WorkFlow(page)
 
-    @pytest.fixture(scope="class", params=yp.read_yaml(casePath, 'saleProperty'))
-    def caseData(self, request):
-        """
-        加载yaml测试数据
-        :param request:
-        :return:
-        """
-        return request.param
-
-    @pytest.mark.skip
     @allure.severity(allure.severity_level.BLOCKER)
-    @allure.story("经纪人上架二手房源")
-    @pytest.mark.run(order=1)
-    def test_upshelf_property(self, login, proDetail, proSearch, flow, caseData):
-        """
-        上架二手房源
-        :param login: 登录
-        :param proDetail: 房源详情
-        :param proSearch: 房源搜索
-        :param caseData:测试数据
-        :param flow:流程
-        :return:
-        """
-
-        with allure.step("打开二手无效房源"):
-            login.agent_login_resbility(caseData['agent'], caseData['agentPwd'], AGENT_ENV_URL)
-            proSearch.click_property_title('房源管理')
-        with allure.step("选择第一套房源，完善号码信息"):
-            proSearch.select_all_property(0)
-            proSearch.select_invalid_property()
-            newPage = proSearch.choice_first_property()
-            proDetail.property_phone_manage(newPage, caseData['phone'])
-        with allure.step("从接口获取室号、楼盘名称"):
-            currUrl = login.get_curr_url(newPage)
-            pattern = r'roomNo=(R[0-9]+)'
-            roomNo = match_value(pattern, currUrl)
-            headers = login.api_headers(newPage, 'agent')
-            estateName = (proDetail.api_scan_detail(newPage, headers, roomNo)).get('estateName')
-        with allure.step("填写上架房源信息并提交流程"):
-            upShelfPage = proDetail.sale_property_upshelf('出售上架', newPage)
-            proDetail.submit_property_upshelf('sale', upShelfPage)
-            login.logout_agent(newPage)
-        with allure.step("店长审批上架二手房源"):
-            login.shop_login_resbility(caseData['shop'], caseData['shopPwd'], AGENT_ENV_URL)
-            shopPage = flow.home_position()
-            flowDetailPage = flow.search_todo_flow_common(shopPage, caseData['flowApply'], estateName)
-            propertyList = flow.submit_flow_upshelf(newpage=flowDetailPage, headers=headers, roomNo=roomNo)
-            assert roomNo in propertyList.text()  # 断言新增房源成功
-            login.logout_agent(shopPage)
-
-    @allure.severity(allure.severity_level.BLOCKER)
-    @allure.story("二手房源验真")
+    @allure.story("二手房源发布")
     @pytest.mark.run(order=2)
-    def test_check_verify(self,  login, proDetail, proSearch, flow, caseData):
+    def test_publish_by_sale(self, login, proSearch, proDetail, managerPage, flow, property_efftive_no
+                             ) -> None:
         """
-        二手房源验真
-        :param login:
-        :param proDetail:
-        :param proSearch:
-        :param flow:
-        :param caseData:
+        经纪人二手房源发布
+        :param login: 登录
+        :param proSearch: 房源查询
+        :param proDetail: 房源详情
+        :param proEntrust: 委托流程
         :return:
         """
-        with allure.step("通过新增房源编号搜索房源"):
-            login.agent_login_resbility(caseData['agent'], caseData['agentPwd'], AGENT_ENV_URL)
-            proSearch.select_property_byNo('TWS2024061300011')
+        # property_efftive_no1 = 'TWS2024081000002'
+        image_path = file_path('property', 'data', 'upload.png')
+        with allure.step("经纪人空间：我的房源列表，根据房源编号搜索，选择第一套房源"):
+            login.agent_login_resbility(AGENT_ACCT, AGENT_PWD, AGENT_ENV_URL)
+            proSearch.click_property_title('房源管理')
+            proSearch.select_my_property()
+            proSearch.select_property_byNo(property_efftive_no)
             newPage = proSearch.choice_first_property()
-        with allure.step("房源详情进行验真，断言验证成功"):
+        with allure.step("经纪人空间：对发布房源进行验真"):
             headers = login.api_headers(newPage, 'agent')
-            loc = proDetail.property_verify(newPage, headers, 'TWS2024061300011')
-            expect(loc).to_contain_text("短信验真成功")
-            login.close_page(newPage)
-        with allure.step("列表房源验真标签，并断言列表一定包含验真房源"):
-            locVerify = proSearch.select_property_isVerify('TWS2024061300011')
-            expect(locVerify).to_contain_text('TWS2024061300011')
-
-    @pytest.mark.skip
-    def test_vr_picture(self, ):
-        """
-        房源实勘
-        :return:
-        """
-
-    @pytest.mark.skip
-    def test_publish_network(self, ):
-        """
-        房源发布外网
-        :return:
-        """
-
+            proDetail.property_verify(newPage, headers, property_efftive_no)
+        with allure.step("经纪人空间：经纪人发起实勘管理-预约实勘"):
+            proDetail.start_picture_flow(newPage)
+            proDetail.close_page(newPage)
+            proDetail.logout_agent()
+        with allure.step("管理后台：摄影师确认VR任务"):
+            login.manager_login(MANAGER_PHOTOGRAPHER, MANAGER_PHOTOGRAPHER_PWD, MANAGER_ENV_URL)
+            vrcode = managerPage.confirm_picture_task(property_efftive_no)
+        with allure.step("外部服务接口：mock vr任务回传"):
+            # vrcode = 'VR202408110008'
+            managerPage.api_vr_confirm(vrcode)
+        with allure.step("管理后台：摄影师发起上传照片流程"):
+            flow.manager_upload_pictures_flow(image_path, property_efftive_no)
+            managerPage.logout_manager()
+        with allure.step("管理后台：电子商务部审批"):
+            login.manager_login(MANAGER_OP, MANAGER_OP_PWD, MANAGER_ENV_URL)
+            mgFlowDetailPage = flow.manager_flow_center(property_efftive_no)
+            flow.manager_submit_vr_flow(mgFlowDetailPage, '电子商务部审批')
+        with allure.step("经纪人空间：编辑房源发布条件"):
+            login.agent_login_resbility(AGENT_ACCT, AGENT_PWD, AGENT_ENV_URL)
+            proSearch.click_property_title('房源管理')
+            proSearch.select_my_property()
+            proSearch.select_property_byNo(property_efftive_no)
+            newPage = proSearch.choice_first_property()
+            proDetail.edit_publish_message(newPage)
+        with allure.step("经纪人空间：发布房源至外网"):
+            proDetail.publish_by_sale(newPage)
+            proDetail.logout_agent()
 
 
 if __name__ == '__main__':

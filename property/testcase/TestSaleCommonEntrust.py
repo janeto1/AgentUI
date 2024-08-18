@@ -3,13 +3,12 @@
 # Date ：2024/6/15 22:15
 import allure
 import pytest
-from property.testcase.CommonCase import upshelf_property
 from login.page.Login import Login
 from property.page.PropertyDetail import PropertyDetail
 from property.page.PropertySearch import PropertySearch
 from property.page.PropertyEntrust import PropertyEntrust
 from property.page.WorkFlow import WorkFlow
-from setting import AGENT_ENV_URL
+from setting import *
 from utils.BaseTool import file_path
 from utils.YamlParse import YamlParse as yp
 
@@ -27,7 +26,7 @@ class TestSaleCommonEntrust:
         :param browser_chrome:
         :return:
         """
-        context = browser_chrome.new_context()
+        context = browser_chrome.new_context(no_viewport=True)
         page = context.new_page()
         yield page
         page.close()
@@ -88,25 +87,11 @@ class TestSaleCommonEntrust:
         """
         return request.param
 
-    @pytest.fixture(scope='class')
-    def initialize_property(self, login, proDetail, proSearch, flow, caseData):
-        """
-        上架二手房源
-        :param login: 登录
-        :param proDetail: 房源详情
-        :param proSearch: 房源搜索
-        :param flow: 流程处理
-        :param caseData: 测试数据
-        :return:
-        """
-        propertyEffectiveNo = upshelf_property(login, proDetail, proSearch, flow, caseData)
-        yield propertyEffectiveNo
-
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("二手房源-经纪人发起挂牌委托-打印空白协议")
     @pytest.mark.run(order=1)
     def test_common_entrust(self, caseData, login, proSearch, proDetail, proEntrust, flow,
-                            initialize_property) -> None:
+                            property_efftive_no) -> None:
         """
         经纪人发起挂牌委托
         :param login: 登录
@@ -115,13 +100,13 @@ class TestSaleCommonEntrust:
         :param proEntrust: 委托流程
         :return:
         """
-        login.agent_login_resbility(caseData['agent'], caseData['agentPwd'], AGENT_ENV_URL)
+        login.agent_login_resbility(AGENT_ACCT, AGENT_PWD, AGENT_ENV_URL)
         # 附件图片
         image_path = file_path('property', 'data', 'upload.png')
         proSearch.click_property_title('房源管理')
         proSearch.select_my_property()
         with allure.step("我的房源列表，根据房源编号搜索，选择第一套房源"):
-            proSearch.select_property_byNo(initialize_property)
+            proSearch.select_property_byNo(property_efftive_no)
             newPage = proSearch.choice_first_property()
         with allure.step("点击房源委托，选择挂牌委托"):
             proEntrust.select_common_entrust(newPage, '申请挂牌委托')
@@ -136,9 +121,9 @@ class TestSaleCommonEntrust:
             login.close_page(newPage)
             login.close_page(makePage)
         with allure.step("店长审批挂牌委托流程"):
-            login.shop_login_resbility(caseData['shop'], caseData['shopPwd'], AGENT_ENV_URL)
+            login.shop_login_resbility(AGENT_SHOP_ACCT, AGENT_SHOP_PWD, AGENT_ENV_URL)
             shopPage = flow.home_position()
-            flowDetailPage = flow.search_todo_flow_common(shopPage, caseData['flowApply'], caseData['flowSummary'])
+            flowDetailPage = flow.search_todo_flow_common(shopPage, AGENT_NAME, caseData['flowSummary'])
             flow.submit_common_entrust(flowDetailPage, '店长')
         with allure.step("关闭业务操作窗口"):
             login.close_page(flowDetailPage)

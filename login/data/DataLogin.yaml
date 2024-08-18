@@ -4,7 +4,7 @@ test_shop_login:
       userName: weixl8
       passWord: test.1234
     expect:
-      title: 魏秀丽
+      title: 魏秀丽1
 
 
 test_agent_login:

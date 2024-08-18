@@ -2,7 +2,7 @@
 # @Time : 2024/6/27 22:25
 # @Author : ruanyf1
 from playwright.async_api import Dialog
-from playwright.sync_api import Page, Browser
+from playwright.sync_api import Page, Browser, Locator
 from utils.LoggerDecorator import UIlogging
 
 
@@ -28,8 +28,12 @@ class BasePage:
         :return:
         """
         context = newPage.context.cookies()
+        token = ''
+        for item in context:
+            if 'token' in item['name']:
+                token = item['value']
         # context = self.page.context.cookies()
-        token = context[0]['value']
+        # token = context[0]['value']
         headers = {"accessToken": token, "source": source, "channel": "1"}
         return headers
 
@@ -65,3 +69,41 @@ class BasePage:
         alert = newPage.wait_for_selector("role=alert", timeout=timeout)
         if msg not in alert.text_content():
             raise Exception(f"页面alert {msg} 弹框提示响应超时！！！'")
+
+    @UIlogging
+    def open_new_page(self, menu: str, newPage: Page) -> Page:
+        """
+        功能按钮打开新页面资源
+        :param menu: 选择菜单
+        :param newPage:
+        :return:
+        """
+        with newPage.expect_popup() as openNewPage:
+            newPage.get_by_text(menu).first.click()
+        return openNewPage.value
+
+    @UIlogging
+    def get_text(self, loc: Locator) -> str:
+        """
+        根据元素定位获取文本
+        :param menu: 选择菜单
+        :param newPage:
+        :return:
+        """
+        element = self.page.wait_for_selector(loc)
+        return element.text_content()
+
+    @UIlogging
+    def batch_upload_file(self, newPage: Page, fileLoc: str, filePath: str) -> None:
+        """
+        批量上传定位元素列表
+        :param newPage:
+        :return:
+        """
+        optionLocs = newPage.locator(fileLoc)
+        for elem in optionLocs.all():
+            # 上传所有文件
+            file_input_locator = elem.locator("xpath=//input[@type='file']")
+            file_input_locator.first.set_input_files(filePath)
+            # 小树苗加载
+            newPage.wait_for_timeout(timeout=1000)

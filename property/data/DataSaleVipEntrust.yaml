@@ -1,20 +1,10 @@
 VIPEntrust:
-  - desc: 经纪人、店长账号、房源号码
-    agent: sunmd3
-    agentName: 孙梦丹
-    agentPwd: test.1234
-    shop: wujy12
-    shopName: 吴佳颖
-    shopPwd: test.1234
-    flowApply: 孙梦丹
-    yg: ruanyf1
-    ygName: 阮燕飞
-    ygPwd: test.1234
+  - desc: VIP委托
     flowSummary: 保证金
-    phone: "18501719103"
+    phone: "18501799721"
     certificateYear: "2019"
     certificateArea: 闵
     certificateCode: "123002"
     certificateName: 李思思
     certificateNo: "130205196303172432"
-    certificatePhone: "13678900091"
+    certificatePhone: "18501799721"

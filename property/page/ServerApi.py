@@ -3,17 +3,16 @@
 # @Author : ruanyf1
 import traceback
 from urllib.parse import urlencode
-
 import requests
-from playwright.async_api import Page
-from utils.LoggerDecorator import UIlogging, GlobalLoggingDriver
+from utils.LoggerDecorator import UIlogging
 from property.page.SelectDataFromDb import MysqlDB
+from setting import AGENT_API_URL, EXTERNAL_URL
 import logging
 
 """
 接口服务
 """
-baseUrl = r'https://testagentapigateway.taiwu.com/'
+# AGENT_API_URL = r'https://testagentapigateway.taiwu.com/'
 logger = logging.getLogger(__name__)
 
 
@@ -37,8 +36,8 @@ class ServerApi:
                       'tradeTypeFlgCode': tradeType,  # 交易类型 0未知 1出售/求购 2出租/求租
                       'roomNo': roomNo}
             queryStr = urlencode(params)
-            fullUrl = f'{baseUrl}{url}?{queryStr}'
-            resp = requests.get(url=fullUrl, headers=headers)
+            fullUrl = f'{AGENT_API_URL}{url}?{queryStr}'
+            resp = requests.get(url=fullUrl, headers=headers, verify=False)
             logger.info(f"Starting func propertysearch\n apiRequest: {fullUrl}\n apiReponse: {resp.json()} \n")
             return resp.json()
         except Exception as e:
@@ -57,8 +56,8 @@ class ServerApi:
         """
         try:
             url = f'agent/api/v1/scan/rooms/detail/{roomNo}/1'
-            fullUrl = f'{baseUrl}{url}'
-            resp = requests.get(url=fullUrl, headers=headers)
+            fullUrl = f'{AGENT_API_URL}{url}'
+            resp = requests.get(url=fullUrl, headers=headers, verify=False)
             logger.info(
                 f"Starting func property_scan_detail\n apiRequest: {fullUrl}\n apiReponse: {resp.json()} \n")
             return resp.json()
@@ -78,8 +77,8 @@ class ServerApi:
         """
         try:
             url = f'agent/api/v1/smsCheckController/getSendSmsInfo/{propertyEffectiveNo}'
-            fullUrl = f'{baseUrl}{url}'
-            resp = requests.get(url=fullUrl, headers=headers)
+            fullUrl = f'{AGENT_API_URL}{url}'
+            resp = requests.get(url=fullUrl, headers=headers, verify=False)
             respJson = resp.json().get('data')
             if len(respJson) > 0:
                 ownerID = respJson[0]['ownerId']
@@ -91,5 +90,30 @@ class ServerApi:
                 raise ValueError('房源验真号码为空！！！')
         except Exception as e:
             logger.error(f"Func property_scan_detail\n apiRequest: {fullUrl}\n failed with an exception: {e}")
+            logger.error(f"Stack trace: {traceback.format_exc()}")
+            raise
+
+    @UIlogging
+    def vr_task_status(self, vrCode: str) -> str:
+        """
+         vr模型订单状态回写
+        :param page:
+        :param headers:
+        :param roomNo:
+        :return:
+        """
+        try:
+            url = f'externalCallback/api/v1/zq/vr/status/callback'
+            headers = {"Content-Type": "application/json"}
+            fullUrl = f'{EXTERNAL_URL}{url}'
+            params = {
+                "hid": vrCode,
+                "mid": vrCode,
+                "status": 2  # 注：status:2 生成权益，必须调用2，再调用3
+            }
+            resp = requests.post(url=fullUrl, headers=headers, json=params, verify=False)
+            logger.info(f"Starting func sms_code\n apiRequest: {fullUrl}\n apiReponse: {resp.content} \n")
+        except Exception as e:
+            logger.error(f"Func vr_task_status\n apiRequest: {fullUrl}\n failed with an exception: {e}")
             logger.error(f"Stack trace: {traceback.format_exc()}")
             raise

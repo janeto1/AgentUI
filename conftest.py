@@ -1,12 +1,16 @@
 # -*- coding: utf-8 -*-
 # @Time : 2024/4/15 20:11
 # @Author : ruanyf1
+import shutil
+
 import allure
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, Page
 import pytest
 from utils.LoggerDecorator import GlobalLoggingDriver
+from utils.SendMsg import send_wechat_msg
 import os
-import shutil
+from utils.TimeTool import now_str
+from setting import *
 
 # 初始化全局日志对象
 logger = GlobalLoggingDriver.get_instance().get_logger()
@@ -22,14 +26,6 @@ def browser_chrome():
     # context.close()
     browser.close()
     p.stop()
-
-
-#
-# @pytest.hookimpl(hookwrapper=True)
-# def pytest_sessionstart():
-#     if GlobalLoggingDriver.instance is None:
-#         logger = GlobalLoggingDriver.get_instance().setup_logging()
-#     yield
 
 
 @pytest.hookimpl(hookwrapper=True)
@@ -49,47 +45,51 @@ def pytest_sessionstart():
 @pytest.hookimpl(tryfirst=True, hookwrapper=True)
 def pytest_runtest_makereport(item, call):
     """
-    失败截图存于allure报告中
+    失败截图报告
     :param item:
     :param call:
     :return:
     """
-    # 获取结果
+    report_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "report", "screenshot")
     outcome = yield
     report = outcome.get_result()
-
-    if report.when == 'call' and report.failed:
-        # 获取 page 对象
-        page = item.funcargs.get('browser_context')
+    # 检查测试是否失败
+    if report.when == "call" and report.failed:
+        # 获取页面对象
+        page: Page = item.funcargs.get("page")
         if page:
-            # 确保截图目录存在
-            screenshot_dir = "./screenshots"
-            os.makedirs(screenshot_dir, exist_ok=True)
+            # 使用测试用例的名称和当前时间生成截图文件名
+            test_name = report.nodeid.split("::")[-1].replace("()", "")
+            current_time = now_str(fmt='%Y-%m-%d_%H-%M-%S')
+            screenshot_file_name = f"{test_name}-{current_time}-failed.png"
+            screenshot_file_path = os.path.join(report_dir, screenshot_file_name)
+            # 截取并保存屏幕截图
+            page.screenshot(path=screenshot_file_path)
+            # 将截图作为附件添加到Allure报告中
+            with open(screenshot_file_path, "rb") as image_file:
+                allure.attach(
+                    image_file.read(),
+                    name=f"{test_name} failed at {current_time} screenshot",
+                    attachment_type=allure.attachment_type.PNG
+                )
 
-            # 截图
-            screenshot_path = f"{screenshot_dir}/{item.nodeid.replace('::', '_')}.png"
-            page.screenshot(path=screenshot_path)
-
-            # 将截图添加到 Allure 报告中
-            allure.attach.file(screenshot_path, name="Screenshot", attachment_type=allure.attachment_type.PNG)
-
-# def pytest_terminal_summary(terminalreporter, exitstatus, config):
-#     """
-#     执行结束发送企微通知
-#     :param terminalreporter:
-#     :param exitstatus:
-#     :param config:py
-#     :return:
-#     """
-#     webhook_url = "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=YOUR_TOKEN"
-#     allure_report_url = "https://allure/date.html"
-#     total = terminalreporter.stats.get('total', 0)
-#     passed = terminalreporter.stats.get('passed', 0)
-#     failed = terminalreporter.stats.get('failed', 0)
+#
+# @pytest.hookimpl(tryfirst=True, hookwrapper=True)
+# def pytest_sessionfinish(session, exitstatus):
+#     total = session.testscollected
+#     passed = len([item for item in session.items if item.passed])
+#     failed = len([item for item in session.items if item.failed])
+#
+#     results_dir = os.path.join("report", f"allure-results")
+#
+#     # 构建消息内容
 #     message = f"""
-#          AgentUI自动化测试完成：\n
-#          总共用例 {total} 条\n
-#          通过用例 {passed} 条\n
-#          失败用例 {failed} 条\n
-#          报告地址: {webhook_url}"""
-#     send_wechat_msg(webhook_url, message, allure_report_url)
+#     AgentUI自动化测试完成：
+#     总共用例 {total} 条
+#     通过用例 {passed} 条
+#     失败用例 {failed} 条
+#     报告地址: {results_dir}
+#     """
+#     # 发送消息到企业微信
+#     send_wechat_msg(WEBHOOK, message, results_dir)
+#     yield

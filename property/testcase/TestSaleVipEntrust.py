@@ -3,13 +3,12 @@
 # Date ：2024/6/15 22:15
 import allure
 import pytest
-from property.testcase.CommonCase import upshelf_property
 from login.page.Login import Login
 from property.page.PropertyDetail import PropertyDetail
 from property.page.PropertySearch import PropertySearch
 from property.page.PropertyEntrust import PropertyEntrust
 from property.page.WorkFlow import WorkFlow
-from setting import AGENT_ENV_URL, MANAGER_ENV_URL
+from setting import *
 from utils.BaseTool import file_path
 from utils.YamlParse import YamlParse as yp
 
@@ -27,7 +26,7 @@ class TestSaleVipEntrust:
         :param browser_chrome:
         :return:
         """
-        context = browser_chrome.new_context()
+        context = browser_chrome.new_context(no_viewport=True)
         page = context.new_page()
         yield page
         page.close()
@@ -88,25 +87,10 @@ class TestSaleVipEntrust:
         """
         return request.param
 
-    @pytest.mark.skip
-    @pytest.fixture(scope='class')
-    def initialize_property(self, login, proDetail, proSearch, flow, caseData):
-        """
-        上架二手房源
-        :param login: 登录
-        :param proDetail: 房源详情
-        :param proSearch: 房源搜索
-        :param flow: 流程处理
-        :param caseData: 测试数据
-        :return:
-        """
-        propertyEffectiveNo = upshelf_property(login, proDetail, proSearch, flow, caseData)
-        yield propertyEffectiveNo
-
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("二手房源-经纪人发起VIP委托-打印空白协议")
     @pytest.mark.run(order=2)
-    def test_vip_entrust(self, caseData, login, proSearch, proDetail, proEntrust, flow, initialize_property
+    def test_vip_entrust(self, caseData, login, proSearch, proDetail, proEntrust, flow, property_efftive_no
                          ) -> None:
         """
         经纪人发起挂牌委托
@@ -117,14 +101,14 @@ class TestSaleVipEntrust:
         :return:
         """
         # testno = 'TWS2024070700010'
-        login.agent_login_resbility(caseData['agent'], caseData['agentPwd'], AGENT_ENV_URL)
+        login.agent_login_resbility(AGENT_ACCT, AGENT_PWD, AGENT_ENV_URL)
         # 附件图片
         image_path = file_path('property', 'data', 'upload.png')
         proSearch.click_property_title('房源管理')
         proSearch.select_my_property()
         with allure.step("我的房源列表，根据房源编号搜索，选择第一套房源"):
             # proSearch.select_property_byNo(testno)
-            proSearch.select_property_byNo(initialize_property)
+            proSearch.select_property_byNo(property_efftive_no)
             newPage = proSearch.choice_first_property()
         with allure.step("点击房源委托，选择VIP委托"):
             proEntrust.select_common_entrust(newPage, '申请VIP委托')
@@ -140,15 +124,15 @@ class TestSaleVipEntrust:
             login.close_page(newPage)
             login.close_page(makePage)
         with allure.step("店长审批VIP委托流程"):
-            login.shop_login_resbility(caseData['shop'], caseData['shopPwd'], AGENT_ENV_URL)
+            login.shop_login_resbility(AGENT_SHOP_ACCT, AGENT_SHOP_PWD, AGENT_ENV_URL)
             shopPage = flow.home_position()
-            flowDetailPage = flow.search_todo_flow_common(shopPage, caseData['flowApply'], initialize_property)
+            flowDetailPage = flow.search_todo_flow_common(shopPage, AGENT_NAME, property_efftive_no)
             flow.submit_common_entrust(flowDetailPage, '店长')
         with allure.step("关闭经纪人空间流程操作窗口"):
             login.close_page(shopPage)
         with allure.step("业管登录管理后台审批VIP流程"):
-            login.manager_login(caseData['yg'], caseData['ygPwd'], MANAGER_ENV_URL)
-            mgFlowDetailPage = flow.manager_flow_center(initialize_property)
+            login.manager_login(MANAGER_OP, MANAGER_OP_PWD, MANAGER_ENV_URL)
+            mgFlowDetailPage = flow.manager_flow_center(property_efftive_no)
             flow.manager_submit_entrust(mgFlowDetailPage, '业管VIP')
 
 

@@ -139,7 +139,6 @@ class Login(BasePage):
         page.locator("xpath=//li[@class='submenu el-submenu']").click()
         page.get_by_role("menuitem", name="退出").click()
         page.get_by_role("button", name="确定").click()
-        page.close()
 
     @UIlogging
     def logout_agent(self, page: Page) -> None:
@@ -167,6 +166,13 @@ class Login(BasePage):
         :return:
         """
         return self.page.locator("form")
+
+    def debug_pause(self, ):
+        """
+        页面调试使用
+        :return:
+        """
+        self.page.pause()
 
 
 if __name__ == '__main__':

@@ -1,17 +1,10 @@
 commonEntrust:
-  - desc: 经纪人、店长账号、房源号码
-    agent: sunmd3
-    agentName: 孙梦丹
-    agentPwd: test.1234
-    shop: wujy12
-    shopName: 吴佳颖
-    shopPwd: test.1234
-    flowApply: 孙梦丹
+  - desc: 挂牌委托
     flowSummary: 挂牌委托书
-    phone: "18501799722"
+    phone: "18501799721"
     certificateYear: "2017"
     certificateArea: 浦
     certificateCode: "100001"
     certificateName: 张绍刚
     certificateNo: "620523200605271035"
-    certificatePhone: "18501899822"
+    certificatePhone: "18501799721"

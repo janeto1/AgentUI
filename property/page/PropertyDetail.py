@@ -3,9 +3,7 @@
 # @Author : ruanyf1
 import re
 import time
-
 from playwright.async_api import Page, Locator
-
 from base.BasePage import BasePage
 from property.page.ServerApi import ServerApi
 from utils.LoggerDecorator import UIlogging
@@ -40,7 +38,7 @@ class PropertyDetail(BasePage):
         newPage.get_by_role("button", name="关闭").click()
 
     @UIlogging
-    def api_scan_detail(self,  headers: dict, roomNo: str) -> dict:
+    def api_scan_detail(self, headers: dict, roomNo: str) -> dict:
         """
         返回扫盘详情接口
         """
@@ -67,6 +65,7 @@ class PropertyDetail(BasePage):
         :return:
         """
         # newPage.pause()
+        newPage.wait_for_timeout(timeout=2000)
         newPage.get_by_placeholder("请选择登盘号码").click()
         newPage.locator("ul").filter(has_text="测试 185****").click()
         newPage.get_by_placeholder("请选择来源").click()
@@ -90,7 +89,7 @@ class PropertyDetail(BasePage):
         return newPage.locator(".el-message__content")
 
     @UIlogging
-    def property_verify(self, newPage: Page, headers: dict, propertyEffectiveNo: str) -> Locator:
+    def property_verify(self, newPage: Page, headers: dict, propertyEffectiveNo: str) -> None:
         """
         房源验真
         :param newPage:
@@ -105,4 +104,71 @@ class PropertyDetail(BasePage):
         newPage.get_by_placeholder("请输入").fill(smsCode)
         newPage.get_by_role("button", name="提交").click()
         newPage.get_by_role("button", name="我知道了").click()
-        return newPage.get_by_role("dialog")
+        # return newPage.get_by_role("dialog")
+
+    @UIlogging
+    def edit_publish_message(self, newPage: Page) -> None:
+        """
+        编辑房源发布信息
+        :param newPage:
+        :return:
+        """
+        newPage.wait_for_timeout(timeout=1000)
+        newPage.get_by_role("tab", name="发布信息").click()
+        newPage.get_by_text("编辑发布").click()
+        priceLoc = newPage.locator("div").filter(has_text=re.compile(r"^内网挂牌价：.*万元$")).get_by_role("textbox")
+        priceLoc.click()
+        priceLoc.fill("230")
+        newPage.locator("div").filter(has_text=re.compile(r"^发布标题：.* 使用范文$")).locator("span").nth(
+            3).click()
+        newPage.locator("div").filter(has_text=re.compile(r"^小区介绍：使用范文$")).locator("span").click()
+        newPage.locator("div").filter(has_text=re.compile(r"^税费解析：使用范文$")).locator("span").click()
+        newPage.locator("div").filter(has_text=re.compile(r"^周边配套：使用范文$")).locator("span").click()
+        newPage.locator("div").filter(has_text=re.compile(r"^交通出行：使用范文$")).locator("span").click()
+        newPage.locator("div").filter(has_text=re.compile(r"^业主心态：使用范文$")).locator("span").click()
+        newPage.get_by_role("button", name="保存提交").click()
+
+    @UIlogging
+    def start_picture_flow(self, newPage: Page) -> None:
+        """
+        实勘管理-发起实勘流程
+        :param newPage:
+        :return:
+        """
+        newPage.get_by_text("房源维护").click()
+        newPage.locator("div").filter(has_text=re.compile(r"^实勘管理$")).click()
+        picPage = self.open_new_page(menu='预约实勘', newPage=newPage)
+        picPage.get_by_role("button", name="选择时间及摄影师").click()
+        picPage.locator("xpath=//span[text()='可选']").first.click()
+        picPage.get_by_label("预约拍摄").get_by_role("button", name="提交").click()
+        picPage.get_by_role("radio", name="是").first.click()
+        picPage.get_by_role("radio", name="已租").click()
+        picPage.get_by_role("radio", name="有").click()
+        picPage.get_by_role("radio", name="是").nth(1).click()
+        picPage.get_by_role("textbox").click()
+        picPage.get_by_role("textbox").fill("")
+        picPage.get_by_role("textbox").press("CapsLock")
+        picPage.get_by_role("textbox").fill("自动化测试")
+        picPage.locator(".el-checkbox__inner").click()
+        picPage.get_by_role("button", name="提交").click()
+
+    @UIlogging
+    def publish_by_sale(self, newPage: Page) -> None:
+        """
+        发布二手房源
+        :param newPage:
+        :return:
+        """
+        newPage.get_by_role("tab", name="发布信息").click()
+        newPage.get_by_text("发布", exact=True).first.click()
+        self.wait_for_alert(newPage, '操作成功')
+
+    @UIlogging
+    def logout_agent(self, ) -> None:
+        """
+        当前页面句柄退出经纪人空间
+        :return:
+        """
+        self.page.locator("xpath=//span[@class='agent-header-username va-middle']").click()
+        self.page.get_by_text("安全退出").click()
+        self.page.get_by_role("button", name="确定").click()

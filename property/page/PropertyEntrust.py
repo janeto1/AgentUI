@@ -3,16 +3,13 @@
 # @Author : ruanyf1
 import re
 from playwright.async_api import Page
-
 from base.BasePage import BasePage
 from utils.TimeTool import time_after
-
 from utils.LoggerDecorator import UIlogging
 
 """
 二手房源委托
 """
-
 
 class PropertyEntrust(BasePage):
     def __init__(self, page: Page):
@@ -24,6 +21,7 @@ class PropertyEntrust(BasePage):
         房源维护选择申请挂牌委托 (不区分挂牌和VIP)
         :return:
         """
+        # newPage.pause()
         newPage.get_by_text("房源维护").click()
         newPage.get_by_text(entrustType).click()
 

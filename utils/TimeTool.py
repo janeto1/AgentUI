@@ -21,7 +21,7 @@ def time_to_str(dt: datetime, fmt="%Y-%m-%d %H:%M:%S") -> str:
     return dt.strftime(fmt)
 
 
-def dt_strftime(fmt: str = "%Y%m%d%H%M%S") -> datetime:
+def now_str(fmt: str = "%Y%m%d%H%M%S") -> str:
     """
     获取当前格式化时间
     :param fmt "%Y%m%d %H%M%S \ %Y-%m-%d %H:%M:%S.%f
