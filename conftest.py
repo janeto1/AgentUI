@@ -19,7 +19,7 @@ logger = GlobalLoggingDriver.get_instance().get_logger()
 @pytest.fixture(scope="session")
 def browser_chrome():
     p = sync_playwright().start()
-    browser = p.chromium.launch(headless=True)
+    browser = p.chromium.launch(headless=False)
     yield browser
     # context = browser.new_context()
     # yield context

@@ -16,7 +16,7 @@ import shutil
 @pytest.fixture(scope="session")
 def browser_chrome():
     p = sync_playwright().start()
-    browser = p.chromium.launch(headless=True, args=["--start-maximized"])
+    browser = p.chromium.launch(headless=False, args=["--start-maximized"])
     yield browser
     # context = browser.new_context()
     # yield context
