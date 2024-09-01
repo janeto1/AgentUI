@@ -58,6 +58,7 @@ class Login(BasePage):
         """
         try:
             loc = self.page.wait_for_selector("xpath=//span[text()='责任盘待分配提醒']/following-sibling::button",
+                                              state="attached",
                                               timeout=2000)
             loc.click()
         except TimeoutError:

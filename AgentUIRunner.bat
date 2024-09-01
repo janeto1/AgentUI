@@ -28,19 +28,4 @@ IF ERRORLEVEL 1 (
     exit /b 1
 )
 
-REM Generate Allure report paths
-SET "ALLURE_RESULTS_PATH=%REPORT_PATH%\AgentUI-allure-results_%TIMESTAMP%"
-SET "ALLURE_REPORT_PATH=%REPORT_PATH%\AgentUI-allure-report_%TIMESTAMP%"
-
-REM Ensure paths are correctly parsed
-echo Allure report: allure generate "%ALLURE_RESULTS_PATH%" -o "%ALLURE_REPORT_PATH%"
-
-REM Generate the report
-allure generate "%ALLURE_RESULTS_PATH%" -o "%ALLURE_REPORT_PATH%"
-IF ERRORLEVEL 1 (
-    echo Error: Allure report generation failed.
-    exit /b 1
-)
-
-REM Indicate the completion
 echo Allure generate success
