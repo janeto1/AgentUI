@@ -36,9 +36,9 @@ MANAGER_PHOTOGRAPHER_NAME = '廖丽艳'
 WEBHOOK = 'https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=d07fad25-c83d-4e24-a24c-944c073c75c7'
 
 # 日志路径
-LOG_PATH = r'C:\autoTesting\log'
-LOG_PATH_DEV = r'D:\code\AgentUI\log'
+LOG_PATH_TEST = r'C:\autoTesting\log'
+LOG_PATH= r'D:\code\AgentUI\log'
 
 # Allure报告地址
-REPORT_PATH = r'C:\autoTesting\report'
-REPORT_PATH_DEV = r'D:\code\AgentUI\report'
+REPORT_PATH_TEST = r'C:\autoTesting\report'
+REPORT_PATH= r'D:\code\AgentUI\report'
