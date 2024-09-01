@@ -64,6 +64,7 @@ class TestLogin:
         """
         return request.param
 
+    @pytest.mark.skip
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("店长登录系统")
     def test_shop_login(self, page, login, case_shopLogin) -> None:
@@ -83,7 +84,6 @@ class TestLogin:
         expect(login.get_login_success_flag()).to_contain_text(expectTitle)
         login.logout_agent(page)
 
-    @pytest.mark.skip
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("经纪人登录系统")
     def test_agent_login(self, page, login, case_agentLogin) -> None:
