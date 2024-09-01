@@ -71,7 +71,7 @@ class Login(BasePage):
         :return:
         """
         try:
-            loc = self.page.wait_for_selector('text="暂不处理，跳过"', timeout=2000)
+            loc = self.page.wait_for_selector('text="暂不处理，跳过"', timeout=3000)
             loc.click()
         except Exception:
             print("2秒找不到推广弹框继续执行")
