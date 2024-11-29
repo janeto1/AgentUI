@@ -7,6 +7,7 @@ import requests
 from utils.LoggerDecorator import UIlogging
 from property.page.SelectDataFromDb import MysqlDB
 from setting import AGENT_API_URL, EXTERNAL_URL
+from utils.TimeTool import now_str
 import logging
 
 """
@@ -89,7 +90,7 @@ class ServerApi:
             else:
                 raise ValueError('房源验真号码为空！！！')
         except Exception as e:
-            logger.error(f"Func property_scan_detail\n apiRequest: {fullUrl}\n failed with an exception: {e}")
+            logger.error(f"Func sms_code\n apiRequest: {fullUrl}\n failed with an exception: {e}")
             logger.error(f"Stack trace: {traceback.format_exc()}")
             raise
 
@@ -112,8 +113,47 @@ class ServerApi:
                 "status": 2  # 注：status:2 生成权益，必须调用2，再调用3
             }
             resp = requests.post(url=fullUrl, headers=headers, json=params, verify=False)
-            logger.info(f"Starting func sms_code\n apiRequest: {fullUrl}\n apiReponse: {resp.content} \n")
+            logger.info(f"Starting func vr_task_status\n apiRequest: {fullUrl}\n apiReponse: {resp.content} \n")
         except Exception as e:
             logger.error(f"Func vr_task_status\n apiRequest: {fullUrl}\n failed with an exception: {e}")
             logger.error(f"Stack trace: {traceback.format_exc()}")
             raise
+
+        @UIlogging
+        def api_flow_search(self, applyUser: str, subject: str, receiverUserAccount: str) -> str:
+            """
+             查询待我处理接口，获取流程编号
+            :param page:
+            :param headers:
+            :param roomNo:
+            :return:
+            """
+            try:
+                url = f'agent/api/v1/workflow/list/todoList'
+                headers = {"Content-Type": "application/json"}
+                fullUrl = f'{EXTERNAL_URL}{url}'
+                params = {
+                    "pageNum": 1,
+                    "pageSize": 10,
+                    "mainInfoId": "",
+                    "applyStart": now_str('%Y-%m-%d'),
+                    "applyEnd": now_str('%Y-%m-%d'),
+                    "subject": subject,
+                    "receiveStart": "",
+                    "receiveEnd": "",
+                    "moduleName": "",
+                    "applyViewIdList": [],
+                    "code": "",
+                    "title": "",
+                    "applyUser": applyUser,
+                    "receiverUserAccount": "xudl2",
+                    "flowStatus": "",
+                    "curTaskName": ""
+                }
+                resp = requests.post(url=fullUrl, headers=headers, json=params, verify=False)
+                logger.info(f"Starting func api_flow_search\n apiRequest: {fullUrl}\n apiReponse: {resp.content} \n")
+                # todo(写入文件结果，发送消息清理数据脚本)
+            except Exception as e:
+                logger.error(f"Func vr_task_status\n apiRequest: {fullUrl}\n failed with an exception: {e}")
+                logger.error(f"Stack trace: {traceback.format_exc()}")
+                raise

@@ -12,6 +12,15 @@ class WorkFlow(BasePage):
     def __init__(self, page: Page):
         super().__init__(page)
 
+    def flow_center(self, ) -> Page:
+        """
+        打开流程中心
+        :return:
+        """
+        with self.page.expect_popup() as flowPage:
+            self.page.get_by_text("全部").click()
+        return flowPage.value
+
     @UIlogging
     def home_position(self, ) -> Page:
         """
@@ -51,8 +60,10 @@ class WorkFlow(BasePage):
         :return: 返回房源列表
         """
         newPage.wait_for_timeout(2000)
-        newPage.get_by_role("button", name="拨打").click()
-        newPage.locator(".key-entrustment > div:nth-child(3)").click()
+        next_sibling = newPage.locator("xpath=//div[contains(text(),'登盘号码')]/following-sibling::div[1]")
+        if next_sibling.text_content().strip() != "暂无":
+            newPage.get_by_role("button", name="拨打").click()
+            newPage.locator(".key-entrustment > div:nth-child(3)").click()
         newPage.get_by_placeholder("请填写本次上架跟进内容,上架后会生成一条跟进记录").click()
         newPage.get_by_placeholder("请填写本次上架跟进内容,上架后会生成一条跟进记录").fill(
             "上架成功，自动化测试流程上架成功，自动化测试流程上架成功，自动化测试流程上架成功，自动化测试流程")

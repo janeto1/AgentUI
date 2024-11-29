@@ -118,7 +118,22 @@ class Login(BasePage):
         self.close_pop_win()
 
     @UIlogging
-    def manager_login(self, userName: str, password: str, url: str) -> None:
+    def agent_login(self, userName: str, password: str, url: str) -> Page:
+        """
+        经纪人登录用户空间
+        :param userName: 用户名
+        :param password: 密码
+        :param url: url
+        :return:
+        """
+        self.open_page(url)
+        self.input_user_name(userName)
+        self.input_password(password)
+        self.click_login_btn('立即登录')
+        return self.page
+
+    @UIlogging
+    def manager_login(self, userName: str, password: str, url: str) -> Page:
         """
         管理后台登录
         :param userName: 用户名
@@ -130,27 +145,30 @@ class Login(BasePage):
         self.input_user_name(userName)
         self.input_password(password)
         self.click_login_btn('登录')
+        return self.page
 
     @UIlogging
-    def logout_manager(self, page: Page) -> None:
+    def logout_manager(self, login_name: str, page: Page) -> None:
         """
         退出管理后台登录
         :return:
         """
-        page.locator("xpath=//li[@class='submenu el-submenu']").click()
+        page.get_by_role("menuitem", name=f"{login_name} ").locator("i").click()
         page.get_by_role("menuitem", name="退出").click()
         page.get_by_role("button", name="确定").click()
 
     @UIlogging
-    def logout_agent(self, page: Page) -> None:
+    def logout_agent(self, login_name: str, page: Page) -> None:
         """
         当前页面句柄退出经纪人空间
         :return:
         """
-        page.locator("xpath=//span[@class='agent-header-username va-middle']").click()
+        page.wait_for_timeout(1000)
+        page.get_by_role("button", name=f"{login_name} ").click()
         page.get_by_text("安全退出").click()
         page.get_by_role("button", name="确定").click()
         page.close()
+
 
     @UIlogging
     def get_login_success_flag(self, ) -> Locator:

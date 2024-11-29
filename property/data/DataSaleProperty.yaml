@@ -1,5 +1,5 @@
 saleProperty:
-  - desc: 经纪人、店长账号、房源号码
+    desc: 经纪人、店长账号、房源号码
     agent: sunmd3
     agentName: 孙梦丹
     agentPwd: test.1234

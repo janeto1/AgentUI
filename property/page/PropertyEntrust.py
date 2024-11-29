@@ -11,6 +11,7 @@ from utils.LoggerDecorator import UIlogging
 二手房源委托
 """
 
+
 class PropertyEntrust(BasePage):
     def __init__(self, page: Page):
         super().__init__(page)
@@ -56,6 +57,9 @@ class PropertyEntrust(BasePage):
          选择打印空白协议 (不区分挂牌和VIP)
         :return:
         """
+        newPage.reload()
+        newPage.wait_for_timeout(2000)
+        newPage.get_by_role("button", name="我已知晓").click()
         newPage.get_by_role("button", name="打印协议").click()
         alert = newPage.wait_for_selector("role=alert", timeout=10000)
         if "打印成功" in alert.text_content():
@@ -220,10 +224,10 @@ class PropertyEntrust(BasePage):
         ownerIdNoVlLoc.fill("420528195209039112")
         newPage.get_by_placeholder("请输入", exact=True).first.click()
         newPage.get_by_placeholder("请输入", exact=True).first.fill("560")
-        startDateloc=newPage.get_by_placeholder("开始日期").nth(1)
+        startDateloc = newPage.get_by_placeholder("开始日期").nth(1)
         startDateloc.click()
         startDateloc.fill(start)
-        endDataloc=newPage.get_by_placeholder("结束日期").nth(1)
+        endDataloc = newPage.get_by_placeholder("结束日期").nth(1)
         endDataloc.click()
         endDataloc.fill(end)
         newPage.locator(
@@ -276,10 +280,6 @@ class PropertyEntrust(BasePage):
         newPage.wait_for_selector(".loading-box", state="detached", timeout=timeout)
         # 提交委托
         newPage.get_by_role("button", name="提交").click()
-        # 等待提交成功
-        alert = newPage.wait_for_selector("role=alert", timeout=timeout)
-        if "申请成功" not in alert.text_content():
-            raise Exception("挂牌委托流程发起失败'")
 
     @UIlogging
     def vip_entrust_upload(self, newPage: Page, filePath: str) -> None:

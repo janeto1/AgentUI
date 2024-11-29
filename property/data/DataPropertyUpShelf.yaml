@@ -1,4 +1,11 @@
 propertyUpShelf:
-  - desc: 房源上架
-    phone: "18501799721"
-    flowSummary: 交易类型:出售
+  desc: 买卖房源上架
+  phone: "18501799721"
+  flowSummary: 交易类型:出售
+  listPrice: '300'
+  bottomPrice: '280'
+rentUpShelf:
+  desc: 租赁房源上架
+  phone: "18501799721"
+  flowSummary: 交易类型:出租
+  rentPrice: '3500'

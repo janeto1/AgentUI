@@ -26,13 +26,14 @@ class PropertySearch(BasePage):
         self.page.get_by_text(menu).click()
 
     @UIlogging
-    def select_all_property(self, index: int) -> None:
+    def select_property_list(self, index: int, menu_name: str) -> None:
         """
         选择全部房源菜单
-        :param index: index=0 二手全部房源 index=1 租赁全部房源
+        :param index: index=0 二手 index=1 租赁
+        :param menu_name: 房源菜单名称
         :return:
         """
-        self.page.get_by_role("menuitem", name="全部房源").nth(index).click()
+        self.page.get_by_role("menuitem", name=menu_name).nth(index).click()
 
     @UIlogging
     def select_invalid_property(self, ) -> None:
@@ -40,16 +41,14 @@ class PropertySearch(BasePage):
         二手筛选无效房源+划盘内+无电话
         :return:
         """
-        # self.page.pause()
-        self.page.wait_for_timeout(timeout=2000)
-        # self.page.wait_for_selector("xpath=//span[contains(text(),'状态')]", timeout=2000)
-        # self.page.get_by_role("button", name="重置").click()
+        self.page.wait_for_timeout(timeout=1000)
         self.page.get_by_role("button", name="状态 ").click()
         self.page.locator("div").filter(has_text=re.compile(r"^无效$")).nth(2).click()
         self.page.get_by_role("button", name="电话状态 ").click()
-        self.page.get_by_text("无号码").click()
+        self.page.locator("div").filter(has_text=re.compile(r"^无号码$")).nth(2).click()
         self.page.get_by_role("button", name="划盘情况 ").click()
         self.page.get_by_text("划盘内").click()
+        self.page.wait_for_timeout(timeout=1000)
         self.page.get_by_role("button", name="搜索").click()
 
     @UIlogging
@@ -77,35 +76,6 @@ class PropertySearch(BasePage):
         self.page.get_by_role("button", name="搜索").click()
 
     @UIlogging
-    def select_property_isVerify(self, propertyEfftiveNo: str) -> Locator:
-        """
-        我的房源-根据房源编号查询+验真
-        :param newPage:
-        :param propertyEfftiveNo:
-        :return:
-        """
-        self.page.get_by_text("房源管理").click()
-        self.page.get_by_role("menuitem", name="我的房源").click()
-        self.page.get_by_placeholder("房源编号").click()
-        self.page.get_by_placeholder("房源编号").fill(propertyEfftiveNo)
-        self.page.get_by_text("展开").click()
-        self.page.get_by_role("button", name="验真 ").click()
-        self.page.locator("#el-popover-7520").get_by_text("已验真").click()
-        self.page.get_by_role("button", name="搜索").click()
-        return self.page.locator("#listWrapper")
-
-    @UIlogging
-    def select_noEntrust_property(self, ) -> None:
-        """
-        我的房源选择无委托房源
-        :return:
-        """
-        self.page.get_by_text("展开").click()
-        self.page.get_by_role("button", name="委托 ").click()
-        self.page.locator("div").filter(has_text=re.compile(r"^无委托$")).nth(2).click()
-        self.page.get_by_role("button", name="搜索").click()
-
-    @UIlogging
     def choice_first_property(self, ) -> Page:
         """
         选择列表第一套房源，并打开房源详情
@@ -116,7 +86,33 @@ class PropertySearch(BasePage):
         return newPage.value
 
     @UIlogging
-    def api_property_search(self, headers: dict, roomNo: str) -> dict:
+    def api_property_search(self, headers: dict, roomNo: str, tradeType: int) -> dict:
+        """
+        房源列表查询接口
+        :param headers:
+        :param roomNo:
+        :param tradeType: 0未知 1出售/求购 2出租/求租
+        :return:
+        """
         api = ServerApi()
-        newProperty = api.property_search(headers=headers, tradeType=1, roomNo=roomNo)
-        return newProperty
+        newProperty = api.property_search(headers=headers, tradeType=tradeType, roomNo=roomNo)
+        return newProperty['data']['records']
+
+    @UIlogging
+    def select_entrust_property(self, newPage: Page, property_effective_no, entrust_type) -> Locator:
+        """
+        查询委托房源
+        :param newPage:
+        :param property_effective_no:
+        :param entrust_type: 挂牌委托、vip委托、无委托
+        :return:
+        """
+        newPage.wait_for_timeout(2000)  # 等待数据标签回写
+        newPage.get_by_placeholder("房源编号").click()
+        newPage.get_by_placeholder("房源编号").fill(property_effective_no)
+        newPage.locator("span").filter(has_text="展开").locator("i").click()
+        newPage.get_by_role("button", name="委托 ").click()
+        newPage.get_by_role("tooltip").get_by_text(entrust_type.lower()).click()
+        newPage.get_by_role("button", name="搜索").click()
+        newPage.wait_for_timeout(2000)  # 等待数据标签回写
+        return newPage.locator("#listWrapper section").get_by_text(entrust_type, exact=True)
