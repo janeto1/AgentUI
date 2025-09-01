@@ -1,0 +1,71 @@
+# -*- coding: utf-8 -*-
+# @Time : 2025/8/29
+# @Author : ruanyf1
+import re
+from playwright.async_api import Page
+from playwright.sync_api import Locator
+from base.BasePage import BasePage, auto_check_errors
+from utils.LoggerDecorator import UIlogging
+
+"""
+客源列表
+"""
+
+
+class CustomerSearch(BasePage):
+    def __init__(self, page: Page):
+        super().__init__(page)
+
+    @UIlogging
+    def search_customer_byNo(self, customerNo: str):
+        """
+        根据客源编号查询客源信息
+        :param customerNo:
+        :return:
+        """
+        custManLoc = self.page.get_by_text("客源管理")
+        custManLoc.wait_for(state="visible", timeout=2000)
+        custManLoc.click()
+        self.page.get_by_role("button", name="重置").click()
+        self.page.get_by_placeholder("请输入客源ID").click()
+        self.page.get_by_placeholder("请输入客源ID").fill(customerNo)
+        self.page.get_by_role("button", name="搜索").click()
+        self.check_page(self.page)
+
+    @UIlogging
+    def check_customer_list(self, newPage: Page) -> int:
+        """
+        检查客源列表
+        :return:
+        """
+        listCount = self.get_element_count(newPage, "//*[@id='customer-out-box']/ul/li")
+        return listCount
+
+    @UIlogging
+    def search_customer_byPhone(self, newPage: Page, custPhone) -> None:
+        """
+        搜索待确认客户
+        :param newPage:
+        :param role:
+        :return:
+        """
+        newPage.get_by_text("客源管理").click()
+        self.close_popup(newPage, "Close")
+        newPage.get_by_placeholder("请输入手机号").click()
+        newPage.get_by_placeholder("请输入手机号").fill(custPhone)
+        newPage.get_by_role("button", name="标签 ").click()
+        newPage.locator("//div[@class='tw-select']//div[text()='待确认']").click()
+        newPage.get_by_role("button", name="搜索").click()
+
+    @UIlogging
+    def choice_first_customer(self, newPage: Page) -> Page:
+        """
+        选择第一条客户
+        :param newPage:
+        :return:
+        """
+        with newPage.expect_popup() as page_info:
+            newPage.locator("xpath=//*[@id='customer-out-box']/ul//div[1]/b").first.click()
+        auditPage = page_info.value
+        self.check_page(auditPage)
+        return auditPage

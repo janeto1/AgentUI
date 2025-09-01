@@ -2,15 +2,18 @@
 # @Time : 2024/4/15 20:11
 # @Author : ruanyf1
 import shutil
-
 import allure
 from playwright.sync_api import sync_playwright, Page
 import pytest
+from customer.testcase.AddCustomer import AddCustomer
+from login.page.HomePage import HomePage
+from login.page.Login import Login
+from login.testcase.EmployeeCards import EmployeeCards
+from property.testcase.PropertyUpshelf import PropertyUpShelf
 from utils.LoggerDecorator import GlobalLoggingDriver
 from utils.SendMsg import send_wechat_msg
 import os
 from utils.TimeTool import now_str
-from setting import *
 
 # 初始化全局日志对象
 logger = GlobalLoggingDriver.get_instance().get_logger()
@@ -19,13 +22,158 @@ logger = GlobalLoggingDriver.get_instance().get_logger()
 @pytest.fixture(scope="session")
 def browser_chrome():
     p = sync_playwright().start()
-    browser = p.chromium.launch(headless=False)
+    browser = p.chromium.launch(headless=False, args=["--start-maximized"])
     yield browser
-    # context = browser.new_context()
-    # yield context
-    # context.close()
     browser.close()
     p.stop()
+
+
+@pytest.fixture(scope="class")
+def page(browser_chrome) -> None:
+    """
+    初始化页面对象
+    :param browser_chrome:
+    :return:
+    """
+    context = browser_chrome.new_context(no_viewport=True)
+    page = context.new_page()
+    yield page
+    page.close()
+    context.close()
+
+
+@pytest.fixture(scope="class")
+def login(page):
+    """
+    初始化登录对象
+    :param page:
+    :return:
+    """
+    return Login(page)
+
+
+@pytest.fixture(scope="class")
+def homePage(page):
+    """
+    初始化首页
+    :param page:
+    :return:
+    """
+    return HomePage(page)
+
+
+@pytest.fixture(scope="class")
+def employees(page, request):
+    """
+     获取人员组织架构，架构密码在login模块控制
+     使用demo
+     @pytest.mark.parametrize("employees", [{"empAcct": "rencx", "empPwd": "taiwu@uat.1234", "empNo": "1110486"}],
+                             indirect=True)
+     def test_check_common_entrust(self, employees) -> None:
+         print(employees)
+    :param page:
+    :return:
+    """
+    params = getattr(request, 'param', {})
+    user = params.get('empAcct')
+    pwd = params.get('empPwd')
+    empNo = params.get('empNo')
+    employee = EmployeeCards(page)
+    yield employee.employee_cards(user=user, pwd=pwd, empNo=empNo)
+
+
+def create_ziyuan_fixture(browser_chrome, ziyuan_type, trade_type, screenshot_name, phone=None):
+    """
+    创建房客fixture的通用函数
+    :param browser_chrome:
+    :param ziyuan_type: property customer
+    :param trade_type:  sale rent single
+    :param screenshot_name: 截图名称
+    :return:
+    """
+    context = browser_chrome.new_context(no_viewport=True)
+    page = context.new_page()
+    ziyuan_no = None
+    try:
+        if ziyuan_type == 'property':
+            upshelf = PropertyUpShelf(page)
+            if trade_type == 'sale':
+                property_no = upshelf.sale_property_upshelf()
+            else:  # rent
+                property_no = upshelf.rent_property_upshelf()
+            ziyuan_no = property_no
+        if ziyuan_type == 'customer':
+            cust = AddCustomer(page)
+            if trade_type == 'sale':
+                customer_no = cust.add_sale_customer(phone)
+            else:  # rent
+                customer_no = cust.add_rent_customer(phone)
+            ziyuan_no = customer_no
+        yield ziyuan_no
+    except Exception as e:
+        # 异常处理和截图逻辑
+        try:
+            report_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "report",
+                                      "screenshot")
+            if not os.path.exists(report_dir):
+                os.makedirs(report_dir, exist_ok=True)
+
+            current_time = now_str(fmt='%Y-%m-%d_%H-%M-%S')
+            screenshot_file_name = f"fixture_{screenshot_name}_failed-{current_time}.png"
+            screenshot_file_path = os.path.join(report_dir, screenshot_file_name)
+
+            page.screenshot(path=screenshot_file_path, full_page=True)
+            print(f"Fixture失败截图已保存: {screenshot_file_path}")
+        except Exception as screenshot_error:
+            print(f"保存Fixture失败截图时发生异常: {str(screenshot_error)}")
+        raise e
+    finally:
+        page.close()
+        context.close()
+
+
+@pytest.fixture(scope="class")
+def property_efftive_no(browser_chrome):
+    """
+    前置生成二手房源编号
+    :param browser_chrome:
+    :return:
+    """
+    yield from create_ziyuan_fixture(browser_chrome, 'property', 'sale', 'property_sale_no')
+
+
+@pytest.fixture(scope="class")
+def property_rent_no(browser_chrome):
+    """
+    前置生成租赁房源编号
+    :param browser_chrome:
+    :return:
+    """
+    yield from create_ziyuan_fixture(browser_chrome, 'property', 'rent', 'property_rent_no')
+
+
+@pytest.fixture(scope="class")
+def customer_sale_no(browser_chrome, request):
+    """
+    前置生成二手房源编号
+    :param browser_chrome:
+    :return:
+    """
+    params = getattr(request, 'param', {})
+    phone = params.get('phone')
+    yield from create_ziyuan_fixture(browser_chrome, 'customer', 'sale', 'customer_sale_no', phone)
+
+
+@pytest.fixture(scope="class")
+def customer_rent_no(browser_chrome, request):
+    """
+    前置生成租赁房源编号
+    :param browser_chrome:
+    :return:
+    """
+    params = getattr(request, 'param', {})
+    phone = params.get('phone')
+    yield from create_ziyuan_fixture(browser_chrome, 'customer', 'rent', 'customer_rent_no', phone)
 
 
 @pytest.hookimpl(hookwrapper=True)
@@ -51,27 +199,67 @@ def pytest_runtest_makereport(item, call):
     :return:
     """
     report_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "report", "screenshot")
+
+    # 确保截图目录存在
+    if not os.path.exists(report_dir):
+        os.makedirs(report_dir, exist_ok=True)
+
     outcome = yield
     report = outcome.get_result()
+
     # 检查测试是否失败
     if report.when == "call" and report.failed:
-        # 获取页面对象
-        page: Page = item.funcargs.get("page")
+        # 尝试多种方式获取页面对象
+        page = None
+        page_names = ["page", "agentLogin", "shopPage", "auditPage", "newPage"]
+
+        # 遍历所有可能的页面对象名称
+        for page_name in page_names:
+            page = item.funcargs.get(page_name)
+            if page:
+                break
+
+        # 如果还获取不到，尝试从对象属性中获取
+        if not page:
+            for arg_name, arg_value in item.funcargs.items():
+                # 检查对象是否有 page 属性
+                if hasattr(arg_value, 'page'):
+                    page = getattr(arg_value, 'page', None)
+                    if page:
+                        break
+                # 检查对象本身是否是 Page 类型
+                elif isinstance(arg_value, Page):
+                    page = arg_value
+                    break
+
+        # 如果仍然没有获取到页面对象，尝试从 fixture 中获取
+        if not page:
+            # 检查是否有 fixture 返回了 Page 对象
+            for arg_name, arg_value in item.funcargs.items():
+                if isinstance(arg_value, Page):
+                    page = arg_value
+                    break
+
         if page:
-            # 使用测试用例的名称和当前时间生成截图文件名
+            # 生成截图逻辑...
             test_name = report.nodeid.split("::")[-1].replace("()", "")
             current_time = now_str(fmt='%Y-%m-%d_%H-%M-%S')
             screenshot_file_name = f"{test_name}-{current_time}-failed.png"
             screenshot_file_path = os.path.join(report_dir, screenshot_file_name)
-            # 截取并保存屏幕截图
-            page.screenshot(path=screenshot_file_path)
-            # 将截图作为附件添加到Allure报告中
-            with open(screenshot_file_path, "rb") as image_file:
-                allure.attach(
-                    image_file.read(),
-                    name=f"{test_name} failed at {current_time} screenshot",
-                    attachment_type=allure.attachment_type.PNG
-                )
+
+            try:
+                page.screenshot(path=screenshot_file_path, full_page=True)
+                with open(screenshot_file_path, "rb") as image_file:
+                    allure.attach(
+                        image_file.read(),
+                        name=f"{test_name} failed at {current_time} screenshot",
+                        attachment_type=allure.attachment_type.PNG
+                    )
+                print(f"失败截图已保存: {screenshot_file_path}")
+            except Exception as e:
+                print(f"保存失败截图时发生异常: {str(e)}")
+        else:
+            print("未能获取到页面对象，无法截图")
 
 #
 # @pytest.hookimpl(tryfirst=True, hookwrapper=True)

@@ -23,13 +23,31 @@ def main(timestamp=None):
     # 定义要执行的测试目录列表
     test_dirs = [
         # 'property/testcase/TestSalePublish.py',
-        'property/testcase/TestSaleCommonEntrust.py',
-        'property/testcase/TestSaleVipEntrust.py'
-        # 'login/testcase/test_login.py'
+        # 'property/testcase/TestSaleCommonEntrust.py',
+        # 'property/testcase/TestSaleVipEntrust.py'
+        # 'property/testcase/TestRentCommonEntrust.py',
+        # 'property/testcase/TestUnit.py'
+        # 'customer/testcase/TestUnit.py'
+        # 'property/testcase/TestRentVipEntrust.py'
+        'trade/testcase/TestUnit.py'
     ]
 
     # 将测试目录作为命令行参数传递给 pytest.main
-    pytest.main(args=['-v', '--alluredir', results_dir] + test_dirs)
+    # pytest.main(args=['-v', '--alluredir', results_dir] + test_dirs)
+    all_passed = True
+    for i, test_file in enumerate(test_dirs):
+        print(f"执行测试文件 {i + 1}/{len(test_dirs)}: {test_file}")
+        args = ['-v', '--alluredir', results_dir, test_file]
+        exit_code = pytest.main(args)
+
+        if exit_code != 0:
+            print(f"测试文件 {test_file} 执行失败，退出码: {exit_code}")
+            all_passed = False
+            # break  # 如果需要在失败时停止执行
+
+    print(f"所有测试执行完成，结果保存在: {results_dir}")
+    # if not all_passed:
+    #     exit(1)  # 如果有任何测试失败，返回非零退出码
 
 
 if __name__ == '__main__':

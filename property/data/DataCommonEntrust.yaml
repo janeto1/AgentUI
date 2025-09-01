@@ -1,10 +1,28 @@
 commonEntrust:
-  - flowSummary: 挂牌委托书
+  - flowSummary: 买卖挂牌委托书
     phone: "18501799721"
     certificateYear: "2017"
-    certificateArea: 浦
+    certificateArea: "浦"
     certificateCode: "100001"
-    certificateName: 张绍刚
-    certificateNo: "620523200605271035"
-    certificatePhone: "18501799721"
-    assertEntustName: 挂牌委托
+    certificateName: "张绍刚"
+    certificateNo: "621122198909171159"
+    certificatePhone: "13661880950"
+    entrustName: "方圆"
+    entrustPhone: "18019430358"
+    entrustNo: "420581200003130637"
+    entrustPrice: "230"
+    assertEntustName: "挂牌委托"
+rentEntrust:
+  - flowSummary: 租赁挂牌委托书
+    phone: "18501799721"
+    certificateYear: "2017"
+    certificateArea: "浦"
+    certificateCode: "100001"
+    certificateName: "张绍刚"
+    certificateNo: "621122198909171159"
+    certificatePhone: "13661880950"
+    entrustName: "方圆"
+    entrustPhone: "18019430358"
+    entrustNo: "420581200003130637"
+    entrustPrice: "5000"
+    assertEntustName: "挂牌委托"

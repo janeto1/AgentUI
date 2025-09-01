@@ -89,43 +89,52 @@ class TestSalePublish:
         :param proEntrust: 委托流程
         :return:
         """
+        # todo 注：方法需要重新写，结构重构了
         image_path = file_path('property', 'data', 'upload.png')
         with allure.step("经纪人空间：经纪人我的房源列表，根据房源编号搜索，选择第一套房源"):
-            login.agent_login_resbility(AGENT_ACCT, AGENT_PWD, AGENT_ENV_URL)
+            login.agent_login_resbility('AGENT_ACCT', 'AGENT_PWD', HOME_ENV_URL)
             proSearch.click_property_title('房源管理')
             proSearch.select_my_property()
             proSearch.select_property_byNo(property_efftive_no)
             newPage = proSearch.choice_first_property()
+
         with allure.step("经纪人空间：经纪人对发布房源进行验真"):
             headers = login.api_headers(newPage, 'agent')
             proDetail.property_verify(newPage, headers, property_efftive_no)
+
         with allure.step("经纪人空间：经纪人发起实勘管理-预约实勘"):
             proDetail.start_picture_flow(newPage)
             proDetail.close_page(newPage)
-            login.logout_agent(AGENT_NAME, newPage)
+            login.logout_agent('AGENT_NAME', newPage)
+
         with allure.step("管理后台：摄影师确认VR任务"):
-            login.manager_login(MANAGER_PHOTOGRAPHER, MANAGER_PHOTOGRAPHER_PWD, MANAGER_ENV_URL)
+            login.manager_login(MANAGER_PHOTOGRAPHER, MANAGER_PHOTOGRAPHER_PWD, 'MANAGER_ENV_URL')
             vrcode = managerPage.confirm_picture_task(property_efftive_no)
+
         with allure.step("外部服务接口：mock vr任务回传"):
             # vrcode = 'VR202408110008'
             managerPage.api_vr_confirm(vrcode)
+
         with allure.step("管理后台：摄影师发起上传照片流程"):
             flow.manager_upload_pictures_flow(image_path, property_efftive_no)
             managerPage.logout_manager()
+
         with allure.step("管理后台：电子商务部审批"):
-            login.manager_login(MANAGER_OP, MANAGER_OP_PWD, MANAGER_ENV_URL)
+            login.manager_login('MANAGER_OP', 'MANAGER_OP_PWD', 'MANAGER_ENV_URL')
             mgFlowDetailPage = flow.manager_flow_center(property_efftive_no)
             flow.manager_submit_vr_flow(mgFlowDetailPage, '电子商务部审批')
+
         with allure.step("经纪人空间：编辑房源发布条件"):
-            login.agent_login_resbility(AGENT_ACCT, AGENT_PWD, AGENT_ENV_URL)
+            login.agent_login_resbility('AGENT_ACCT', 'AGENT_PWD', HOME_ENV_URL)
             proSearch.click_property_title('房源管理')
             proSearch.select_my_property()
             proSearch.select_property_byNo(property_efftive_no)
             newPage = proSearch.choice_first_property()
             proDetail.edit_publish_message(newPage)
+
         with allure.step("经纪人空间：发布房源至外网"):
             proDetail.publish_by_sale(newPage)
-            login.logout_agent(AGENT_NAME, newPage)
+            login.logout_agent('AGENT_NAME', newPage)
 
 
 if __name__ == '__main__':

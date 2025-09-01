@@ -20,6 +20,15 @@ class PropertyDetail(BasePage):
         self.api = ServerApi()
 
     @UIlogging
+    def select_entrust_type(self, newPage: Page, entrustType: str) -> None:
+        """
+        房源维护选择申请挂牌委托 (不区分挂牌和VIP)
+        :return:
+        """
+        newPage.get_by_text("房源维护").click()
+        newPage.get_by_text(entrustType).click()
+
+    @UIlogging
     def property_phone_manage(self, newPage: Page, phone: str) -> None:
         """
         房源电话管理
@@ -27,6 +36,7 @@ class PropertyDetail(BasePage):
         """
         newPage.get_by_text("房源维护").click()
         newPage.get_by_text("房源电话管理").click()
+        newPage.wait_for_timeout(timeout=2000)
         newPage.get_by_role("button", name="增加新联系人").click()
         newPage.get_by_role("cell", name="", exact=True).get_by_placeholder("请选择").click()
         newPage.get_by_text("业主", exact=True).click()
@@ -34,8 +44,23 @@ class PropertyDetail(BasePage):
         newPage.get_by_placeholder("请输入").first.fill("测试")
         newPage.get_by_placeholder("位手机号码").click()
         newPage.get_by_placeholder("位手机号码").fill(phone)
+        self.close_popup(newPage, "Close")
         newPage.get_by_role("button", name="保存").click()
+        self.check_page(newPage)
         newPage.get_by_role("button", name="关闭").click()
+
+    @UIlogging
+    def property_upshelf_down(self, newPage: Page) -> Page:
+        """
+        房源上下架
+        :param newPage:
+        :return:
+        """
+        newPage.get_by_text("房源维护").click()
+        with newPage.expect_popup() as page_info:
+            newPage.get_by_text("申请下架").click()
+        self.check_page(newPage)
+        return page_info.value
 
     @UIlogging
     def api_scan_detail(self, headers: dict, roomNo: str) -> dict:
@@ -55,6 +80,7 @@ class PropertyDetail(BasePage):
         """
         with newPage.expect_popup() as upShelfPage:
             newPage.get_by_text(menu).click()
+        self.check_page(newPage)
         return upShelfPage.value
 
     @UIlogging
@@ -69,15 +95,34 @@ class PropertyDetail(BasePage):
         newPage.wait_for_timeout(timeout=2000)
         newPage.get_by_placeholder("请选择来源").click()
         newPage.locator("li").filter(has_text="驻守").click()
-        newPage.get_by_placeholder("挂牌价格(6位以内正整数)").click()
-        newPage.get_by_placeholder("挂牌价格(6位以内正整数)").fill(listPrice)
-        newPage.get_by_placeholder("售底价(6位以内正整数)").click()
-        newPage.get_by_placeholder("售底价(6位以内正整数)").fill(bottomPrice)
-        newPage.get_by_role("radio", name="本人持盘").click()
+        newPage.get_by_placeholder("请选择售房动机").click()
+        newPage.get_by_text("急售-旅居国外").click()
+        price_loc = newPage.get_by_placeholder("挂牌价格(6位以内正整数)")
+        price_loc.click()
+        price_loc.fill(listPrice)
+        bottomPrice_loc = newPage.get_by_placeholder("售底价(6位以内正整数)")
+        bottomPrice_loc.click()
+        bottomPrice_loc.fill(bottomPrice)
         newPage.get_by_role("button", name="提交").click()
+        newPage.get_by_role("button", name="我已知晓，继续").click()
+
+    def audit_property(self, newPage: Page) -> None:
+        """
+        房源审核
+        :param newPage:
+        :param headers:
+        :param propertyEffectiveNo:
+        :return:
+        """
+        newPage.get_by_text("房源百分百").click()
+        newPage.get_by_role("button", name="%回访").click()
+        newPage.locator(".property-percent > div:nth-child(4)").click()
+        newPage.get_by_placeholder("请填写跟进记录，最少输入10个字符").fill("自动化-店长百分百审核房源信息")
+        newPage.get_by_role("radio", name="有效上架").click()
+        newPage.get_by_role("button", name="确认").click()
 
     @UIlogging
-    def submit_rent_upshelf(self, newPage: Page, rentPrice: str, type: str) -> None:
+    def submit_rent_upshelf(self, newPage: Page, listPrice: str, bottomPrice: str, type: str) -> None:
         """
         提交租赁房源上架表单
         :param newPage:
@@ -88,25 +133,28 @@ class PropertyDetail(BasePage):
         newPage.wait_for_timeout(timeout=2000)
         newPage.get_by_placeholder("请选择来源").click()
         newPage.locator("li").filter(has_text="驻守").click()
-        if type == 'rent':
+        if type == '整租':
             newPage.get_by_placeholder("挂牌价格(6位以内正整数)").click()
-            newPage.get_by_placeholder("挂牌价格(6位以内正整数)").fill(rentPrice)
+            newPage.get_by_placeholder("挂牌价格(6位以内正整数)").fill(listPrice)
+            newPage.get_by_placeholder("底价(不能大于挂牌价)").click()
+            newPage.get_by_placeholder("底价(不能大于挂牌价)").fill(bottomPrice)
         else:
-            newPage.get_by_placeholder("请选择", exact=True).click()
-            newPage.get_by_text("出租-合租").click()
-            newPage.locator("xpath=//span[contains(text(),'间')]/following-sibling::span[@class='icon-span']").click()
-            newPage.get_by_placeholder("房间名称").click()
-            newPage.get_by_placeholder("房间名称").fill("房间1")
-            newPage.get_by_placeholder("租金(6位以内正整数)").click()
-            newPage.get_by_placeholder("租金(6位以内正整数)").fill(rentPrice)
-            newPage.locator("xpath=//span[contains(text(),'间')]/following-sibling::span[@class='icon-span']").click()
-            newPage.get_by_placeholder("房间名称").nth(1).click()
-            newPage.get_by_placeholder("房间名称").nth(1).fill("房间2")
-            newPage.get_by_placeholder("租金(6位以内正整数)").nth(1).click()
-            newPage.get_by_placeholder("租金(6位以内正整数)").nth(1).fill(rentPrice)
-        newPage.get_by_role("radio", name="本人持盘").click()
+            pass
+
+            # newPage.get_by_placeholder("请选择", exact=True).click()
+            # newPage.get_by_text("出租-合租").click()
+            # newPage.locator("xpath=//span[contains(text(),'间')]/following-sibling::span[@class='icon-span']").click()
+            # newPage.get_by_placeholder("房间名称").click()
+            # newPage.get_by_placeholder("房间名称").fill("房间1")
+            # newPage.get_by_placeholder("租金(6位以内正整数)").click()
+            # newPage.get_by_placeholder("租金(6位以内正整数)").fill(rentPrice)
+            # newPage.locator("xpath=//span[contains(text(),'间')]/following-sibling::span[@class='icon-span']").click()
+            # newPage.get_by_placeholder("房间名称").nth(1).click()
+            # newPage.get_by_placeholder("房间名称").nth(1).fill("房间2")
+            # newPage.get_by_placeholder("租金(6位以内正整数)").nth(1).click()
+            # newPage.get_by_placeholder("租金(6位以内正整数)").nth(1).fill(rentPrice)
         newPage.get_by_role("button", name="提交").click()
-        self.wait_for_alert(newPage, '申请成功')  # 等待流程页面提交成功
+        newPage.get_by_role("button", name="我已知晓，继续").click()
 
     @UIlogging
     def check_sucess_submit(self, newPage: Page) -> Locator:
@@ -210,6 +258,7 @@ class PropertyDetail(BasePage):
         :return:
         """
         newPage.get_by_role("tab", name="权益人").click()
+        self.check_page(newPage)
         newPage.wait_for_timeout(1000)
         delegate_label = newPage.locator('label:has-text("委托方")')
         delegate_value = delegate_label.locator('xpath=following-sibling::span[1]')
@@ -224,5 +273,6 @@ class PropertyDetail(BasePage):
         :return:
         """
         newPage.get_by_role("tab", name="委托记录").click()
+        self.check_page(newPage)
         newPage.wait_for_timeout(1000)
         return newPage.locator("p").filter(has_text=entrustName)

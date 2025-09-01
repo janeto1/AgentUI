@@ -5,7 +5,7 @@ import re
 from playwright.async_api import Page
 from playwright.sync_api import Locator
 from property.page.ServerApi import ServerApi
-from base.BasePage import BasePage
+from base.BasePage import BasePage, auto_check_errors
 from utils.LoggerDecorator import UIlogging
 
 """
@@ -44,14 +44,17 @@ class PropertySearch(BasePage):
         self.page.wait_for_timeout(timeout=1000)
         self.page.get_by_role("button", name="状态 ").click()
         self.page.locator("div").filter(has_text=re.compile(r"^无效$")).nth(2).click()
+        self.page.get_by_text("范围：").click()
         self.page.get_by_role("button", name="电话状态 ").click()
         self.page.locator("div").filter(has_text=re.compile(r"^无号码$")).nth(2).click()
         self.page.get_by_role("button", name="划盘情况 ").click()
         self.page.get_by_text("划盘内").click()
         self.page.wait_for_timeout(timeout=1000)
         self.page.get_by_role("button", name="搜索").click()
+        self.check_page(self.page)
 
     @UIlogging
+    @auto_check_errors(check_type="strict")
     def select_my_property(self, ) -> None:
         """
         房源管理-二手房源-我的房源
@@ -60,19 +63,34 @@ class PropertySearch(BasePage):
         # self.page.pause()
         self.page.get_by_text("房源管理").click()
         self.page.get_by_role("menuitem", name="我的房源").click()
+        self.check_page(self.page)
 
     @UIlogging
-    def select_property_byNo(self, propertyEfftiveNo: str) -> None:
+    def select_property_byNo(self, propertyEfftiveNo: str, trade_type: str = None, status: str = None) -> None:
         """
         我的房源-根据房源编号查询
         :param newPage:
-        :param propertyEfftiveNo:
+        :param status : 针对房源状态筛选
+        :param propertyEfftiveNo: 房源编号
+        :param trade_type  租赁 、 买卖
         :return:
         """
-        self.page.get_by_text("房源管理").click()
-        self.page.get_by_role("menuitem", name="我的房源").click()
+        proManLoc = self.page.get_by_text("房源管理")
+        proManLoc.wait_for(state="visible", timeout=2000)
+        proManLoc.click()
+
+        if trade_type == "买卖":
+            self.page.get_by_role("menuitem", name="我的房源").click()
+        else:
+            self.page.get_by_text("租赁房源").click()
+            self.page.get_by_role("menuitem", name="我的房源").nth(1).click()
+        self.check_page(self.page)
         self.page.get_by_placeholder("房源编号").click()
         self.page.get_by_placeholder("房源编号").fill(propertyEfftiveNo)
+        if (status):
+            self.page.wait_for_timeout(timeout=1000)
+            self.page.get_by_role("button", name="状态 ").click()
+            self.page.get_by_text(status).click()
         self.page.get_by_role("button", name="搜索").click()
 
     @UIlogging
@@ -83,10 +101,11 @@ class PropertySearch(BasePage):
         """
         with self.page.expect_popup() as newPage:
             self.page.locator("css=#listWrapper section").get_by_role("img").first.click()
+        self.check_page(newPage.value)
         return newPage.value
 
     @UIlogging
-    def api_property_search(self, headers: dict, roomNo: str, tradeType: int) -> dict:
+    def api_property_search(self, headers: dict, propertyEffectiveNo: str, tradeType: int) -> dict:
         """
         房源列表查询接口
         :param headers:
@@ -95,7 +114,7 @@ class PropertySearch(BasePage):
         :return:
         """
         api = ServerApi()
-        newProperty = api.property_search(headers=headers, tradeType=tradeType, roomNo=roomNo)
+        newProperty = api.property_search(headers=headers, tradeType=tradeType, propertyEffectiveNo=propertyEffectiveNo)
         return newProperty['data']['records']
 
     @UIlogging
@@ -114,5 +133,6 @@ class PropertySearch(BasePage):
         newPage.get_by_role("button", name="委托 ").click()
         newPage.get_by_role("tooltip").get_by_text(entrust_type.lower()).click()
         newPage.get_by_role("button", name="搜索").click()
+        self.check_page(newPage)
         newPage.wait_for_timeout(2000)  # 等待数据标签回写
         return newPage.locator("#listWrapper section").get_by_text(entrust_type, exact=True)

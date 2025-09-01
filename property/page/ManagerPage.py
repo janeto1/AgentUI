@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # @Time : 2024/8/11 10:53
 # @Author : ruanyf1
-from playwright.async_api import Page, Locator
+from playwright.async_api import Page
 from base.BasePage import BasePage
 from property.page.ServerApi import ServerApi
 from utils.LoggerDecorator import UIlogging

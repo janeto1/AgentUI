@@ -1,0 +1,24 @@
+# -*- coding: utf-8 -*-
+# @Time : 2025/8/30
+# @Author : ruanyf1
+from playwright.async_api import Page
+from login.page.Login import Login
+from login.page.model import AgentInfo
+
+
+class EmployeeCards:
+
+    def __init__(self, page: Page):
+        self.login = Login(page)
+
+    def employee_cards(self, user: str, pwd: str, empNo: str) -> str:
+        """
+        获取人员组织架构信息
+        :param acct: 域账号
+        :param pwd: 密码
+        :param empNo: 域账ID
+        :return:
+        """
+        employees = self.login.api_employees_card(user=user, pwd=pwd, empNo=empNo)
+        agent_info = AgentInfo(**employees)
+        return agent_info

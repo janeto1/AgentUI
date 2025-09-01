@@ -8,7 +8,7 @@ from utils.TimeTool import time_after
 from utils.LoggerDecorator import UIlogging
 
 """
-二手房源委托
+二手房源委托 (作废 ，按照功能模块迁移到对应方法中)
 """
 
 
@@ -22,7 +22,6 @@ class PropertyEntrust(BasePage):
         房源维护选择申请挂牌委托 (不区分挂牌和VIP)
         :return:
         """
-        # newPage.pause()
         newPage.get_by_text("房源维护").click()
         newPage.get_by_text(entrustType).click()
 
@@ -49,6 +48,7 @@ class PropertyEntrust(BasePage):
         """
         with newPage.expect_popup() as printPage:
             newPage.get_by_role("button", name="打印空白协议").click()
+        self.check_page(newPage)
         return printPage.value
 
     @UIlogging
@@ -89,47 +89,6 @@ class PropertyEntrust(BasePage):
         newPage.locator("li").filter(has_text="无").nth(4).click()
 
     @UIlogging
-    def vip_entrust_house(self, newPage: Page) -> None:
-        """
-        VIP委托-房屋信息填写
-        :param newPage:
-        :return:
-        """
-        start, end = time_after(180)  # 租赁180天
-        newPage.get_by_placeholder("请输入车位地址").click()
-        newPage.get_by_placeholder("请输入车位地址").fill("车位地址测试")
-        newPage.get_by_placeholder("请选择房屋年限").click()
-        newPage.get_by_text("满五", exact=True).click()
-        newPage.get_by_placeholder("请选择唯一住房").click()
-        newPage.locator("li").filter(has_text="是").nth(2).click()
-        newPage.get_by_placeholder("请选择装修情况").click()
-        newPage.locator("li").filter(has_text="毛坯").click()
-        newPage.get_by_placeholder("请选择抵押情况").click()
-        newPage.locator("li").filter(has_text="有").nth(4).click()
-        newPage.get_by_placeholder("请选择抵押权人").click()
-        newPage.locator("li").filter(has_text="银行").click()
-        newPage.get_by_placeholder("请输入抵押金额").click()
-        newPage.get_by_placeholder("请输入抵押金额").fill("10")
-        newPage.get_by_placeholder("请选择租赁情况").click()
-        newPage.locator("li").filter(has_text="有").nth(4).click()
-        newPage.get_by_placeholder("请输入房屋租金").click()
-        newPage.get_by_placeholder("请输入房屋租金").fill("3500")
-        newPage.get_by_placeholder("开始日期").first.click()
-        newPage.get_by_placeholder("开始日期").first.fill(start)
-        newPage.get_by_placeholder("结束日期").first.click()
-        newPage.get_by_placeholder("结束日期").first.fill(end)
-        newPage.get_by_placeholder("请选择优先购买权").click()
-        newPage.locator("li").filter(has_text="不放弃").click()
-        newPage.get_by_placeholder("请选择权利限制").click()
-        newPage.locator("li").filter(has_text="否").nth(3).click()
-        newPage.get_by_placeholder("请选择违章搭建").click()
-        newPage.locator("li").filter(has_text="是").nth(2).click()
-        newPage.get_by_placeholder("请选择户口情况").click()
-        newPage.locator("li").filter(has_text="有").nth(4).click()
-        newPage.get_by_placeholder("请选择户口迁出").click()
-        newPage.locator("li").filter(has_text="否").nth(4).click()
-
-    @UIlogging
     def common_entrust_certificate(self, newPage: Page, certificate: dict) -> None:
         """
         一般委托-产证信息填写 (不区分挂牌和VIP)
@@ -140,25 +99,25 @@ class PropertyEntrust(BasePage):
             has_text=re.compile(r"^2000年至2016年10月2016.*“按产调填写”$")).get_by_placeholder("请选择").click()
         newPage.get_by_text("年10月至今").click()
         newPage.get_by_placeholder("年份").click()
-        newPage.get_by_placeholder("年份").fill(certificate['certificateYear'])
+        newPage.get_by_placeholder("年份").fill("2017")
         newPage.get_by_placeholder("区简").click()
-        newPage.get_by_placeholder("区简").fill(certificate['certificateArea'])
+        newPage.get_by_placeholder("区简").fill("浦")
         newPage.get_by_placeholder("位编号").click()
-        newPage.get_by_placeholder("位编号").fill(certificate['certificateCode'])
+        newPage.get_by_placeholder("位编号").fill("123456")
         newPage.get_by_placeholder("请选择产权共有人").click()
         newPage.locator("li").filter(has_text="有").nth(4).click()
         newPage.get_by_placeholder("请输入所有产权人姓名").click()
-        newPage.get_by_placeholder("请输入所有产权人姓名").fill(certificate['certificateName'])
+        newPage.get_by_placeholder("请输入所有产权人姓名").fill("产权人姓名")
         newPage.locator(
             "xpath=//label[@for='birthCertificate.ownerIdNo']/following-sibling::div//input[@placeholder='请选择']").first.click()
         newPage.get_by_text("身份证").nth(3).click()
         newPage.get_by_placeholder("请输入证件号码").first.click()
-        newPage.get_by_placeholder("请输入证件号码").first.fill(certificate['certificateNo'])
+        newPage.get_by_placeholder("请输入证件号码").first.fill("621122198909171159")
         newPage.locator(
             "xpath=//label[@for='birthCertificate.ownerPhoneNum']/following-sibling::div//input[@placeholder='请选择']").click()
         newPage.get_by_text("手机").nth(1).click()
         newPage.get_by_placeholder("位手机号码").first.click()
-        newPage.get_by_placeholder("位手机号码").first.fill(certificate['certificatePhone'])
+        newPage.get_by_placeholder("位手机号码").first.fill("13661880950")
         newPage.get_by_placeholder("请选择产调资料").click()
         newPage.locator("li").filter(has_text="有").nth(4).click()
 
@@ -179,7 +138,7 @@ class PropertyEntrust(BasePage):
         ownerPhoneNumVl = newPage.locator(
             "xpath=//label[@for='entrust.ownerPhoneNum']/following-sibling::div//input[@placeholder='11位手机号码']")
         ownerPhoneNumVl.click()
-        ownerPhoneNumVl.fill("18789098921")
+        ownerPhoneNumVl.fill("18019430358")
         ownerIdNoTp = newPage.locator(
             "xpath=//label[@for='entrust.ownerIdNo']/following-sibling::div//input[@placeholder='请选择']")
         ownerIdNoTp.click()

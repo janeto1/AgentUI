@@ -1,9 +1,12 @@
 # -*- coding: utf-8 -*-
 # @Time : 2024/6/27 22:25
 # @Author : ruanyf1
-from playwright.async_api import Dialog
+from functools import wraps
 from playwright.sync_api import Page, Browser, Locator
 from utils.LoggerDecorator import UIlogging
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 class BasePage:
@@ -17,6 +20,7 @@ class BasePage:
         :param newPage:
         :return:
         """
+        newPage.wait_for_timeout(timeout=2000)
         return newPage.evaluate('() => window.location.href')
 
     @UIlogging
@@ -66,9 +70,11 @@ class BasePage:
         :param timeout:
         :return:
         """
-        alert = newPage.wait_for_selector("role=alert", timeout=timeout)
-        if msg not in alert.text_content():
-            raise Exception(f"页面alert {msg} 弹框提示响应超时！！！'")
+        locator = newPage.locator("div.el-message:has(.el-message__content)")
+        locator.wait_for(timeout=timeout)
+        text = locator.inner_text(timeout=timeout)
+        if msg not in text:
+            raise AssertionError(f"页面alert {msg} 弹框提示响应超时！！！'")
 
     @UIlogging
     def open_new_page(self, menu: str, newPage: Page) -> Page:
@@ -107,3 +113,293 @@ class BasePage:
             file_input_locator.first.set_input_files(filePath)
             # 小树苗加载
             newPage.wait_for_timeout(timeout=1000)
+
+    @UIlogging
+    def close_popup(self, newPage: Page, name: str):
+        """
+        根据name直接关闭页面弹框，超时不等待
+        :param newPage:
+        :return:
+        """
+        newPage.wait_for_timeout(1000)
+        try:
+            close_button = newPage.get_by_role("button", name=name)
+            if close_button.count() > 0:
+                close_button.click()
+        except:
+            pass
+
+    @UIlogging
+    def close_duty_popup(self, newPage: Page):
+        """
+        周二值班，如果存在就关闭，不存在就继续其他操作
+        :param page: 页面对象
+        """
+        newPage.wait_for_timeout(1000)
+        try:
+            # 使用XPath直接定位包含"值班安排"的标签中的Close按钮
+            close_button = newPage.locator(
+                "xpath=//span[contains(text(), '值班安排')]/following-sibling::button[@type='button']")
+
+            # 检查按钮是否存在并点击
+            close_button.wait_for(state="visible", timeout=1000)
+            if close_button.count() > 0:
+                close_button.click()
+                logger.debug("成功关闭值班安排弹窗")
+            else:
+                logger.debug("未找到值班安排弹窗")
+        except Exception as e:
+            # logger.warning(f"关闭值班安排弹窗时发生异常: {e}")
+            pass
+
+    @UIlogging
+    def check_page(self, newPage: Page = None):
+        """
+        检查页面是否有关键错误提示信息，如果有则中断测试
+        :param newPage: 要检查的页面对象，如果为None则检查self.page
+        :return: 如果发现关键错误则抛出异常
+        """
+        page_to_check = newPage if newPage else self.page
+        critical_errors = [
+            "参数校验失败",
+            "联系科技中心",
+            "传入参数与接口不匹配"
+        ]
+
+        try:
+            # 查找页面上的错误提示元素
+            error_elements = page_to_check.locator("div.el-message--error .el-message__content")
+
+            # 检查是否有错误元素
+            if error_elements.count() > 0:
+                for i in range(error_elements.count()):
+                    error_text = error_elements.nth(i).text_content().strip()
+                    # 检查是否包含关键错误信息
+                    for msg in critical_errors:
+                        if msg in error_text:
+                            # 记录错误日志并中断测试
+                            error_msg = f"页面出现关键错误提示: {error_text}"
+                            logger.error(error_msg)
+                            raise AssertionError(error_msg)
+        except Exception as e:
+            # 忽略检查过程中的异常，不中断正常流程
+            logger.warning(f"检查页面错误时发生异常: {str(e)}")
+            pass
+
+    @UIlogging
+    def check_page_errors_soft(self, newPage: Page = None):
+        """
+        软检查页面错误，记录日志但不中断测试
+        :param newPage: 要检查的页面对象，如果为None则检查self.page
+        :return: 错误信息或None
+        """
+        page_to_check = newPage if newPage else self.page
+        critical_errors = [
+            "参数校验失败",
+            "联系科技中心",
+            "传入参数与接口不匹配"
+        ]
+
+        try:
+            # 查找页面上的错误提示元素
+            error_elements = page_to_check.locator("div.el-message--error .el-message__content")
+
+            if error_elements.count() > 0:
+                for i in range(error_elements.count()):
+                    error_text = error_elements.nth(i).text_content().strip()
+                    for msg in critical_errors:
+                        if msg in error_text:
+                            # 记录警告日志
+                            warning_msg = f"页面出现错误提示: {error_text}"
+                            logger.warning(warning_msg)
+                            print(f"警告：{warning_msg}")
+                            return error_text
+        except Exception as e:
+            logger.warning(f"软检查页面错误时发生异常: {str(e)}")
+            pass
+
+        return None
+
+    @UIlogging
+    def check_for_error_alerts(self, page: Page = None):
+        """
+        等待并检查页面是否有包含'联系'关键字的错误提示，如果有则断言失败
+        :param page: 要检查的页面对象，如果为None则检查self.page
+        :return: None，如果有包含'联系'的错误会直接断言失败
+        """
+        check_page = page if page else self.page
+        success = True
+        try:
+            # 等待错误提示元素出现，最多等待2秒
+            check_page.wait_for_selector("div.el-message--error", timeout=2000)
+
+            # 查找所有错误提示元素
+            error_alerts = check_page.locator("div.el-message--error")
+
+            # 遍历所有错误提示
+            for i in range(error_alerts.count()):
+                alert_element = error_alerts.nth(i)
+                # 获取错误内容
+                content_element = alert_element.locator(".el-message__content")
+
+                if content_element.count() > 0:
+                    error_text = content_element.text_content().strip()
+                    # 检查是否包含"联系"关键字
+                    if "联系" in error_text:
+                        logger.error(f"页面出现包含'联系'关键字的错误提示: {error_text}")
+                        success = False
+            return success
+        except Exception as e:
+            # 没有捕捉到
+            logger.warning(f"检查包含'联系'关键字的错误提示时发生异常: {str(e)}")
+            return success
+
+    @UIlogging
+    def is_element_exists(self, locator_str: str, timeout: int = 2000) -> bool:
+        """
+        检查元素是否存在
+        :param locator_str: 定位器字符串
+        :param timeout: 超时时间（毫秒）
+        :return: 元素存在返回True，否则返回False
+        """
+        try:
+            if locator_str.startswith(('//', '(//')):
+                locator = self.page.locator(f"xpath={locator_str}")
+            else:
+                locator = self.page.locator(locator_str)
+                # 等待元素出现
+            locator.first.wait_for(state="attached", timeout=timeout)
+            return locator.count() > 0
+        except Exception as e:
+            logger.debug(f"检查元素存在性时发生异常: {e}")
+            return False
+
+    @UIlogging
+    def is_element_visible(self, locator_str: str, timeout: int = 2000) -> bool:
+        """
+        检查元素是否可见
+        :param locator_str: 定位器字符串
+        :param timeout: 超时时间（毫秒）
+        :return: 元素可见返回True，否则返回False
+        """
+        try:
+            if locator_str.startswith(('//', '(//')):
+                locator = self.page.locator(f"xpath={locator_str}")
+            else:
+                locator = self.page.locator(locator_str)
+
+            # 等待元素可见
+            locator.first.wait_for(state="visible", timeout=timeout)
+            return locator.count() > 0 and locator.first.is_visible()
+        except Exception as e:
+            logger.debug(f"检查元素可见性时发生异常: {e}")
+            return False
+
+    @UIlogging
+    def get_element_count(self, newPage: Page, locator_str: str, timeout: int = 5000) -> int:
+        """
+        获取元素数量
+        :param locator_str: 定位器字符串
+        :param timeout: 超时时间（毫秒）
+        :return: 元素数量
+        """
+        try:
+            # 判断是否为xpath定位
+            if locator_str.startswith(('//', '(//')):
+                locator = newPage.locator(f"xpath={locator_str}")
+            else:
+                locator = newPage.locator(locator_str)
+
+            # 等待元素出现
+            locator.first.wait_for(state="attached", timeout=timeout)
+            return locator.count()
+        except Exception as e:
+            # 元素不存在或超时，返回0
+            logger.debug(f"获取元素数量时发生异常: {e}")
+            return 0
+
+    @UIlogging
+    def click_and_wait_for_element(self, button_locator, expected_element_locator, timeout: int = 20000):
+        """
+        点击按钮并等待期望的元素出现
+        :param button_locator: 按钮定位器
+        :param expected_element_locator: 期望出现的元素定位器
+        :param timeout: 超时时间
+        # 使用示例
+        search_button = self.page.get_by_role("button", name="搜索")
+        result_element = self.page.locator("//*[@id='customer-out-box']/ul/li")
+        self.click_and_wait_for_element(search_button, result_element)
+        """
+        button_locator.click()
+        expected_element_locator.wait_for(state="visible", timeout=timeout)
+
+    @UIlogging
+    def click_and_wait_for_url_change(self, page: Page, button_locator, url_pattern: str = None, timeout: int = 30000):
+        """
+        点击按钮并等待URL变化
+        :param page: 页面对象
+        :param button_locator: 按钮定位器
+        :param url_pattern: 期望的URL模式（可选）
+        :param timeout: 超时时间
+         # 使用示例
+            submit_button = self.page.get_by_role("button", name="提交")
+            self.click_and_wait_for_url_change(self.page, submit_button, "**/success")
+        """
+        old_url = page.url
+        button_locator.click()
+
+        # 等待URL变化
+        page.wait_for_function(
+            f"() => window.location.href !== '{old_url}'",
+            timeout=timeout
+        )
+
+        # 如果指定了URL模式，等待匹配
+        if url_pattern:
+            page.wait_for_url(url_pattern, timeout=timeout)
+
+
+def auto_check_errors(check_type="soft"):
+    """
+    装饰器：在方法执行后自动检查页面错误
+    :param check_type: "strict" - 严格模式，发现错误立即中断测试
+                      "soft" - 软模式，只记录错误不中断测试
+    """
+
+    def decorator(func):
+        @wraps(func)
+        def wrapper(*args, **kwargs):
+            # 执行原方法
+            try:
+                result = func(*args, **kwargs)
+            except Exception as e:
+                # 如果原方法抛出异常，先记录再重新抛出
+                logger.error(f"方法 {func.__name__} 执行时发生异常: {str(e)}")
+                raise e
+
+            # 获取page对象
+            page = None
+            if args and hasattr(args[0], 'page'):
+                page = args[0].page
+            else:
+                # 尝试从参数中找到Page对象
+                for arg in args:
+                    if hasattr(arg, 'page'):
+                        page = arg.page
+                        break
+                    elif str(type(arg)).find('Page') != -1:
+                        page = arg
+                        break
+
+            if page:
+                base_page = BasePage(page)
+                if check_type == "strict":
+                    base_page.check_page(page)
+                else:
+                    base_page.check_page_errors_soft(page)
+
+            return result
+
+        return wrapper
+
+    return decorator

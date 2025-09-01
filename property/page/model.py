@@ -7,6 +7,9 @@ from typing import List, Optional, Any
 from dataclasses import dataclass, field
 from typing import List, Optional
 
+
+# 房源model
+
 @dataclass
 class PropertyProfit:
     name: str
@@ -15,10 +18,12 @@ class PropertyProfit:
     placeholder: bool
     empName: Optional[str]
 
+
 @dataclass
 class LabelDetail:
     status: bool
     label: str
+
 
 @dataclass
 class Label:
@@ -27,15 +32,18 @@ class Label:
     done: bool
     list: List[LabelDetail]
 
+
 @dataclass
 class TodoTask:
     taskEnum: str
     taskName: str
 
+
 @dataclass
 class WarningVo:
     warningType: int
     warningDesc: str
+
 
 @dataclass
 class Property:
@@ -151,6 +159,7 @@ class Property:
     vipEntrustAudit: bool
     actualSale: Optional[float]
 
+
 @dataclass
 class Data:
     total: int
@@ -162,6 +171,7 @@ class Data:
     maxLimit: Optional[str]
     empty: bool
     records: List[Property]
+
 
 @dataclass
 class MainStructure:

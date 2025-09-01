@@ -1,0 +1,74 @@
+# -*- coding: utf-8 -*-
+# @Time : 2025/8/21
+# @Author : ruanyf1
+from playwright.async_api import Page
+
+from base.BasePage import BasePage
+from utils.LoggerDecorator import UIlogging
+
+
+class FlowCenter(BasePage):
+    def __init__(self, page: Page):
+        self.page = page
+
+    @UIlogging
+    def flow_center_mananger(self, newPage: Page):
+        """
+        管理后台流程中心
+        :param newPage:
+        :return:
+        """
+        newPage.get_by_role("complementary").locator("div").filter(has_text="流程中心").click()
+        newPage.get_by_role("menuitem", name="待我处理").click()
+
+    @UIlogging
+    def flow_center(self, newPage: Page, flow_type: str, key_word: str) -> None:
+        """
+        经纪人空间流程中心
+        :param list_name: 待我处理、我已处理、我发起的、抄送我的
+        :param flow_type:流程类型
+        :param key_word: 挂牌委托、VIP委托
+        :return:
+        """
+        newPage.get_by_placeholder("可输入标题、摘要").click()
+        newPage.get_by_placeholder("可输入标题、摘要").fill(key_word)
+        newPage.get_by_text(flow_type, exact=False).click()
+        newPage.get_by_role("button", name="查询").click()
+        newPage.wait_for_timeout(1000)
+
+        for frame in newPage.frames:
+            # print("Frame URL:", frame.url)
+            locator = frame.get_by_text(key_word).nth(0)
+            newPage.wait_for_timeout(1000)
+            if locator.count() > 0:
+                with newPage.expect_popup() as popup_info:
+                    locator.first.click()
+                flowAuditPage = popup_info.value
+        self.check_page(flowAuditPage)
+        return flowAuditPage
+
+    @UIlogging
+    def flow_center_audit_base(self, newPage: Page, role: str) -> None:
+        """
+        通用审核流程，用于选择审核结果 + 审核信息录入 + 提交，经纪人空间
+        :param newPage:
+        :return:
+        """
+        newPage.get_by_role("radio", name="通过").click()
+        newPage.get_by_placeholder("请填写审批意见").click()
+        newPage.get_by_placeholder("请填写审批意见").fill(f"{role}信息审核通过")
+        newPage.wait_for_timeout(2000)
+        newPage.get_by_role("button", name="提交").click()
+
+    @UIlogging
+    def flow_center_audit_manager(self, newPage: Page, role: str) -> None:
+        """
+        通用审核流程，用于选择审核结果 + 审核信息录入 + 提交，管理后台
+        :param newPage:
+        :return:
+        """
+        newPage.get_by_role("radio", name="通过").click()
+        newPage.get_by_role("textbox", name="请填写审批意见").click()
+        newPage.get_by_role("textbox", name="请填写审批意见").fill(f"{role}信息审核通过")
+        newPage.wait_for_timeout(2000)
+        newPage.get_by_role("button", name="提交").click()

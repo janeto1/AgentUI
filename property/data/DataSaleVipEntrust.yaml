@@ -3,9 +3,28 @@ VIPEntrust:
     flowSummary: 保证金
     phone: "18501799721"
     certificateYear: "2019"
-    certificateArea: 闵
+    certificateArea: "闵"
     certificateCode: "123002"
-    certificateName: 李思思
+    certificateName: "李思思"
     certificateNo: "130205196303172432"
     certificatePhone: "18501799721"
-    assertEntustName: VIP委托
+    entrustName: "方圆"
+    entrustPhone: "18019430358"
+    entrustNo: "420581200003130637"
+    entrustPrice: "230"
+    assertEntustName: "VIP委托"
+RentVIPEntrust:
+  - desc: VIP委托
+    flowSummary: 保证金
+    phone: "18501799721"
+    certificateYear: "2019"
+    certificateArea: "闵"
+    certificateCode: "123002"
+    certificateName: "李思思"
+    certificateNo: "130205196303172432"
+    certificatePhone: "18501799721"
+    entrustName: "方圆"
+    entrustPhone: "18019430358"
+    entrustNo: "420581200003130637"
+    entrustPrice: "3500"
+    assertEntustName: "VIP委托"

@@ -1,8 +1,11 @@
 # -*- coding: utf-8 -*-
 # @Time : 2024/4/15 19:25
 # @Author : ruanyf1
+from utils.YamlParse import YamlParse as yp
 from playwright.sync_api import Page, Locator, sync_playwright
-from base.BasePage import BasePage
+from base.BasePage import BasePage, auto_check_errors
+from login.page.ServiceApi import ServerApi
+from utils.BaseTool import file_path
 from utils.LoggerDecorator import UIlogging
 
 
@@ -27,7 +30,7 @@ class Login(BasePage):
         :param user:
         :return:
         """
-        loc = self.page.get_by_placeholder("请输入账号")
+        loc = self.page.get_by_placeholder("请输入公司账号")
         loc.click()
         loc.fill(user)
 
@@ -38,7 +41,7 @@ class Login(BasePage):
         :param password:
         :return:
         """
-        loc = self.page.get_by_placeholder("请输入密码")
+        loc = self.page.get_by_placeholder("请输入登录密码")
         loc.click()
         loc.fill(password)
 
@@ -118,6 +121,7 @@ class Login(BasePage):
         self.close_pop_win()
 
     @UIlogging
+    @auto_check_errors(check_type="strict")
     def agent_login(self, userName: str, password: str, url: str) -> Page:
         """
         经纪人登录用户空间
@@ -129,22 +133,12 @@ class Login(BasePage):
         self.open_page(url)
         self.input_user_name(userName)
         self.input_password(password)
-        self.click_login_btn('立即登录')
-        return self.page
-
-    @UIlogging
-    def manager_login(self, userName: str, password: str, url: str) -> Page:
-        """
-        管理后台登录
-        :param userName: 用户名
-        :param password: 密码
-        :param url: url
-        :return:
-        """
-        self.open_page(url)
-        self.input_user_name(userName)
-        self.input_password(password)
-        self.click_login_btn('登录')
+        self.click_login_btn('登 录')
+        try:
+            close_button = self.page.get_by_role("button", name="Close")
+            close_button.click(timeout=2000)
+        except:
+            pass
         return self.page
 
     @UIlogging
@@ -153,9 +147,12 @@ class Login(BasePage):
         退出管理后台登录
         :return:
         """
-        page.get_by_role("menuitem", name=f"{login_name} ").locator("i").click()
-        page.get_by_role("menuitem", name="退出").click()
-        page.get_by_role("button", name="确定").click()
+        page.get_by_role("menuitem", name=f"{login_name} ").locator("i").click(timeout=2000)
+        page.get_by_role("menuitem", name=f"{login_name} ").locator("i").hover()
+        logout_menu = page.get_by_role("menuitem", name="退出")
+        logout_menu.click()
+        confirm_button = page.get_by_role("button", name="确定")
+        confirm_button.click()
 
     @UIlogging
     def logout_agent(self, login_name: str, page: Page) -> None:
@@ -167,8 +164,6 @@ class Login(BasePage):
         page.get_by_role("button", name=f"{login_name} ").click()
         page.get_by_text("安全退出").click()
         page.get_by_role("button", name="确定").click()
-        page.close()
-
 
     @UIlogging
     def get_login_success_flag(self, ) -> Locator:
@@ -192,6 +187,62 @@ class Login(BasePage):
         :return:
         """
         self.page.pause()
+
+    @UIlogging
+    def api_employees_card(self, user: str, pwd: str, empNo: str) -> dict:
+        """
+        房源列表查询接口，样例如下
+        {
+            "agentAcct": "rencx",
+            "agentEmpNo": "1110486",
+            "agentName": "任春旭",
+            "agentPwd": "888888888888",
+            "shopAcct": "yangtq1",
+            "shopEmpNo": "1090566",
+            "shopName": "杨天琪",
+            "shopPwd": "99999999",
+            "zjAcct": "wangting3",
+            "zjEmpNo": "1085547",
+            "zjName": "王婷",
+            "zjPwd": "taiwu@uat.1234",
+            "fzAcct": "liulang",
+            "fzEmpNo": "1021693",
+            "fzName": "刘浪",
+            "fzPwd": "taiwu@uat.1234",
+            "syzAcct": "heqx",
+            "syzEmpNo": "1001856",
+            "syzName": "何庆霞",
+            "syzPwd": "taiwu@uat.1234"
+        }
+
+        :param headers:
+        :param roomNo:
+        :param tradeType: 0未知 1出售/求购 2出租/求租
+        :return:
+        """
+        # 白名单控制
+        case_pwd = yp.read_yaml(file_path('login', 'data', 'DataLogin.yaml'), 'writelist')
+        api = ServerApi()
+        token = api.login_system(acct=user, pwd=pwd)
+        data = api.get_employees_card(token=token, empNo=empNo)
+        result = dict()
+        # 员工层级(0:职能;1:经纪人;2:店长;3:总监;4:副总;5:事业总;)
+        emplevelDict = {1: 'agent', 2: 'shop', 3: 'zj', 4: 'fz', 5: 'syz'}
+        try:
+            if not data or not isinstance(data, list):
+                return None
+            for key, val in emplevelDict.items():
+                for item in data:
+                    if item['empLevel'] == key:
+                        empPwd = case_pwd.get(item['empAccount'])
+                        defultPwd = case_pwd.get('defult')
+                        result[val + 'Acct'] = item['empAccount']
+                        result[val + 'EmpNo'] = item['empNo']
+                        result[val + 'Name'] = item['empName']
+                        result[val + 'Pwd'] = empPwd if empPwd else defultPwd
+            return result
+        except Exception as e:
+            raise Exception(f"人事接口数据异常: {str(e)}")
 
 
 if __name__ == '__main__':

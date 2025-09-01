@@ -6,21 +6,21 @@ from urllib.parse import urlencode
 import requests
 from utils.LoggerDecorator import UIlogging
 from property.page.SelectDataFromDb import MysqlDB
-from setting import AGENT_API_URL, EXTERNAL_URL
+from setting import HOME_API_URL, EXTERNAL_URL
 from utils.TimeTool import now_str
 import logging
 
 """
 接口服务
 """
-# AGENT_API_URL = r'https://testagentapigateway.taiwu.com/'
+# HOME_API_URL = r'https://testagentapigateway.taiwu.com/'
 logger = logging.getLogger(__name__)
 
 
 class ServerApi:
 
     @UIlogging
-    def property_search(self, headers: dict, tradeType: str, roomNo: str) -> str:
+    def property_search(self, headers: dict, tradeType: str, propertyEffectiveNo: str) -> str:
         """
         房源查询接口
         :param page:
@@ -35,9 +35,9 @@ class ServerApi:
                       'propertyStatus': '1',  # 1-上架 2-交易 3-下架 4-无效
                       'type': '1',  # 房源列表类型 1-我的房源 2-合作房源 3-全部房源 4-共享池
                       'tradeTypeFlgCode': tradeType,  # 交易类型 0未知 1出售/求购 2出租/求租
-                      'roomNo': roomNo}
+                      'propertyName': propertyEffectiveNo}
             queryStr = urlencode(params)
-            fullUrl = f'{AGENT_API_URL}{url}?{queryStr}'
+            fullUrl = f'{HOME_API_URL}{url}?{queryStr}'
             resp = requests.get(url=fullUrl, headers=headers, verify=False)
             logger.info(f"Starting func propertysearch\n apiRequest: {fullUrl}\n apiReponse: {resp.json()} \n")
             return resp.json()
@@ -57,7 +57,7 @@ class ServerApi:
         """
         try:
             url = f'agent/api/v1/scan/rooms/detail/{roomNo}/1'
-            fullUrl = f'{AGENT_API_URL}{url}'
+            fullUrl = f'{HOME_API_URL}{url}'
             resp = requests.get(url=fullUrl, headers=headers, verify=False)
             logger.info(
                 f"Starting func property_scan_detail\n apiRequest: {fullUrl}\n apiReponse: {resp.json()} \n")
@@ -78,7 +78,7 @@ class ServerApi:
         """
         try:
             url = f'agent/api/v1/smsCheckController/getSendSmsInfo/{propertyEffectiveNo}'
-            fullUrl = f'{AGENT_API_URL}{url}'
+            fullUrl = f'{HOME_API_URL}{url}'
             resp = requests.get(url=fullUrl, headers=headers, verify=False)
             respJson = resp.json().get('data')
             if len(respJson) > 0:

@@ -1,0 +1,8 @@
+saleCustomer:
+  title: 新增买客
+  phone: "13501893232"
+  name: "买卖客户"
+rentCustomer:
+  title: 新增租客
+  phone: "13671681858"
+  name: "租赁客户"
