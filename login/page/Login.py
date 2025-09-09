@@ -134,11 +134,6 @@ class Login(BasePage):
         self.input_user_name(userName)
         self.input_password(password)
         self.click_login_btn('登 录')
-        try:
-            close_button = self.page.get_by_role("button", name="Close")
-            close_button.click(timeout=2000)
-        except:
-            pass
         return self.page
 
     @UIlogging
@@ -147,8 +142,8 @@ class Login(BasePage):
         退出管理后台登录
         :return:
         """
-        page.get_by_role("menuitem", name=f"{login_name} ").locator("i").click(timeout=2000)
-        page.get_by_role("menuitem", name=f"{login_name} ").locator("i").hover()
+        page.get_by_role("menuitem", name=f"{login_name} ").locator("div").first.click(timeout=2000)
+        page.get_by_role("menuitem", name=f"{login_name} ").locator("div").first.hover()
         logout_menu = page.get_by_role("menuitem", name="退出")
         logout_menu.click()
         confirm_button = page.get_by_role("button", name="确定")

@@ -1,6 +1,9 @@
 # -*- coding: utf-8 -*-
 # @Time : 2025/8/29
 # @Author : ruanyf1
+import logging
+import re
+
 from playwright.async_api import Page
 
 from base.BasePage import BasePage
@@ -29,16 +32,24 @@ class AnYuanSearch(BasePage):
         :param newPage:
         :return:
         """
-        newPage.pause()
+        logger = logging.getLogger(__name__)
+        newPage.wait_for_timeout(1000)
         newPage.get_by_placeholder("请输入房源编号获取房源信息").click()
         newPage.get_by_placeholder("请输入房源编号获取房源信息").fill(propertyNo)
         newPage.get_by_role("button", name="获取房源").click()
         newPage.get_by_label("是否第三方：").locator("label").filter(has_text="否").locator("span").nth(1).click()
         newPage.get_by_label("是否有内购：").locator("label").filter(has_text="否").locator("span").nth(1).click()
         newPage.get_by_role("button", name="确定").click()
+        newPage.pause()
+        target_frame = None
+        for frame in newPage.frames:
+            if "tradeLoad" in frame.url:
+                target_frame = frame
+                break
+        if target_frame:
+            trade_no_cn = target_frame.locator("text=交易编号").text_content().strip()
+            trade_no = trade_no_cn.split("：")[-1].strip()
+            print("交易编号:", trade_no)
+            logger.info(f"交易编号:{trade_no}", )
         newPage.get_by_role("button", name="完成").click()
-        wujie_frame = newPage.frame_locator("wujie-app")
-        trade_no_cn = wujie_frame.locator("div:contains('交易编号')").text_content().strip()
-        trade_no = trade_no_cn[5:]
-        print(trade_no)
         self.close_page(newPage)

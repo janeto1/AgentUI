@@ -92,8 +92,8 @@ class TestSalePublish:
         # todo 注：方法需要重新写，结构重构了
         image_path = file_path('property', 'data', 'upload.png')
         with allure.step("经纪人空间：经纪人我的房源列表，根据房源编号搜索，选择第一套房源"):
-            login.agent_login_resbility('AGENT_ACCT', 'AGENT_PWD', HOME_ENV_URL)
-            proSearch.click_property_title('房源管理')
+            loginPage = login.agent_login_resbility('AGENT_ACCT', 'AGENT_PWD', HOME_ENV_URL)
+            proSearch.select_by_text(loginPage, '房源管理')
             proSearch.select_my_property()
             proSearch.select_property_byNo(property_efftive_no)
             newPage = proSearch.choice_first_property()
@@ -125,8 +125,8 @@ class TestSalePublish:
             flow.manager_submit_vr_flow(mgFlowDetailPage, '电子商务部审批')
 
         with allure.step("经纪人空间：编辑房源发布条件"):
-            login.agent_login_resbility('AGENT_ACCT', 'AGENT_PWD', HOME_ENV_URL)
-            proSearch.click_property_title('房源管理')
+            loginPage = login.agent_login_resbility('AGENT_ACCT', 'AGENT_PWD', HOME_ENV_URL)
+            proSearch.select_by_text(loginPage, '房源管理')
             proSearch.select_my_property()
             proSearch.select_property_byNo(property_efftive_no)
             newPage = proSearch.choice_first_property()

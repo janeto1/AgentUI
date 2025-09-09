@@ -53,7 +53,7 @@ class PropertyFlow(FlowCenter):
         :return:
         """
         newPage.reload()
-        newPage.wait_for_timeout(2000)
+        newPage.wait_for_timeout(3000)
         if trade_type == "买卖":  # 买卖房源才有保证金提示
             self.close_popup(newPage, "我已知晓")
         newPage.get_by_role("button", name="打印协议").click()
@@ -74,15 +74,15 @@ class PropertyFlow(FlowCenter):
         newPage.get_by_placeholder("请选择装修情况").click()
         newPage.locator("li").filter(has_text="毛坯").click()
         newPage.get_by_placeholder("请选择抵押情况").click()
-        newPage.get_by_text("无").nth(4).click()
+        newPage.locator("text=无").last.click()
         newPage.get_by_placeholder("请选择租赁情况").click()
-        newPage.locator("li").filter(has_text="无").nth(4).click()
+        newPage.locator("text=无").last.click()
         newPage.get_by_placeholder("请选择权利限制").click()
         newPage.locator("li").filter(has_text="否").nth(1).click()
         newPage.get_by_placeholder("请选择违章搭建").click()
         newPage.locator("li").filter(has_text="否").nth(1).click()
         newPage.get_by_placeholder("请选择户口情况").click()
-        newPage.locator("li").filter(has_text="无").nth(4).click()
+        newPage.locator("text=无").last.click()
 
     @UIlogging
     def flow_vip_entrust_house(self, newPage: Page) -> None:
@@ -101,13 +101,15 @@ class PropertyFlow(FlowCenter):
         newPage.get_by_placeholder("请选择装修情况").click()
         newPage.locator("li").filter(has_text="毛坯").click()
         newPage.get_by_placeholder("请选择抵押情况").click()
-        newPage.locator("li").filter(has_text="有").nth(4).click()
+        newPage.locator("text=有").last.click()
+        # newPage.locator("li").filter(has_text="有").nth(4).click()
         newPage.get_by_placeholder("请选择抵押权人").click()
         newPage.locator("li").filter(has_text="银行").click()
         newPage.get_by_placeholder("请输入抵押金额").click()
         newPage.get_by_placeholder("请输入抵押金额").fill("10")
         newPage.get_by_placeholder("请选择租赁情况").click()
-        newPage.locator("li").filter(has_text="有").nth(4).click()
+        newPage.locator("text=有").last.click()
+        # newPage.locator("li").filter(has_text="有").nth(4).click()
         newPage.get_by_placeholder("请输入房屋租金").click()
         newPage.get_by_placeholder("请输入房屋租金").fill("3500")
         newPage.get_by_placeholder("开始日期").first.click()
@@ -121,10 +123,10 @@ class PropertyFlow(FlowCenter):
         newPage.get_by_placeholder("请选择违章搭建").click()
         newPage.locator("li").filter(has_text="是").nth(2).click()
         newPage.get_by_placeholder("请选择户口情况").click()
-        newPage.locator("li").filter(has_text="有").nth(4).click()
+        newPage.locator("text=有").last.click()
+        # newPage.locator("li").filter(has_text="有").nth(4).click()
         newPage.get_by_placeholder("请选择户口迁出").click()
         newPage.locator("li").filter(has_text="否").nth(4).click()
-
 
     @UIlogging
     def flow_rent_vip_entrust_house(self, newPage: Page) -> None:
@@ -157,7 +159,8 @@ class PropertyFlow(FlowCenter):
             newPage.get_by_placeholder("请输入产证编号").click()
             newPage.get_by_placeholder("请输入产证编号").fill("CZBHA0001")
         newPage.get_by_placeholder("请选择产权共有人").click()
-        newPage.locator("li").filter(has_text="有").nth(4).click()
+        newPage.locator("text=有").last.click()
+        # newPage.locator("li").filter(has_text="有").nth(4).click()
         ownerLoc = newPage.locator("xpath=//input[@placeholder='请输入产权人' or @placeholder='请输入所有产权人姓名']")
         ownerLoc.click()
         ownerLoc.fill(certificate["certificateName"])
@@ -172,7 +175,8 @@ class PropertyFlow(FlowCenter):
         newPage.get_by_placeholder("位手机号码").first.click()
         newPage.get_by_placeholder("位手机号码").first.fill(certificate["certificatePhone"])
         newPage.get_by_placeholder("请选择产调资料").click()
-        newPage.locator("li").filter(has_text="有").nth(4).click()
+        newPage.locator("text=有").last.click()
+        # newPage.locator("li").filter(has_text="有").nth(4).click()
 
     @UIlogging
     def flow_rent_vip_entrust_certificate(self, newPage: Page, certificate: dict) -> None:
@@ -191,6 +195,7 @@ class PropertyFlow(FlowCenter):
         newPage.get_by_placeholder("位编号").click()
         newPage.get_by_placeholder("位编号").fill("123456")
 
+        newPage.pause()
         newPage.get_by_placeholder("请选择产权共有人").click()
         newPage.locator("li").filter(has_text="有").click()
         ownerLoc = newPage.locator("xpath=//input[@placeholder='请输入产权人' or @placeholder='请输入所有产权人姓名']")
@@ -228,7 +233,8 @@ class PropertyFlow(FlowCenter):
             newPage.get_by_placeholder("请输入产证编号").click()
             newPage.get_by_placeholder("请输入产证编号").fill("CZBHA0001")
         newPage.get_by_placeholder("请选择产权共有人").click()
-        newPage.locator("li").filter(has_text="有").nth(4).click()
+        newPage.locator("text=有").last.click()
+        # newPage.locator("li").filter(has_text="有").nth(4).click()
         ownerLoc = newPage.locator("xpath=//input[@placeholder='请输入产权人' or @placeholder='请输入所有产权人姓名']")
         ownerLoc.click()
         ownerLoc.fill(certificate["certificateName"])
@@ -243,7 +249,8 @@ class PropertyFlow(FlowCenter):
         newPage.get_by_placeholder("位手机号码").first.click()
         newPage.get_by_placeholder("位手机号码").first.fill(certificate["certificatePhone"])
         newPage.get_by_placeholder("请选择产调资料").click()
-        newPage.locator("li").filter(has_text="有").nth(4).click()
+        newPage.locator("text=有").last.click()
+        # newPage.locator("li").filter(has_text="有").nth(4).click()
 
     @UIlogging
     def flow_common_info_entrust(self, newPage: Page, entrust: str) -> None:
@@ -314,7 +321,8 @@ class PropertyFlow(FlowCenter):
         endDataloc.fill(end)
         newPage.locator(
             "//label[@for='entrust.netPrice']/following-sibling::div//input[@placeholder='请选择']").click()
-        newPage.locator("li").filter(has_text="是").nth(3).click()
+        # newPage.locator("li").filter(has_text="是").nth(3).click()
+        newPage.locator("text=是").last.click()
 
     @UIlogging
     def flow_rent_vip_entrust(self, newPage: Page, entrust: dict) -> None:
@@ -405,6 +413,7 @@ class PropertyFlow(FlowCenter):
         :param newPage:
         :return:
         """
+
         timeout = 10000
         # 委托协议
         newPage.locator(
@@ -439,7 +448,6 @@ class PropertyFlow(FlowCenter):
             "//div[@class='display-ib' and not(@style)]//div[@id='upload6']//input[@type='file']").first.set_input_files(
             filePath)
         newPage.wait_for_selector(".loading-box", state="detached", timeout=timeout)
-
         # 提交委托
         newPage.get_by_role("button", name="提交").click()
         # 等待提交成功

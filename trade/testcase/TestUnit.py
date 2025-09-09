@@ -9,13 +9,13 @@ import pytest
 
 
 @allure.feature("测试")
-@pytest.mark.usefixtures("td_customer_no")
+@pytest.mark.usefixtures("customer_sale_no")
 class TestUnit:
 
-    @pytest.mark.parametrize("td_customer_no", [{"phone": "15896321478"}],
+    @pytest.mark.parametrize("customer_sale_no", [{"phone": "13611677664"}],
                              indirect=True)
-    def test_check_common_entrust(self, td_customer_no) -> None:
+    def test_check_common_entrust(self, customer_sale_no) -> None:
         """
         单元测试
         """
-        print(td_customer_no)
+        print(customer_sale_no)

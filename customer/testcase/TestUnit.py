@@ -11,10 +11,9 @@ image_path = file_path('property', 'data', 'upload.png')
 
 
 @allure.feature("测试")
-@pytest.mark.usefixtures("customer_sale_no")
 class TestUnit:
 
-    @pytest.mark.parametrize("customer_sale_no", [{"phone": "13564061202"}],
+    @pytest.mark.parametrize("customer_sale_no", [{"phone": "13671681858"}],
                              indirect=True)
     def test_check_common_entrust(self, customer_sale_no) -> None:
         """

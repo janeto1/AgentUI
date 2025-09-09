@@ -1,8 +1,11 @@
 # -*- coding: utf-8 -*-
 # @Time : 2024/6/27 22:25
 # @Author : ruanyf1
+import os
 from functools import wraps
 from playwright.sync_api import Page, Browser, Locator
+
+from setting import DATA_PATH
 from utils.LoggerDecorator import UIlogging
 import logging
 
@@ -20,6 +23,7 @@ class BasePage:
         :param newPage:
         :return:
         """
+        newPage.wait_for_load_state("networkidle")
         newPage.wait_for_timeout(timeout=2000)
         return newPage.evaluate('() => window.location.href')
 
@@ -70,11 +74,20 @@ class BasePage:
         :param timeout:
         :return:
         """
-        locator = newPage.locator("div.el-message:has(.el-message__content)")
-        locator.wait_for(timeout=timeout)
-        text = locator.inner_text(timeout=timeout)
-        if msg not in text:
-            raise AssertionError(f"页面alert {msg} 弹框提示响应超时！！！'")
+        # 直接定位包含特定文本的元素
+        locator = newPage.get_by_text(msg)
+        locator.wait_for(state="visible", timeout=timeout)
+
+        # 验证父元素确实是alert元素
+        alert_locator = locator.locator("..")
+        if "el-message" not in alert_locator.get_attribute("class", timeout=timeout):
+            raise AssertionError(f"找到文本但不是alert消息: {msg}")
+
+        # locator = newPage.locator("div.el-message:has(.el-message__content)")
+        # locator.wait_for(timeout=timeout)
+        # text = locator.inner_text(timeout=timeout)
+        # if msg not in text:
+        #     raise AssertionError(f"页面alert {msg} 弹框提示响应超时！！！'")
 
     @UIlogging
     def open_new_page(self, menu: str, newPage: Page) -> Page:
@@ -154,37 +167,32 @@ class BasePage:
 
     @UIlogging
     def check_page(self, newPage: Page = None):
-        """
-        检查页面是否有关键错误提示信息，如果有则中断测试
-        :param newPage: 要检查的页面对象，如果为None则检查self.page
-        :return: 如果发现关键错误则抛出异常
-        """
         page_to_check = newPage if newPage else self.page
+        # page_to_check.wait_for_load_state("networkidle")
         critical_errors = [
-            "参数校验失败",
-            "联系科技中心",
-            "传入参数与接口不匹配"
+            "校验失败",
+            "科技中心",
+            "异常",
+            "科技资讯中心",
+            "传入参数与接口不匹配",
+            "发生错误", "出错了"
         ]
-
         try:
-            # 查找页面上的错误提示元素
+            page_to_check.wait_for_selector("div.el-message--error", timeout=1000)
             error_elements = page_to_check.locator("div.el-message--error .el-message__content")
-
-            # 检查是否有错误元素
             if error_elements.count() > 0:
                 for i in range(error_elements.count()):
                     error_text = error_elements.nth(i).text_content().strip()
-                    # 检查是否包含关键错误信息
                     for msg in critical_errors:
                         if msg in error_text:
-                            # 记录错误日志并中断测试
                             error_msg = f"页面出现关键错误提示: {error_text}"
                             logger.error(error_msg)
+                            self.capture_screenshot(page_to_check, "error_page")
                             raise AssertionError(error_msg)
+        except AssertionError:
+            raise
         except Exception as e:
-            # 忽略检查过程中的异常，不中断正常流程
-            logger.warning(f"检查页面错误时发生异常: {str(e)}")
-            pass
+            logger.warning(f"检查页面错误时发生非关键异常: {str(e)}")
 
     @UIlogging
     def check_page_errors_soft(self, newPage: Page = None):
@@ -357,6 +365,91 @@ class BasePage:
         # 如果指定了URL模式，等待匹配
         if url_pattern:
             page.wait_for_url(url_pattern, timeout=timeout)
+
+    @UIlogging
+    def capture_screenshot(self, page: Page = None, screenshot_name: str = None) -> str:
+        """
+        截取页面截图并保存到报告目录
+        :param page: 要截图的页面对象，如果为None则使用self.page
+        :param screenshot_name: 截图名称，如果不提供则自动生成
+        :return: 截图文件路径
+        """
+        page_to_capture = page if page else self.page
+
+        try:
+            from utils.TimeTool import now_str
+            import os
+            from setting import REPORT_PATH
+
+            # 创建截图目录
+            screenshot_dir = os.path.join(REPORT_PATH, "screenshot")
+            if not os.path.exists(screenshot_dir):
+                os.makedirs(screenshot_dir)
+
+            # 生成截图文件名
+            if screenshot_name is None:
+                timestamp = now_str(fmt='%Y-%m-%d_%H-%M-%S')
+                screenshot_name = f"screenshot_{timestamp}.png"
+
+            # 确保文件名以.png结尾
+            if not screenshot_name.endswith('.png'):
+                screenshot_name += '.png'
+
+            screenshot_path = os.path.join(screenshot_dir, screenshot_name)
+
+            # 截图并保存
+            page_to_capture.screenshot(path=screenshot_path, full_page=True)
+            logger.info(f"页面截图已保存: {screenshot_path}")
+
+            # 如果使用allure，附加截图到报告
+            try:
+                import allure
+                with open(screenshot_path, "rb") as f:
+                    allure.attach(
+                        f.read(),
+                        name=os.path.splitext(screenshot_name)[0],
+                        attachment_type=allure.attachment_type.PNG
+                    )
+            except:
+                pass  # 如果没有allure则跳过
+
+            return screenshot_path
+        except Exception as e:
+            logger.error(f"截图保存失败: {str(e)}")
+            return None
+
+    @UIlogging
+    def select_by_role(self, newPage: Page, type: str, content: str):
+        """
+        支持role筛选，例如点击页面左侧菜单
+        :param newPage:
+        :param Page:
+        :param content:
+        :return:
+        """
+        newPage.get_by_role(f"{type}", name=f"{content}").click()
+
+    @UIlogging
+    def select_by_text(self, newPage: Page, menu: str) -> None:
+        """
+        支持文本搜索，例如点击页面顶部
+        :return:
+        """
+        pageLoc = newPage.get_by_text(menu)
+        pageLoc.wait_for(state="visible", timeout=2000)
+        pageLoc.click()
+
+    @UIlogging
+    def open_newpage_by_text(self, newPage: Page, tab_name: str):
+        """
+         关键字打开新页面
+        :param newPage:
+        :return:
+        """
+        with newPage.expect_popup() as page_info:
+            newPage.get_by_text(tab_name, exact=True).click()
+        openNewPage = page_info.value
+        return openNewPage
 
 
 def auto_check_errors(check_type="soft"):

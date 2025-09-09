@@ -24,12 +24,16 @@ def main(timestamp=None):
     test_dirs = [
         # 'property/testcase/TestSalePublish.py',
         # 'property/testcase/TestSaleCommonEntrust.py',
-        # 'property/testcase/TestSaleVipEntrust.py'
+        # 'property/testcase/TestSaleVipEntrust.py',
         # 'property/testcase/TestRentCommonEntrust.py',
-        # 'property/testcase/TestUnit.py'
-        # 'customer/testcase/TestUnit.py'
         # 'property/testcase/TestRentVipEntrust.py'
-        'trade/testcase/TestUnit.py'
+        # 'trade/testcase/TestUnit.py'
+        # 'property/testcase/TestUnit.py'
+        'customer/testcase/TestUnit.py'
+        # 'trade/testcase/TestSaleTrade.py'
+        # 'login/testcase/TestHomePageP0.py'
+        # 'property/testcase/TestEstateManagerP0.py',
+        # 'property/testcase/TestPropertyCheckP0.py'
     ]
 
     # 将测试目录作为命令行参数传递给 pytest.main

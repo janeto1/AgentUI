@@ -18,14 +18,6 @@ class PropertySearch(BasePage):
         super().__init__(page)
 
     @UIlogging
-    def click_property_title(self, menu: str) -> None:
-        """
-        点击页面顶部/左侧菜单
-        :return:
-        """
-        self.page.get_by_text(menu).click()
-
-    @UIlogging
     def select_property_list(self, index: int, menu_name: str) -> None:
         """
         选择全部房源菜单
@@ -60,7 +52,6 @@ class PropertySearch(BasePage):
         房源管理-二手房源-我的房源
         :return:
         """
-        # self.page.pause()
         self.page.get_by_text("房源管理").click()
         self.page.get_by_role("menuitem", name="我的房源").click()
         self.check_page(self.page)
@@ -75,9 +66,11 @@ class PropertySearch(BasePage):
         :param trade_type  租赁 、 买卖
         :return:
         """
+        self.page.wait_for_load_state("networkidle")
         proManLoc = self.page.get_by_text("房源管理")
         proManLoc.wait_for(state="visible", timeout=2000)
         proManLoc.click()
+        self.close_duty_popup(self.page)
 
         if trade_type == "买卖":
             self.page.get_by_role("menuitem", name="我的房源").click()
@@ -136,3 +129,19 @@ class PropertySearch(BasePage):
         self.check_page(newPage)
         newPage.wait_for_timeout(2000)  # 等待数据标签回写
         return newPage.locator("#listWrapper section").get_by_text(entrust_type, exact=True)
+
+    @UIlogging
+    def property_search_follow(self, ):
+        """
+        房源列表跟进
+        :return:
+        """
+        followLoc = self.page.locator("xpath=//button/span[text()='跟进']")
+        followLoc.first.click()
+        self.page.get_by_role("radio", name="动作").click()
+        self.page.locator("label").filter(has_text="开发").click()
+        self.page.get_by_role("radio", name="去电").click()
+        self.page.locator("label").filter(has_text="开发").click()
+        self.page.get_by_role("definition").locator("i").first.click()
+        self.page.wait_for_timeout(1000)
+        self.page.get_by_role("button", name="Close").click()

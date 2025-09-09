@@ -92,7 +92,7 @@ class PropertyDetail(BasePage):
         :param bottomPrice: 售低价
         :return:
         """
-        newPage.wait_for_timeout(timeout=2000)
+        newPage.wait_for_timeout(timeout=1000)
         newPage.get_by_placeholder("请选择来源").click()
         newPage.locator("li").filter(has_text="驻守").click()
         newPage.get_by_placeholder("请选择售房动机").click()
@@ -130,7 +130,7 @@ class PropertyDetail(BasePage):
         :param type: rent 整租 single 合租
         :return:
         """
-        newPage.wait_for_timeout(timeout=2000)
+        newPage.wait_for_timeout(timeout=1000)
         newPage.get_by_placeholder("请选择来源").click()
         newPage.locator("li").filter(has_text="驻守").click()
         if type == '整租':
@@ -155,6 +155,7 @@ class PropertyDetail(BasePage):
             # newPage.get_by_placeholder("租金(6位以内正整数)").nth(1).fill(rentPrice)
         newPage.get_by_role("button", name="提交").click()
         newPage.get_by_role("button", name="我已知晓，继续").click()
+        newPage.wait_for_timeout(1000)
 
     @UIlogging
     def check_sucess_submit(self, newPage: Page) -> Locator:
@@ -276,3 +277,19 @@ class PropertyDetail(BasePage):
         self.check_page(newPage)
         newPage.wait_for_timeout(1000)
         return newPage.locator("p").filter(has_text=entrustName)
+
+    @UIlogging
+    def properyty_detail_follow(self, newPage: Page):
+        """
+        房源详情跟进
+        :param newPage:
+        :return:
+        """
+        newPage.get_by_text("添加跟进").click()
+        newPage.get_by_role("radio", name="动作").click()
+        newPage.locator("label").filter(has_text="开发").click()
+        newPage.get_by_role("radio", name="去电").click()
+        newPage.locator("label").filter(has_text="开发").click()
+        newPage.get_by_text("拨打", exact=True).first.click()
+        newPage.wait_for_timeout(1000)
+        newPage.get_by_role("button", name="取消").click()

@@ -11,6 +11,8 @@ from login.page.model import AgentInfo
 from login.testcase.EmployeeCards import EmployeeCards
 from setting import *
 from playwright.sync_api import Page
+
+from utils.DataHanding import DataHandler
 from utils.YamlParse import YamlParse as yp
 from utils.BaseTool import file_path
 
@@ -35,8 +37,6 @@ class AddCustomer:
         :return:
         """
         with allure.step("1.准备数据"):
-            if employee is None:
-                employee = self.employee.employee_cards(user=PC_AGENT_ACCT, pwd=PWD_ENTRY, empNo=PC_AGENT_NO)
             custName = self.case_sale['name']
             custPhone = phone if phone else self.case_sale['phone']
 
@@ -52,6 +52,7 @@ class AddCustomer:
             self.custSearch.search_customer_byPhone(shopPage, custPhone)
             auditPage = self.custSearch.choice_first_customer(shopPage)
             customerNo = self.cust.audit_customer(auditPage)
+            DataHandler.write_data_to_file('customer', customerNo, '买客')
 
         with allure.step("4.检查客源是否新增成功"):
             self.homePage.close_page(auditPage)
@@ -68,8 +69,6 @@ class AddCustomer:
         """
 
         with allure.step("1.准备数据"):
-            if employee is None:
-                employee = self.employee.employee_cards(user=PC_AGENT_ACCT, pwd=PWD_ENTRY, empNo=PC_AGENT_NO)
             custName = self.case_rent['name']
             custPhone = phone if phone else self.case_rent['phone']
 
@@ -85,6 +84,7 @@ class AddCustomer:
             self.custSearch.search_customer_byPhone(shopPage, custPhone)
             auditPage = self.custSearch.choice_first_customer(shopPage)
             customerNo = self.cust.audit_customer(auditPage)
+            DataHandler.write_data_to_file('customer', customerNo, '租客')
 
         with allure.step("3.检查客源是否新增成功"):
             self.homePage.close_page(auditPage)

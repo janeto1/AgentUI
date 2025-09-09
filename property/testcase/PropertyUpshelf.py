@@ -9,11 +9,12 @@ from login.page.model import AgentInfo
 from login.testcase.EmployeeCards import EmployeeCards
 from property.page.PropertyDetail import PropertyDetail
 from property.page.PropertySearch import PropertySearch
+from utils.DataHanding import DataHandler
 from utils.ReMatch import match_value
 from setting import *
 from playwright.sync_api import Page
 from utils.YamlParse import YamlParse as yp
-from utils.BaseTool import file_path
+from utils.BaseTool import file_path, match_url_value
 
 """
 房源上架
@@ -38,35 +39,33 @@ class PropertyUpShelf:
         :param employee:  支持函数调用、默认取配置值
         :return:
         """
-        with allure.step("1.准备数据"):
-            if employee is None:
-                employee = self.employee.employee_cards(user=PC_AGENT_ACCT, pwd=PWD_ENTRY, empNo=PC_AGENT_NO)
 
-        with allure.step("2.无效盘上架"):
-            self.login.agent_login(employee.agentAcct, employee.agentPwd, HOME_ENV_URL)
-            self.proSearch.click_property_title("房源管理")
+        with allure.step("1.无效盘上架"):
+            loginPage = self.login.agent_login(employee.agentAcct, employee.agentPwd, HOME_ENV_URL)
+            self.proSearch.select_by_text(loginPage, "房源管理")
 
-        with allure.step("3.完善号码信息"):
+        with allure.step("2.完善号码信息"):
             self.proSearch.select_property_list(index=0, menu_name="全部房源")
             self.proSearch.select_invalid_property()
             newPage = self.proSearch.choice_first_property()
             self.proDetail.property_phone_manage(newPage, self.case_sale['phone'])
 
-        with allure.step("4.经纪人提交上架百分百"):
+        with allure.step("3.经纪人提交上架百分百"):
             upShelfPage = self.proDetail.choice_property_upshelf("出售上架", newPage)
             listPrice = self.case_sale['listPrice']
             bottomPrice = self.case_sale['bottomPrice']
             self.proDetail.submit_property_upshelf(upShelfPage, listPrice, bottomPrice)
             currUrl = self.login.get_curr_url(upShelfPage)
             pattern = r'propertyEffectiveNo=([^&]*)'
-            propertyEffectiveNo = match_value(pattern, currUrl)
+            propertyEffectiveNo = match_url_value(pattern, currUrl)
+            DataHandler.write_data_to_file('property', propertyEffectiveNo, '二手房上架')
 
-        with allure.step("5.关闭操作页面"):
+        with allure.step("4.关闭操作页面"):
             self.login.close_page(newPage)
             self.login.logout_agent(employee.agentName, upShelfPage)
             self.login.close_page(upShelfPage)
 
-        with allure.step("6.店长审核"):
+        with allure.step("5.店长审核"):
             shopPage = self.login.agent_login(employee.shopAcct, employee.shopPwd, HOME_ENV_URL)
             self.homePage.home_pop_close(shopPage)
             self.proSearch.select_property_byNo(propertyEffectiveNo, "买卖", "待确认")
@@ -75,7 +74,7 @@ class PropertyUpShelf:
             headers = self.login.api_headers(shopPage, "agent")
             time.sleep(3)  # 等待数据回写至ES
 
-        with allure.step("7.检查房源"):
+        with allure.step("6.检查房源"):
             propertyList = self.proSearch.api_property_search(headers=headers, propertyEffectiveNo=propertyEffectiveNo,
                                                               tradeType=1)
             assert len(propertyList) == 1  # 断言新增房源成功
@@ -90,22 +89,18 @@ class PropertyUpShelf:
         :param employee:  支持函数调用、默认取配置值
         :return:
         """
-        with allure.step("1.准备数据"):
-            if employee is None:
-                employee = self.employee.employee_cards(user=PC_AGENT_ACCT, pwd=PWD_ENTRY, empNo=PC_AGENT_NO)
+        with allure.step("1.无效盘上架"):
+            loginPage = self.login.agent_login(employee.agentAcct, employee.agentPwd, HOME_ENV_URL)
+            self.proSearch.select_by_text(loginPage, '房源管理')
+            self.proSearch.select_by_text(loginPage, '租赁房源')
 
-        with allure.step("2.无效盘上架"):
-            self.login.agent_login(employee.agentAcct, employee.agentPwd, HOME_ENV_URL)
-            self.proSearch.click_property_title('房源管理')
-            self.proSearch.click_property_title('租赁房源')
-
-        with allure.step("3.完善号码信息"):
+        with allure.step("2.完善号码信息"):
             self.proSearch.select_property_list(index=1, menu_name='全部房源')
             self.proSearch.select_invalid_property()
             newPage = self.proSearch.choice_first_property()
             self.proDetail.property_phone_manage(newPage, self.case_rent['phone'])
 
-        with allure.step("4.经纪人提交上架百分百"):
+        with allure.step("3.经纪人提交上架百分百"):
             upShelfPage = self.proDetail.choice_property_upshelf('出租上架', newPage)
             listPrice = self.case_rent['listPrice']
             bottomPrice = self.case_rent['bottomPrice']
@@ -113,15 +108,16 @@ class PropertyUpShelf:
             currUrl = self.login.get_curr_url(upShelfPage)
             pattern1 = r'propertyEffectiveNo=([^&]*)'
             pattern2 = r'propertyLeaseNo=([^&]*)'
-            propertyEffectiveNo = match_value(pattern1, currUrl)
-            propertyLeaseNo = match_value(pattern2, currUrl)
+            propertyEffectiveNo = match_url_value(pattern1, currUrl)
+            propertyLeaseNo = match_url_value(pattern2, currUrl)
+            DataHandler.write_data_to_file('property', propertyEffectiveNo, '租赁房上架')
 
-        with allure.step("5.关闭操作页面"):
+        with allure.step("4.关闭操作页面"):
             self.login.close_page(newPage)
             self.login.logout_agent(employee.agentName, upShelfPage)
             self.login.close_page(upShelfPage)
 
-        with allure.step("6.店长审核"):
+        with allure.step("5.店长审核"):
             shopPage = self.login.agent_login(employee.shopAcct, employee.shopPwd, HOME_ENV_URL)
             self.homePage.home_pop_close(shopPage)
             self.proSearch.select_property_byNo(propertyEffectiveNo, "租赁", "待确认")
@@ -130,7 +126,7 @@ class PropertyUpShelf:
             headers = self.login.api_headers(shopPage, "agent")
             time.sleep(3)  # 等待数据回写至ES
 
-        with allure.step("7.检查房源"):
+        with allure.step("6.检查房源"):
             propertyList = self.proSearch.api_property_search(headers=headers, propertyEffectiveNo=propertyEffectiveNo,
                                                               tradeType=2)
             assert len(propertyList) == 1  # 断言新增房源成功

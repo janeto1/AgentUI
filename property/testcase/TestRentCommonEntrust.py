@@ -17,29 +17,17 @@ from utils.YamlParse import YamlParse as yp
 image_path = file_path('property', 'data', 'upload.png')
 
 
-@allure.feature("二手房源挂牌委托")
-@pytest.mark.usefixtures("page",
-                         "login",
-                         "homePage",
-                         "proSearch",
-                         "proDetail",
-                         "proFlow",
-                         "property_rent_no",
-                         "employees"
-                         )
-@pytest.mark.parametrize("employees",
-                         [{"empAcct": PC_AGENT_ACCT, "empPwd": PC_AGENT_PWD, "empNo": PC_AGENT_NO}],
-                         indirect=True)
+@allure.feature("租赁房源挂牌委托")
 class TestRentCommonEntrust:
-    @pytest.fixture(scope="class",
-                    params=yp.read_yaml(file_path('property', 'data', 'DataCommonEntrust.yaml'), 'rentEntrust'))
-    def caseData(self, request):
+    @pytest.fixture(scope="class")
+    def caseData(self, ):
         """
         加载yaml测试数据
         :param request:
         :return:
         """
-        return request.param
+        data = yp.read_yaml(file_path('property', 'data', 'DataCommonEntrust.yaml'), 'rentEntrust')
+        return data[0]
 
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("租赁房源-经纪人发起挂牌委托-打印空白协议")
@@ -52,7 +40,7 @@ class TestRentCommonEntrust:
                                  proDetail,
                                  proFlow,
                                  property_rent_no,
-                                 employees: AgentInfo
+                                 proEmployee: AgentInfo
                                  ) -> None:
         """
          经纪人发起挂牌委托
@@ -67,12 +55,12 @@ class TestRentCommonEntrust:
          :return:
          """
         with allure.step("1.经纪人根据房源编号搜索，选择第一套房源"):
-            login.agent_login(employees.agentAcct, employees.agentPwd, HOME_ENV_URL)
+            login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, HOME_ENV_URL)
             proSearch.select_property_byNo(property_rent_no, "租赁")
             newPage = proSearch.choice_first_property()
 
         with allure.step("2.经纪人点击房源委托，选择挂牌委托"):
-            proDetail.select_common_entrust(newPage, '申请挂牌委托')
+            proDetail.select_entrust_type(newPage, '申请挂牌委托')
             makePage = proFlow.flow_common_blank_entrust(newPage)
 
         with allure.step("经纪人发起挂牌委托流程"):
@@ -81,21 +69,19 @@ class TestRentCommonEntrust:
             proFlow.flow_common_entrust_certificate(makePage, "租赁", caseData)
             proFlow.flow_common_info_entrust(makePage, caseData)
             proFlow.flow_common_entrust_upload(makePage, image_path)
-            login.logout_agent(employees.agentName, newPage)
+            login.logout_agent(proEmployee.agentName, newPage)
             login.close_page(newPage)
 
         with allure.step("店长审批挂牌委托流程"):
-            shopPage = login.agent_login(employees.shopAcct, employees.shopPwd, HOME_ENV_URL)
+            shopPage = login.agent_login(proEmployee.shopAcct, proEmployee.shopPwd, HOME_ENV_URL)
             homePage.home_pop_close(shopPage)
             flowSearchPage = homePage.open_flow_center(shopPage, "待我处理")
-            flowAuditPage = proFlow.flow_center(flowSearchPage,
-                                                flow_type="房客源流程",
-                                                key_word="挂牌委托申请")
-            proFlow.flow_center_audit_base(flowAuditPage, "店长")
+            flowAuditPage = proFlow.flow_center(flowSearchPage, flow_type="房客源流程", key_word="挂牌委托申请")
+            proFlow.flow_center_audit_base(newPage=flowAuditPage, role="店长", key_word="租赁挂牌委托申请")
 
         with allure.step("关闭业务操作窗口"):
             login.close_page(flowSearchPage)
-            login.logout_agent(employees.shopName, shopPage)
+            login.logout_agent(proEmployee.shopName, shopPage)
 
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("挂牌委托数据检查")
@@ -105,7 +91,7 @@ class TestRentCommonEntrust:
                                        proSearch,
                                        proDetail,
                                        property_rent_no,
-                                       employees: AgentInfo) -> None:
+                                       proEmployee: AgentInfo) -> None:
         """
         检查列表、详情、权益人、委托记录标签展示是否正确
         :param login: 登录对象
@@ -116,7 +102,7 @@ class TestRentCommonEntrust:
         """
         assertEntustName = '挂牌委托'
         with allure.step("1.经纪人打开我的房源"):
-            agentLoginPage = login.agent_login(employees.agentAcct, employees.agentPwd, HOME_ENV_URL)
+            agentLoginPage = login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, HOME_ENV_URL)
             proSearch.select_property_byNo(property_rent_no, "租赁")
 
         with allure.step("2.房源列表标签检查"):
@@ -130,7 +116,7 @@ class TestRentCommonEntrust:
 
         with allure.step("4.打开权益人Tab，检查委托权益"):  # 租赁无权益人
             profitName = proDetail.property_profit_tab(newPage)
-            assert employees.agentName not in profitName
+            assert proEmployee.agentName not in profitName
 
         with allure.step("5.委托记录Tab,检查委托记录"):
             entrustInfo = proDetail.property_entrust_tab(newPage, assertEntustName)
@@ -138,4 +124,4 @@ class TestRentCommonEntrust:
 
         with allure.step("6.经纪人关闭业务操作窗口"):
             login.close_page(newPage)
-            login.logout_agent(employees.agentName, agentLoginPage)
+            login.logout_agent(proEmployee.agentName, agentLoginPage)

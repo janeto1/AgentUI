@@ -10,6 +10,7 @@ from login.page.HomePage import HomePage
 from login.page.Login import Login
 from login.testcase.EmployeeCards import EmployeeCards
 from property.testcase.PropertyUpshelf import PropertyUpShelf
+from setting import *
 from utils.LoggerDecorator import GlobalLoggingDriver
 from utils.SendMsg import send_wechat_msg
 import os
@@ -63,6 +64,28 @@ def homePage(page):
 
 
 @pytest.fixture(scope="class")
+def proEmployee(page):
+    """
+    初始化房源经纪人
+    :param page:
+    :return:
+    """
+    employee = EmployeeCards(page)
+    yield employee.employee_cards(user=P_AGENT_ACCT, pwd=P_AGENT_PWD_ENTRY, empNo=P_AGENT_NO)
+
+
+@pytest.fixture(scope="class")
+def custEmployee(page):
+    """
+    初始化客户经纪人
+    :param page:
+    :return:
+    """
+    employee = EmployeeCards(page)
+    yield employee.employee_cards(user=C_AGENT_ACCT, pwd=C_AGENT_PWD_ENTRY, empNo=C_AGENT_NO)
+
+
+@pytest.fixture(scope="class")
 def employees(page, request):
     """
      获取人员组织架构，架构密码在login模块控制
@@ -82,7 +105,7 @@ def employees(page, request):
     yield employee.employee_cards(user=user, pwd=pwd, empNo=empNo)
 
 
-def create_ziyuan_fixture(browser_chrome, ziyuan_type, trade_type, screenshot_name, phone=None):
+def create_ziyuan_fixture(browser_chrome, employees, ziyuan_type, trade_type, screenshot_name, phone=None):
     """
     创建房客fixture的通用函数
     :param browser_chrome:
@@ -98,16 +121,16 @@ def create_ziyuan_fixture(browser_chrome, ziyuan_type, trade_type, screenshot_na
         if ziyuan_type == 'property':
             upshelf = PropertyUpShelf(page)
             if trade_type == 'sale':
-                property_no = upshelf.sale_property_upshelf()
+                property_no = upshelf.sale_property_upshelf(employees)
             else:  # rent
-                property_no = upshelf.rent_property_upshelf()
+                property_no = upshelf.rent_property_upshelf(employees)
             ziyuan_no = property_no
         if ziyuan_type == 'customer':
             cust = AddCustomer(page)
             if trade_type == 'sale':
-                customer_no = cust.add_sale_customer(phone)
+                customer_no = cust.add_sale_customer(phone, employees)
             else:  # rent
-                customer_no = cust.add_rent_customer(phone)
+                customer_no = cust.add_rent_customer(phone, employees)
             ziyuan_no = customer_no
         yield ziyuan_no
     except Exception as e:
@@ -133,39 +156,43 @@ def create_ziyuan_fixture(browser_chrome, ziyuan_type, trade_type, screenshot_na
 
 
 @pytest.fixture(scope="class")
-def property_efftive_no(browser_chrome):
+def property_efftive_no(browser_chrome, proEmployee):
     """
     前置生成二手房源编号
     :param browser_chrome:
     :return:
     """
-    yield from create_ziyuan_fixture(browser_chrome, 'property', 'sale', 'property_sale_no')
+    yield from create_ziyuan_fixture(browser_chrome, proEmployee, 'property', 'sale', 'property_sale_no')
 
 
 @pytest.fixture(scope="class")
-def property_rent_no(browser_chrome):
+def property_rent_no(browser_chrome, proEmployee):
     """
     前置生成租赁房源编号
     :param browser_chrome:
     :return:
     """
-    yield from create_ziyuan_fixture(browser_chrome, 'property', 'rent', 'property_rent_no')
+    yield from create_ziyuan_fixture(browser_chrome, proEmployee, 'property', 'rent', 'property_rent_no')
 
 
 @pytest.fixture(scope="class")
-def customer_sale_no(browser_chrome, request):
+def customer_sale_no(browser_chrome, custEmployee, request):
     """
     前置生成二手房源编号
+    使用样例：
+    @pytest.mark.parametrize("customer_sale_no", [{"phone": "13917141480"}],indirect=True)
+    def test_check_common_entrust(self, customer_sale_no) -> None:
+        print(customer_sale_no)
     :param browser_chrome:
     :return:
     """
     params = getattr(request, 'param', {})
     phone = params.get('phone')
-    yield from create_ziyuan_fixture(browser_chrome, 'customer', 'sale', 'customer_sale_no', phone)
+    yield from create_ziyuan_fixture(browser_chrome, custEmployee, 'customer', 'sale', 'customer_sale_no', phone)
 
 
 @pytest.fixture(scope="class")
-def customer_rent_no(browser_chrome, request):
+def customer_rent_no(browser_chrome, custEmployee, request):
     """
     前置生成租赁房源编号
     :param browser_chrome:
@@ -173,7 +200,7 @@ def customer_rent_no(browser_chrome, request):
     """
     params = getattr(request, 'param', {})
     phone = params.get('phone')
-    yield from create_ziyuan_fixture(browser_chrome, 'customer', 'rent', 'customer_rent_no', phone)
+    yield from create_ziyuan_fixture(browser_chrome, custEmployee, 'customer', 'rent', 'customer_rent_no', phone)
 
 
 @pytest.hookimpl(hookwrapper=True)
@@ -211,7 +238,7 @@ def pytest_runtest_makereport(item, call):
     if report.when == "call" and report.failed:
         # 尝试多种方式获取页面对象
         page = None
-        page_names = ["page", "agentLogin", "shopPage", "auditPage", "newPage"]
+        page_names = ["page", "agentLogin", "shopPage", "auditPage", "newPage", "page1"]
 
         # 遍历所有可能的页面对象名称
         for page_name in page_names:
@@ -248,6 +275,8 @@ def pytest_runtest_makereport(item, call):
             screenshot_file_path = os.path.join(report_dir, screenshot_file_name)
 
             try:
+                print("截图时页面 URL:", page.url)
+                page.wait_for_load_state("networkidle", timeout=2000)
                 page.screenshot(path=screenshot_file_path, full_page=True)
                 with open(screenshot_file_path, "rb") as image_file:
                     allure.attach(

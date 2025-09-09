@@ -1,10 +1,15 @@
 # -*- coding: utf-8 -*-
 # @Time : 2025/8/21
 # @Author : ruanyf1
+from urllib.parse import unquote
+
 from playwright.async_api import Page
 
 from base.BasePage import BasePage
+from utils.BaseTool import match_url_value
+from utils.DataHanding import DataHandler
 from utils.LoggerDecorator import UIlogging
+from utils.ReMatch import match_value
 
 
 class FlowCenter(BasePage):
@@ -48,12 +53,19 @@ class FlowCenter(BasePage):
         return flowAuditPage
 
     @UIlogging
-    def flow_center_audit_base(self, newPage: Page, role: str) -> None:
+    def flow_center_audit_base(self, newPage: Page, role: str, key_word: str) -> None:
         """
         通用审核流程，用于选择审核结果 + 审核信息录入 + 提交，经纪人空间
         :param newPage:
+        :param role:
+        :param key_word: 流程关键字
         :return:
         """
+        # 流程在店长环节记录mainInfoId
+        currUrl = self.get_curr_url(newPage)
+        pattern = r'mainInfoId=([^&]*)'
+        mainInfoId = match_url_value(pattern, currUrl)
+        DataHandler.write_data_to_file("mainInfoId", mainInfoId, key_word)
         newPage.get_by_role("radio", name="通过").click()
         newPage.get_by_placeholder("请填写审批意见").click()
         newPage.get_by_placeholder("请填写审批意见").fill(f"{role}信息审核通过")

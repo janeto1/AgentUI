@@ -2,6 +2,8 @@
 # @Time : 2024/4/15 20:11
 # @Author : ruanyf1
 import pytest
+
+from property.page.EstateManager import EstateManager
 from property.page.PropertyDetail import PropertyDetail
 from property.page.PropertySearch import PropertySearch
 from property.page.PropertyFlow import PropertyFlow
@@ -35,3 +37,13 @@ def proFlow(page):
     :return:
     """
     return PropertyFlow(page)
+
+
+@pytest.fixture(scope="class")
+def estateMan(page):
+    """
+    初始化全部楼盘
+    :param page:
+    :return:
+    """
+    return EstateManager(page)
