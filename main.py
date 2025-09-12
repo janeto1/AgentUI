@@ -22,18 +22,26 @@ def main(timestamp=None):
 
     # 定义要执行的测试目录列表
     test_dirs = [
+        # 'login/testcase/TestHomePageP0.py'
+
         # 'property/testcase/TestSalePublish.py',
         # 'property/testcase/TestSaleCommonEntrust.py',
         # 'property/testcase/TestSaleVipEntrust.py',
         # 'property/testcase/TestRentCommonEntrust.py',
-        # 'property/testcase/TestRentVipEntrust.py'
-        # 'trade/testcase/TestUnit.py'
+        # 'property/testcase/TestRentVipEntrust.py',
+        'property/testcase/TestEstateManagerP0.py'
+        # 'property/testcase/TestPropertyCheckP0.py
         # 'property/testcase/TestUnit.py'
-        'customer/testcase/TestUnit.py'
+
         # 'trade/testcase/TestSaleTrade.py'
-        # 'login/testcase/TestHomePageP0.py'
-        # 'property/testcase/TestEstateManagerP0.py',
-        # 'property/testcase/TestPropertyCheckP0.py'
+        # 'trade/testcase/TestUnit.py'
+        # 'trade/testcase/TestTradeCheckP0.py'
+
+        # 'customer/testcase/TestUnit.py'
+        # 'customer/testcase/TestCustomerCheckP0.py',
+
+        # 'flow/testcase/TestFlowCenterCheckP0.py'
+
     ]
 
     # 将测试目录作为命令行参数传递给 pytest.main

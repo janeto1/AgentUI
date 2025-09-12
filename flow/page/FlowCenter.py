@@ -10,11 +10,22 @@ from utils.BaseTool import match_url_value
 from utils.DataHanding import DataHandler
 from utils.LoggerDecorator import UIlogging
 from utils.ReMatch import match_value
+from utils.TimeTool import now_str
 
 
 class FlowCenter(BasePage):
     def __init__(self, page: Page):
         self.page = page
+
+    @UIlogging
+    def open_flow_menu(self, newPage: Page):
+        """
+        打开流程中心菜单
+        :param newPage:
+        :return:
+        """
+        newPage.pause()
+        newPage.get_by_text("流程中心", exact=True).click()
 
     @UIlogging
     def flow_center_mananger(self, newPage: Page):
@@ -84,3 +95,23 @@ class FlowCenter(BasePage):
         newPage.get_by_role("textbox", name="请填写审批意见").fill(f"{role}信息审核通过")
         newPage.wait_for_timeout(2000)
         newPage.get_by_role("button", name="提交").click()
+
+    @UIlogging
+    def chocie_first_flow(self, newPage: Page) -> None:
+        """
+        筛选列表的第一条流程
+        :param newPage:
+        :return:
+        """
+        # 因iframe动态生成结构，所以默认按照文字匹配，当前默认关键字取年份
+        newPage.wait_for_timeout(1000)
+        flowAuditPage = None
+        yearStr = now_str(fmt="%Y")
+        for frame in newPage.frames:
+            locator = frame.get_by_text(yearStr).nth(0)
+            newPage.wait_for_timeout(500)
+            if locator.count() > 0:
+                with newPage.expect_popup() as popup_info:
+                    locator.first.click()
+                flowAuditPage = popup_info.value
+        return flowAuditPage

@@ -69,3 +69,19 @@ class CustomerSearch(BasePage):
         auditPage = page_info.value
         self.check_page(auditPage)
         return auditPage
+
+    @UIlogging
+    def customer_search_follow(self, ):
+        """
+        客源列表跟进
+        :return:
+        """
+        followLoc = self.page.locator("xpath=//button/span[text()='跟进']")
+        followLoc.first.click()
+        self.page.get_by_role("radio", name="动作").click()
+        self.page.locator("label").filter(has_text="新增回访").click()
+        self.page.get_by_role("radio", name="去电").click()
+        self.page.locator("label").filter(has_text="开发").click()
+        self.page.get_by_role("definition").locator("i").first.click()
+        self.page.wait_for_timeout(1000)
+        self.page.get_by_role("button", name="Close").click()

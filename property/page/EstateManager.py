@@ -13,6 +13,16 @@ class EstateManager(BasePage):
         # self.api = ServerApi()
 
     @UIlogging
+    def open_estate_manager(self):
+        """
+        打开楼盘管理(管理后台)
+        :return:
+        """
+        estateManLoc = self.page.locator("#app div").filter(has_text="楼盘管理")
+        estateManLoc.wait_for(state="visible", timeout=2000)
+        estateManLoc.click()
+
+    @UIlogging
     def my_responsibility(self):
         """
         我的责任盘
@@ -23,13 +33,19 @@ class EstateManager(BasePage):
         estateManLoc.click()
 
     @UIlogging
-    def chocie_first_estate(self, ) -> Page:
+    def chocie_first_estate(self, channel: str) -> Page:
         """
-        选择第一个楼盘,并打开详情
+        打开第一个楼盘详情
+        :param channel: agent/manager
         :return:
         """
-        estateLoc = self.page.locator(
-            "xpath=//div[@class='flex-justify-flex-start']//div[@class='flex-justify-flex-start']/span[2]")
+        xpath_map = {
+            "manager": "//div[@class='flex-justify-between']//div[@class='flex-justify-flex-start']/span[2]",
+            "agent": "//div[@class='flex-justify-flex-start']//div[@class='flex-justify-flex-start']/span[2]"
+        }
+        xpath = xpath_map.get(channel, "")
+
+        estateLoc = self.page.locator(xpath)
         with self.page.expect_popup() as page_info:
             estateLoc.first.click()
         estatePage = page_info.value

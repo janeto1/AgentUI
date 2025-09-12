@@ -145,3 +145,19 @@ class PropertySearch(BasePage):
         self.page.get_by_role("definition").locator("i").first.click()
         self.page.wait_for_timeout(1000)
         self.page.get_by_role("button", name="Close").click()
+
+    @UIlogging
+    def property_search_follow_manager(self, ):
+        """
+        管理后台列表跟进
+        :return:
+        """
+        followLoc = self.page.locator("xpath=//button/span[text()='跟进']")
+        followLoc.first.click()
+        self.page.get_by_role("radio", name="动作").click()
+        self.page.locator("label").filter(has_text="新增回访").click()
+        self.page.get_by_role("radio", name="去电").click()
+        self.page.locator("label").filter(has_text="开发").click()
+        self.page.get_by_text("拨打", exact=True).click()
+        self.page.wait_for_timeout(1000)
+        self.page.get_by_role("button", name="Close").click()

@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 # @Time : 2024/4/15 19:25
 # @Author : ruanyf1
+from setting import DEFAULT_PWD, RUN_TYPE, AGENT_INFO
 from utils.YamlParse import YamlParse as yp
 from playwright.sync_api import Page, Locator, sync_playwright
 from base.BasePage import BasePage, auto_check_errors
@@ -184,9 +185,25 @@ class Login(BasePage):
         self.page.pause()
 
     @UIlogging
+    def load_employees_card(self, user: str, pwd: str, empNo: str) -> dict:
+        """
+        获取经纪人信息
+        :param user:
+        :param pwd:
+        :param empNo:
+        :param run_type: 0 一条线、1 指定账号
+        :return:
+        """
+        if RUN_TYPE == 1:
+            return AGENT_INFO
+        else:
+            # 调用接口获取员工信息
+            return self.api_employees_card(user, pwd, empNo)
+
+    @UIlogging
     def api_employees_card(self, user: str, pwd: str, empNo: str) -> dict:
         """
-        房源列表查询接口，样例如下
+        跟进经纪人信息，查询一条线账号，房源列表查询接口，样例如下
         {
             "agentAcct": "rencx",
             "agentEmpNo": "1110486",
@@ -210,13 +227,11 @@ class Login(BasePage):
             "syzPwd": "taiwu@uat.1234"
         }
 
-        :param headers:
-        :param roomNo:
-        :param tradeType: 0未知 1出售/求购 2出租/求租
+        :param user: 用户账号
+        :param pwd: 用户密码
+        :param empNo: 用户number
         :return:
         """
-        # 白名单控制
-        case_pwd = yp.read_yaml(file_path('login', 'data', 'DataLogin.yaml'), 'writelist')
         api = ServerApi()
         token = api.login_system(acct=user, pwd=pwd)
         data = api.get_employees_card(token=token, empNo=empNo)
@@ -229,12 +244,10 @@ class Login(BasePage):
             for key, val in emplevelDict.items():
                 for item in data:
                     if item['empLevel'] == key:
-                        empPwd = case_pwd.get(item['empAccount'])
-                        defultPwd = case_pwd.get('defult')
                         result[val + 'Acct'] = item['empAccount']
                         result[val + 'EmpNo'] = item['empNo']
                         result[val + 'Name'] = item['empName']
-                        result[val + 'Pwd'] = empPwd if empPwd else defultPwd
+                        result[val + 'Pwd'] = DEFAULT_PWD
             return result
         except Exception as e:
             raise Exception(f"人事接口数据异常: {str(e)}")

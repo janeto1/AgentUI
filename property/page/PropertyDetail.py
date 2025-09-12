@@ -293,3 +293,20 @@ class PropertyDetail(BasePage):
         newPage.get_by_text("拨打", exact=True).first.click()
         newPage.wait_for_timeout(1000)
         newPage.get_by_role("button", name="取消").click()
+
+
+    @UIlogging
+    def manager_properyty_detail_follow(self, newPage: Page):
+        """
+        房源详情跟进
+        :param newPage:
+        :return:
+        """
+        newPage.locator("li").filter(has_text="添加跟进").locator("span").click()
+        newPage.get_by_role("radio", name="动作").click()
+        newPage.locator("label").filter(has_text="新增回访").click()
+        newPage.get_by_role("radio", name="去电").click()
+        newPage.locator("label").filter(has_text="开发").click()
+        newPage.get_by_text("拨打", exact=True).first.click()
+        newPage.wait_for_timeout(1000)
+        newPage.get_by_role("button", name="取消").click()

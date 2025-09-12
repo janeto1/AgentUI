@@ -19,6 +19,6 @@ class EmployeeCards:
         :param empNo: 域账ID
         :return:
         """
-        employees = self.login.api_employees_card(user=user, pwd=pwd, empNo=empNo)
+        employees = self.login.load_employees_card(user=user, pwd=pwd, empNo=empNo)
         agent_info = AgentInfo(**employees)
         return agent_info

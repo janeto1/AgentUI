@@ -437,7 +437,7 @@ class BasePage:
         """
         pageLoc = newPage.get_by_text(menu)
         pageLoc.wait_for(state="visible", timeout=2000)
-        pageLoc.click()
+        pageLoc.first.click()
 
     @UIlogging
     def open_newpage_by_text(self, newPage: Page, tab_name: str):
