@@ -3,21 +3,27 @@
 # @Author : ruanyf1
 import allure
 import pytest
-
 from login.page.model import AgentInfo
 from setting import HOME_ENV_URL
+
+"""
+交易P0用例
+经纪人空间：
+    功能菜单：二手交易、租赁交易、一手交易、意向管理、点评管理、二手交易详情、租赁交易详情
+    角色：经纪人
+"""
 
 
 @allure.feature("交易P0用例检查")
 class TestTradeCheckP0:
 
     @allure.severity(allure.severity_level.BLOCKER)
-    @allure.story("交易列表P0用例")
+    @allure.story("经纪人-交易列表P0用例")
     @pytest.mark.run(order=1)
-    def test_trade_search(self,
-                          login,
-                          anyuan,
-                          custEmployee: AgentInfo):
+    def test_agent_trade_search(self,
+                                login,
+                                anyuan,
+                                custEmployee: AgentInfo):
         """
         检查客源搜索
         :param login_page:
@@ -49,19 +55,21 @@ class TestTradeCheckP0:
             login.logout_agent(custEmployee.agentName, loginPage)
 
     @allure.severity(allure.severity_level.BLOCKER)
-    @allure.story("二手交易详情P0用例")
+    @allure.story("店长-二手交易详情P0用例")
     @pytest.mark.run(order=2)
-    def test_trade_detail(self,
-                          login,
-                          anyuan,
-                          custEmployee: AgentInfo):
+    def test_shop_trade_detail(self,
+                               login,
+                               anyuan,
+                               custEmployee: AgentInfo):
         """
         检查客源详情
         :param login_page:
         :return:
         """
         with allure.step("1.检查详情-二手交易"):
-            loginPage = login.agent_login(custEmployee.agentAcct, custEmployee.agentPwd, HOME_ENV_URL)
+            loginPage = login.agent_login(custEmployee.shopAcct, custEmployee.shopPwd, HOME_ENV_URL)
+            login.close_popup(loginPage, "Close")
+            login.close_duty_popup(loginPage)
             login.select_by_text(loginPage, "交易管理")
             login.select_by_role(loginPage, "menuitem", "二手交易")
             tradeDetail = anyuan.choice_first_trade(loginPage, "MT31")
@@ -113,15 +121,15 @@ class TestTradeCheckP0:
 
         with allure.step("13.清理数据"):
             login.close_page(tradeDetail)
-            login.logout_agent(custEmployee.agentName, loginPage)
+            login.logout_agent(custEmployee.shopName, loginPage)
 
     @allure.severity(allure.severity_level.BLOCKER)
-    @allure.story("租赁交易详情P0用例")
+    @allure.story("店长-租赁交易详情P0用例")
     @pytest.mark.run(order=3)
-    def test_rent_trade_detail(self,
-                               login,
-                               anyuan,
-                               custEmployee: AgentInfo):
+    def test_shop_rent_trade_detail(self,
+                                    login,
+                                    anyuan,
+                                    custEmployee: AgentInfo):
         """
         检查租赁交易详情
         :param login_page:
@@ -129,7 +137,9 @@ class TestTradeCheckP0:
         """
 
         with allure.step("1.检查详情-租赁交易"):
-            loginPage = login.agent_login(custEmployee.agentAcct, custEmployee.agentPwd, HOME_ENV_URL)
+            loginPage = login.agent_login(custEmployee.shopAcct, custEmployee.shopPwd, HOME_ENV_URL)
+            login.close_popup(loginPage, "Close")
+            login.close_duty_popup(loginPage)
             login.select_by_text(loginPage, "交易管理")
             login.select_by_role(loginPage, "menuitem", "租赁交易")
             tradeDetail = anyuan.choice_first_trade(loginPage, "ZT31")
@@ -181,4 +191,4 @@ class TestTradeCheckP0:
 
         with allure.step("13.清理数据"):
             login.close_page(tradeDetail)
-            login.logout_agent(custEmployee.agentName, loginPage)
+            login.logout_agent(custEmployee.shopName, loginPage)

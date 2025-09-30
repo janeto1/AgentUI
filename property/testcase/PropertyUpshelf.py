@@ -20,6 +20,9 @@ from utils.BaseTool import file_path, match_url_value
 房源上架
 """
 
+# 附件图片
+image_path = file_path('property', 'data', 'upload.png')
+
 
 @allure.feature("房源上架")
 class PropertyUpShelf:
@@ -54,7 +57,7 @@ class PropertyUpShelf:
             upShelfPage = self.proDetail.choice_property_upshelf("出售上架", newPage)
             listPrice = self.case_sale['listPrice']
             bottomPrice = self.case_sale['bottomPrice']
-            self.proDetail.submit_property_upshelf(upShelfPage, listPrice, bottomPrice)
+            self.proDetail.submit_property_upshelf(upShelfPage, listPrice, bottomPrice, image_path)
             currUrl = self.login.get_curr_url(upShelfPage)
             pattern = r'propertyEffectiveNo=([^&]*)'
             propertyEffectiveNo = match_url_value(pattern, currUrl)
@@ -104,7 +107,7 @@ class PropertyUpShelf:
             upShelfPage = self.proDetail.choice_property_upshelf('出租上架', newPage)
             listPrice = self.case_rent['listPrice']
             bottomPrice = self.case_rent['bottomPrice']
-            self.proDetail.submit_rent_upshelf(upShelfPage, listPrice, bottomPrice, '整租')
+            self.proDetail.submit_rent_upshelf(upShelfPage, listPrice, bottomPrice, '整租', image_path)
             currUrl = self.login.get_curr_url(upShelfPage)
             pattern1 = r'propertyEffectiveNo=([^&]*)'
             pattern2 = r'propertyLeaseNo=([^&]*)'

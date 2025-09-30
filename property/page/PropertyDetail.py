@@ -84,7 +84,7 @@ class PropertyDetail(BasePage):
         return upShelfPage.value
 
     @UIlogging
-    def submit_property_upshelf(self, newPage: Page, listPrice: str, bottomPrice: str) -> None:
+    def submit_property_upshelf(self, newPage: Page, listPrice: str, bottomPrice: str, image_path: str) -> None:
         """
         提交买卖房源上架表单
         :param newPage: 页面对象
@@ -103,6 +103,8 @@ class PropertyDetail(BasePage):
         bottomPrice_loc = newPage.get_by_placeholder("售底价(6位以内正整数)")
         bottomPrice_loc.click()
         bottomPrice_loc.fill(bottomPrice)
+        newPage.locator("//input[@type='file']").first.set_input_files(image_path)
+        newPage.wait_for_timeout(timeout=1000)
         newPage.get_by_role("button", name="提交").click()
         newPage.get_by_role("button", name="我已知晓，继续").click()
 
@@ -122,7 +124,7 @@ class PropertyDetail(BasePage):
         newPage.get_by_role("button", name="确认").click()
 
     @UIlogging
-    def submit_rent_upshelf(self, newPage: Page, listPrice: str, bottomPrice: str, type: str) -> None:
+    def submit_rent_upshelf(self, newPage: Page, listPrice: str, bottomPrice: str, type: str, image_path: str) -> None:
         """
         提交租赁房源上架表单
         :param newPage:
@@ -138,6 +140,8 @@ class PropertyDetail(BasePage):
             newPage.get_by_placeholder("挂牌价格(6位以内正整数)").fill(listPrice)
             newPage.get_by_placeholder("底价(不能大于挂牌价)").click()
             newPage.get_by_placeholder("底价(不能大于挂牌价)").fill(bottomPrice)
+            newPage.locator("//input[@type='file']").first.set_input_files(image_path)
+            newPage.wait_for_timeout(timeout=1000)
         else:
             pass
 
@@ -293,7 +297,6 @@ class PropertyDetail(BasePage):
         newPage.get_by_text("拨打", exact=True).first.click()
         newPage.wait_for_timeout(1000)
         newPage.get_by_role("button", name="取消").click()
-
 
     @UIlogging
     def manager_properyty_detail_follow(self, newPage: Page):

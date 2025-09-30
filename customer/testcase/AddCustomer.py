@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 # @Time : 2025/8/28
 # @Author : ruanyf1
+import logging
+
 import allure
 
 from customer.page.Customer import Customer
@@ -13,6 +15,7 @@ from setting import *
 from playwright.sync_api import Page
 
 from utils.DataHanding import DataHandler
+from utils.LoggerDecorator import UIlogging
 from utils.YamlParse import YamlParse as yp
 from utils.BaseTool import file_path
 
@@ -50,7 +53,7 @@ class AddCustomer:
             shopPage = self.login.agent_login(employee.shopAcct, employee.shopPwd, HOME_ENV_URL)
             self.homePage.home_pop_close(shopPage)
             self.custSearch.search_customer_byPhone(shopPage, custPhone)
-            auditPage = self.custSearch.choice_first_customer(shopPage)
+            auditPage = self.custSearch.choice_first_customer(shopPage, "agent")
             customerNo = self.cust.audit_customer(auditPage)
             DataHandler.write_data_to_file('customer', customerNo, '买客')
 
@@ -82,7 +85,7 @@ class AddCustomer:
             shopPage = self.login.agent_login(employee.shopAcct, employee.shopPwd, HOME_ENV_URL)
             self.homePage.home_pop_close(shopPage)
             self.custSearch.search_customer_byPhone(shopPage, custPhone)
-            auditPage = self.custSearch.choice_first_customer(shopPage)
+            auditPage = self.custSearch.choice_first_customer(shopPage, "agent")
             customerNo = self.cust.audit_customer(auditPage)
             DataHandler.write_data_to_file('customer', customerNo, '租客')
 
@@ -92,3 +95,5 @@ class AddCustomer:
             assert self.custSearch.check_customer_list(shopPage) > 0
             self.login.logout_agent(employee.shopName, shopPage)
         return customerNo
+
+

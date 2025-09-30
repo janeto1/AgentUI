@@ -4,6 +4,9 @@
 
 """
 流程中心P0用例
+管理后台：
+    功能菜单：流程中心-待我处理、我发起的、我已处理、抄送我的、流程查询、发起流程
+    角色：总监
 """
 import allure
 import pytest
@@ -18,7 +21,7 @@ class TestFlowCenterCheckP0:
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("流程中心P0用例检查")
     @pytest.mark.run(order=1)
-    def test_flow_center_check(self,
+    def test_zj_flow_center_check(self,
                                login,
                                flowCenter,
                                proEmployee: AgentInfo) -> None:
@@ -37,18 +40,18 @@ class TestFlowCenterCheckP0:
             login.select_by_text(loginPage, "待我处理")
             login.check_page(loginPage)
 
-        with allure.step("2.检查流程中心-待我处理-打开第一条流程查看"):
-            flowDetailPage = flowCenter.chocie_first_flow(loginPage)
-            login.check_page(flowDetailPage)
-            login.close_page(flowDetailPage)
-
-        with allure.step("3.检查流程中心-我发起的"):
+        with allure.step("2.检查流程中心-我发起的"):
             login.select_by_role(loginPage, "menuitem", "我发起的")
             login.check_page(loginPage)
 
-        with allure.step("4.检查流程中心-我已处理"):
+        with allure.step("3.检查流程中心-我已处理"):
             login.select_by_role(loginPage, "menuitem", "我已处理")
             login.check_page(loginPage)
+
+        with allure.step("4.检查流程中心-我已处理-打开第一条流程查看"):
+            flowDetailPage = flowCenter.chocie_first_flow(loginPage)
+            login.check_page(flowDetailPage)
+            login.close_page(flowDetailPage)
 
         with allure.step("5.检查流程中心-抄送我的"):
             login.select_by_role(loginPage, "menuitem", "抄送我的")

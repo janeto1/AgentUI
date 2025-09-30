@@ -113,16 +113,39 @@ class HomePage(BasePage):
         :param tab_name:
         :return:
         """
-        newPage.get_by_text(tab_name, exact=False).click()
+        newPage.get_by_text(tab_name, exact=False).first.click()
 
     @UIlogging
     def home_newpage(self, newPage: Page, tab_name: str):
         """
-        考勤、积分
+        精确匹配：考勤、积分
         :param newPage:
         :return:
         """
         with newPage.expect_popup() as page_info:
-            newPage.get_by_text(tab_name, exact=True).click()
+            newPage.get_by_text(tab_name, exact=True).first.click()
         homeNewPage = page_info.value
         return homeNewPage
+
+    @UIlogging
+    def home_newpage_match(self, newPage: Page, tab_name: str):
+        """
+        模糊匹配：积分
+        :param newPage:
+        :return:
+        """
+        with newPage.expect_popup() as page_info:
+            newPage.get_by_text(tab_name, exact=False).first.click()
+        homeNewPage = page_info.value
+        return homeNewPage
+
+    @UIlogging
+    def home_group_board(self, newPage: Page):
+        """
+        管理后台- 店组下钻
+        :return:
+        """
+        # 总监肯定会存在组，如果没有组可直接报错
+        groupLoc = newPage.get_by_role("cell", name=re.compile(r".*）人$")).locator("div")
+        groupLoc.first.wait_for(state="visible", timeout=2000)
+        groupLoc.first.click()

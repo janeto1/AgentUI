@@ -23,7 +23,7 @@ class BasePage:
         :param newPage:
         :return:
         """
-        newPage.wait_for_load_state("networkidle")
+        # newPage.wait_for_load_state("networkidle")
         newPage.wait_for_timeout(timeout=2000)
         return newPage.evaluate('() => window.location.href')
 
@@ -136,9 +136,14 @@ class BasePage:
         """
         newPage.wait_for_timeout(1000)
         try:
+            # 责任弹框
             close_button = newPage.get_by_role("button", name=name)
             if close_button.count() > 0:
                 close_button.click()
+            # S盘推荐弹框
+            recommend_button = newPage.get_by_text("跳过")
+            if recommend_button.count() > 0:
+                recommend_button.click()
         except:
             pass
 
@@ -175,7 +180,8 @@ class BasePage:
             "异常",
             "科技资讯中心",
             "传入参数与接口不匹配",
-            "发生错误", "出错了"
+            "发生错误",
+            "出错了"
         ]
         try:
             page_to_check.wait_for_selector("div.el-message--error", timeout=1000)
@@ -435,7 +441,7 @@ class BasePage:
         支持文本搜索，例如点击页面顶部
         :return:
         """
-        pageLoc = newPage.get_by_text(menu)
+        pageLoc = newPage.get_by_text(menu, exact=True).first
         pageLoc.wait_for(state="visible", timeout=2000)
         pageLoc.first.click()
 
@@ -450,6 +456,16 @@ class BasePage:
             newPage.get_by_text(tab_name, exact=True).click()
         openNewPage = page_info.value
         return openNewPage
+
+    @UIlogging
+    def wait_for_page(self, newPage: Page, timeout: int = 30000) -> Page:
+        """
+        页面超时等待
+        :param newPage:
+        :param timeout:
+        :return:
+        """
+        newPage.wait_for_timeout(timeout)
 
 
 def auto_check_errors(check_type="soft"):

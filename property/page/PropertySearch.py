@@ -158,6 +158,7 @@ class PropertySearch(BasePage):
         self.page.locator("label").filter(has_text="新增回访").click()
         self.page.get_by_role("radio", name="去电").click()
         self.page.locator("label").filter(has_text="开发").click()
-        self.page.get_by_text("拨打", exact=True).click()
+        self.page.get_by_text("拨打", exact=True).first.click()
         self.page.wait_for_timeout(1000)
+        self.page.mouse.click(600, 600)
         self.page.get_by_role("button", name="Close").click()

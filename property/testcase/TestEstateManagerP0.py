@@ -1,15 +1,21 @@
 # -*- coding: utf-8 -*-
 # @Time : 2025/9/5
 # @Author : ruanyf1
-"""
-全部楼盘P0用例
-"""
 import allure
 import pytest
 
 from login.page.model import AgentInfo
 from setting import HOME_ENV_URL
+"""
+全部楼盘P0用例
+经纪人空间：
+    功能菜单：我的责任盘、组别责任盘、全部楼盘、楼盘看板、全部楼盘详情页
+    角色：经纪人、店长
 
+管理后台：
+    功能菜单：我的责任盘、组别责任盘、全部楼盘、全部楼盘详情页
+    角色：总监
+"""
 
 @allure.feature("全部楼盘P0用例检查")
 class TestEstateManagerP0:
@@ -21,6 +27,13 @@ class TestEstateManagerP0:
                                   login,
                                   estateMan,
                                   proEmployee: AgentInfo) -> None:
+        """
+        经纪人楼盘P0用例检查
+        :param login:
+        :param estateMan:
+        :param proEmployee:
+        :return:
+        """
         with allure.step("1.打开全部楼盘我的责任盘"):
             loginPage = login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, HOME_ENV_URL)
             estateMan.my_responsibility()
@@ -47,10 +60,17 @@ class TestEstateManagerP0:
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("总监-全部楼盘P0用例检查")
     @pytest.mark.run(order=2)
-    def test_manager_estate_manager(self,
+    def test_zj_estate_manager(self,
                                     login,
                                     estateMan,
                                     proEmployee: AgentInfo) -> None:
+        """
+        总监全部楼盘P0用例检查
+        :param login:
+        :param estateMan:
+        :param proEmployee:
+        :return:
+        """
         with allure.step("1.打开楼盘管理-全部楼盘"):
             loginPage = login.agent_login(proEmployee.zjAcct, proEmployee.zjPwd, HOME_ENV_URL)
             login.close_popup(loginPage, "Close")
@@ -68,4 +88,4 @@ class TestEstateManagerP0:
             login.select_by_text(loginPage, "我的责任盘")
             login.check_page(loginPage)
 
-        login.logout_agent(proEmployee.zjName, loginPage)
+        login.logout_manager(proEmployee.zjName, loginPage)

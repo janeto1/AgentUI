@@ -1,31 +1,42 @@
 @echo off
-REM Change to the directory where the script is located
-cd /d C:\autoTesting\AgentUI
+cd /d %~dp0
 
-REM Check if TIMESTAMP is provided
-IF "%1"=="" (
-    REM No TIMESTAMP provided, generate current TIMESTAMP using PowerShell
-    FOR /F %%I IN ('powershell -Command "Get-Date -Format yyyyMMdd_HHmmss"') DO SET TIMESTAMP=%%I
-) ELSE (
-    REM Use provided TIMESTAMP
-    SET TIMESTAMP=%1
+REM Generate TIMESTAMP
+FOR /F %%I IN ('powershell -Command "Get-Date -Format yyyyMMdd_HHmmss"') DO SET TIMESTAMP=%%I
+
+REM Define paths
+SET "REPORT_PATH=D:\code\AgentUI\report"
+SET "RESULTS_DIR=%REPORT_PATH%\AgentUI-allure-results_%TIMESTAMP%"
+SET "REPORT_DIR=%REPORT_PATH%\AgentUI-allure-report_%TIMESTAMP%"
+
+REM Run tests
+python main.py %TIMESTAMP%
+
+REM Find latest results directory
+FOR /F "delims=" %%i IN ('dir "%REPORT_PATH%\AgentUI-allure-results*" /ad /o-d /b 2^>nul') DO (
+    SET "LATEST_RESULTS_DIR=%REPORT_PATH%\%%i"
+    goto :found_latest
 )
 
-REM Print TIMESTAMP
-echo TIMESTAMP: %TIMESTAMP%
-
-REM Set report path
-SET "REPORT_PATH=C:\autoTesting\report"
-
-REM Print report path
-echo Report path: %REPORT_PATH%
-
-REM Run testing script and wait for completion
-echo Run python main.py %TIMESTAMP%
-start /wait python main.py %TIMESTAMP%
-IF ERRORLEVEL 1 (
-    echo Error: Python script execution failed.
-    exit /b 1
+:found_latest
+if defined LATEST_RESULTS_DIR (
+    SET "RESULTS_DIR=%LATEST_RESULTS_DIR%"
 )
 
-echo Allure generate success
+REM Show paths before generating report
+echo.
+echo Report and results paths:
+echo Results: %RESULTS_DIR%
+echo Report:  %REPORT_DIR%
+echo.
+echo Command to open report:
+echo allure open "%REPORT_DIR%"
+echo.
+
+REM Generate report
+allure generate "%RESULTS_DIR%" -o "%REPORT_DIR%" --clean
+
+REM Keep window open
+echo.
+echo Report generation completed. Press any key to close this window...
+pause >nul

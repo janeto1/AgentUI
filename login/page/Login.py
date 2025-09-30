@@ -75,7 +75,7 @@ class Login(BasePage):
         :return:
         """
         try:
-            loc = self.page.wait_for_selector('text="暂不处理，跳过"', timeout=3000)
+            loc = self.page.wait_for_selector('text="跳过"', timeout=1000)
             loc.click()
         except Exception:
             print("2秒找不到推广弹框继续执行")
@@ -86,10 +86,12 @@ class Login(BasePage):
         关闭首页主推盘
         :return:
         """
-        loc = self.page.get_by_text("跳过")
-        if loc:
-            loc.click()
-
+        try:
+            loc = self.page.get_by_text("跳过")
+            if loc:
+                loc.click()
+        except Exception:
+            print("2秒找不到推广弹框继续执行")
     @UIlogging
     def shop_login_resbility(self, userName: str, password: str, url: str) -> None:
         """
@@ -135,6 +137,7 @@ class Login(BasePage):
         self.input_user_name(userName)
         self.input_password(password)
         self.click_login_btn('登 录')
+        # self.close_recommend_pop()
         return self.page
 
     @UIlogging

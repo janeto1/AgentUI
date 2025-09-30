@@ -24,7 +24,6 @@ class FlowCenter(BasePage):
         :param newPage:
         :return:
         """
-        newPage.pause()
         newPage.get_by_text("流程中心", exact=True).click()
 
     @UIlogging
@@ -84,6 +83,26 @@ class FlowCenter(BasePage):
         newPage.get_by_role("button", name="提交").click()
 
     @UIlogging
+    def flow_center_trade_audit_base(self, newPage: Page, role: str, key_word: str) -> None:
+        """
+        通用审核流程，用于选择审核结果 + 审核信息录入 + 交易流程审批 + 经纪人空间
+        :param newPage:
+        :param role:
+        :param key_word: 流程关键字
+        :return:
+        """
+        # 流程在店长环节记录mainInfoId
+        currUrl = self.get_curr_url(newPage)
+        pattern = r'mainInfoId=([^&]*)'
+        mainInfoId = match_url_value(pattern, currUrl)
+        DataHandler.write_data_to_file("mainInfoId", mainInfoId, key_word)
+        newPage.locator("label").filter(has_text="通过").locator("span").nth(1).click()
+        newPage.get_by_placeholder("请填写审批意见").click()
+        newPage.get_by_placeholder("请填写审批意见").fill(f"{role}信息审核通过")
+        newPage.wait_for_timeout(2000)
+        newPage.get_by_role("button", name="提交").click()
+
+    @UIlogging
     def flow_center_audit_manager(self, newPage: Page, role: str) -> None:
         """
         通用审核流程，用于选择审核结果 + 审核信息录入 + 提交，管理后台
@@ -93,6 +112,19 @@ class FlowCenter(BasePage):
         newPage.get_by_role("radio", name="通过").click()
         newPage.get_by_role("textbox", name="请填写审批意见").click()
         newPage.get_by_role("textbox", name="请填写审批意见").fill(f"{role}信息审核通过")
+        newPage.wait_for_timeout(2000)
+        newPage.get_by_role("button", name="提交").click()
+
+    @UIlogging
+    def flow_center_trade_audit_manager(self, newPage: Page, role: str) -> None:
+        """
+        通用审核流程，用于选择审核结果 + 审核信息录入 + 交易流程审批 + 管理后台
+        :param newPage:
+        :return:
+        """
+        newPage.locator("label").filter(has_text="通过").locator("span").nth(1).click()
+        newPage.get_by_placeholder("请填写审批意见").click()
+        newPage.get_by_placeholder("请填写审批意见").fill(f"{role}信息审核通过")
         newPage.wait_for_timeout(2000)
         newPage.get_by_role("button", name="提交").click()
 

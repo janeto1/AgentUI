@@ -1,0 +1,215 @@
+# -*- coding: utf-8 -*-
+# @Time : 2025/9/26
+# @Author : ruanyf1
+import re
+
+from playwright.async_api import Page
+from base.BasePage import BasePage
+from utils.LoggerDecorator import UIlogging
+from utils.TimeTool import now_str
+
+
+class AnYuanDetail(BasePage):
+
+    def __init__(self, page: Page):
+        super().__init__(page)
+
+    def create_anyuan(self, newPage: Page) -> Page:
+        """
+        创建二手案源
+        :param newPage:
+        :return:
+        """
+        with newPage.expect_popup() as page_info:
+            newPage.get_by_text("创建二手案源").click()
+        anyuanPage = page_info.value
+        self.check_page(anyuanPage)
+        return anyuanPage
+
+    def edit_anyuan(self, newPage: Page, propertyNo: str) -> str:
+        """
+        编辑二手案源
+        :param newPage:
+        :return:
+        """
+        # logger = logging.getLogger(__name__)
+        newPage.get_by_placeholder("请输入房源编号获取房源信息").click()
+        newPage.get_by_placeholder("请输入房源编号获取房源信息").fill(propertyNo)
+        newPage.get_by_role("button", name="获取房源").click()
+        newPage.wait_for_timeout(1000)
+        newPage.get_by_label("是否第三方：").locator("label").filter(has_text="否").locator("span").nth(1).click()
+        newPage.get_by_label("是否有内购：").locator("label").filter(has_text="否").locator("span").nth(1).click()
+        newPage.get_by_role("button", name="确定").click()
+        # 获取弹框的交易编号
+        # target_frame = None
+        # for frame in newPage.frames:
+        #     if "tradeLoad" in frame.url:
+        #         target_frame = frame
+        #         break
+        # if target_frame:
+        #     trade_no_cn = target_frame.locator("text=交易编号").text_content().strip()
+        #     trade_no = trade_no_cn.split("：")[-1].strip()
+        #     print("交易编号:", trade_no)
+        #     logger.info(f"交易编号:{trade_no}", )
+        # newPage.get_by_role("button", name="完成").click()
+        with newPage.expect_popup() as page_info:
+            newPage.get_by_role("button", name="制作居间草签合并合同").click()
+        jujianPage = page_info.value
+        return jujianPage
+
+    @UIlogging
+    def make_contact_step1(self, newPage: Page):
+        """
+        制作合同-房源与签约方信息
+        :param newPage:
+        :return:
+        """
+        # 房屋情况
+        newPage.wait_for_load_state(state="networkidle")
+        newPage.get_by_placeholder("请输入产权证号").click()
+        newPage.get_by_placeholder("请输入产权证号").fill("FCBH0001")
+
+        newPage.wait_for_timeout(500)
+        newPage.locator("label").filter(has_text=re.compile(r"^住宅$")).locator("span").nth(1).click()
+
+        newPage.wait_for_timeout(500)
+        newPage.get_by_placeholder("请输入地下附属面积").click()
+        newPage.get_by_placeholder("请输入地下附属面积").fill("100")
+        newPage.get_by_placeholder("请输入车位建筑面积").click()
+        newPage.get_by_placeholder("请输入车位建筑面积").fill("50")
+        newPage.get_by_placeholder("请输入车位号").click()
+        newPage.get_by_placeholder("请输入车位号").fill("CWH0001")
+        newPage.wait_for_timeout(500)
+        newPage.get_by_label("权利限制：").locator("label").filter(has_text="无").locator("span").nth(1).click()
+        newPage.get_by_label("违章搭建：").locator("label").filter(has_text="无").locator("span").nth(1).click()
+
+        # 甲方（卖售人）信息
+        newPage.wait_for_timeout(500)
+        newPage.get_by_placeholder("请选择证件类型").first.click()
+        newPage.get_by_role("option", name="护照").locator("span").click()
+        inputIdLoc1 = newPage.get_by_placeholder("请输入证件号码").first
+        inputIdLoc1.click()
+        inputIdLoc1.fill("HZ0001")
+
+        # 删除过多的人员信息
+        delete_count = self.get_element_count(newPage, "text=删除")
+        if delete_count > 1:
+            for i in range(1, delete_count):
+                newPage.get_by_text("删除").nth(1).click()
+
+        # 乙方（买售人）信息
+        newPage.wait_for_timeout(500)
+        newPage.get_by_placeholder("请选择证件类型").nth(1).click()
+        newPage.get_by_role("option", name="护照").locator("span").click()
+        inputIdLoc2 = newPage.get_by_placeholder("请输入证件号码").nth(1)
+        inputIdLoc2.click()
+        inputIdLoc2.fill("HZ0002")
+        inputAddressLoc3 = newPage.get_by_placeholder("请输入联系地址").nth(1)
+        inputAddressLoc3.click()
+        inputAddressLoc3.fill("乙方地址信息")
+        newPage.get_by_role("button", name="下一步").click()
+
+    @UIlogging
+    def make_contact_step2(self, newPage: Page):
+        """
+        制作合同-交易与贷款信息
+        :param newPage:
+        :return:
+        """
+        newPage.wait_for_load_state(state="networkidle")
+        newPage.get_by_placeholder("实际成交价").click()
+        newPage.get_by_placeholder("实际成交价").fill("5000000")
+        newPage.get_by_label("是否存在装修补偿款:").locator("label").filter(has_text="否").locator("span").nth(
+            1).click()
+        newPage.get_by_placeholder("请输入交易总价").click()
+        newPage.get_by_placeholder("请输入交易总价").fill("5000000")
+        newPage.get_by_placeholder("请输入定金总额").click()
+        newPage.get_by_placeholder("请输入定金总额").fill("1")
+        newPage.get_by_placeholder("请输入签订协议日支付金额").click()
+        newPage.get_by_placeholder("请输入签订协议日支付金额").fill("1")
+        newPage.get_by_placeholder("请输入剩余定金支付约定").click()
+        newPage.get_by_placeholder("请输入剩余定金支付约定").fill("1")
+
+        newPage.wait_for_timeout(500)
+        wq_input = newPage.get_by_label("网签签约后:").locator("input").first
+        # 确保元素可见并可交互
+        wq_input.wait_for(state="visible", timeout=1000)
+        wq_input.scroll_into_view_if_needed()
+        wq_input.click(timeout=1000)
+        wq_input.fill("1")
+
+        newPage.wait_for_timeout(500)
+        newPage.get_by_label("内支付金额").click()
+        newPage.get_by_label("内支付金额").fill("5000000")
+        newPage.locator("label").filter(has_text="一次性付款").locator("span").nth(1).click()
+        newPage.get_by_label("过户手续：于").click()
+        newPage.get_by_label("过户手续：于").fill(now_str("%Y-%m-%d"))
+        newPage.locator("div").filter(has_text=re.compile(r"^过户当日支付金额:$")).first.click()
+
+        newPage.wait_for_timeout(500)
+        newPage.get_by_label("过户当日支付金额:").click()
+        newPage.get_by_label("过户当日支付金额:").fill("0")
+        newPage.get_by_label("交房当日支付金额:").click()
+        newPage.get_by_label("交房当日支付金额:").fill("0")
+        newPage.get_by_label("迁出户口当日支付金额").click()
+        newPage.get_by_label("迁出户口当日支付金额").fill("0")
+
+        newPage.wait_for_timeout(500)
+        newPage.locator("label").filter(has_text="全部乙方承担").locator("span").nth(1).click()
+        newPage.get_by_role("button", name="下一步").click()
+
+    @UIlogging
+    def make_contact_step3(self, newPage: Page, filePath: str):
+        """
+        制作合同-补充、违约及其他条款
+        :param newPage:
+        :return:
+        """
+        newPage.wait_for_load_state(state="networkidle")
+        newPage.get_by_placeholder("请选择", exact=True).click()
+        newPage.get_by_text("上无下无（上家无抵押下家无贷款）").click()
+        newPage.get_by_label("甲、乙双方验收交接日期:").click()
+        newPage.get_by_label("甲、乙双方验收交接日期:").fill(now_str("%Y-%m-%d"))
+        newPage.get_by_text("甲乙双方于").click()
+        newPage.get_by_placeholder("请选择日期").click()
+        newPage.get_by_placeholder("请选择日期").fill(now_str("%Y-%m-%d"))
+        newPage.get_by_label("甲方承诺自上述房地产权利转移之日起的").click()
+        newPage.get_by_label("甲方承诺自上述房地产权利转移之日起的").fill("5")
+        newPage.get_by_role("button", name="完成").click()
+        newPage.get_by_role("button", name="确认").click()
+
+        newPage.wait_for_load_state(state="networkidle")
+        newPage.get_by_role("button", name="打印").click()
+        newPage.wait_for_timeout(500)
+        newPage.get_by_role("menuitem", name="打印居间合同").click()
+        newPage.wait_for_timeout(1500)
+        newPage.reload()
+        newPage.wait_for_load_state(state="networkidle")
+        newPage.get_by_role("tab", name="上传签字合同").click()
+        # alert = newPage.wait_for_selector("role=alert", timeout=60000)
+        # if "打印成功" in alert.text_content():
+        #     newPage.get_by_role("tab", name="上传签字合同").click()
+        # else:
+        #     raise Exception("居间合同打印失败'")
+
+        newPage.get_by_placeholder("请选择日期").click()
+        newPage.get_by_placeholder("请选择日期").fill(now_str("%Y-%m-%d"))
+        newPage.get_by_text("材料编号：").click()
+        newPage.locator("input[type='file']").set_input_files(filePath)
+        newPage.wait_for_timeout(1000)
+
+        material_text = newPage.locator("div.upload-item-name").text_content()
+        material_number = material_text.split("：")[-1].strip()
+
+        newPage.get_by_text("输入材料编号上传").click()
+        newPage.get_by_placeholder("请输入材料编号").click()
+        newPage.get_by_placeholder("请输入材料编号").fill(material_number)
+        newPage.get_by_role("dialog", name="输入材料编号上传").locator("input[type='file']").set_input_files(filePath)
+
+        newPage.wait_for_timeout(1000)
+        newPage.get_by_role("button", name="确认上传").click()
+
+        newPage.get_by_role("button", name="发起签字审批").click()
+        newPage.wait_for_timeout(1200)
+        newPage.get_by_role("button", name="确认").click()
+        newPage.wait_for_timeout(1200)
