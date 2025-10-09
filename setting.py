@@ -6,14 +6,14 @@
 # 项目名称
 APP_TITLE = 'AgentUI'
 # UI经纪人空间
-HOME_ENV_URL = r'https://home.taiwu.com/login'
+HOME_ENV_URL = r'https://uathome.taiwu.com/login'
 # API经纪人空间
-HOME_API_URL = r'https://agentapigateway.taiwu.com/'
+HOME_API_URL = r'https://uatagentapigateway.taiwu.com/'
 # 外部服务，例如VR回调
-EXTERNAL_URL = r"https://externalapigateway.taiwu.com/"
+EXTERNAL_URL = r"https://uatexternalapigateway.taiwu.com/"
 
 ## run_type: 0-获取客源方、房源方一条线账号，1-指定账号运行
-RUN_TYPE = 1
+RUN_TYPE = 0
 
 # 客源方
 C_AGENT_ACCT = 'zhaobq'
