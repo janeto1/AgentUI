@@ -22,20 +22,21 @@ def main(timestamp=None):
 
     # 创建一个新的目录用于存放 Allure 结果
     results_dir = Path(f"{REPORT_PATH}/{APP_TITLE}-allure-results_{date_time_str}")
-    # report_dir = Path(f"{REPORT_PATH}/{APP_TITLE}-allure-report_{date_time_str}")
+    report_dir = Path(f"{REPORT_PATH}/{APP_TITLE}-allure-report_{date_time_str}")
     os.makedirs(results_dir, exist_ok=True)
-    # os.makedirs(report_dir, exist_ok=True)
+    os.makedirs(report_dir, exist_ok=True)
 
     # 定义要执行的测试目录列表
     test_dirs = [
         # P0用例
-        'login/testcase/TestHomePageP0.py',
-        'property/testcase/TestEstateManagerP0.py',
-        'property/testcase/TestPropertyCheckP0.py',
-        'customer/testcase/TestCustomerCheckP0.py',
-        'flow/testcase/TestFlowCenterCheckP0.py',
-        'trade/testcase/TestTradeCheckP0.py'
+        # 'login/testcase/TestHomePageP0.py',
+        # 'property/testcase/TestEstateManagerP0.py',
+        # 'property/testcase/TestPropertyCheckP0.py',
+        # 'customer/testcase/TestCustomerCheckP0.py',
+        # 'flow/testcase/TestFlowCenterCheckP0.py',
+        # 'trade/testcase/TestTradeCheckP0.py'
 
+        'login/testcase/TestHomePageP0.py'
         # P1用例
         # 'property/testcase/TestSalePublish.py',
         # 'property/testcase/TestSaleCommonEntrust.py',

@@ -1,6 +1,6 @@
 @echo off
 cd /d %~dp0
-
+REM Local Testing
 REM Generate TIMESTAMP
 FOR /F %%I IN ('powershell -Command "Get-Date -Format yyyyMMdd_HHmmss"') DO SET TIMESTAMP=%%I
 
@@ -23,8 +23,9 @@ if defined LATEST_RESULTS_DIR (
     SET "RESULTS_DIR=%LATEST_RESULTS_DIR%"
 )
 
-REM Show paths
+REM Show paths before generating report
 echo.
+echo Report and results paths:
 echo Results: %RESULTS_DIR%
 echo Report:  %REPORT_DIR%
 echo.
@@ -36,4 +37,6 @@ REM Generate report
 allure generate "%RESULTS_DIR%" -o "%REPORT_DIR%" --clean
 
 REM Keep window open
-pause
+echo.
+echo Report generation completed. Press any key to close this window...
+pause >nul
