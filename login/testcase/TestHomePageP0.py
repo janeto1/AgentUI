@@ -119,7 +119,7 @@ class TestHomePageP0:
 
         login.logout_agent(proEmployee.agentName, loginPage)
 
-    @pytest.mark.P0
+    @pytest.mark.P2
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("店长首页白板用例检查")
     @pytest.mark.run(order=1)
