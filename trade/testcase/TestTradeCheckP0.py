@@ -17,6 +17,7 @@ from setting import HOME_ENV_URL
 @allure.feature("交易P0用例检查")
 class TestTradeCheckP0:
 
+    @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("经纪人-交易列表P0用例")
     @pytest.mark.run(order=1)
@@ -54,6 +55,7 @@ class TestTradeCheckP0:
         with allure.step("6.清理数据"):
             login.logout_agent(custEmployee.agentName, loginPage)
 
+    @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("店长-二手交易详情P0用例")
     @pytest.mark.run(order=2)
@@ -123,6 +125,7 @@ class TestTradeCheckP0:
             login.close_page(tradeDetail)
             login.logout_agent(custEmployee.shopName, loginPage)
 
+    @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("店长-租赁交易详情P0用例")
     @pytest.mark.run(order=3)

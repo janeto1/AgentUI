@@ -18,6 +18,7 @@ from setting import HOME_ENV_URL
 @allure.feature("流程中心P0用例检查")
 class TestFlowCenterCheckP0:
 
+    @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("流程中心P0用例检查")
     @pytest.mark.run(order=1)

@@ -22,6 +22,7 @@ from setting import HOME_ENV_URL
 @allure.feature("首页P0用例检查")
 class TestHomePageP0:
 
+    @pytest.mark.P3
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("经纪人首页白板用例检查")
     @pytest.mark.run(order=1)
@@ -118,6 +119,7 @@ class TestHomePageP0:
 
         login.logout_agent(proEmployee.agentName, loginPage)
 
+    @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("店长首页白板用例检查")
     @pytest.mark.run(order=1)
@@ -212,6 +214,7 @@ class TestHomePageP0:
 
         login.logout_agent(proEmployee.shopName, loginPage)
 
+    @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("总监首页白板用例检查")
     @pytest.mark.run(order=1)

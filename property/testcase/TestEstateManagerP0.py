@@ -20,6 +20,7 @@ from setting import HOME_ENV_URL
 @allure.feature("全部楼盘P0用例检查")
 class TestEstateManagerP0:
 
+    @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("经纪人-全部楼盘P0用例检查")
     @pytest.mark.run(order=1)
@@ -57,6 +58,7 @@ class TestEstateManagerP0:
             login.check_page(loginPage)
         login.logout_agent(proEmployee.agentName, loginPage)
 
+    @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("总监-全部楼盘P0用例检查")
     @pytest.mark.run(order=2)

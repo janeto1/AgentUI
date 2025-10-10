@@ -20,6 +20,7 @@ from setting import HOME_ENV_URL
 @allure.feature("客源P0用例检查")
 class TestCustomerCheckP0:
 
+    @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("经纪人-客源列表P0用例")
     @pytest.mark.run(order=1)
@@ -60,6 +61,7 @@ class TestCustomerCheckP0:
         with allure.step("7.清理登录数据"):
             login.logout_agent(custEmployee.agentName, loginPage)
 
+    @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("店长-客源详情P0用例")
     @pytest.mark.run(order=2)
@@ -139,6 +141,7 @@ class TestCustomerCheckP0:
             login.close_page(customerDetail)
             login.logout_agent(custEmployee.shopName, loginPage)
 
+    @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("经纪人-业务动作P0用例")
     @pytest.mark.run(order=3)
@@ -174,6 +177,7 @@ class TestCustomerCheckP0:
 
         login.logout_agent(custEmployee.agentName, loginPage)
 
+    @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("总监-客源列表")
     @pytest.mark.run(order=4)
@@ -212,6 +216,7 @@ class TestCustomerCheckP0:
         with allure.step("6.清理登录数据"):
             login.logout_manager(custEmployee.zjName, loginPage)
 
+    @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("总监-客源详情P0用例")
     @pytest.mark.run(order=5)

@@ -21,6 +21,7 @@ from setting import HOME_ENV_URL
 @allure.feature("房源P0用例检查")
 class TestPropertyCheckP0:
 
+    @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("经纪人-二手房源列表P0用例")
     @pytest.mark.run(order=1)
@@ -101,6 +102,7 @@ class TestPropertyCheckP0:
 
         login.logout_agent(proEmployee.agentName, loginPage)
 
+    @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("店长-二手房源详情P0用例")
     @pytest.mark.run(order=2)
@@ -198,6 +200,7 @@ class TestPropertyCheckP0:
             login.close_page(proDetailPage)
             login.logout_agent(proEmployee.shopName, loginPage)
 
+    @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("店长-租赁房源详情P0用例")
     @pytest.mark.run(order=3)
@@ -288,6 +291,7 @@ class TestPropertyCheckP0:
             login.close_page(proDetailPage)
             login.logout_agent(proEmployee.shopName, loginPage)
 
+    @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("总监-二手房源列表P0用例")
     @pytest.mark.run(order=4)
@@ -336,6 +340,7 @@ class TestPropertyCheckP0:
 
         login.logout_manager(proEmployee.zjName, loginPage)
 
+    @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("总监-二手房源详情P0用例")
     @pytest.mark.run(order=5)
@@ -434,6 +439,7 @@ class TestPropertyCheckP0:
             login.close_page(proDetailPage)
             login.logout_manager(proEmployee.zjName, loginPage)
 
+    @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("总监-租赁房源详情P0用例")
     @pytest.mark.run(order=6)
