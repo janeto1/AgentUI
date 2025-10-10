@@ -10,6 +10,7 @@ HOME_ENV_URL = r'https://uathome.taiwu.com/login'
 # API经纪人空间
 HOME_API_URL = r'https://uatagentapigateway.taiwu.com/'
 # 外部服务，例如VR回调
+
 EXTERNAL_URL = r"https://uatexternalapigateway.taiwu.com/"
 
 ## run_type: 0-获取客源方、房源方一条线账号，1-指定账号运行

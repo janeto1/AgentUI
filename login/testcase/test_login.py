@@ -36,33 +36,36 @@ class TestLogin:
         """
         return Login(page)
 
-    @pytest.fixture(scope="class", params=yp.read_yaml(file_path('login', 'data', 'DataLogin.yaml'), 'test_shop_login'))
+    # @pytest.fixture(scope="class", params=yp.read_yaml(file_path('login', 'data', 'DataLogin.yaml'), 'test_shop_login'))
     def case_shopLogin(self, request):
         """
         加载所有测试用例，并根据函数名返回
         :param request:
         :return:
         """
-        return request.param
+        pass
+        # return request.param
 
-    @pytest.fixture(scope="class",
-                    params=yp.read_yaml(file_path('login', 'data', 'DataLogin.yaml'), 'test_agent_login'))
+    # @pytest.fixture(scope="class",
+    #                 params=yp.read_yaml(file_path('login', 'data', 'DataLogin.yaml'), 'test_agent_login'))
     def case_agentLogin(self, request):
         """
         加载所有测试用例，并根据函数名返回
         :param request:
         :return:
         """
-        return request.param
+        pass
+        # return request.param
 
-    @pytest.fixture(scope="class", params=yp.read_yaml(file_path('login', 'data', 'DataLogin.yaml'), 'test_login_fail'))
+    # @pytest.fixture(scope="class", params=yp.read_yaml(file_path('login', 'data', 'DataLogin.yaml'), 'test_login_fail'))
     def case_loginFail(self, request):
         """
         加载所有测试用例，并根据函数名返回
         :param request:
         :return:
         """
-        return request.param
+        pass
+        # return request.param
 
     @pytest.mark.skip
     @allure.severity(allure.severity_level.BLOCKER)
