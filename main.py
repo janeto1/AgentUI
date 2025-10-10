@@ -35,7 +35,6 @@ def main(timestamp=None):
         # 'customer/testcase/TestCustomerCheckP0.py',
         # 'flow/testcase/TestFlowCenterCheckP0.py',
         # 'trade/testcase/TestTradeCheckP0.py'
-
         'login/testcase/TestHomePageP0.py'
         # P1用例
         # 'property/testcase/TestSalePublish.py',
