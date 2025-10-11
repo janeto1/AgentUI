@@ -11,7 +11,7 @@ from utils.BaseTool import file_path
 image_path = file_path('property', 'data', 'upload.png')
 
 
-@allure.feature("增加测试测试123-develop")
+@allure.feature("增加测试测试123-feature提交变更")
 class TestUnit:
 
     @pytest.mark.run(order=1)
