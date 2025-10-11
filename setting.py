@@ -6,15 +6,15 @@
 # 项目名称
 APP_TITLE = 'AgentUI'
 # UI经纪人空间
-HOME_ENV_URL = r'https://uathome.taiwu.com/login'
+HOME_ENV_URL = r'https://home.taiwu.com/login'
 # API经纪人空间
-HOME_API_URL = r'https://uatagentapigateway.taiwu.com/'
+HOME_API_URL = r'https://agentapigateway.taiwu.com/'
 # 外部服务，例如VR回调
 
-EXTERNAL_URL = r"https://uatexternalapigateway.taiwu.com/"
+EXTERNAL_URL = r"https://externalapigateway.taiwu.com/"
 
 ## run_type: 0-获取客源方、房源方一条线账号，1-指定账号运行
-RUN_TYPE = 0
+RUN_TYPE = 1
 
 # 客源方
 C_AGENT_ACCT = 'zhaobq'
@@ -33,27 +33,6 @@ DEFAULT_PWD = 'taiwu@uat.1234'
 
 # 指定用户
 AGENT_INFO = {
-    # "agentAcct": "wangyq38",
-    # "agentEmpNo": "1086454",
-    # "agentName": "王延庆",
-    # "agentPwd": "G2ixDimNFionUXv3213",
-    # "shopAcct": "xudl2",
-    # "shopEmpNo": "1064250",
-    # "shopName": "徐达林",
-    # "shopPwd": "G2ixDimNFionUXv3213",
-    # "zjAcct": "zhanghs15",
-    # "zjEmpNo": "1088052",
-    # "zjName": "张会升",
-    # "zjPwd": "G2ixDimNFionUXv3213",
-    # "fzAcct": "dengchuan",
-    # "fzEmpNo": "1021693",
-    # "fzName": "邓川",
-    # "fzPwd": "taiwu@uat.1234",
-    # "syzAcct": "heqx",
-    # "syzEmpNo": "1001856",
-    # "syzName": "何庆霞",
-    # "syzPwd": "taiwu@uat.1234"
-
     "agentAcct": "wangcc39",
     "agentEmpNo": "1132130",
     "agentName": "王聪聪",
