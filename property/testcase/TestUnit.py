@@ -18,3 +18,4 @@ class TestUnit:
     def test_unit_case(self, property_efftive_no,property_rent_no) -> None:
         print(property_efftive_no)
         print(property_rent_no)
+        print(123)
