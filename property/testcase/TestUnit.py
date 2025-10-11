@@ -11,9 +11,10 @@ from utils.BaseTool import file_path
 image_path = file_path('property', 'data', 'upload.png')
 
 
-@allure.feature("增加测试测试")
+@allure.feature("增加测试测试123")
 class TestUnit:
 
     @pytest.mark.run(order=1)
-    def test_unit_case(self, property_efftive_no) -> None:
+    def test_unit_case(self, property_efftive_no,property_rent_no) -> None:
         print(property_efftive_no)
+        print(property_rent_no)
