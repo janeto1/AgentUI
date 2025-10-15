@@ -6,7 +6,6 @@ REM    AgentUIRunner.bat [LEVEL] [TIMESTAMP]
 REM  示例:
 REM    AgentUIRunner.bat P0 20251010_123000
 REM    AgentUIRunner.bat P1 20251010_123000
-REM    AgentUIRunner.bat           （自动生成时间戳，执行全部）
 REM ==========================================================
 
 REM Change to the directory where the script is located
@@ -35,24 +34,28 @@ IF "%LEVEL%"=="" (
 )
 echo ========================================
 
-REM 设置报告路径（可选）
+REM 设置报告路径
 SET "REPORT_PATH=%~dp0report"
 echo Report path: %REPORT_PATH%
 
-REM 执行 main.py
+REM 执行 main.py（不使用 start）
 IF "%LEVEL%"=="" (
     echo Run: python main.py %TIMESTAMP%
-    start /wait python main.py %TIMESTAMP%
+    python main.py %TIMESTAMP%
 ) ELSE (
     echo Run: python main.py %LEVEL% %TIMESTAMP%
-    start /wait python main.py %LEVEL% %TIMESTAMP%
+    python main.py %LEVEL% %TIMESTAMP%
 )
 
-REM 检查执行结果
-IF ERRORLEVEL 1 (
-    echo Error: Python script execution failed.
-    exit /b 1
+REM 获取 Python 返回码
+SET PY_EXIT=%ERRORLEVEL%
+
+IF %PY_EXIT% NEQ 0 (
+    echo [Warning] Python script exited with code %PY_EXIT%.
+    echo [Info] Continue Jenkins pipeline for result copy.
+) ELSE (
+    echo [Info] Python executed successfully.
 )
 
-echo Allure generate success
+echo Allure generate process finished.
 exit /b 0
