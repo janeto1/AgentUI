@@ -10,7 +10,7 @@ import traceback
 
 import requests
 
-from setting import HOME_API_URL
+from setting import HOME_API_URL, HOME_MAIN_URL
 from utils.LoggerDecorator import UIlogging
 
 # HOME_API_URL = r'https://testagentapigateway.taiwu.com/'
@@ -28,14 +28,15 @@ class ServerApi:
         :return:
         """
         try:
-            url = r'https://uathome.taiwu.com/fe-home/home/api/v1/accounts/login'
+            url = r'fe-home/home/api/v1/accounts/login'
+            fullUrl = f'{HOME_MAIN_URL}{url}'
             headers = {"source": 'workbench', "channel": "1", "Content-Type": "application/json"}
             params = {"account": acct, "password": pwd}
-            resp = requests.post(url=url, headers=headers, json=params, verify=False)
+            resp = requests.post(url=fullUrl, headers=headers, json=params, verify=False)
             return resp.json()['data']
             logger.info(f"Starting func vr_task_status\n apiRequest: {url}\n apiReponse: {resp.content} \n")
         except Exception as e:
-            logger.error(f"Func vr_task_status\n apiRequest: {url}\n failed with an exception: {e}")
+            logger.error(f"Func vr_task_status\n apiRequest: {fullUrl}\n failed with an exception: {e}")
             logger.error(f"Stack trace: {traceback.format_exc()}")
             raise
 
