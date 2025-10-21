@@ -7,6 +7,8 @@
 APP_TITLE = 'AgentUI'
 # UI经纪人空间
 HOME_ENV_URL = r'https://home.taiwu.com/login'
+# API 门户首页
+HOME_MAIN_URL = r'https://home.taiwu.com/'
 # API经纪人空间
 HOME_API_URL = r'https://agentapigateway.taiwu.com/'
 # 外部服务，例如VR回调
@@ -14,22 +16,22 @@ HOME_API_URL = r'https://agentapigateway.taiwu.com/'
 EXTERNAL_URL = r"https://externalapigateway.taiwu.com/"
 
 ## run_type: 0-获取客源方、房源方一条线账号，1-指定账号运行
-RUN_TYPE = 1
+RUN_TYPE = 0
 
 # 客源方
-C_AGENT_ACCT = 'zhaobq'
-C_AGENT_NO = '1023560'
-C_AGENT_PWD = 'taiwu@Uat.1234'
-C_AGENT_PWD_ENTRY = "nLNNpI1yVVR6VNG8JA3TO5mo8hdXT1+nXRWtQzMPSJpmChPHKXxgjWUxp+gNS+PG55HhbpjdBqilOZBxzvY2xvTCUHSn4XIA0v3DuVJJLXGktSqdXP4MF0oij9wHedPeeib4GYmjA6DWDMJcA9KkpZqx1VET7QYpiGdowzbZJuoxLGvan67dldeGA5ax8kyM3S8txzPeYBo7YcoaOMxAEwu4sI9YaOoX/eUo1QG1hFuC9qL091rHeHbd8cpesIFflOXyCLC+lLVQA4iPIycvxQv9+IPMQUgl87yFhC8ksaVYaayLDPtLs7SP0Q88MilxX0epkwrWQX2rfMT0esZ8ew=="
+C_AGENT_ACCT = 'lijq36'
+C_AGENT_NO = '1123087'
+C_AGENT_PWD = 'G2ixDimNFionUXv3813'
+C_AGENT_PWD_ENTRY = "TkR1VPjNIZhDnFi3ckNQUVu7JJD23SssJzyFfo1b6lOWjH6UB8+ZX/0JlihXmyWG3M5qvlnMth3Gz5woTfCRT0RXs95FpXsGcwlbwRfWLD4HqlHD+COzzbzXe8DBnDm3IVMOqzcL+PvQms8rMCu4Jg9daDUy5s5jGG7/l2M0Uzlt4WOx3OPy5gX3pKWHu5Or6YLNHGUFn7W8NM262WtN5dIgdNEORG/bz1MLGV2wr2DuOIimn05vdHLzL3p3q7RtlikGfXb5YHw8xzIQLufArvb4YkcztZtz488AbkEyY1lwaSKt+28Swy9wxz8BuVDVzLY3jWVce/mAj7nTSx9JqQ=="
 
 # 房源方
-P_AGENT_ACCT = 'zhaobq'
-P_AGENT_NO = '1023560'
-P_AGENT_PWD = 'taiwu@uat.1234'
-P_AGENT_PWD_ENTRY = "nLNNpI1yVVR6VNG8JA3TO5mo8hdXT1+nXRWtQzMPSJpmChPHKXxgjWUxp+gNS+PG55HhbpjdBqilOZBxzvY2xvTCUHSn4XIA0v3DuVJJLXGktSqdXP4MF0oij9wHedPeeib4GYmjA6DWDMJcA9KkpZqx1VET7QYpiGdowzbZJuoxLGvan67dldeGA5ax8kyM3S8txzPeYBo7YcoaOMxAEwu4sI9YaOoX/eUo1QG1hFuC9qL091rHeHbd8cpesIFflOXyCLC+lLVQA4iPIycvxQv9+IPMQUgl87yFhC8ksaVYaayLDPtLs7SP0Q88MilxX0epkwrWQX2rfMT0esZ8ew=="
+P_AGENT_ACCT = 'cuixq'
+P_AGENT_NO = '1096089'
+P_AGENT_PWD = 'G2ixDimNFionUXv3813'
+P_AGENT_PWD_ENTRY = "TkR1VPjNIZhDnFi3ckNQUVu7JJD23SssJzyFfo1b6lOWjH6UB8+ZX/0JlihXmyWG3M5qvlnMth3Gz5woTfCRT0RXs95FpXsGcwlbwRfWLD4HqlHD+COzzbzXe8DBnDm3IVMOqzcL+PvQms8rMCu4Jg9daDUy5s5jGG7/l2M0Uzlt4WOx3OPy5gX3pKWHu5Or6YLNHGUFn7W8NM262WtN5dIgdNEORG/bz1MLGV2wr2DuOIimn05vdHLzL3p3q7RtlikGfXb5YHw8xzIQLufArvb4YkcztZtz488AbkEyY1lwaSKt+28Swy9wxz8BuVDVzLY3jWVce/mAj7nTSx9JqQ=="
 
 # 密码管理-默认密码
-DEFAULT_PWD = 'taiwu@uat.1234'
+DEFAULT_PWD = 'G2ixDimNFionUXv3813'
 
 # 指定用户
 AGENT_INFO = {
