@@ -136,6 +136,7 @@ class FlowCenter(BasePage):
         :return:
         """
         # 因iframe动态生成结构，所以默认按照文字匹配，当前默认关键字取年份
+        newPage.wait_for_load_state(state="networkidle")
         newPage.wait_for_timeout(1000)
         flowAuditPage = None
         yearStr = now_str(fmt="%Y")
