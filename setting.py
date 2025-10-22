@@ -2,50 +2,48 @@
 # @Time : 2024/5/13
 # @Author : ruanyf1
 
-# Test Env
 # 项目名称
 APP_TITLE = 'AgentUI'
 # UI经纪人空间
-HOME_ENV_URL = r'https://uathome.taiwu.com/login'
+HOME_ENV_URL = r'https://home.taiwu.com/login'
 # API 门户首页
-HOME_MAIN_URL = r'https://uathome.taiwu.com/'
+HOME_MAIN_URL = r'https://home.taiwu.com/'
 # API经纪人空间
-HOME_API_URL = r'https://uatagentapigateway.taiwu.com/'
+HOME_API_URL = r'https://agentapigateway.taiwu.com/'
 # 外部服务，例如VR回调
-
-EXTERNAL_URL = r"https://uatexternalapigateway.taiwu.com/"
+EXTERNAL_URL = r"https://externalapigateway.taiwu.com/"
 
 ## run_type: 0-获取客源方、房源方一条线账号，1-指定账号运行
 RUN_TYPE = 0
 
 # 生产环境配置
 # 客源方
-# C_AGENT_ACCT = 'lijq36'
-# C_AGENT_NO = '1123087'
-# C_AGENT_PWD = 'G2ixDimNFionUXv3813'
-# C_AGENT_PWD_ENTRY = "TkR1VPjNIZhDnFi3ckNQUVu7JJD23SssJzyFfo1b6lOWjH6UB8+ZX/0JlihXmyWG3M5qvlnMth3Gz5woTfCRT0RXs95FpXsGcwlbwRfWLD4HqlHD+COzzbzXe8DBnDm3IVMOqzcL+PvQms8rMCu4Jg9daDUy5s5jGG7/l2M0Uzlt4WOx3OPy5gX3pKWHu5Or6YLNHGUFn7W8NM262WtN5dIgdNEORG/bz1MLGV2wr2DuOIimn05vdHLzL3p3q7RtlikGfXb5YHw8xzIQLufArvb4YkcztZtz488AbkEyY1lwaSKt+28Swy9wxz8BuVDVzLY3jWVce/mAj7nTSx9JqQ=="
+C_AGENT_ACCT = 'lijq36'
+C_AGENT_NO = '1123087'
+C_AGENT_PWD = 'G2ixDimNFionUXv3813'
+C_AGENT_PWD_ENTRY = "TkR1VPjNIZhDnFi3ckNQUVu7JJD23SssJzyFfo1b6lOWjH6UB8+ZX/0JlihXmyWG3M5qvlnMth3Gz5woTfCRT0RXs95FpXsGcwlbwRfWLD4HqlHD+COzzbzXe8DBnDm3IVMOqzcL+PvQms8rMCu4Jg9daDUy5s5jGG7/l2M0Uzlt4WOx3OPy5gX3pKWHu5Or6YLNHGUFn7W8NM262WtN5dIgdNEORG/bz1MLGV2wr2DuOIimn05vdHLzL3p3q7RtlikGfXb5YHw8xzIQLufArvb4YkcztZtz488AbkEyY1lwaSKt+28Swy9wxz8BuVDVzLY3jWVce/mAj7nTSx9JqQ=="
 
 # 房源方
-# P_AGENT_ACCT = 'cuixq'
-# P_AGENT_NO = '1096089'
-# P_AGENT_PWD = 'G2ixDimNFionUXv3813'
-# P_AGENT_PWD_ENTRY = "TkR1VPjNIZhDnFi3ckNQUVu7JJD23SssJzyFfo1b6lOWjH6UB8+ZX/0JlihXmyWG3M5qvlnMth3Gz5woTfCRT0RXs95FpXsGcwlbwRfWLD4HqlHD+COzzbzXe8DBnDm3IVMOqzcL+PvQms8rMCu4Jg9daDUy5s5jGG7/l2M0Uzlt4WOx3OPy5gX3pKWHu5Or6YLNHGUFn7W8NM262WtN5dIgdNEORG/bz1MLGV2wr2DuOIimn05vdHLzL3p3q7RtlikGfXb5YHw8xzIQLufArvb4YkcztZtz488AbkEyY1lwaSKt+28Swy9wxz8BuVDVzLY3jWVce/mAj7nTSx9JqQ=="
+P_AGENT_ACCT = 'cuixq'
+P_AGENT_NO = '1096089'
+P_AGENT_PWD = 'G2ixDimNFionUXv3813'
+P_AGENT_PWD_ENTRY = "TkR1VPjNIZhDnFi3ckNQUVu7JJD23SssJzyFfo1b6lOWjH6UB8+ZX/0JlihXmyWG3M5qvlnMth3Gz5woTfCRT0RXs95FpXsGcwlbwRfWLD4HqlHD+COzzbzXe8DBnDm3IVMOqzcL+PvQms8rMCu4Jg9daDUy5s5jGG7/l2M0Uzlt4WOx3OPy5gX3pKWHu5Or6YLNHGUFn7W8NM262WtN5dIgdNEORG/bz1MLGV2wr2DuOIimn05vdHLzL3p3q7RtlikGfXb5YHw8xzIQLufArvb4YkcztZtz488AbkEyY1lwaSKt+28Swy9wxz8BuVDVzLY3jWVce/mAj7nTSx9JqQ=="
 
 # 密码管理-默认密码
-# DEFAULT_PWD = 'G2ixDimNFionUXv3813'
+DEFAULT_PWD = 'G2ixDimNFionUXv3813'
 
-# 测试环境配置
-C_AGENT_ACCT = 'zhaobq'
-C_AGENT_NO = '1023560'
-C_AGENT_PWD = 'taiwu@uat.1234'
-C_AGENT_PWD_ENTRY = "YVgXhb6DgIbf24uAvmszEd3qRJjkLlcpwHJRdC90Atqh4PQf+rFRjucTp+h3zld7H+MCTfPb4FFnHTZICeZPSlamz7+Ow3qEBe3n+4U8IZJcELItESlUPC9GNiENiG9yp9RzmVTufP9qyg9iUITjdJ5mXxtRNS298i54xCEnFYPBMW4neosjsWQveNdCNrp5WW83LeaDPUkEDjzd9HsCCYfASAaYy8sOrOtRNmfeUZz/gd29Qs0e7cdSwzBrsi3xjU3I0peq1KwuK93kWbNVOChLZ2PIl7lb5n68AVOJRCoT80cOLDMB7QNpOK1b983OptnSMcPu2GZkaupPZoJxUg=="
-
-P_AGENT_ACCT = 'zhaobq'
-P_AGENT_NO = '1023560'
-P_AGENT_PWD = 'taiwu@uat.1234'
-P_AGENT_PWD_ENTRY = "YVgXhb6DgIbf24uAvmszEd3qRJjkLlcpwHJRdC90Atqh4PQf+rFRjucTp+h3zld7H+MCTfPb4FFnHTZICeZPSlamz7+Ow3qEBe3n+4U8IZJcELItESlUPC9GNiENiG9yp9RzmVTufP9qyg9iUITjdJ5mXxtRNS298i54xCEnFYPBMW4neosjsWQveNdCNrp5WW83LeaDPUkEDjzd9HsCCYfASAaYy8sOrOtRNmfeUZz/gd29Qs0e7cdSwzBrsi3xjU3I0peq1KwuK93kWbNVOChLZ2PIl7lb5n68AVOJRCoT80cOLDMB7QNpOK1b983OptnSMcPu2GZkaupPZoJxUg=="
-
-DEFAULT_PWD = 'taiwu@uat.1234'
+# # 测试环境配置
+# C_AGENT_ACCT = 'zhaobq'
+# C_AGENT_NO = '1023560'
+# C_AGENT_PWD = 'taiwu@uat.1234'
+# C_AGENT_PWD_ENTRY = "YVgXhb6DgIbf24uAvmszEd3qRJjkLlcpwHJRdC90Atqh4PQf+rFRjucTp+h3zld7H+MCTfPb4FFnHTZICeZPSlamz7+Ow3qEBe3n+4U8IZJcELItESlUPC9GNiENiG9yp9RzmVTufP9qyg9iUITjdJ5mXxtRNS298i54xCEnFYPBMW4neosjsWQveNdCNrp5WW83LeaDPUkEDjzd9HsCCYfASAaYy8sOrOtRNmfeUZz/gd29Qs0e7cdSwzBrsi3xjU3I0peq1KwuK93kWbNVOChLZ2PIl7lb5n68AVOJRCoT80cOLDMB7QNpOK1b983OptnSMcPu2GZkaupPZoJxUg=="
+#
+# P_AGENT_ACCT = 'zhaobq'
+# P_AGENT_NO = '1023560'
+# P_AGENT_PWD = 'taiwu@uat.1234'
+# P_AGENT_PWD_ENTRY = "YVgXhb6DgIbf24uAvmszEd3qRJjkLlcpwHJRdC90Atqh4PQf+rFRjucTp+h3zld7H+MCTfPb4FFnHTZICeZPSlamz7+Ow3qEBe3n+4U8IZJcELItESlUPC9GNiENiG9yp9RzmVTufP9qyg9iUITjdJ5mXxtRNS298i54xCEnFYPBMW4neosjsWQveNdCNrp5WW83LeaDPUkEDjzd9HsCCYfASAaYy8sOrOtRNmfeUZz/gd29Qs0e7cdSwzBrsi3xjU3I0peq1KwuK93kWbNVOChLZ2PIl7lb5n68AVOJRCoT80cOLDMB7QNpOK1b983OptnSMcPu2GZkaupPZoJxUg=="
+#
+# DEFAULT_PWD = 'taiwu@uat.1234'
 
 
 # 指定用户
