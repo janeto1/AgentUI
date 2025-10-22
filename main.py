@@ -5,12 +5,14 @@ import os
 from pathlib import Path
 import sys
 import pytest
+
+import setting
 from setting import APP_TITLE, REPORT_PATH
 
 logger = logging.getLogger(__name__)
 
 
-def main(level=None, timestamp=None):
+def main(level=None, timestamp=None, **kwargs):
     """
     入口函数：
       timestamp: 构建时间戳（Jenkins传入）
@@ -66,10 +68,13 @@ if __name__ == '__main__':
     支持命令行参数:
       python main.py [level] [timestamp]
     示例:
-      python main.py P0 20251010_120000 
-      python main.py P1 20251010_120000
+      python main.py P0 20251010_120000 1
+      python main.py P1 20251010_120000 1
       python main.py
     """
     level_arg = sys.argv[1] if len(sys.argv) > 1 else None
     timestamp_arg = sys.argv[2] if len(sys.argv) > 2 else None
+    run_type_arg = int(sys.argv[3]) if len(sys.argv) > 3 else setting.RUN_TYPE
+    setting.RUN_TYPE = run_type_arg
+    logger.info(f"[INFO] RUN_TYPE set to {setting.RUN_TYPE}")
     main(level_arg, timestamp_arg)
