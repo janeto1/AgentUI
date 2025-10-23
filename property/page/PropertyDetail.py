@@ -46,11 +46,10 @@ class PropertyDetail(BasePage):
         newPage.get_by_placeholder("位手机号码").fill(phone)
         self.close_popup(newPage, "Close")
         newPage.get_by_role("button", name="保存").click()
-        self.check_page(newPage)
         newPage.get_by_role("button", name="关闭").click()
 
     @UIlogging
-    def property_upshelf_down(self, newPage: Page) -> Page:
+    def property_options(self, option: str, newPage: Page) -> Page:
         """
         房源上下架
         :param newPage:
@@ -58,8 +57,7 @@ class PropertyDetail(BasePage):
         """
         newPage.get_by_text("房源维护").click()
         with newPage.expect_popup() as page_info:
-            newPage.get_by_text("申请下架").click()
-        self.check_page(newPage)
+            newPage.get_by_text(option, exact=True).click()
         return page_info.value
 
     @UIlogging
@@ -80,35 +78,43 @@ class PropertyDetail(BasePage):
         """
         with newPage.expect_popup() as upShelfPage:
             newPage.get_by_text(menu).click()
-        self.check_page(newPage)
         return upShelfPage.value
 
     @UIlogging
-    def submit_property_upshelf(self, newPage: Page, listPrice: str, bottomPrice: str, image_path: str) -> None:
+    def submit_property_upshelf(self,
+                                newPage: Page,
+                                type: str = "上架",
+                                image_path: str = "",
+                                listPrice: str = 500,
+                                bottomPrice: str = 500
+                                ) -> None:
         """
         提交买卖房源上架表单
-        :param newPage: 页面对象
-        :param listPrice: 挂牌价
-        :param bottomPrice: 售低价
+        :param newPage:
+        :param type: 上架/重新上架
+        :param listPrice:
+        :param bottomPrice:
+        :param image_path:
         :return:
         """
-        newPage.wait_for_timeout(timeout=1000)
-        newPage.get_by_placeholder("请选择来源").click()
-        newPage.locator("li").filter(has_text="驻守").click()
-        newPage.get_by_placeholder("请选择售房动机").click()
-        newPage.get_by_text("急售-旅居国外").click()
-        price_loc = newPage.get_by_placeholder("挂牌价格(6位以内正整数)")
-        price_loc.click()
-        price_loc.fill(listPrice)
-        bottomPrice_loc = newPage.get_by_placeholder("售底价(6位以内正整数)")
-        bottomPrice_loc.click()
-        bottomPrice_loc.fill(bottomPrice)
+        if type == "上架":
+            newPage.wait_for_timeout(timeout=1000)
+            newPage.get_by_placeholder("请选择来源").click()
+            newPage.locator("li").filter(has_text="驻守").click()
+            newPage.get_by_placeholder("请选择售房动机").click()
+            newPage.get_by_text("急售-旅居国外").click()
+            price_loc = newPage.get_by_placeholder("挂牌价格(6位以内正整数)")
+            price_loc.click()
+            price_loc.fill(listPrice)
+            bottomPrice_loc = newPage.get_by_placeholder("售底价(6位以内正整数)")
+            bottomPrice_loc.click()
+            bottomPrice_loc.fill(bottomPrice)
         newPage.locator("//input[@type='file']").first.set_input_files(image_path)
         newPage.wait_for_timeout(timeout=1000)
         newPage.get_by_role("button", name="提交").click()
         newPage.get_by_role("button", name="我已知晓，继续").click()
 
-    def audit_property(self, newPage: Page) -> None:
+    def audit_property(self, newPage: Page, type: str) -> None:
         """
         房源审核
         :param newPage:
@@ -119,7 +125,7 @@ class PropertyDetail(BasePage):
         newPage.get_by_text("房源百分百").click()
         newPage.get_by_role("button", name="%回访").click()
         newPage.locator(".property-percent > div:nth-child(4)").click()
-        newPage.get_by_placeholder("请填写跟进记录，最少输入10个字符").fill("自动化-店长百分百审核房源信息")
+        newPage.get_by_placeholder("请填写跟进记录，最少输入10个字符").fill(f"自动化-{type}-店长百分百审核房源信息")
         newPage.get_by_role("radio", name="有效上架").click()
         newPage.get_by_role("button", name="确认").click()
 
@@ -263,7 +269,6 @@ class PropertyDetail(BasePage):
         :return:
         """
         newPage.get_by_role("tab", name="权益人").click()
-        self.check_page(newPage)
         newPage.wait_for_timeout(1000)
         delegate_label = newPage.locator('label:has-text("委托方")')
         delegate_value = delegate_label.locator('xpath=following-sibling::span[1]')
@@ -278,7 +283,6 @@ class PropertyDetail(BasePage):
         :return:
         """
         newPage.get_by_role("tab", name="委托记录").click()
-        self.check_page(newPage)
         newPage.wait_for_timeout(1000)
         return newPage.locator("p").filter(has_text=entrustName)
 
