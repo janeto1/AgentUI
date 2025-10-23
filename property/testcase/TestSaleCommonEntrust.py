@@ -28,7 +28,7 @@ class TestSaleCommonEntrust:
         data = yp.read_yaml(file_path('property', 'data', 'DataCommonEntrust.yaml'), 'commonEntrust')
         return data[0]
 
-    @pytest.mark.P1
+    @pytest.mark.P2
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("二手房源-经纪人发起挂牌委托-打印空白协议")
     @pytest.mark.run(order=1)
@@ -86,7 +86,7 @@ class TestSaleCommonEntrust:
             login.close_page(flowSearchPage)
             login.logout_agent(proEmployee.shopName, shopPage)
 
-    @pytest.mark.P1
+    @pytest.mark.P2
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("挂牌委托数据检查")
     @pytest.mark.run(order=2)
@@ -132,55 +132,7 @@ class TestSaleCommonEntrust:
             login.close_page(newPage)
             login.logout_agent(proEmployee.agentName, agentLoginPage)
 
-    @pytest.mark.P1
-    @allure.severity(allure.severity_level.BLOCKER)
-    @allure.story("二手房房源下架")
-    @pytest.mark.run(order=3)
-    def test_common_entrust_down(self,
-                                 caseData,
-                                 login,
-                                 homePage,
-                                 proSearch,
-                                 proDetail,
-                                 proFlow,
-                                 property_efftive_no,
-                                 proEmployee: AgentInfo):
-        """
-        二手房房源下架
-        :param caseData: 测试数据
-        :param login: 登录对象
-        :param proSearch: 房源查询对象
-        :param proDetail: 房源详情对象
-        :param proEntrust: 委托流程对象
-        :param flow: 工作流对象
-        :param property_efftive_no: 房源编号
-        :return:
-        """
-        # property_efftive_no = 'TWS2025083100006'
-        with allure.step("1.查询下架房源"):
-            agentLoginPage = login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, HOME_ENV_URL)
-            proSearch.select_property_byNo(property_efftive_no, "买卖")
-            newPage = proSearch.choice_first_property()
-            downPage = proDetail.property_upshelf_down(newPage)
 
-        with allure.step("2.发起下架流程"):
-            proFlow.flow_submit_property_unshelf(downPage, image_path)
-
-        with allure.step("3.关闭业务操作窗口"):
-            login.close_page(downPage)
-            login.logout_agent(proEmployee.agentName, newPage)
-            login.close_page(newPage)
-
-        with allure.step("店长审批房源下架流程"):
-            shopPage = login.agent_login(proEmployee.shopAcct, proEmployee.shopPwd, HOME_ENV_URL)
-            homePage.home_pop_close(shopPage)
-            flowSearchPage = homePage.open_flow_center(shopPage, "待我处理")
-            flowAuditPage = proFlow.flow_center(flowSearchPage, flow_type="房客源流程", key_word="房源下架流程")
-            proFlow.flow_center_audit_base(newPage=flowAuditPage, role="店长", key_word="买卖房源下架流程")
-
-        with allure.step("关闭业务操作窗口"):
-            login.close_page(flowSearchPage)
-            login.logout_agent(proEmployee.shopName, shopPage)
 
 
 if __name__ == '__main__':

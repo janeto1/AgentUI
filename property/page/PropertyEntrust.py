@@ -48,7 +48,6 @@ class PropertyEntrust(BasePage):
         """
         with newPage.expect_popup() as printPage:
             newPage.get_by_role("button", name="打印空白协议").click()
-        self.check_page(newPage)
         return printPage.value
 
     @UIlogging

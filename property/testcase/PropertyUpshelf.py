@@ -57,7 +57,7 @@ class PropertyUpShelf:
             upShelfPage = self.proDetail.choice_property_upshelf("出售上架", newPage)
             listPrice = self.case_sale['listPrice']
             bottomPrice = self.case_sale['bottomPrice']
-            self.proDetail.submit_property_upshelf(upShelfPage, listPrice, bottomPrice, image_path)
+            self.proDetail.submit_property_upshelf(upShelfPage, "上架", image_path, listPrice, bottomPrice)
             currUrl = self.login.get_curr_url(upShelfPage)
             pattern = r'propertyEffectiveNo=([^&]*)'
             propertyEffectiveNo = match_url_value(pattern, currUrl)
@@ -73,7 +73,7 @@ class PropertyUpShelf:
             self.homePage.home_pop_close(shopPage)
             self.proSearch.select_property_byNo(propertyEffectiveNo, "买卖", "待确认")
             shopPage = self.proSearch.choice_first_property()
-            self.proDetail.audit_property(shopPage)
+            self.proDetail.audit_property(shopPage, "上架")
             headers = self.login.api_headers(shopPage, "agent")
             time.sleep(3)  # 等待数据回写至ES
 
@@ -81,7 +81,6 @@ class PropertyUpShelf:
             propertyList = self.proSearch.api_property_search(headers=headers, propertyEffectiveNo=propertyEffectiveNo,
                                                               tradeType=1)
             assert len(propertyList) == 1  # 断言新增房源成功
-            print(f"成功打印房源编号: {propertyEffectiveNo}")
             self.login.logout_agent(employee.shopName, shopPage)
             self.login.close_page(shopPage)
             return propertyEffectiveNo
@@ -125,7 +124,7 @@ class PropertyUpShelf:
             self.homePage.home_pop_close(shopPage)
             self.proSearch.select_property_byNo(propertyEffectiveNo, "租赁", "待确认")
             shopPage = self.proSearch.choice_first_property()
-            self.proDetail.audit_property(shopPage)
+            self.proDetail.audit_property(shopPage, "上架")
             headers = self.login.api_headers(shopPage, "agent")
             time.sleep(3)  # 等待数据回写至ES
 

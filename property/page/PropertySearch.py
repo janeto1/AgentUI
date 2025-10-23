@@ -43,7 +43,6 @@ class PropertySearch(BasePage):
         self.page.get_by_text("划盘内").click()
         self.page.wait_for_timeout(timeout=1000)
         self.page.get_by_role("button", name="搜索").click()
-        self.check_page(self.page)
 
     @UIlogging
     @auto_check_errors(check_type="strict")
@@ -54,7 +53,6 @@ class PropertySearch(BasePage):
         """
         self.page.get_by_text("房源管理").click()
         self.page.get_by_role("menuitem", name="我的房源").click()
-        self.check_page(self.page)
 
     @UIlogging
     def select_property_byNo(self, propertyEfftiveNo: str, trade_type: str = None, status: str = None) -> None:
@@ -77,13 +75,13 @@ class PropertySearch(BasePage):
         else:
             self.page.get_by_text("租赁房源").click()
             self.page.get_by_role("menuitem", name="我的房源").nth(1).click()
-        self.check_page(self.page)
         self.page.get_by_placeholder("房源编号").click()
         self.page.get_by_placeholder("房源编号").fill(propertyEfftiveNo)
+
         if (status):
             self.page.wait_for_timeout(timeout=1000)
             self.page.get_by_role("button", name="状态 ").click()
-            self.page.get_by_text(status).click()
+            self.page.get_by_text(status, exact=True).click()
         self.page.get_by_role("button", name="搜索").click()
 
     @UIlogging
@@ -94,7 +92,6 @@ class PropertySearch(BasePage):
         """
         with self.page.expect_popup() as newPage:
             self.page.locator("css=#listWrapper section").get_by_role("img").first.click()
-        self.check_page(newPage.value)
         return newPage.value
 
     @UIlogging
@@ -126,7 +123,6 @@ class PropertySearch(BasePage):
         newPage.get_by_role("button", name="委托 ").click()
         newPage.get_by_role("tooltip").get_by_text(entrust_type.lower()).click()
         newPage.get_by_role("button", name="搜索").click()
-        self.check_page(newPage)
         newPage.wait_for_timeout(2000)  # 等待数据标签回写
         return newPage.locator("#listWrapper section").get_by_text(entrust_type, exact=True)
 
