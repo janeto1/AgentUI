@@ -8,6 +8,7 @@ import time
 
 import allure
 import pytest
+import pytest_dependency
 
 from login.page.model import AgentInfo
 from setting import HOME_ENV_URL
@@ -86,6 +87,7 @@ class TestAddProperty:
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("二手房源重新上架")
     @pytest.mark.run(order=3)
+    @pytest_dependency.depends(on=["test_sale_property_down"])
     def test_sale_property_up(self,
                               login,
                               homePage,
