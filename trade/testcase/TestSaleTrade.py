@@ -27,7 +27,7 @@ class TestSaleTrade:
         data = yp.read_yaml(file_path('trade', 'data', 'DataJuJian.yaml'), 'ershou')
         return data
 
-    @pytest.mark.P1
+    @pytest.mark.P3
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("创建二手案源")
     @pytest.mark.run(order=1)
