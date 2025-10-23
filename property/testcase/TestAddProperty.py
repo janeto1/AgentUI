@@ -24,7 +24,6 @@ class TestAddProperty:
     @pytest.mark.P1
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("二手房房源下架")
-    @pytest.mark.run(order=1)
     @pytest.mark.dependency(name="sale_down")
     def test_sale_property_down(self,
                                 login,
@@ -73,7 +72,6 @@ class TestAddProperty:
     @pytest.mark.P1
     @allure.story("经纪人-录入求租房源")
     @allure.severity(allure.severity_level.BLOCKER)
-    @pytest.mark.run(order=2)
     def test_add_rent_property(self, property_rent_no):
         """
         录入求租房源
@@ -85,7 +83,6 @@ class TestAddProperty:
     @pytest.mark.P1
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("二手房源重新上架")
-    @pytest.mark.run(order=3)
     @pytest.mark.dependency(depends=["sale_down"])
     def test_sale_property_up(self,
                               login,
