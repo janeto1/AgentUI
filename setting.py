@@ -90,28 +90,28 @@ DEFAULT_PWD = 'taiwu@uat.1234'
 # REPORT_PATH = r'D:\code\AgentUI\report'
 
 # 指定用户
-# AGENT_INFO = {
-#     "agentAcct": "zhaobq",
-#     "agentEmpNo": "1023560",
-#     "agentName": "赵邦强",
-#     "agentPwd": "taiwu@uat.1234",
-#     "shopAcct": "xudl2",
-#     "shopEmpNo": "1064250",
-#     "shopName": "徐达林",
-#     "shopPwd": "taiwu@uat.1234",
-#     "zjAcct": "aiqq",
-#     "zjEmpNo": "1006029",
-#     "zjName": "艾庆庆",
-#     "zjPwd": "taiwu@uat.1234",
-#     "fzAcct": "dengchuan",
-#     "fzEmpNo": "1021693",
-#     "fzName": "邓川",
-#     "fzPwd": "taiwu@uat.1234",
-#     "syzAcct": "heqx",
-#     "syzEmpNo": "1001856",
-#     "syzName": "何庆霞",
-#     "syzPwd": "taiwu@uat.1234"
-# }
+AGENT_INFO = {
+    "agentAcct": "zhaobq",
+    "agentEmpNo": "1023560",
+    "agentName": "赵邦强",
+    "agentPwd": "taiwu@uat.1234",
+    "shopAcct": "xudl2",
+    "shopEmpNo": "1064250",
+    "shopName": "徐达林",
+    "shopPwd": "taiwu@uat.1234",
+    "zjAcct": "aiqq",
+    "zjEmpNo": "1006029",
+    "zjName": "艾庆庆",
+    "zjPwd": "taiwu@uat.1234",
+    "fzAcct": "dengchuan",
+    "fzEmpNo": "1021693",
+    "fzName": "邓川",
+    "fzPwd": "taiwu@uat.1234",
+    "syzAcct": "heqx",
+    "syzEmpNo": "1001856",
+    "syzName": "何庆霞",
+    "syzPwd": "taiwu@uat.1234"
+}
 # ###########################################################测试环境配置
 
 # 摄影师

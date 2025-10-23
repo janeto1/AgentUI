@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # @Time : 2024/4/15 19:25
 # @Author : ruanyf1
-from setting import DEFAULT_PWD, RUN_TYPE, AGENT_INFO
+from setting import *
 from utils.YamlParse import YamlParse as yp
 from playwright.sync_api import Page, Locator, sync_playwright
 from base.BasePage import BasePage, auto_check_errors
