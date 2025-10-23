@@ -14,7 +14,6 @@ class TestAddCustomer:
     @pytest.mark.P1
     @allure.story("经纪人-录入求购客源")
     @allure.severity(allure.severity_level.BLOCKER)
-    @pytest.mark.run(order=1)
     @pytest.mark.parametrize("customer_sale_no",
                              [{"phone": "13611677664"}],
                              indirect=True)
@@ -30,7 +29,6 @@ class TestAddCustomer:
     @pytest.mark.P1
     @allure.story("经纪人-录入求租客源")
     @allure.severity(allure.severity_level.BLOCKER)
-    @pytest.mark.run(order=2)
     @pytest.mark.parametrize("customer_sale_no",
                              [{"phone": "13917965400"}],
                              indirect=True)
