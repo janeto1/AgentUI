@@ -8,7 +8,6 @@ import time
 
 import allure
 import pytest
-import pytest_dependency
 
 from login.page.model import AgentInfo
 from setting import HOME_ENV_URL
@@ -82,12 +81,11 @@ class TestAddProperty:
         with allure.step("执行房源录入"):
             pass
 
-
     @pytest.mark.P1
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("二手房源重新上架")
     @pytest.mark.run(order=3)
-    @pytest_dependency.depends(on=["test_sale_property_down"])
+    @pytest.mark.dependency(depends=["test_sale_property_down"])
     def test_sale_property_up(self,
                               login,
                               homePage,
@@ -142,4 +140,3 @@ class TestAddProperty:
             assert len(propertyList) == 1  # 断言新增房源成功
             login.logout_agent(proEmployee.shopName, shopPage)
             login.close_page(shopPage)
-
