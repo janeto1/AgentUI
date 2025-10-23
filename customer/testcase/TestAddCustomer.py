@@ -16,7 +16,7 @@ class TestAddCustomer:
     @allure.severity(allure.severity_level.BLOCKER)
     @pytest.mark.run(order=1)
     @pytest.mark.parametrize("customer_sale_no",
-                             [{"phone": "13816926608"}],
+                             [{"phone": "13611677664"}],
                              indirect=True)
     def test_add_sale_customer(self, customer_sale_no):
         """
@@ -32,7 +32,7 @@ class TestAddCustomer:
     @allure.severity(allure.severity_level.BLOCKER)
     @pytest.mark.run(order=2)
     @pytest.mark.parametrize("customer_sale_no",
-                             [{"phone": "13661495316"}],
+                             [{"phone": "13917965400"}],
                              indirect=True)
     def test_add_rent_customer(self, customer_sale_no):
         """
