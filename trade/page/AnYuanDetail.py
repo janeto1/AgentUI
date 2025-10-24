@@ -184,7 +184,7 @@ class AnYuanDetail(BasePage):
         newPage.get_by_role("menuitem", name="打印居间合同").click()
         newPage.wait_for_timeout(1500)
         newPage.reload()
-        newPage.wait_for_load_state(state="networkidle")
+        newPage.wait_for_load_state(state="load")
         newPage.get_by_role("tab", name="上传签字合同").click()
         # alert = newPage.wait_for_selector("role=alert", timeout=60000)
         # if "打印成功" in alert.text_content():
