@@ -195,7 +195,6 @@ class PropertyFlow(FlowCenter):
         newPage.get_by_placeholder("位编号").click()
         newPage.get_by_placeholder("位编号").fill("123456")
 
-        newPage.pause()
         newPage.get_by_placeholder("请选择产权共有人").click()
         newPage.locator("li").filter(has_text="有").click()
         ownerLoc = newPage.locator("xpath=//input[@placeholder='请输入产权人' or @placeholder='请输入所有产权人姓名']")

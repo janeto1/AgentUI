@@ -31,7 +31,7 @@ class TestSaleCommonEntrust:
     @pytest.mark.P2
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("二手房源-经纪人发起挂牌委托-打印空白协议")
-    @pytest.mark.run(order=1)
+    @pytest.mark.dependency(name="sale_centrust")
     def test_common_entrust(self,
                             caseData,
                             login,
@@ -62,12 +62,15 @@ class TestSaleCommonEntrust:
             proSearch.select_property_byNo(property_efftive_no, "买卖")
             newPage = proSearch.choice_first_property()
 
-        with allure.step("2.经纪人点击房源委托，选择挂牌委托"):
+        with allure.step("2.预防页面提示操作过于频繁"):
+            newPage.wait_for_timeout(2000)
+
+        with allure.step("3.经纪人点击房源委托，选择挂牌委托"):
             proDetail.select_entrust_type(newPage, '申请挂牌委托')
             makePage = proFlow.flow_common_blank_entrust(newPage)
             proFlow.flow_common_entrust_flow(makePage, "买卖")
 
-        with allure.step("3.经纪人发起挂牌委托流程"):
+        with allure.step("4.经纪人发起挂牌委托流程"):
             proFlow.flow_common_entrust_house(makePage)
             proFlow.flow_common_entrust_certificate(makePage, "买卖", caseData)
             proFlow.flow_common_info_entrust(makePage, caseData)
@@ -75,21 +78,21 @@ class TestSaleCommonEntrust:
             login.logout_agent(proEmployee.agentName, newPage)
             login.close_page(newPage)
 
-        with allure.step("4.店长审批挂牌委托流程"):
+        with allure.step("5.店长审批挂牌委托流程"):
             shopPage = login.agent_login(proEmployee.shopAcct, proEmployee.shopPwd, HOME_ENV_URL)
             homePage.home_pop_close(shopPage)
             flowSearchPage = homePage.open_flow_center(shopPage, "待我处理")
             flowAuditPage = proFlow.flow_center(flowSearchPage, flow_type="房客源流程", key_word="挂牌委托申请")
             proFlow.flow_center_audit_base(newPage=flowAuditPage, role="店长", key_word="买卖挂牌委托申请")
 
-        with allure.step("关闭业务操作窗口"):
+        with allure.step("6.关闭业务操作窗口"):
             login.close_page(flowSearchPage)
             login.logout_agent(proEmployee.shopName, shopPage)
 
     @pytest.mark.P2
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("挂牌委托数据检查")
-    @pytest.mark.run(order=2)
+    @pytest.mark.dependency(depends=["sale_centrust"])
     def test_check_common_entrust(self,
                                   login,
                                   proSearch,

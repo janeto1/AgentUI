@@ -32,7 +32,7 @@ class TestRentVIPEntrust:
     @pytest.mark.P2
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("二手房源-经纪人发起VIP委托-打印空白协议")
-    @pytest.mark.run(order=1)
+    @pytest.mark.dependency(name="rent_vip_entrust")
     def test_vip_entrust(self,
                          caseData,
                          login,
@@ -58,11 +58,14 @@ class TestRentVIPEntrust:
             proSearch.select_property_byNo(property_rent_no, "租赁")
             newPage = proSearch.choice_first_property()
 
-        with allure.step("2.经纪人点击房源委托，选择VIP委托"):
+        with allure.step("2.预防页面提示操作过于频繁"):
+            newPage.wait_for_timeout(2000)
+
+        with allure.step("3.经纪人点击房源委托，选择VIP委托"):
             proDetail.select_entrust_type(newPage, '申请VIP委托')
             makePage = proFlow.flow_common_blank_entrust(newPage)
 
-        with allure.step("3.经纪人发起VIP委托流程"):
+        with allure.step("4.经纪人发起VIP委托流程"):
             proFlow.flow_common_entrust_flow(makePage, "租赁")
             proFlow.flow_rent_vip_entrust_house(makePage)
             proFlow.flow_rent_vip_entrust_certificate(makePage, caseData)
@@ -80,7 +83,7 @@ class TestRentVIPEntrust:
             login.close_page(flowSearchPage)
             login.logout_agent(proEmployee.shopName, shopPage)
 
-        with allure.step("7.总监审核"):
+        with allure.step("6.总监审核"):
             ZJLoginPage = login.agent_login(proEmployee.zjAcct, proEmployee.zjPwd, HOME_ENV_URL)
             homePage.manager_home_pop_close(ZJLoginPage)
             proFlow.flow_center_mananger(ZJLoginPage)
@@ -91,7 +94,7 @@ class TestRentVIPEntrust:
     @pytest.mark.P2
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("VIP委托数据检查")
-    @pytest.mark.run(order=2)
+    @pytest.mark.dependency(depends=["rent_vip_entrust"])
     def test_check_rent_vip_entrust(self,
                                     caseData,
                                     login,

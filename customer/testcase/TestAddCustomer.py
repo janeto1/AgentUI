@@ -29,10 +29,10 @@ class TestAddCustomer:
     @pytest.mark.P1
     @allure.story("经纪人-录入求租客源")
     @allure.severity(allure.severity_level.BLOCKER)
-    @pytest.mark.parametrize("customer_sale_no",
+    @pytest.mark.parametrize("customer_rent_no",
                              [{"phone": "13917965400"}],
                              indirect=True)
-    def test_add_rent_customer(self, customer_sale_no):
+    def test_add_rent_customer(self, customer_rent_no):
         """
         录入客源
         :param customer_sale_no:
