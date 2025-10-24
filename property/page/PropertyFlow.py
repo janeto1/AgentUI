@@ -52,8 +52,9 @@ class PropertyFlow(FlowCenter):
          选择打印空白协议 (不区分挂牌和VIP)
         :return:
         """
+        newPage.wait_for_timeout(1000)
         newPage.reload()
-        newPage.wait_for_timeout(3000)
+        newPage.wait_for_timeout(2000)
         if trade_type == "买卖":  # 买卖房源才有保证金提示
             self.close_popup(newPage, "我已知晓")
         newPage.get_by_role("button", name="打印协议").click()
