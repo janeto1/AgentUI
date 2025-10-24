@@ -70,8 +70,8 @@ HOME_MAIN_URL = r'https://uathome.taiwu.com/'
 HOME_API_URL = r'https://uatagentapigateway.taiwu.com/'
 EXTERNAL_URL = r"https://uatexternalapigateway.taiwu.com/"
 
-C_AGENT_ACCT = 'cuixq'
-C_AGENT_NO = '1096089'
+C_AGENT_ACCT = 'zhaobq'
+C_AGENT_NO = '1023560'
 C_AGENT_PWD = 'taiwu@uat.1234'
 C_AGENT_PWD_ENTRY = "YVgXhb6DgIbf24uAvmszEd3qRJjkLlcpwHJRdC90Atqh4PQf+rFRjucTp+h3zld7H+MCTfPb4FFnHTZICeZPSlamz7+Ow3qEBe3n+4U8IZJcELItESlUPC9GNiENiG9yp9RzmVTufP9qyg9iUITjdJ5mXxtRNS298i54xCEnFYPBMW4neosjsWQveNdCNrp5WW83LeaDPUkEDjzd9HsCCYfASAaYy8sOrOtRNmfeUZz/gd29Qs0e7cdSwzBrsi3xjU3I0peq1KwuK93kWbNVOChLZ2PIl7lb5n68AVOJRCoT80cOLDMB7QNpOK1b983OptnSMcPu2GZkaupPZoJxUg=="
 
