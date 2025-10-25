@@ -65,7 +65,7 @@ class AnYuanDetail(BasePage):
         :return:
         """
         # 房屋情况
-        newPage.wait_for_load_state(state="networkidle")
+        newPage.wait_for_load_state(state="load")
         newPage.get_by_placeholder("请输入产权证号").click()
         newPage.get_by_placeholder("请输入产权证号").fill("FCBH0001")
 
@@ -116,7 +116,7 @@ class AnYuanDetail(BasePage):
         :param newPage:
         :return:
         """
-        newPage.wait_for_load_state(state="networkidle")
+        newPage.wait_for_load_state(state="load")
         newPage.get_by_placeholder("实际成交价").click()
         newPage.get_by_placeholder("实际成交价").fill("5000000")
         newPage.get_by_label("是否存在装修补偿款:").locator("label").filter(has_text="否").locator("span").nth(
@@ -165,7 +165,7 @@ class AnYuanDetail(BasePage):
         :param newPage:
         :return:
         """
-        newPage.wait_for_load_state(state="networkidle")
+        newPage.wait_for_load_state(state="load")
         newPage.get_by_placeholder("请选择", exact=True).click()
         newPage.get_by_text("上无下无（上家无抵押下家无贷款）").click()
         newPage.get_by_label("甲、乙双方验收交接日期:").click()
@@ -178,7 +178,7 @@ class AnYuanDetail(BasePage):
         newPage.get_by_role("button", name="完成").click()
         newPage.get_by_role("button", name="确认").click()
 
-        newPage.wait_for_load_state(state="networkidle")
+        newPage.wait_for_load_state(state="load")
         newPage.get_by_role("button", name="打印").click()
         newPage.wait_for_timeout(500)
         newPage.get_by_role("menuitem", name="打印居间合同").click()

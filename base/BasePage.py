@@ -173,7 +173,8 @@ class BasePage:
     @UIlogging
     def check_page(self, newPage: Page = None):
         page_to_check = newPage if newPage else self.page
-        # page_to_check.wait_for_load_state("networkidle")
+        # 使用load状态替代networkidle以提高稳定性
+        page_to_check.wait_for_load_state("load")
         critical_errors = [
             "校验失败",
             "科技中心",
