@@ -276,7 +276,7 @@ def pytest_runtest_makereport(item, call):
 
             try:
                 print("截图时页面 URL:", page.url)
-                page.wait_for_load_state("networkidle", timeout=2000)
+                page.wait_for_load_state("load", timeout=5000)
                 page.screenshot(path=screenshot_file_path, full_page=True)
                 with open(screenshot_file_path, "rb") as image_file:
                     allure.attach(
@@ -289,24 +289,3 @@ def pytest_runtest_makereport(item, call):
                 print(f"保存失败截图时发生异常: {str(e)}")
         else:
             print("未能获取到页面对象，无法截图")
-
-#
-# @pytest.hookimpl(tryfirst=True, hookwrapper=True)
-# def pytest_sessionfinish(session, exitstatus):
-#     total = session.testscollected
-#     passed = len([item for item in session.items if item.passed])
-#     failed = len([item for item in session.items if item.failed])
-#
-#     results_dir = os.path.join("report", f"allure-results")
-#
-#     # 构建消息内容
-#     message = f"""
-#     AgentUI自动化测试完成：
-#     总共用例 {total} 条
-#     通过用例 {passed} 条
-#     失败用例 {failed} 条
-#     报告地址: {results_dir}
-#     """
-#     # 发送消息到企业微信
-#     send_wechat_msg(WEBHOOK, message, results_dir)
-#     yield
