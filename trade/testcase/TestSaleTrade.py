@@ -32,7 +32,7 @@ class TestSaleTrade:
     @allure.story("创建二手案源")
     @pytest.mark.run(order=1)
     @pytest.mark.parametrize("customer_sale_no",
-                             [{"phone": "13807949696"}], indirect=True)
+                             [{"phone": "18964844036"}], indirect=True)
     def test_create_ershou_anyuan(self,
                                   login,
                                   homePage,
