@@ -83,22 +83,22 @@ class TestPropertyCheckP0:
         with allure.step("11.检查租赁-我的房源"):
             login.select_by_text(loginPage, "租赁房源")
             proSearch.select_property_list(1, "我的房源")
-            login.check_page(login)
+            login.check_page(loginPage)
 
         with allure.step("12.检查租赁-我的房源-列表跟进"):
             proSearch.property_search_follow()
 
         with allure.step("13.检查租赁-部门房源"):
             proSearch.select_property_list(1, "部门房源")
-            login.check_page(login)
+            login.check_page(loginPage)
 
         with allure.step("14.检查租赁-全部房源"):
             proSearch.select_property_list(1, "全部房源")
-            login.check_page(login)
+            login.check_page(loginPage)
 
         with allure.step("15.检查租赁-共享池"):
             proSearch.select_property_list(1, "共享池")
-            login.check_page(login)
+            login.check_page(loginPage)
 
         login.logout_agent(proEmployee.agentName, loginPage)
 
