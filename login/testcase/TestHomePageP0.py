@@ -22,7 +22,7 @@ from setting import HOME_ENV_URL
 @allure.feature("首页P0用例检查")
 class TestHomePageP0:
 
-    @pytest.mark.P0
+    @pytest.mark.P4
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("经纪人首页白板用例检查")
     @pytest.mark.run(order=1)

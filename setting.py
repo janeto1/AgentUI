@@ -1,123 +1,54 @@
 # -*- coding: utf-8 -*-
 # @Time : 2024/5/13
 # @Author : ruanyf1
+import os
+from config.ConfigLoader import load_config
+
+# 加载配置
+CONFIG_NAME = "uat"  # 默认值，会被 main.py 动态覆盖
+config = load_config(CONFIG_NAME)
 
 # 项目名称
-APP_TITLE = 'AgentUI'
+APP_TITLE = config['APP_TITLE']
 
 ## run_type: 0-获取客源方、房源方一条线账号，1-指定账号运行
-RUN_TYPE = 0
+RUN_TYPE = config['RUN_TYPE']  # 会被 main.py 动态覆盖
 
-# ###########################################################生产环境配置
-# # # 环境地址
-HOME_ENV_URL = r'https://home.taiwu.com/login'
-HOME_MAIN_URL = r'https://home.taiwu.com/'
-HOME_API_URL = r'https://agentapigateway.taiwu.com/'
-EXTERNAL_URL = r"https://externalapigateway.taiwu.com/"
+## 环境地址
+HOME_ENV_URL = config["ENV_URLS"]["HOME_ENV_URL"]
+HOME_MAIN_URL = config["ENV_URLS"]["HOME_MAIN_URL"]
+HOME_API_URL = config["ENV_URLS"]["HOME_API_URL"]
+EXTERNAL_URL = config["ENV_URLS"]["EXTERNAL_URL"]
 
 # 客源方
-C_AGENT_ACCT = 'lijq36'
-C_AGENT_NO = '1123087'
-C_AGENT_PWD = 'G2ixDimNFionUXv1022'
-C_AGENT_PWD_ENTRY = "Ci+0OLf1Nl79FQr42K2YK8BXQFCK4U/WMYsNAWlOEtWIkIPnpAU2wmRBd6u5KWMMwNdV3/DACc+vuhoAETTiqCp2H8MFlMLyqvi7SB+kjgFUCsBHeI1flSDJxxGGjA27cgYQEe/7KfYhVYNSWt22KhJZ0VXirwDNLiGZUonrTy358MLGd+qnqg5VmB5hKt/i5Ni6FcZjtWlbP5lmXyq5WJGvr2S+aI7a/AndeCJGg3pFLSPKye3msTy0FcKSoprecp6UzC/NcpLb97ccSNV9izOnCMp/0kgk/3inFEuNEykN04rCRZWSdUvp6q1qacp1RWFNSsb8FWpCQE4o8irAvA=="
+C_AGENT_ACCT = config["C_AGENT"]["ACCT"]
+C_AGENT_NO = config["C_AGENT"]["NO"]
+C_AGENT_PWD = config["C_AGENT"]["PWD"]
+C_AGENT_PWD_ENTRY = config["C_AGENT"]["PWD_ENTRY"]
 
 # 房源方
-P_AGENT_ACCT = 'cuixq'
-P_AGENT_NO = '1096089'
-P_AGENT_PWD = 'G2ixDimNFionUXv1022'
-P_AGENT_PWD_ENTRY = "Ci+0OLf1Nl79FQr42K2YK8BXQFCK4U/WMYsNAWlOEtWIkIPnpAU2wmRBd6u5KWMMwNdV3/DACc+vuhoAETTiqCp2H8MFlMLyqvi7SB+kjgFUCsBHeI1flSDJxxGGjA27cgYQEe/7KfYhVYNSWt22KhJZ0VXirwDNLiGZUonrTy358MLGd+qnqg5VmB5hKt/i5Ni6FcZjtWlbP5lmXyq5WJGvr2S+aI7a/AndeCJGg3pFLSPKye3msTy0FcKSoprecp6UzC/NcpLb97ccSNV9izOnCMp/0kgk/3inFEuNEykN04rCRZWSdUvp6q1qacp1RWFNSsb8FWpCQE4o8irAvA=="
+P_AGENT_ACCT = config["P_AGENT"]["ACCT"]
+P_AGENT_NO = config["P_AGENT"]["NO"]
+P_AGENT_PWD = config["P_AGENT"]["PWD"]
+P_AGENT_PWD_ENTRY = config["P_AGENT"]["PWD_ENTRY"]
 
 # 密码管理-默认密码
-DEFAULT_PWD = 'G2ixDimNFionUXv1022'
+DEFAULT_PWD = config["DEFAULT_PWD"]
 
 # 指定用户
-AGENT_INFO = {
-    "agentAcct": "wangcc39",
-    "agentEmpNo": "1132130",
-    "agentName": "王聪聪",
-    "agentPwd": "tw.416991",
-    "shopAcct": "liqy18",
-    "shopEmpNo": "1103360",
-    "shopName": "李青玉",
-    "shopPwd": "tw.771158",
-    "zjAcct": "wangyl4",
-    "zjEmpNo": "1019287",
-    "zjName": "王亚立",
-    "zjPwd": "wyl.168188",
-    "fzAcct": "dengchuan",
-    "fzEmpNo": "1021693",
-    "fzName": "邓川",
-    "fzPwd": "taiwu@uat.1234",
-    "syzAcct": "heqx",
-    "syzEmpNo": "1001856",
-    "syzName": "何庆霞",
-    "syzPwd": "taiwu@uat.1234"
-}
+AGENT_INFO = config["AGENT_INFO"]
 
-# # 日志路径
-LOG_PATH = r'C:\autoTesting\log'
+# 日志路径
+LOG_PATH = config["PATHS"]["LOG_PATH"]
 # 冒烟数据
-DATA_PATH = r'C:\autoTesting\report'
+DATA_PATH = config["PATHS"]["DATA_PATH"]
 # Allure报告地址
-REPORT_PATH = r'C:\autoTesting\report'
-# ###########################################################生产环境配置
-
-
-# ###########################################################测试环境配置
-# # # 测试环境配置
-# HOME_ENV_URL = r'https://uathome.taiwu.com/login'
-# HOME_MAIN_URL = r'https://uathome.taiwu.com/'
-# HOME_API_URL = r'https://uatagentapigateway.taiwu.com/'
-# EXTERNAL_URL = r"https://uatexternalapigateway.taiwu.com/"
-#
-# C_AGENT_ACCT = 'zhaobq'
-# C_AGENT_NO = '1023560'
-# C_AGENT_PWD = 'taiwu@uat.1234'
-# C_AGENT_PWD_ENTRY = "YVgXhb6DgIbf24uAvmszEd3qRJjkLlcpwHJRdC90Atqh4PQf+rFRjucTp+h3zld7H+MCTfPb4FFnHTZICeZPSlamz7+Ow3qEBe3n+4U8IZJcELItESlUPC9GNiENiG9yp9RzmVTufP9qyg9iUITjdJ5mXxtRNS298i54xCEnFYPBMW4neosjsWQveNdCNrp5WW83LeaDPUkEDjzd9HsCCYfASAaYy8sOrOtRNmfeUZz/gd29Qs0e7cdSwzBrsi3xjU3I0peq1KwuK93kWbNVOChLZ2PIl7lb5n68AVOJRCoT80cOLDMB7QNpOK1b983OptnSMcPu2GZkaupPZoJxUg=="
-#
-# P_AGENT_ACCT = 'cuixq'
-# P_AGENT_NO = '1096089'
-# P_AGENT_PWD = 'taiwu@uat.1234'
-# P_AGENT_PWD_ENTRY = "YVgXhb6DgIbf24uAvmszEd3qRJjkLlcpwHJRdC90Atqh4PQf+rFRjucTp+h3zld7H+MCTfPb4FFnHTZICeZPSlamz7+Ow3qEBe3n+4U8IZJcELItESlUPC9GNiENiG9yp9RzmVTufP9qyg9iUITjdJ5mXxtRNS298i54xCEnFYPBMW4neosjsWQveNdCNrp5WW83LeaDPUkEDjzd9HsCCYfASAaYy8sOrOtRNmfeUZz/gd29Qs0e7cdSwzBrsi3xjU3I0peq1KwuK93kWbNVOChLZ2PIl7lb5n68AVOJRCoT80cOLDMB7QNpOK1b983OptnSMcPu2GZkaupPZoJxUg=="
-#
-# DEFAULT_PWD = 'taiwu@uat.1234'
-
-# # 日志路径
-# LOG_PATH = r'D:\code\AgentUI\log'
-# # 测试数据
-# DATA_PATH = r'D:\code\AgentUI\report'
-# # Allure报告地址
-# REPORT_PATH = r'D:\code\AgentUI\report'
-
-# # 指定用户
-# AGENT_INFO = {
-#     "agentAcct": "zhaobq",
-#     "agentEmpNo": "1023560",
-#     "agentName": "赵邦强",
-#     "agentPwd": "taiwu@uat.1234",
-#     "shopAcct": "xudl2",
-#     "shopEmpNo": "1064250",
-#     "shopName": "徐达林",
-#     "shopPwd": "taiwu@uat.1234",
-#     "zjAcct": "aiqq",
-#     "zjEmpNo": "1006029",
-#     "zjName": "艾庆庆",
-#     "zjPwd": "taiwu@uat.1234",
-#     "fzAcct": "dengchuan",
-#     "fzEmpNo": "1021693",
-#     "fzName": "邓川",
-#     "fzPwd": "taiwu@uat.1234",
-#     "syzAcct": "heqx",
-#     "syzEmpNo": "1001856",
-#     "syzName": "何庆霞",
-#     "syzPwd": "taiwu@uat.1234"
-# }
-# ###########################################################测试环境配置
+REPORT_PATH = config["PATHS"]["REPORT_PATH"]
 
 # 摄影师
-MANAGER_PHOTOGRAPHER = 'liaoly'
-MANAGER_PHOTOGRAPHER_PWD = 'test.1234'
-MANAGER_PHOTOGRAPHER_NAME = '廖丽艳'
+MANAGER_PHOTOGRAPHER = config["PHOTOGRAPHER"]["ACCT"]
+MANAGER_PHOTOGRAPHER_PWD = config["PHOTOGRAPHER"]["PWD"]
+MANAGER_PHOTOGRAPHER_NAME = config["PHOTOGRAPHER"]["NAME"]
 
 # 企微 webhook
-# WEBHOOK = 'https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=d07fad25-c83d-4e24-a24c-944c073c75c7'
+WEBHOOK = config.get("WEBHOOK")

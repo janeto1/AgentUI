@@ -64,17 +64,41 @@ def main(level=None, timestamp=None, **kwargs):
 
 
 if __name__ == '__main__':
-    """
-    支持命令行参数:
-      python main.py [level] [timestamp]
-    示例:
-      python main.py P0 20251010_120000 1
-      python main.py P1 20251010_120000 1
-      python main.py
-    """
-    level_arg = sys.argv[1] if len(sys.argv) > 1 else None
-    timestamp_arg = sys.argv[2] if len(sys.argv) > 2 else None
-    run_type_arg = int(sys.argv[3]) if len(sys.argv) > 3 else setting.RUN_TYPE
+    # 新顺序：RUN_ENV -> RUN_TYPE -> LEVEL -> TIMESTAMP
+    # sys.argv[1] = RUN_ENV
+    # sys.argv[2] = RUN_TYPE
+    # sys.argv[2] = LEVEL
+    # sys.argv[3] = TIMESTAMP (可为空 "")
+    # 事例：python main.py prod 0 P4
+
+    if len(sys.argv) < 3:
+        print("Usage: python main.py <run_env> <run_type> <level> <timestamp>")
+        sys.exit(1)
+
+    # 解析 RUN_ENV
+    try:
+        run_env_arg = sys.argv[1]
+    except (ValueError, IndexError):
+        print("[Error] RUN_ENV must be (prod or uat or debug)")
+        run_env_arg = "uat"
+
+    # 解析 RUN_TYPE
+    try:
+        run_type_arg = int(sys.argv[2])
+    except (ValueError, IndexError):
+        print("[Error] RUN_TYPE must be an integer (0 or 1)")
+        run_type_arg = 0
+
+    # 解析 LEVEL
+    level_arg = sys.argv[3] if len(sys.argv) > 3 else 'P0'
+
+    # 解析 TIMESTAMP
+    timestamp_arg = sys.argv[4] if len(sys.argv) > 4 else None
+
+    # 设置到全局配置
     setting.RUN_TYPE = run_type_arg
-    logger.info(f"[INFO] RUN_TYPE set to {setting.RUN_TYPE}")
-    main(level_arg, timestamp_arg)
+    setting.CONFIG_NAME = run_env_arg
+
+    # 调用主函数
+    print(f"[Main] CONFIG_NAME={run_env_arg}, RUN_TYPE={run_type_arg}, LEVEL={level_arg}, TIMESTAMP={timestamp_arg}")
+    main(level=level_arg, timestamp=timestamp_arg)
