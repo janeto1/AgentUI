@@ -11,7 +11,10 @@ def load_config(config_name="uat"):
     加载外部配置文件
     :param config_name: prod / uat / debug
     """
+    # 生产路径
     config_path = f"C:\\autoTesting\\config\\settings_{config_name}.json"
+
+    # 测试路径
     # config_path = f"D:\code\AgentUI\config\settings_uat.json"
 
     if not os.path.exists(config_path):
