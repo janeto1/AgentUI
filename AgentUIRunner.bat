@@ -39,7 +39,7 @@ echo.
 echo ========================================
 echo         UI Automation Runner
 echo ========================================
-echo ENV:       %ENV%
+echo ENV:  %ENV%
 echo RUN_TYPE:  %RUN_TYPE%
 IF "%LEVEL%"=="" (
     echo LEVEL: [未指定，执行全部用例]

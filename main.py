@@ -6,7 +6,6 @@ from pathlib import Path
 import sys
 import pytest
 import setting
-from setting import APP_TITLE, REPORT_PATH
 
 logger = logging.getLogger(__name__)
 
@@ -28,8 +27,8 @@ def main(level=None, timestamp=None, **kwargs):
         date_time_str = datetime.datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
 
     # 创建 Allure 结果与报告目录
-    results_dir = Path(f"{REPORT_PATH}/{APP_TITLE}-allure-results_{date_time_str}")
-    report_dir = Path(f"{REPORT_PATH}/{APP_TITLE}-allure-report_{date_time_str}")
+    results_dir = Path(f"{setting.REPORT_PATH}/{setting.APP_TITLE}-allure-results_{date_time_str}")
+    report_dir = Path(f"{setting.REPORT_PATH}/{setting.APP_TITLE}-allure-report_{date_time_str}")
     os.makedirs(results_dir, exist_ok=True)
     os.makedirs(report_dir, exist_ok=True)
 
