@@ -1,54 +1,88 @@
 # -*- coding: utf-8 -*-
 # @Time : 2024/5/13
 # @Author : ruanyf1
-import os
 from config.ConfigLoader import load_config
 
-# 加载配置
-CONFIG_NAME = "uat"  # 默认值，会被 main.py 动态覆盖
-config = load_config(CONFIG_NAME)
+CONFIG_NAME = ""
+RUN_TYPE = 0
+APP_TITLE = ""
+HOME_ENV_URL = ""
+HOME_MAIN_URL = ""
+HOME_API_URL = ""
+EXTERNAL_URL = ""
+C_AGENT_ACCT = ""
+C_AGENT_NO = ""
+C_AGENT_PWD = ""
+C_AGENT_PWD_ENTRY = ""
+P_AGENT_ACCT = ""
+P_AGENT_NO = ""
+P_AGENT_PWD = ""
+P_AGENT_PWD_ENTRY = ""
+DEFAULT_PWD = ""
+AGENT_INFO = {}
+LOG_PATH = ""
+DATA_PATH = ""
+REPORT_PATH = ""
+MANAGER_PHOTOGRAPHER = ""
+MANAGER_PHOTOGRAPHER_PWD = ""
+MANAGER_PHOTOGRAPHER_NAME = ""
+WEBHOOK = None
 
-# 项目名称
-APP_TITLE = config['APP_TITLE']
 
-## run_type: 0-获取客源方、房源方一条线账号，1-指定账号运行
-RUN_TYPE = config['RUN_TYPE']  # 会被 main.py 动态覆盖
+def init(config_name="uat", run_type=0):
+    global CONFIG_NAME, RUN_TYPE
+    global APP_TITLE, HOME_ENV_URL, HOME_MAIN_URL, HOME_API_URL, EXTERNAL_URL
+    global C_AGENT_ACCT, C_AGENT_NO, C_AGENT_PWD, C_AGENT_PWD_ENTRY
+    global P_AGENT_ACCT, P_AGENT_NO, P_AGENT_PWD, P_AGENT_PWD_ENTRY
+    global DEFAULT_PWD, AGENT_INFO
+    global LOG_PATH, DATA_PATH, REPORT_PATH
+    global MANAGER_PHOTOGRAPHER, MANAGER_PHOTOGRAPHER_PWD, MANAGER_PHOTOGRAPHER_NAME
+    global WEBHOOK
 
-## 环境地址
-HOME_ENV_URL = config["ENV_URLS"]["HOME_ENV_URL"]
-HOME_MAIN_URL = config["ENV_URLS"]["HOME_MAIN_URL"]
-HOME_API_URL = config["ENV_URLS"]["HOME_API_URL"]
-EXTERNAL_URL = config["ENV_URLS"]["EXTERNAL_URL"]
+    # 加载配置
+    config = load_config(config_name)
 
-# 客源方
-C_AGENT_ACCT = config["C_AGENT"]["ACCT"]
-C_AGENT_NO = config["C_AGENT"]["NO"]
-C_AGENT_PWD = config["C_AGENT"]["PWD"]
-C_AGENT_PWD_ENTRY = config["C_AGENT"]["PWD_ENTRY"]
+    # 项目名称
+    APP_TITLE = config['APP_TITLE']
 
-# 房源方
-P_AGENT_ACCT = config["P_AGENT"]["ACCT"]
-P_AGENT_NO = config["P_AGENT"]["NO"]
-P_AGENT_PWD = config["P_AGENT"]["PWD"]
-P_AGENT_PWD_ENTRY = config["P_AGENT"]["PWD_ENTRY"]
+    ## run_type: 0-获取客源方、房源方一条线账号，1-指定账号运行
+    RUN_TYPE = run_type  # 会被 main.py 动态覆盖
 
-# 密码管理-默认密码
-DEFAULT_PWD = config["DEFAULT_PWD"]
+    ## 环境地址
+    HOME_ENV_URL = config["ENV_URLS"]["HOME_ENV_URL"]
+    HOME_MAIN_URL = config["ENV_URLS"]["HOME_MAIN_URL"]
+    HOME_API_URL = config["ENV_URLS"]["HOME_API_URL"]
+    EXTERNAL_URL = config["ENV_URLS"]["EXTERNAL_URL"]
 
-# 指定用户
-AGENT_INFO = config["AGENT_INFO"]
+    # 客源方
+    C_AGENT_ACCT = config["C_AGENT"]["ACCT"]
+    C_AGENT_NO = config["C_AGENT"]["NO"]
+    C_AGENT_PWD = config["C_AGENT"]["PWD"]
+    C_AGENT_PWD_ENTRY = config["C_AGENT"]["PWD_ENTRY"]
 
-# 日志路径
-LOG_PATH = config["PATHS"]["LOG_PATH"]
-# 冒烟数据
-DATA_PATH = config["PATHS"]["DATA_PATH"]
-# Allure报告地址
-REPORT_PATH = config["PATHS"]["REPORT_PATH"]
+    # 房源方
+    P_AGENT_ACCT = config["P_AGENT"]["ACCT"]
+    P_AGENT_NO = config["P_AGENT"]["NO"]
+    P_AGENT_PWD = config["P_AGENT"]["PWD"]
+    P_AGENT_PWD_ENTRY = config["P_AGENT"]["PWD_ENTRY"]
 
-# 摄影师
-MANAGER_PHOTOGRAPHER = config["PHOTOGRAPHER"]["ACCT"]
-MANAGER_PHOTOGRAPHER_PWD = config["PHOTOGRAPHER"]["PWD"]
-MANAGER_PHOTOGRAPHER_NAME = config["PHOTOGRAPHER"]["NAME"]
+    # 密码管理-默认密码
+    DEFAULT_PWD = config["DEFAULT_PWD"]
 
-# 企微 webhook
-WEBHOOK = config.get("WEBHOOK")
+    # 指定用户
+    AGENT_INFO = config["AGENT_INFO"]
+
+    # 日志路径
+    LOG_PATH = config["PATHS"]["LOG_PATH"]
+    # 冒烟数据
+    DATA_PATH = config["PATHS"]["DATA_PATH"]
+    # Allure报告地址
+    REPORT_PATH = config["PATHS"]["REPORT_PATH"]
+
+    # 摄影师
+    MANAGER_PHOTOGRAPHER = config["PHOTOGRAPHER"]["ACCT"]
+    MANAGER_PHOTOGRAPHER_PWD = config["PHOTOGRAPHER"]["PWD"]
+    MANAGER_PHOTOGRAPHER_NAME = config["PHOTOGRAPHER"]["NAME"]
+
+    # 企微 webhook
+    WEBHOOK = config.get("WEBHOOK")
