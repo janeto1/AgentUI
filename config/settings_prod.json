@@ -1,0 +1,56 @@
+{
+	"APP_TITLE": "AgentUI",
+	"RUN_TYPE": 0,
+	"ENV_URLS": {
+		"HOME_ENV_URL": "https://home.taiwu.com/login",
+		"HOME_MAIN_URL": "https://home.taiwu.com/",
+		"HOME_API_URL": "https://agentapigateway.taiwu.com/",
+		"EXTERNAL_URL": "https://externalapigateway.taiwu.com/"
+	},
+	"C_AGENT": {
+		"ACCT": "lijq36",
+		"NO": "1123087",
+		"PWD": "G2ixDimNFionUXv1022",
+		"PWD_ENTRY": "Ci+0OLf1Nl79FQr42K2YK8BXQFCK4U/WMYsNAWlOEtWIkIPnpAU2wmRBd6u5KWMMwNdV3/DACc+vuhoAETTiqCp2H8MFlMLyqvi7SB+kjgFUCsBHeI1flSDJxxGGjA27cgYQEe/7KfYhVYNSWt22KhJZ0VXirwDNLiGZUonrTy358MLGd+qnqg5VmB5hKt/i5Ni6FcZjtWlbP5lmXyq5WJGvr2S+aI7a/AndeCJGg3pFLSPKye3msTy0FcKSoprecp6UzC/NcpLb97ccSNV9izOnCMp/0kgk/3inFEuNEykN04rCRZWSdUvp6q1qacp1RWFNSsb8FWpCQE4o8irAvA=="
+	},
+	"P_AGENT": {
+		"ACCT": "cuixq",
+		"NO": "1096089",
+		"PWD": "G2ixDimNFionUXv1022",
+		"PWD_ENTRY": "Ci+0OLf1Nl79FQr42K2YK8BXQFCK4U/WMYsNAWlOEtWIkIPnpAU2wmRBd6u5KWMMwNdV3/DACc+vuhoAETTiqCp2H8MFlMLyqvi7SB+kjgFUCsBHeI1flSDJxxGGjA27cgYQEe/7KfYhVYNSWt22KhJZ0VXirwDNLiGZUonrTy358MLGd+qnqg5VmB5hKt/i5Ni6FcZjtWlbP5lmXyq5WJGvr2S+aI7a/AndeCJGg3pFLSPKye3msTy0FcKSoprecp6UzC/NcpLb97ccSNV9izOnCMp/0kgk/3inFEuNEykN04rCRZWSdUvp6q1qacp1RWFNSsb8FWpCQE4o8irAvA=="
+	},
+	"DEFAULT_PWD": "G2ixDimNFionUXv1022",
+	"AGENT_INFO": {
+		"agentAcct": "wangcc39",
+		"agentEmpNo": "1132130",
+		"agentName": "王聪聪",
+		"agentPwd": "tw.416991",
+		"shopAcct": "liqy18",
+		"shopEmpNo": "1103360",
+		"shopName": "李青玉",
+		"shopPwd": "tw.771158",
+		"zjAcct": "wangyl4",
+		"zjEmpNo": "1019287",
+		"zjName": "王亚立",
+		"zjPwd": "wyl.168188",
+		"fzAcct": "dengchuan",
+		"fzEmpNo": "1021693",
+		"fzName": "邓川",
+		"fzPwd": "taiwu@uat.1234",
+		"syzAcct": "heqx",
+		"syzEmpNo": "1001856",
+		"syzName": "何庆霞",
+		"syzPwd": "taiwu@uat.1234"
+	},
+	"PHOTOGRAPHER": {
+		"ACCT": "liaoly",
+		"PWD": "test.1234",
+		"NAME": "廖丽艳"
+	},
+	"PATHS": {
+		"LOG_PATH": "C:\\\\autoTesting\\\\log",
+		"DATA_PATH": "C:\\\\autoTesting\\\\report",
+		"REPORT_PATH": "C:\\\\autoTesting\\\\report"
+	},
+	"WEBHOOK": "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=d07fad25-c83d-4e24-a24c-944c073c75c7"
+}
