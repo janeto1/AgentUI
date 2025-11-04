@@ -5,7 +5,6 @@ import os
 from pathlib import Path
 import sys
 import pytest
-
 import setting
 from setting import APP_TITLE, REPORT_PATH
 
@@ -96,8 +95,7 @@ if __name__ == '__main__':
     timestamp_arg = sys.argv[4] if len(sys.argv) > 4 else None
 
     # 设置到全局配置
-    setting.RUN_TYPE = run_type_arg
-    setting.CONFIG_NAME = run_env_arg
+    setting.init(config_name=run_env_arg, run_type=run_type_arg)
 
     # 调用主函数
     print(f"[Main] CONFIG_NAME={run_env_arg}, RUN_TYPE={run_type_arg}, LEVEL={level_arg}, TIMESTAMP={timestamp_arg}")
