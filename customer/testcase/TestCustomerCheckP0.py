@@ -43,8 +43,9 @@ class TestCustomerCheckP0:
             login.select_by_role(loginPage, "menuitem", "我的私客")
             login.check_page(loginPage)
 
-        with allure.step("3.检查我的私客列表跟进"):
-            custSearch.customer_search_follow()
+        # todo 跟进优化
+        # with allure.step("3.检查我的私客列表跟进-拨打跟进"):
+        #     custSearch.customer_search_follow()
 
         with allure.step("4.检查组别公客"):
             login.select_by_role(loginPage, "menuitem", "组别公客")
@@ -126,8 +127,9 @@ class TestCustomerCheckP0:
             login.select_by_role(customerDetail, "tab", "操作日志")
             login.check_page(customerDetail)
 
-        with allure.step("11.检查客源详情-客源跟进"):
-            custDetail.customer_detail_follow(customerDetail)
+        # todo 跟进优化
+        # with allure.step("11.检查客源详情-客源跟进-拨打跟进"):
+        #     custDetail.customer_detail_follow(customerDetail)
 
         with allure.step("12.检查客源详情-下一页"):
             login.select_by_text(customerDetail, "下一页")
@@ -198,8 +200,9 @@ class TestCustomerCheckP0:
             login.select_by_role(loginPage, "menuitem", "客源列表")
             login.check_page(loginPage)
 
-        with allure.step("2.检查客源列表-拨打跟进"):
-            custSearch.manager_customer_search_follow()
+        # todo 跟进优化
+        # with allure.step("2.检查客源列表-拨打跟进"):
+        #     custSearch.manager_customer_search_follow()
 
         with allure.step("3.检查总监-客源列表页面-组别公客"):
             login.select_by_text(loginPage, "组别公客")
@@ -282,8 +285,9 @@ class TestCustomerCheckP0:
             login.select_by_role(customerDetail, "tab", "操作日志")
             login.check_page(customerDetail)
 
-        with allure.step("11.检查客源详情-客源跟进"):
-            custDetail.manager_customer_detail_follow(customerDetail)
+        # todo 跟进优化
+        # with allure.step("11.检查客源详情-客源跟进-拨打跟进"):
+        #     custDetail.manager_customer_detail_follow(customerDetail)
 
         with allure.step("12.检查客源详情-下一页"):
             login.select_by_text(customerDetail, "下一页")

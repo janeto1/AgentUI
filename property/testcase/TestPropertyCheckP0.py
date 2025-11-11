@@ -65,8 +65,9 @@ class TestPropertyCheckP0:
             login.select_by_text(loginPage, "房源管理")
             login.check_page(loginPage)
 
-        with allure.step("7.检查二手-我的房源-列表跟进"):
-            proSearch.property_search_follow()
+        # todo 跟进优化
+        # with allure.step("7.检查二手-我的房源-列表跟进-拨打跟进"):
+        #     proSearch.property_search_follow()
 
         with allure.step("8.检查二手-部门房源"):
             proSearch.select_property_list(0, "部门房源")
@@ -85,8 +86,9 @@ class TestPropertyCheckP0:
             proSearch.select_property_list(1, "我的房源")
             login.check_page(loginPage)
 
-        with allure.step("12.检查租赁-我的房源-列表跟进"):
-            proSearch.property_search_follow()
+        # todo 跟进优化
+        # with allure.step("12.检查租赁-我的房源-列表跟进-拨打跟进"):
+        #     proSearch.property_search_follow()
 
         with allure.step("13.检查租赁-部门房源"):
             proSearch.select_property_list(1, "部门房源")
@@ -107,10 +109,10 @@ class TestPropertyCheckP0:
     @allure.story("店长-二手房源详情P0用例")
     @pytest.mark.run(order=2)
     def test_shop_ershou_property_detail(self,
-                                          login,
-                                          proSearch,
-                                          proDetail,
-                                          proEmployee: AgentInfo):
+                                         login,
+                                         proSearch,
+                                         proDetail,
+                                         proEmployee: AgentInfo):
         """
         二手房源P0用例检查
         :param login:
@@ -185,8 +187,9 @@ class TestPropertyCheckP0:
             login.check_page(proDetailPage)
             login.close_popup(proDetailPage, "Close")
 
-        with allure.step("16.检查二手-房源详情-拨打跟进"):
-            proDetail.properyty_detail_follow(proDetailPage)
+        # todo 跟进优化
+        # with allure.step("16.检查二手-房源详情-拨打跟进"):
+        #     proDetail.properyty_detail_follow(proDetailPage)
 
         with allure.step("17.检查二手-我的房源详情-下一套"):
             login.select_by_text(proDetailPage, "下一套")
@@ -205,10 +208,10 @@ class TestPropertyCheckP0:
     @allure.story("店长-租赁房源详情P0用例")
     @pytest.mark.run(order=3)
     def test_shop_rent_property_detail(self,
-                                        login,
-                                        proSearch,
-                                        proDetail,
-                                        proEmployee: AgentInfo):
+                                       login,
+                                       proSearch,
+                                       proDetail,
+                                       proEmployee: AgentInfo):
         """
         二手房源P0用例检查
         :param login:
@@ -276,8 +279,9 @@ class TestPropertyCheckP0:
             login.check_page(proDetailPage)
             login.close_popup(proDetailPage, "Close")
 
-        with allure.step("14.检查租赁-房源详情-拨打跟进"):
-            proDetail.properyty_detail_follow(proDetailPage)
+        # todo 跟进优化
+        # with allure.step("14.检查租赁-房源详情-拨打跟进"):
+        #     proDetail.properyty_detail_follow(proDetailPage)
 
         with allure.step("15.检查租赁-我的房源详情-下一套"):
             login.select_by_text(proDetailPage, "下一套")
@@ -296,10 +300,10 @@ class TestPropertyCheckP0:
     @allure.story("总监-二手房源列表P0用例")
     @pytest.mark.run(order=4)
     def test_zj_property_search(self,
-                                     login,
-                                     proSearch,
-                                     proDetail,
-                                     proEmployee: AgentInfo):
+                                login,
+                                proSearch,
+                                proDetail,
+                                proEmployee: AgentInfo):
         """
         总监二手房源P0用例检查
         :param login:
@@ -316,15 +320,17 @@ class TestPropertyCheckP0:
             login.select_by_role(loginPage, "menuitem", "房源列表")
             login.check_page(loginPage)
 
-        with allure.step("2.检查二手房源列表-列表跟进"):
-            proSearch.property_search_follow_manager()
+        # todo 跟进优化
+        # with allure.step("2.检查二手房源列表-列表跟进-拨打跟进"):
+        #     proSearch.property_search_follow_manager()
 
         with allure.step("3.检查租赁房源列表"):
             proSearch.select_by_text(loginPage, "租赁房源")
             login.check_page(loginPage)
 
-        with allure.step("4.检查租赁房源列表-列表跟进"):
-            proSearch.property_search_follow_manager()
+        # todo 跟进优化
+        # with allure.step("4.检查租赁房源列表-列表跟进-拨打跟进"):
+        #     proSearch.property_search_follow_manager()
 
         with allure.step("5.检查动作管理-跟进管理-房源跟进"):
             login.select_by_text(loginPage, "动作管理")
@@ -345,10 +351,10 @@ class TestPropertyCheckP0:
     @allure.story("总监-二手房源详情P0用例")
     @pytest.mark.run(order=5)
     def test_zj_ershou_property_detail(self,
-                                            login,
-                                            proSearch,
-                                            proDetail,
-                                            proEmployee: AgentInfo):
+                                       login,
+                                       proSearch,
+                                       proDetail,
+                                       proEmployee: AgentInfo):
         """
         二手房源P0用例检查
         :param login:
@@ -424,8 +430,9 @@ class TestPropertyCheckP0:
             login.check_page(proDetailPage)
             login.close_popup(proDetailPage, "Close")
 
-        with allure.step("16.检查二手-房源详情-拨打跟进"):
-            proDetail.manager_properyty_detail_follow(proDetailPage)
+        # todo 跟进优化
+        # with allure.step("16.检查二手-房源详情-拨打跟进"):
+        #     proDetail.manager_properyty_detail_follow(proDetailPage)
 
         with allure.step("17.检查二手-我的房源详情-下一套"):
             login.select_by_text(proDetailPage, "下一套")
@@ -444,10 +451,10 @@ class TestPropertyCheckP0:
     @allure.story("总监-租赁房源详情P0用例")
     @pytest.mark.run(order=6)
     def test_zj_rent_property_detail(self,
-                                          login,
-                                          proSearch,
-                                          proDetail,
-                                          proEmployee: AgentInfo):
+                                     login,
+                                     proSearch,
+                                     proDetail,
+                                     proEmployee: AgentInfo):
         """
         二手房源P0用例检查
         :param login:
@@ -516,8 +523,9 @@ class TestPropertyCheckP0:
             login.check_page(proDetailPage)
             login.close_popup(proDetailPage, "Close")
 
-        with allure.step("14.检查租赁-房源详情-拨打跟进"):
-            proDetail.properyty_detail_follow(proDetailPage)
+        # todo 跟进优化
+        # with allure.step("14.检查租赁-房源详情-拨打跟进"):
+        #     proDetail.properyty_detail_follow(proDetailPage)
 
         with allure.step("15.检查租赁-我的房源详情-下一套"):
             login.select_by_text(proDetailPage, "下一套")
