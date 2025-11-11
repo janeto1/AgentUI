@@ -92,6 +92,7 @@ class Login(BasePage):
                 loc.click()
         except Exception:
             print("2秒找不到推广弹框继续执行")
+
     @UIlogging
     def shop_login_resbility(self, userName: str, password: str, url: str) -> None:
         """
@@ -137,6 +138,7 @@ class Login(BasePage):
         self.input_user_name(userName)
         self.input_password(password)
         self.click_login_btn('登 录')
+        self.close_popup(self.page, "Close")
         # self.close_recommend_pop()
         return self.page
 

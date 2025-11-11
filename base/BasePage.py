@@ -134,8 +134,13 @@ class BasePage:
         :param newPage:
         :return:
         """
-        newPage.wait_for_timeout(1000)
         try:
+            # 等待页面基本加载完成
+            newPage.wait_for_load_state("load")
+
+            # 给弹窗一些出现的时间，但使用更短的固定等待
+            newPage.wait_for_timeout(1000)
+
             # 责任弹框
             close_button = newPage.get_by_role("button", name=name)
             if close_button.count() > 0:
@@ -144,6 +149,26 @@ class BasePage:
             recommend_button = newPage.get_by_text("跳过")
             if recommend_button.count() > 0:
                 recommend_button.click()
+            # 推广弹框
+            tuiguang_pop = newPage.locator(".moo-close")
+
+            try:
+                # 等待元素出现，最多等待2秒
+                tuiguang_pop.wait_for(state="visible", timeout=2000)
+                if tuiguang_pop.count() > 0:
+                    tuiguang_pop.click()
+            except:
+                # 如果元素未出现，不抛出异常，继续执行其他逻辑
+                pass
+
+            # 周二弹框
+            zhouer_button = newPage.locator(
+                "xpath=//span[contains(text(), '值班安排')]/following-sibling::button[@type='button']")
+            # 检查按钮是否存在并点击
+            zhouer_button.wait_for(state="visible", timeout=1000)
+            if zhouer_button.count() > 0:
+                zhouer_button.click()
+                logger.debug("成功关闭值班安排弹窗")
         except:
             pass
 
