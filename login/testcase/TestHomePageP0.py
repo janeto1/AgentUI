@@ -135,8 +135,6 @@ class TestHomePageP0:
         """
         with allure.step("1.登录打开首页"):
             loginPage = login.agent_login(proEmployee.shopAcct, proEmployee.shopPwd, HOME_ENV_URL)
-            homePage.close_popup(loginPage, "Close")
-            homePage.close_duty_popup(loginPage)  # 关闭值班
             login.check_page(loginPage)
 
         with allure.step("2.检查自定义白板"):
@@ -230,8 +228,6 @@ class TestHomePageP0:
         """
         with allure.step("1.登录打开首页"):
             loginPage = login.agent_login(proEmployee.zjAcct, proEmployee.zjPwd, HOME_ENV_URL)
-            homePage.close_popup(loginPage, "Close")
-            homePage.close_duty_popup(loginPage)  # 关闭值班
             login.check_page(loginPage)
 
         with allure.step("2.检查自定义白板"):

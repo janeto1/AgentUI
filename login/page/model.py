@@ -35,3 +35,7 @@ class AgentInfo:
     syzEmpNo: str = ""
     syzName: str = ""
     syzPwd: str = ""
+    mlAcct: str = ""
+    mlEmpNo: str = ""
+    mlName: str = ""
+    mlPwd: str = ""

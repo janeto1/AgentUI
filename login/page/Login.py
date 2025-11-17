@@ -138,7 +138,7 @@ class Login(BasePage):
         self.input_user_name(userName)
         self.input_password(password)
         self.click_login_btn('登 录')
-        self.close_popup(self.page, "Close")
+        self.close_login_popup(self.page, "Close")
         # self.close_recommend_pop()
         return self.page
 
@@ -199,11 +199,15 @@ class Login(BasePage):
         :param run_type: 0 一条线、1 指定账号
         :return:
         """
+        acount_agent = dict()
         if RUN_TYPE == 1:
-            return AGENT_INFO
+            acount_agent = AGENT_INFO
         else:
             # 调用接口获取员工信息
-            return self.api_employees_card(user, pwd, empNo)
+            acount_agent = self.api_employees_card(user, pwd, empNo)
+        # 增加管理端账号
+        acount_agent.update(MANAGE_INFO)
+        return acount_agent
 
     @UIlogging
     def api_employees_card(self, user: str, pwd: str, empNo: str) -> dict:

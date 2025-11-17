@@ -69,8 +69,6 @@ class TestSaleTrade:
 
         with allure.step("5.店长审核签字合同"):
             shopPage = login.agent_login(custEmployee.shopAcct, custEmployee.shopPwd, HOME_ENV_URL)
-            login.close_popup(shopPage, "Close")
-            login.close_duty_popup(shopPage)
             flowSearchPage = homePage.open_flow_center(shopPage, "待我处理")
             flowAuditPage = proFlow.flow_center(flowSearchPage, flow_type="交易流程", key_word="居间签字合同审批")
             proFlow.flow_center_trade_audit_base(newPage=flowAuditPage, role="店长", key_word="居间签字合同审批")
@@ -79,8 +77,6 @@ class TestSaleTrade:
 
         with allure.step("6.总监审核签字合同"):
             zjLoginPage = login.agent_login(custEmployee.zjAcct, custEmployee.zjPwd, HOME_ENV_URL)
-            login.close_popup(shopPage, "Close")
-            login.close_duty_popup(shopPage)
             proFlow.flow_center_mananger(zjLoginPage)
             flowAuditPage = proFlow.flow_center(zjLoginPage, flow_type="交易流程", key_word="居间签字合同审批")
             proFlow.flow_center_trade_audit_manager(flowAuditPage, "总监")

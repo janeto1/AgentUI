@@ -5,6 +5,7 @@ import allure
 import pytest
 from login.page.model import AgentInfo
 from setting import HOME_ENV_URL
+import re
 
 """
 客源P0用例检查
@@ -43,9 +44,10 @@ class TestCustomerCheckP0:
             login.select_by_role(loginPage, "menuitem", "我的私客")
             login.check_page(loginPage)
 
-        # todo 跟进优化
-        # with allure.step("3.检查我的私客列表跟进-拨打跟进"):
-        #     custSearch.customer_search_follow()
+        with allure.step("3.检查我的私客列表跟进-拨打跟进"):
+            phoneNum = custSearch.customer_search_follow()
+            # 验证返回的电话号码是连续的数字
+            assert re.fullmatch(r'\d+', phoneNum.strip()), f"返回的电话号码不是连续的数字: {phoneNum}"
 
         with allure.step("4.检查组别公客"):
             login.select_by_role(loginPage, "menuitem", "组别公客")
@@ -81,8 +83,6 @@ class TestCustomerCheckP0:
 
         with allure.step("1.登录打开客源详情页面"):
             loginPage = login.agent_login(custEmployee.shopAcct, custEmployee.shopPwd, HOME_ENV_URL)
-            login.close_popup(loginPage, "Close")
-            login.close_duty_popup(loginPage)
             login.select_by_text(loginPage, "客源管理")
             customerDetail = custSearch.choice_first_customer(loginPage, "agent")
             login.check_page(customerDetail)
@@ -127,9 +127,9 @@ class TestCustomerCheckP0:
             login.select_by_role(customerDetail, "tab", "操作日志")
             login.check_page(customerDetail)
 
-        # todo 跟进优化
-        # with allure.step("11.检查客源详情-客源跟进-拨打跟进"):
-        #     custDetail.customer_detail_follow(customerDetail)
+        with allure.step("11.检查客源详情-客源跟进-拨打跟进"):
+            phoneNum = custDetail.customer_detail_follow(customerDetail)
+            assert re.fullmatch(r'\d+', phoneNum.strip()), f"返回的电话号码不是连续的数字: {phoneNum}"
 
         with allure.step("12.检查客源详情-下一页"):
             login.select_by_text(customerDetail, "下一页")
@@ -194,15 +194,14 @@ class TestCustomerCheckP0:
         """
         with allure.step("1.登录打开总监-客源列表页面"):
             loginPage = login.agent_login(custEmployee.zjAcct, custEmployee.zjPwd, HOME_ENV_URL)
-            login.close_popup(loginPage, "Close")
-            login.close_duty_popup(loginPage)
             login.select_by_text(loginPage, "客源管理")
             login.select_by_role(loginPage, "menuitem", "客源列表")
             login.check_page(loginPage)
 
-        # todo 跟进优化
-        # with allure.step("2.检查客源列表-拨打跟进"):
-        #     custSearch.manager_customer_search_follow()
+        with allure.step("2.检查客源列表-拨打跟进"):
+            phoneNum = custSearch.customer_search_follow()
+            # 验证返回的电话号码是连续的数字
+            assert re.fullmatch(r'\d+', phoneNum.strip()), f"返回的电话号码不是连续的数字: {phoneNum}"
 
         with allure.step("3.检查总监-客源列表页面-组别公客"):
             login.select_by_text(loginPage, "组别公客")
@@ -238,8 +237,6 @@ class TestCustomerCheckP0:
 
         with allure.step("1.登录打开客源详情页面"):
             loginPage = login.agent_login(custEmployee.zjAcct, custEmployee.zjPwd, HOME_ENV_URL)
-            login.close_popup(loginPage, "Close")
-            login.close_duty_popup(loginPage)
             login.select_by_text(loginPage, "客源管理")
             login.select_by_role(loginPage, "menuitem", "客源列表")
             customerDetail = custSearch.choice_first_customer(loginPage, "manager")
@@ -285,9 +282,9 @@ class TestCustomerCheckP0:
             login.select_by_role(customerDetail, "tab", "操作日志")
             login.check_page(customerDetail)
 
-        # todo 跟进优化
-        # with allure.step("11.检查客源详情-客源跟进-拨打跟进"):
-        #     custDetail.manager_customer_detail_follow(customerDetail)
+        with allure.step("11.检查客源详情-客源跟进-拨打跟进"):
+            phoneNum = custDetail.customer_detail_follow(customerDetail)
+            assert re.fullmatch(r'\d+', phoneNum.strip()), f"返回的电话号码不是连续的数字: {phoneNum}"
 
         with allure.step("12.检查客源详情-下一页"):
             login.select_by_text(customerDetail, "下一页")

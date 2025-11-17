@@ -80,7 +80,6 @@ class TestSaleCommonEntrust:
 
         with allure.step("5.店长审批挂牌委托流程"):
             shopPage = login.agent_login(proEmployee.shopAcct, proEmployee.shopPwd, HOME_ENV_URL)
-            homePage.home_pop_close(shopPage)
             flowSearchPage = homePage.open_flow_center(shopPage, "待我处理")
             flowAuditPage = proFlow.flow_center(flowSearchPage, flow_type="房客源流程", key_word="挂牌委托申请")
             proFlow.flow_center_audit_base(newPage=flowAuditPage, role="店长", key_word="买卖挂牌委托申请")

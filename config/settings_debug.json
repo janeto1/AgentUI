@@ -5,6 +5,7 @@
     "HOME_ENV_URL": "https://uathome.taiwu.com/login",
     "HOME_MAIN_URL": "https://uathome.taiwu.com/",
     "HOME_API_URL": "https://uatagentapigateway.taiwu.com/",
+    "FLOW_CENTER_URL": "https://uatflow.taiwu.com/",
     "EXTERNAL_URL": "https://uatexternalapigateway.taiwu.com/"
   },
   "C_AGENT": {
@@ -41,6 +42,12 @@
     "syzEmpNo": "1001856",
     "syzName": "何庆霞",
     "syzPwd": "taiwu@uat.1234"
+  },
+  "MANAGE_INFO": {
+    "mlAcct": "ruanyf1",
+    "mlEmpNo": "1117792",
+    "mlName": "阮燕飞",
+    "mlPwd": "taiwu@uat.1234"
   },
   "PHOTOGRAPHER": {
     "ACCT": "liaoly",

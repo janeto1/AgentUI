@@ -51,7 +51,6 @@ class AddCustomer:
 
         with allure.step("3.店长审核"):
             shopPage = self.login.agent_login(employee.shopAcct, employee.shopPwd, HOME_ENV_URL)
-            self.homePage.home_pop_close(shopPage)
             self.custSearch.search_customer_byPhone(shopPage, custPhone)
             auditPage = self.custSearch.choice_first_customer(shopPage, "agent")
             customerNo = self.cust.audit_customer(auditPage)
@@ -83,7 +82,6 @@ class AddCustomer:
 
         with allure.step("2.店长审核"):
             shopPage = self.login.agent_login(employee.shopAcct, employee.shopPwd, HOME_ENV_URL)
-            self.homePage.home_pop_close(shopPage)
             self.custSearch.search_customer_byPhone(shopPage, custPhone)
             auditPage = self.custSearch.choice_first_customer(shopPage, "agent")
             customerNo = self.cust.audit_customer(auditPage)

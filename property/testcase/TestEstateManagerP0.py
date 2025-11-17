@@ -75,8 +75,6 @@ class TestEstateManagerP0:
         """
         with allure.step("1.打开楼盘管理-全部楼盘"):
             loginPage = login.agent_login(proEmployee.zjAcct, proEmployee.zjPwd, HOME_ENV_URL)
-            login.close_popup(loginPage, "Close")
-            login.close_duty_popup(loginPage)
             estateMan.open_estate_manager()
             login.select_by_text(loginPage, "全部楼盘")
             login.check_page(loginPage)

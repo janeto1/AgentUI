@@ -128,9 +128,9 @@ class BasePage:
             newPage.wait_for_timeout(timeout=1000)
 
     @UIlogging
-    def close_popup(self, newPage: Page, name: str):
+    def close_login_popup(self, newPage: Page, name: str):
         """
-        根据name直接关闭页面弹框，超时不等待
+        登录弹框统一关闭控制
         :param newPage:
         :return:
         """
@@ -139,19 +139,21 @@ class BasePage:
             newPage.wait_for_load_state("load")
 
             # 给弹窗一些出现的时间，但使用更短的固定等待
-            newPage.wait_for_timeout(1000)
+            newPage.wait_for_timeout(2000)
 
-            # 责任弹框
-            close_button = newPage.get_by_role("button", name=name)
-            if close_button.count() > 0:
-                close_button.click()
+            # 循环关闭所有匹配的关闭按钮
+            close_buttons = newPage.get_by_role("button", name=name)
+            while close_buttons.count() > 0:
+                close_buttons.first.click()
+                newPage.wait_for_timeout(500)  # 等待按钮点击生效
+
             # S盘推荐弹框
             recommend_button = newPage.get_by_text("跳过")
             if recommend_button.count() > 0:
                 recommend_button.click()
+
             # 推广弹框
             tuiguang_pop = newPage.locator(".moo-close")
-
             try:
                 # 等待元素出现，最多等待2秒
                 tuiguang_pop.wait_for(state="visible", timeout=2000)
@@ -173,26 +175,23 @@ class BasePage:
             pass
 
     @UIlogging
-    def close_duty_popup(self, newPage: Page):
+    def close_popup(self, newPage: Page, name: str):
         """
-        周二值班，如果存在就关闭，不存在就继续其他操作
-        :param page: 页面对象
+        通用：根据name直接关闭页面弹框，超时不等待
+        :param newPage:
+        :return:
         """
-        newPage.wait_for_timeout(1000)
         try:
-            # 使用XPath直接定位包含"值班安排"的标签中的Close按钮
-            close_button = newPage.locator(
-                "xpath=//span[contains(text(), '值班安排')]/following-sibling::button[@type='button']")
+            # 等待页面基本加载完成
+            newPage.wait_for_load_state("load")
 
-            # 检查按钮是否存在并点击
-            close_button.wait_for(state="visible", timeout=1000)
+            # 给弹窗一些出现的时间，但使用更短的固定等待
+            newPage.wait_for_timeout(1000)
+
+            close_button = newPage.get_by_role("button", name=name)
             if close_button.count() > 0:
                 close_button.click()
-                logger.debug("成功关闭值班安排弹窗")
-            else:
-                logger.debug("未找到值班安排弹窗")
-        except Exception as e:
-            # logger.warning(f"关闭值班安排弹窗时发生异常: {e}")
+        except:
             pass
 
     @UIlogging

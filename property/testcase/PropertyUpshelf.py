@@ -70,7 +70,6 @@ class PropertyUpShelf:
 
         with allure.step("5.店长审核"):
             shopPage = self.login.agent_login(employee.shopAcct, employee.shopPwd, HOME_ENV_URL)
-            self.homePage.home_pop_close(shopPage)
             self.proSearch.select_property_byNo(propertyEffectiveNo, "买卖", "待确认")
             shopPage = self.proSearch.choice_first_property()
             self.proDetail.audit_property(shopPage, "上架")
@@ -121,7 +120,6 @@ class PropertyUpShelf:
 
         with allure.step("5.店长审核"):
             shopPage = self.login.agent_login(employee.shopAcct, employee.shopPwd, HOME_ENV_URL)
-            self.homePage.home_pop_close(shopPage)
             self.proSearch.select_property_byNo(propertyEffectiveNo, "租赁", "待确认")
             shopPage = self.proSearch.choice_first_property()
             self.proDetail.audit_property(shopPage, "上架")

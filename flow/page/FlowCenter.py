@@ -1,16 +1,18 @@
 # -*- coding: utf-8 -*-
 # @Time : 2025/8/21
 # @Author : ruanyf1
+import re
 from urllib.parse import unquote
 
 from playwright.async_api import Page
 
 from base.BasePage import BasePage
+from setting import *
 from utils.BaseTool import match_url_value
 from utils.DataHanding import DataHandler
 from utils.LoggerDecorator import UIlogging
 from utils.ReMatch import match_value
-from utils.TimeTool import now_str
+from utils.TimeTool import now_str, next_monday
 
 
 class FlowCenter(BasePage):
@@ -148,3 +150,55 @@ class FlowCenter(BasePage):
                     locator.first.click()
                 flowAuditPage = popup_info.value
         return flowAuditPage
+
+    @UIlogging
+    def apply_qingjia_flow(self, newPage: Page, image_path: str) -> None:
+        """
+        申请请假流程
+        :param newPage:
+        :return:
+        """
+
+        newPage.goto(f"{FLOW_CENTER_URL}flowEntry")
+        with newPage.expect_popup() as page_info:
+            newPage.get_by_text("请假申请").first.click()
+        applyPage = page_info.value
+        applyPage.get_by_text("请选择请假类型").click()
+        applyPage.get_by_role("option", name="事假").click()
+        applyPage.get_by_label("开始日期：").first.click()
+        applyPage.get_by_label("开始日期：").fill(next_monday())
+        applyPage.get_by_text("开始时间：").click()
+        applyPage.get_by_role("option", name="09:00:").click()
+        applyPage.get_by_label("结束日期：").click()
+        applyPage.get_by_label("结束日期：").fill(next_monday())
+        applyPage.get_by_text("结束时间：").click()
+        applyPage.get_by_text("18:00:").click()
+        applyPage.locator("xpath=//input[@type='file']").first.set_input_files(image_path)
+        applyPage.get_by_placeholder("请输入事由").fill("请忽略该流程的审批，此条数据为UI自动化测试冒烟数据")
+        applyPage.get_by_role("button", name="提交").click()
+
+    @UIlogging
+    def select_applied_flow(self, newPage: Page, key_word: str) -> None:
+        """
+        查看我发起的流程
+        :param newPage:
+        :return:
+        """
+        newPage.get_by_role("menubar").get_by_text("我发起的").click()
+        newPage.get_by_placeholder("可输入标题、摘要").click()
+        newPage.get_by_placeholder("可输入标题、摘要").fill(key_word)
+        newPage.get_by_role("button", name="查询").click()
+
+    @UIlogging
+    def undo_applied_flow(self, newPage: Page, key_word: str) -> None:
+        """
+        撤销我发起的流程
+        :param newPage:
+        :return:
+        """
+        currUrl = self.get_curr_url(newPage)
+        pattern = r'mainInfoId=([^&]*)'
+        mainInfoId = match_url_value(pattern, currUrl)
+        DataHandler.write_data_to_file("mainInfoId", mainInfoId, key_word)
+        newPage.get_by_role("button", name="撤回流程").click()
+        newPage.get_by_role("button", name="确定").click()

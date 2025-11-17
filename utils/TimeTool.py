@@ -24,7 +24,7 @@ def time_to_str(dt: datetime, fmt="%Y-%m-%d %H:%M:%S") -> str:
 def now_str(fmt: str = "%Y%m%d%H%M%S") -> str:
     """
     获取当前格式化时间
-    :param fmt "%Y%m%d %H%M%S \ %Y-%m-%d %H:%M:%S.%f
+    :param fmt "%Y%m%d %H%M%S  %Y-%m-%d %H:%M:%S.%f
     """
     return datetime.datetime.now().strftime(fmt)
 
@@ -49,6 +49,20 @@ def time_after(days: int) -> tuple:
     today = datetime.datetime.now()
     past_date = today + datetime.timedelta(days=days)
     return today.strftime("%Y-%m-%d"), past_date.strftime("%Y-%m-%d")
+
+
+def next_monday(fmt: str = "%Y-%m-%d") -> str:
+    """
+    获取下周周一的日期
+    :param fmt: 日期格式，默认为"%Y-%m-%d"
+    :return: 格式化后的下周周一日期字符串
+    """
+    today = datetime.datetime.now()
+    days_ahead = 7 - today.weekday()  # 计算距离本周一的天数
+    if days_ahead <= 0:  # 如果今天是周一或之后的日期
+        days_ahead += 7  # 则计算到下周周一的天数
+    next_monday_date = today + datetime.timedelta(days=days_ahead)
+    return next_monday_date.strftime(fmt)
 
 
 def timestamp_conversion(time_str: Text) -> int:
@@ -102,4 +116,4 @@ def running_time(func):
 
 
 if __name__ == '__main__':
-    print(time_after(3))
+    print(next_monday())
