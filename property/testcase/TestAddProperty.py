@@ -60,7 +60,6 @@ class TestAddProperty:
 
         with allure.step("店长审批房源下架流程"):
             shopPage = login.agent_login(proEmployee.shopAcct, proEmployee.shopPwd, HOME_ENV_URL)
-            homePage.home_pop_close(shopPage)
             flowSearchPage = homePage.open_flow_center(shopPage, "待我处理")
             flowAuditPage = proFlow.flow_center(flowSearchPage, flow_type="房客源流程", key_word="房源下架流程")
             proFlow.flow_center_audit_base(newPage=flowAuditPage, role="店长", key_word="买卖房源下架流程")
@@ -124,7 +123,6 @@ class TestAddProperty:
 
         with allure.step("4.店长审核"):
             shopPage = login.agent_login(proEmployee.shopAcct, proEmployee.shopPwd, HOME_ENV_URL)
-            homePage.home_pop_close(shopPage)
             proSearch.select_property_byNo(property_efftive_no, "买卖", "待确认")
             shopPage = proSearch.choice_first_property()
             proDetail.audit_property(shopPage, "重新上架")

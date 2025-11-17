@@ -76,7 +76,6 @@ class TestRentVIPEntrust:
 
         with allure.step("5.店长审批VIP委托流程"):
             shopPage = login.agent_login(proEmployee.shopAcct, proEmployee.shopPwd, HOME_ENV_URL)
-            homePage.home_pop_close(shopPage)
             flowSearchPage = homePage.open_flow_center(shopPage, "待我处理")
             flowAuditPage = proFlow.flow_center(flowSearchPage, flow_type="房客源流程", key_word="租赁VIP委托申请")
             proFlow.flow_center_audit_base(newPage=flowAuditPage, role="店长", key_word="租赁VIP委托申请")
@@ -85,7 +84,6 @@ class TestRentVIPEntrust:
 
         with allure.step("6.总监审核"):
             ZJLoginPage = login.agent_login(proEmployee.zjAcct, proEmployee.zjPwd, HOME_ENV_URL)
-            homePage.manager_home_pop_close(ZJLoginPage)
             proFlow.flow_center_mananger(ZJLoginPage)
             flowAuditPage = proFlow.flow_center(ZJLoginPage, flow_type="房客源流程", key_word="租赁VIP委托申请")
             proFlow.flow_center_audit_manager(flowAuditPage, "总监")

@@ -70,8 +70,6 @@ class TestTradeCheckP0:
         """
         with allure.step("1.检查详情-二手交易"):
             loginPage = login.agent_login(custEmployee.shopAcct, custEmployee.shopPwd, HOME_ENV_URL)
-            login.close_popup(loginPage, "Close")
-            login.close_duty_popup(loginPage)
             login.select_by_text(loginPage, "交易管理")
             login.select_by_role(loginPage, "menuitem", "二手交易")
             tradeDetail = anyuan.choice_first_trade(loginPage, "MT31")
@@ -141,8 +139,6 @@ class TestTradeCheckP0:
 
         with allure.step("1.检查详情-租赁交易"):
             loginPage = login.agent_login(custEmployee.shopAcct, custEmployee.shopPwd, HOME_ENV_URL)
-            login.close_popup(loginPage, "Close")
-            login.close_duty_popup(loginPage)
             login.select_by_text(loginPage, "交易管理")
             login.select_by_role(loginPage, "menuitem", "租赁交易")
             tradeDetail = anyuan.choice_first_trade(loginPage, "ZT31")

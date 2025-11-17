@@ -68,7 +68,6 @@ class PropertySearch(BasePage):
         proManLoc = self.page.get_by_text("房源管理")
         proManLoc.wait_for(state="visible", timeout=2000)
         proManLoc.click()
-        self.close_duty_popup(self.page)
 
         if trade_type == "买卖":
             self.page.get_by_role("menuitem", name="我的房源").click()
@@ -127,34 +126,41 @@ class PropertySearch(BasePage):
         return newPage.locator("#listWrapper section").get_by_text(entrust_type, exact=True)
 
     @UIlogging
-    def property_search_follow(self, ):
+    def property_search_follow(self, ) -> str:
         """
         房源列表跟进
         :return:
         """
-        followLoc = self.page.locator("xpath=//button/span[text()='跟进']")
-        followLoc.first.click()
-        self.page.get_by_role("radio", name="动作").click()
-        self.page.locator("label").filter(has_text="开发").click()
-        self.page.get_by_role("radio", name="去电").click()
-        self.page.locator("label").filter(has_text="开发").click()
-        self.page.get_by_role("definition").locator("i").first.click()
+        self.page.get_by_role("button", name="跟进").first.click()
+        self.page.get_by_text("号码管理").click()
+        self.page.get_by_role("button", name="关闭").click()
+        self.page.get_by_text("真实号码").first.click()
+
+        # 等待文本内容更新
+        phoneLoc = self.page.locator("xpath=//div[1]/dd/span[1]")
+        self.page.wait_for_timeout(500)
+        current_text = phoneLoc.first.text_content()
+        phoneNum = current_text
+
+        self.page.locator("label").filter(has_text="理盘").click()
+        self.page.locator(".tw-phone-icon").first.click()
         self.page.wait_for_timeout(1000)
         self.page.get_by_role("button", name="Close").click()
+        return phoneNum
 
     @UIlogging
     def property_search_follow_manager(self, ):
         """
-        管理后台列表跟进
+        管理后台列表跟进（不校验真实号）
         :return:
         """
-        followLoc = self.page.locator("xpath=//button/span[text()='跟进']")
-        followLoc.first.click()
-        self.page.get_by_role("radio", name="动作").click()
-        self.page.locator("label").filter(has_text="新增回访").click()
-        self.page.get_by_role("radio", name="去电").click()
-        self.page.locator("label").filter(has_text="开发").click()
-        self.page.get_by_text("拨打", exact=True).first.click()
+        self.page.get_by_role("button", name="跟进").first.click()
+        self.page.get_by_text("号码管理").click()
+        self.page.get_by_role("button", name="关闭").click()
+        self.page.get_by_text("真实号码").first.click()
+
+        self.page.locator("label").filter(has_text="理盘").click()
+        self.page.locator(".tw-phone-icon").first.click()
         self.page.wait_for_timeout(1000)
         self.page.mouse.click(600, 600)
         self.page.get_by_role("button", name="Close").click()

@@ -18,36 +18,6 @@ class HomePage(BasePage):
         super().__init__(page)
 
     @UIlogging
-    def home_pop_close(self, newPage: Page) -> None:
-        """
-        经纪人空间首页弹框全部关闭
-        :param newPage:
-        :return:
-        """
-        # 关闭周二
-        self.close_duty_popup(newPage)
-        # 关闭弹框
-        self.close_popup(newPage, "Close")
-        try:
-            banner = self.page.get_by_role("banner")
-            if banner.count() > 0:
-                know_button = banner.get_by_text("我知道了")
-                if know_button.count() > 0:
-                    know_button.click()
-        except:
-            pass
-
-    @UIlogging
-    def manager_home_pop_close(self, newPage: Page) -> None:
-        """
-        经纪人空间首页弹框全部关闭
-        :param newPage:
-        :return:
-        """
-        newPage.wait_for_timeout(1000)
-        self.close_popup(newPage, "Close")
-
-    @UIlogging
     def open_flow_center(self, newPage: Page, list_name: str) -> Page:
         """
         点击首页流程，打开流程中心
@@ -125,6 +95,7 @@ class HomePage(BasePage):
         with newPage.expect_popup() as page_info:
             newPage.get_by_text(tab_name, exact=True).first.click()
         homeNewPage = page_info.value
+        homeNewPage.wait_for_load_state("networkidle")  # 等待页面加载完成
         return homeNewPage
 
     @UIlogging

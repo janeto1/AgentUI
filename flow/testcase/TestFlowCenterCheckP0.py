@@ -13,6 +13,10 @@ import pytest
 
 from login.page.model import AgentInfo
 from setting import HOME_ENV_URL
+from utils.BaseTool import file_path
+
+# 附件图片
+image_path = file_path('property', 'data', 'upload.png')
 
 
 @allure.feature("流程中心P0用例检查")
@@ -23,9 +27,9 @@ class TestFlowCenterCheckP0:
     @allure.story("流程中心P0用例检查")
     @pytest.mark.run(order=1)
     def test_zj_flow_center_check(self,
-                               login,
-                               flowCenter,
-                               proEmployee: AgentInfo) -> None:
+                                  login,
+                                  flowCenter,
+                                  proEmployee: AgentInfo) -> None:
         """
         检查流程中心P0用例
         :param login:
@@ -35,8 +39,6 @@ class TestFlowCenterCheckP0:
         """
         with allure.step("1.打开流程中心检查-待我处理"):
             loginPage = login.agent_login(proEmployee.zjAcct, proEmployee.zjPwd, HOME_ENV_URL)
-            login.close_popup(loginPage, "Close")
-            login.close_duty_popup(loginPage)
             flowCenter.open_flow_menu(loginPage)
             login.select_by_text(loginPage, "待我处理")
             login.check_page(loginPage)
@@ -68,3 +70,26 @@ class TestFlowCenterCheckP0:
 
         with allure.step("8.清理数据"):
             login.logout_manager(proEmployee.zjName, loginPage)
+
+    @pytest.mark.P0
+    @allure.severity(allure.severity_level.BLOCKER)
+    @allure.story("发起流程检查-请假流程")
+    @pytest.mark.run(order=1)
+    def test_qingjia_flow(self,
+                          login,
+                          flowCenter,
+                          proEmployee: AgentInfo) -> None:
+        """
+        流程检查-发起请假流程
+        :param login:
+        :param homePage:
+        :param proEmployee:
+        :return:
+        """
+        with allure.step("1.流程检查-发起请假流程"):
+            loginPage = login.agent_login(proEmployee.mlAcct, proEmployee.mlPwd, HOME_ENV_URL)
+            flowCenter.apply_qingjia_flow(loginPage, image_path)
+            flowCenter.select_applied_flow(loginPage, "事假")
+        with allure.step("1.流程检查-撤销发起的请假流程"):
+            flowDetailPage = flowCenter.chocie_first_flow(loginPage)
+            flowCenter.undo_applied_flow(flowDetailPage, "请假-事假")

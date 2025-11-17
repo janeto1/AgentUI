@@ -294,27 +294,42 @@ class PropertyDetail(BasePage):
         :return:
         """
         newPage.get_by_text("添加跟进").click()
-        newPage.get_by_role("radio", name="动作").click()
-        newPage.locator("label").filter(has_text="开发").click()
-        newPage.get_by_role("radio", name="去电").click()
-        newPage.locator("label").filter(has_text="开发").click()
-        newPage.wait_for_timeout(1000)
-        newPage.get_by_text("拨打", exact=True).first.click()
+        newPage.get_by_text("号码管理").click()
+        newPage.get_by_role("button", name="关闭").click()
+        newPage.get_by_text("真实号码").first.click()
+
+        # 等待文本内容更新
+        phoneLoc = newPage.locator("xpath=//dd/span[1]")
+        newPage.wait_for_timeout(500)
+        current_text = phoneLoc.first.text_content()
+        phoneNum = current_text
+
+        newPage.locator("label").filter(has_text="理盘").click()
+        newPage.locator(".tw-phone-icon").first.click()
         newPage.wait_for_timeout(1000)
         newPage.get_by_role("button", name="取消").click()
+        return phoneNum
 
     @UIlogging
-    def manager_properyty_detail_follow(self, newPage: Page):
+    def manager_properyty_detail_follow(self, newPage: Page)-> str:
         """
         房源详情跟进
         :param newPage:
         :return:
         """
         newPage.locator("li").filter(has_text="添加跟进").locator("span").click()
-        newPage.get_by_role("radio", name="动作").click()
-        newPage.locator("label").filter(has_text="新增回访").click()
-        newPage.get_by_role("radio", name="去电").click()
-        newPage.locator("label").filter(has_text="开发").click()
-        newPage.get_by_text("拨打", exact=True).first.click()
+        newPage.get_by_text("号码管理").click()
+        newPage.get_by_role("button", name="关闭").click()
+        newPage.get_by_text("真实号码").first.click()
+
+        # 等待文本内容更新
+        phoneLoc = newPage.locator("xpath=//dd/span[1]")
+        newPage.wait_for_timeout(500)
+        current_text = phoneLoc.first.text_content()
+        phoneNum = current_text
+
+        newPage.locator("label").filter(has_text="理盘").click()
+        newPage.locator(".tw-phone-icon").first.click()
         newPage.wait_for_timeout(1000)
         newPage.get_by_role("button", name="取消").click()
+        return phoneNum

@@ -52,7 +52,6 @@ class CustomerSearch(BasePage):
         :return:
         """
         newPage.get_by_text("客源管理").click()
-        self.close_popup(newPage, "Close")
         newPage.get_by_placeholder("请输入手机号").click()
         newPage.get_by_placeholder("请输入手机号").fill(custPhone)
         newPage.get_by_role("button", name="标签 ").click()
@@ -67,7 +66,6 @@ class CustomerSearch(BasePage):
         :param type: 求购 、求租:
         :return:
         """
-
 
     @UIlogging
     def choice_first_customer(self, newPage: Page, role: str) -> Page:
@@ -89,33 +87,28 @@ class CustomerSearch(BasePage):
         return auditPage
 
     @UIlogging
-    def customer_search_follow(self, ):
+    def customer_search_follow(self, ) -> str:
         """
         客源列表跟进
         :return:
         """
         followLoc = self.page.locator("xpath=//button/span[text()='跟进']")
         followLoc.first.click()
-        self.page.get_by_role("radio", name="动作").click()
-        self.page.locator("label").filter(has_text="新增回访").click()
-        self.page.get_by_role("radio", name="去电").click()
-        self.page.locator("label").filter(has_text="开发").click()
-        self.page.get_by_role("definition").locator("i").first.click()
-        self.page.wait_for_timeout(1000)
-        self.page.get_by_role("button", name="Close").click()
 
-    @UIlogging
-    def manager_customer_search_follow(self, ):
-        """
-        客源列表跟进
-        :return:
-        """
-        followLoc = self.page.locator("xpath=//button/span[text()='跟进']")
-        followLoc.first.click()
-        self.page.get_by_role("radio", name="动作").click()
-        self.page.locator("label").filter(has_text="新增回访").click()
-        self.page.get_by_role("radio", name="去电").click()
-        self.page.locator("label").filter(has_text="开发").click()
-        self.page.get_by_text("拨打").click()
+        self.page.get_by_text("号码管理").click()
+        self.page.get_by_role("button", name="关闭").click()
+
+        self.page.get_by_text("真实号码").first.click()
+        # 等待文本内容更新
+        phoneLoc = self.page.locator("xpath=//dd/span[1]")
+        self.page.wait_for_timeout(500)
+        current_text = phoneLoc.first.text_content()
+        phoneNum = current_text
+
+        self.page.locator("label").filter(has_text="剖析客需").click()
+        callIconLoc = self.page.locator("xpath=//i[@class='tw-phone-icon ing']")
+        callIconLoc.first.click()
+
         self.page.wait_for_timeout(1000)
         self.page.get_by_role("button", name="Close").click()
+        return phoneNum

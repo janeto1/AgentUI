@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 # @Time : 2025/9/2
 # @Author : ruanyf1
+import re
+
 import allure
 import pytest
 from login.page.model import AgentInfo
@@ -65,9 +67,8 @@ class TestPropertyCheckP0:
             login.select_by_text(loginPage, "房源管理")
             login.check_page(loginPage)
 
-        # todo 跟进优化
-        # with allure.step("7.检查二手-我的房源-列表跟进-拨打跟进"):
-        #     proSearch.property_search_follow()
+        with allure.step("7.检查二手-我的房源-列表跟进-拨打跟进"):
+            proSearch.property_search_follow()
 
         with allure.step("8.检查二手-部门房源"):
             proSearch.select_property_list(0, "部门房源")
@@ -86,9 +87,9 @@ class TestPropertyCheckP0:
             proSearch.select_property_list(1, "我的房源")
             login.check_page(loginPage)
 
-        # todo 跟进优化
-        # with allure.step("12.检查租赁-我的房源-列表跟进-拨打跟进"):
-        #     proSearch.property_search_follow()
+        with allure.step("12.检查租赁-我的房源-列表跟进-拨打跟进"):
+            phoneNum = proSearch.property_search_follow()
+            assert re.fullmatch(r'\d+', phoneNum.strip()), f"返回的电话号码不是连续的数字: {phoneNum}"
 
         with allure.step("13.检查租赁-部门房源"):
             proSearch.select_property_list(1, "部门房源")
@@ -123,8 +124,6 @@ class TestPropertyCheckP0:
         """
         with allure.step("1.检查二手-选择我的房源第一套房源"):
             loginPage = login.agent_login(proEmployee.shopAcct, proEmployee.shopPwd, HOME_ENV_URL)
-            login.close_popup(loginPage, "Close")
-            login.close_duty_popup(loginPage)
             login.select_by_text(loginPage, "房源管理")
             proDetailPage = proSearch.choice_first_property()
             login.check_page(proDetailPage)
@@ -187,9 +186,9 @@ class TestPropertyCheckP0:
             login.check_page(proDetailPage)
             login.close_popup(proDetailPage, "Close")
 
-        # todo 跟进优化
-        # with allure.step("16.检查二手-房源详情-拨打跟进"):
-        #     proDetail.properyty_detail_follow(proDetailPage)
+        with allure.step("16.检查二手-房源详情-拨打跟进"):
+            phoneNum = proDetail.properyty_detail_follow(proDetailPage)
+            assert re.fullmatch(r'\d+', phoneNum.strip()), f"返回的电话号码不是连续的数字: {phoneNum}"
 
         with allure.step("17.检查二手-我的房源详情-下一套"):
             login.select_by_text(proDetailPage, "下一套")
@@ -222,8 +221,6 @@ class TestPropertyCheckP0:
         """
         with allure.step("1.检查租赁-选择我的房源第一套房源"):
             loginPage = login.agent_login(proEmployee.shopAcct, proEmployee.shopPwd, HOME_ENV_URL)
-            login.close_popup(loginPage, "Close")
-            login.close_duty_popup(loginPage)
             login.select_by_text(loginPage, "房源管理")
             login.select_by_text(loginPage, "租赁房源")
             proSearch.select_property_list(1, "我的房源")
@@ -279,9 +276,9 @@ class TestPropertyCheckP0:
             login.check_page(proDetailPage)
             login.close_popup(proDetailPage, "Close")
 
-        # todo 跟进优化
-        # with allure.step("14.检查租赁-房源详情-拨打跟进"):
-        #     proDetail.properyty_detail_follow(proDetailPage)
+        with allure.step("14.检查租赁-房源详情-拨打跟进"):
+            phoneNum = proDetail.properyty_detail_follow(proDetailPage)
+            assert re.fullmatch(r'\d+', phoneNum.strip()), f"返回的电话号码不是连续的数字: {phoneNum}"
 
         with allure.step("15.检查租赁-我的房源详情-下一套"):
             login.select_by_text(proDetailPage, "下一套")
@@ -314,23 +311,19 @@ class TestPropertyCheckP0:
         """
         with allure.step("1.检查二手房源列表"):
             loginPage = login.agent_login(proEmployee.zjAcct, proEmployee.zjPwd, HOME_ENV_URL)
-            login.close_popup(loginPage, "Close")
-            login.close_duty_popup(loginPage)
             login.select_by_text(loginPage, "房源管理")
             login.select_by_role(loginPage, "menuitem", "房源列表")
             login.check_page(loginPage)
 
-        # todo 跟进优化
-        # with allure.step("2.检查二手房源列表-列表跟进-拨打跟进"):
-        #     proSearch.property_search_follow_manager()
+        with allure.step("2.检查二手房源列表-列表跟进-拨打跟进"):
+            proSearch.property_search_follow_manager()
 
         with allure.step("3.检查租赁房源列表"):
             proSearch.select_by_text(loginPage, "租赁房源")
             login.check_page(loginPage)
 
-        # todo 跟进优化
-        # with allure.step("4.检查租赁房源列表-列表跟进-拨打跟进"):
-        #     proSearch.property_search_follow_manager()
+        with allure.step("4.检查租赁房源列表-列表跟进-拨打跟进"):
+            proSearch.property_search_follow_manager()
 
         with allure.step("5.检查动作管理-跟进管理-房源跟进"):
             login.select_by_text(loginPage, "动作管理")
@@ -365,8 +358,6 @@ class TestPropertyCheckP0:
         """
         with allure.step("1.检查二手-选择我的房源第一套房源"):
             loginPage = login.agent_login(proEmployee.zjAcct, proEmployee.zjPwd, HOME_ENV_URL)
-            login.close_popup(loginPage, "Close")
-            login.close_duty_popup(loginPage)
             login.select_by_text(loginPage, "房源管理")
             login.select_by_role(loginPage, "menuitem", "房源列表")
             proDetailPage = proSearch.choice_first_property()
@@ -430,9 +421,9 @@ class TestPropertyCheckP0:
             login.check_page(proDetailPage)
             login.close_popup(proDetailPage, "Close")
 
-        # todo 跟进优化
-        # with allure.step("16.检查二手-房源详情-拨打跟进"):
-        #     proDetail.manager_properyty_detail_follow(proDetailPage)
+        with allure.step("16.检查二手-房源详情-拨打跟进"):
+            phoneNum = proDetail.manager_properyty_detail_follow(proDetailPage)
+            assert re.fullmatch(r'\d+', phoneNum.strip()), f"返回的电话号码不是连续的数字: {phoneNum}"
 
         with allure.step("17.检查二手-我的房源详情-下一套"):
             login.select_by_text(proDetailPage, "下一套")
@@ -465,8 +456,6 @@ class TestPropertyCheckP0:
         """
         with allure.step("1.检查租赁-选择我的房源第一套房源"):
             loginPage = login.agent_login(proEmployee.zjAcct, proEmployee.zjPwd, HOME_ENV_URL)
-            login.close_popup(loginPage, "Close")
-            login.close_duty_popup(loginPage)
             login.select_by_text(loginPage, "房源管理")
             login.select_by_role(loginPage, "menuitem", "房源列表")
             proSearch.select_by_text(loginPage, "租赁房源")
@@ -523,9 +512,9 @@ class TestPropertyCheckP0:
             login.check_page(proDetailPage)
             login.close_popup(proDetailPage, "Close")
 
-        # todo 跟进优化
-        # with allure.step("14.检查租赁-房源详情-拨打跟进"):
-        #     proDetail.properyty_detail_follow(proDetailPage)
+        with allure.step("14.检查租赁-房源详情-拨打跟进"):
+            phoneNum = proDetail.manager_properyty_detail_follow(proDetailPage)
+            assert re.fullmatch(r'\d+', phoneNum.strip()), f"返回的电话号码不是连续的数字: {phoneNum}"
 
         with allure.step("15.检查租赁-我的房源详情-下一套"):
             login.select_by_text(proDetailPage, "下一套")

@@ -9,6 +9,7 @@ APP_TITLE = ""
 HOME_ENV_URL = ""
 HOME_MAIN_URL = ""
 HOME_API_URL = ""
+FLOW_CENTER_URL = ""
 EXTERNAL_URL = ""
 C_AGENT_ACCT = ""
 C_AGENT_NO = ""
@@ -20,6 +21,7 @@ P_AGENT_PWD = ""
 P_AGENT_PWD_ENTRY = ""
 DEFAULT_PWD = ""
 AGENT_INFO = {}
+MANAGE_INFO = {}
 LOG_PATH = ""
 DATA_PATH = ""
 REPORT_PATH = ""
@@ -31,10 +33,10 @@ WEBHOOK = None
 
 def init(config_name="uat", run_type=0):
     global CONFIG_NAME, RUN_TYPE
-    global APP_TITLE, HOME_ENV_URL, HOME_MAIN_URL, HOME_API_URL, EXTERNAL_URL
+    global APP_TITLE, HOME_ENV_URL, HOME_MAIN_URL, HOME_API_URL, FLOW_CENTER_URL, EXTERNAL_URL
     global C_AGENT_ACCT, C_AGENT_NO, C_AGENT_PWD, C_AGENT_PWD_ENTRY
     global P_AGENT_ACCT, P_AGENT_NO, P_AGENT_PWD, P_AGENT_PWD_ENTRY
-    global DEFAULT_PWD, AGENT_INFO
+    global DEFAULT_PWD, AGENT_INFO, MANAGE_INFO
     global LOG_PATH, DATA_PATH, REPORT_PATH
     global MANAGER_PHOTOGRAPHER, MANAGER_PHOTOGRAPHER_PWD, MANAGER_PHOTOGRAPHER_NAME
     global WEBHOOK
@@ -52,6 +54,7 @@ def init(config_name="uat", run_type=0):
     HOME_ENV_URL = config["ENV_URLS"]["HOME_ENV_URL"]
     HOME_MAIN_URL = config["ENV_URLS"]["HOME_MAIN_URL"]
     HOME_API_URL = config["ENV_URLS"]["HOME_API_URL"]
+    FLOW_CENTER_URL = config["ENV_URLS"]["FLOW_CENTER_URL"]
     EXTERNAL_URL = config["ENV_URLS"]["EXTERNAL_URL"]
 
     # 客源方
@@ -71,6 +74,9 @@ def init(config_name="uat", run_type=0):
 
     # 指定用户
     AGENT_INFO = config["AGENT_INFO"]
+
+    # 管理后台账号
+    MANAGE_INFO = config["MANAGE_INFO"]
 
     # 日志路径
     LOG_PATH = config["PATHS"]["LOG_PATH"]

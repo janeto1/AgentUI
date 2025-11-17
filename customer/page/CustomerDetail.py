@@ -14,38 +14,29 @@ class CustomerDetail(BasePage):
         super().__init__(page)
 
     @UIlogging
-    def customer_detail_follow(self, newPage: Page):
+    def customer_detail_follow(self, newPage: Page) -> str:
         """
-        房源详情跟进
+        客源详情跟进
         :param newPage:
         :return:
         """
+
         newPage.get_by_text("添加跟进").click()
-        newPage.get_by_role("radio", name="动作").click()
-        newPage.locator("label").filter(has_text="新增回访").click()
-        newPage.get_by_role("radio", name="去电").click()
-        newPage.locator("label").filter(has_text="开发").click()
-        newPage.get_by_role("definition").locator("i").first.click()
+        newPage.locator("#customer-follow-dialog").get_by_text("电话管理").click()
+        newPage.get_by_role("button", name="关闭").click()
+
+        newPage.get_by_text("真实号码").first.click()
+        # 等待文本内容更新
+        self.page.wait_for_timeout(500)
+        phoneNumLoc = newPage.locator("xpath=//dd/span")
+        phoneNum = phoneNumLoc.first.text_content()
+
+        newPage.locator("label").filter(has_text="剖析客需").click()
+        newPage.locator("dl i").nth(1).click()
+
         newPage.wait_for_timeout(1000)
         newPage.get_by_role("button", name="取消").click()
-
-    @UIlogging
-    def manager_customer_detail_follow(self, newPage: Page):
-        """
-        房源详情跟进
-        :param newPage:
-        :return:
-        """
-        newPage.locator("li").filter(has_text="添加跟进").click()
-        newPage.get_by_role("radio", name="动作").click()
-        newPage.locator("label").filter(has_text="新增回访").click()
-        newPage.get_by_role("radio", name="去电").click()
-        newPage.locator("label").filter(has_text="开发").click()
-        newPage.get_by_text("拨打", exact=True).click()
-        newPage.wait_for_timeout(1000)
-        newPage.get_by_role("button", name="取消").click()
-
-    from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
+        return phoneNum
 
     @UIlogging
     def which_type_for_customer(self, newPage: Page):
