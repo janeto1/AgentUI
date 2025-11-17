@@ -136,10 +136,10 @@ class BasePage:
         """
         try:
             # 等待页面基本加载完成
-            newPage.wait_for_load_state("load")
+            newPage.wait_for_load_state("networkidle")
 
             # 给弹窗一些出现的时间，但使用更短的固定等待
-            newPage.wait_for_timeout(2000)
+            newPage.wait_for_timeout(1000)
 
             # 循环关闭所有匹配的关闭按钮
             close_buttons = newPage.get_by_role("button", name=name)
@@ -155,8 +155,8 @@ class BasePage:
             # 推广弹框
             tuiguang_pop = newPage.locator(".moo-close")
             try:
-                # 等待元素出现，最多等待2秒
-                tuiguang_pop.wait_for(state="visible", timeout=2000)
+                # 等待元素出现，最多等待1秒
+                tuiguang_pop.wait_for(state="visible", timeout=1000)
                 if tuiguang_pop.count() > 0:
                     tuiguang_pop.click()
             except:
