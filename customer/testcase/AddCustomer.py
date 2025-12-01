@@ -61,6 +61,8 @@ class AddCustomer:
             self.custSearch.search_customer_byNo(customerNo)
             assert self.custSearch.check_customer_list(shopPage) > 0
             self.login.logout_agent(employee.shopName, shopPage)
+            self.homePage.close_page(shopPage)
+
         return customerNo
 
     def add_rent_customer(self, phone: str, employee: AgentInfo = None) -> None:
@@ -92,6 +94,5 @@ class AddCustomer:
             self.custSearch.search_customer_byNo(customerNo)
             assert self.custSearch.check_customer_list(shopPage) > 0
             self.login.logout_agent(employee.shopName, shopPage)
+            self.homePage.close_page(shopPage)
         return customerNo
-
-
