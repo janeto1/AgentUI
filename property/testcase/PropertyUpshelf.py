@@ -71,16 +71,17 @@ class PropertyUpShelf:
         with allure.step("5.店长审核"):
             shopPage = self.login.agent_login(employee.shopAcct, employee.shopPwd, HOME_ENV_URL)
             self.proSearch.select_property_byNo(propertyEffectiveNo, "买卖", "待确认")
-            shopPage = self.proSearch.choice_first_property()
-            self.proDetail.audit_property(shopPage, "上架")
-            headers = self.login.api_headers(shopPage, "agent")
+            shopPageAudit = self.proSearch.choice_first_property()
+            self.proDetail.audit_property(shopPageAudit, "上架")
+            headers = self.login.api_headers(shopPageAudit, "agent")
             time.sleep(3)  # 等待数据回写至ES
 
         with allure.step("6.检查房源"):
             propertyList = self.proSearch.api_property_search(headers=headers, propertyEffectiveNo=propertyEffectiveNo,
                                                               tradeType=1)
             assert len(propertyList) == 1  # 断言新增房源成功
-            self.login.logout_agent(employee.shopName, shopPage)
+            self.login.logout_agent(employee.shopName, shopPageAudit)
+            self.login.close_page(shopPageAudit)
             self.login.close_page(shopPage)
             return propertyEffectiveNo
 
@@ -121,9 +122,9 @@ class PropertyUpShelf:
         with allure.step("5.店长审核"):
             shopPage = self.login.agent_login(employee.shopAcct, employee.shopPwd, HOME_ENV_URL)
             self.proSearch.select_property_byNo(propertyEffectiveNo, "租赁", "待确认")
-            shopPage = self.proSearch.choice_first_property()
-            self.proDetail.audit_property(shopPage, "上架")
-            headers = self.login.api_headers(shopPage, "agent")
+            shopPageAudit = self.proSearch.choice_first_property()
+            self.proDetail.audit_property(shopPageAudit, "上架")
+            headers = self.login.api_headers(shopPageAudit, "agent")
             time.sleep(3)  # 等待数据回写至ES
 
         with allure.step("6.检查房源"):
@@ -131,7 +132,8 @@ class PropertyUpShelf:
                                                               tradeType=2)
             assert len(propertyList) == 1  # 断言新增房源成功
             print(f"成功打印房源编号: {propertyEffectiveNo}")
-            self.login.logout_agent(employee.shopName, shopPage)
+            self.login.logout_agent(employee.shopName, shopPageAudit)
+            self.login.close_page(shopPageAudit)
             self.login.close_page(shopPage)
         return propertyEffectiveNo
 

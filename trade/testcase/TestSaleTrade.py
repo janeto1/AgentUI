@@ -17,20 +17,9 @@ image_path = file_path('property', 'data', 'upload.png')
 @allure.feature("制作二手居间合同")
 class TestSaleTrade:
 
-    @pytest.fixture(scope="class")
-    def caseData(self, ):
-        """
-        加载yaml测试数据
-        :param request:
-        :return:
-        """
-        data = yp.read_yaml(file_path('trade', 'data', 'DataJuJian.yaml'), 'ershou')
-        return data
-
     @pytest.mark.P3
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("创建二手案源")
-    @pytest.mark.run(order=1)
     @pytest.mark.parametrize("customer_sale_no",
                              [{"phone": "18964844036"}], indirect=True)
     def test_create_ershou_anyuan(self,
@@ -40,7 +29,6 @@ class TestSaleTrade:
                                   anyuanDetail,
                                   customer,
                                   custSearch,
-                                  caseData,
                                   proFlow,
                                   property_efftive_no,
                                   customer_sale_no,
@@ -51,7 +39,7 @@ class TestSaleTrade:
             agentLogin = login.agent_login(custEmployee.agentAcct, custEmployee.agentPwd, HOME_ENV_URL)
             custSearch.search_customer_byNo(customer_sale_no)
             customerDetailPage = custSearch.choice_first_customer(agentLogin, "agent")
-            anyuanPopPage = anyuanDetail.create_anyuan(customerDetailPage)
+            anyuanPopPage = anyuanDetail.create_anyuan(customerDetailPage, "创建二手案源")
             jujianPage = anyuanDetail.edit_anyuan(anyuanPopPage, property_efftive_no)
 
         with allure.step("2.经纪人制作合同-房源已签约信息"):
