@@ -8,6 +8,8 @@
     功能菜单：流程中心-待我处理、我发起的、我已处理、抄送我的、流程查询、发起流程
     角色：总监
 """
+import time
+
 import allure
 import pytest
 
@@ -90,6 +92,18 @@ class TestFlowCenterCheckP0:
             loginPage = login.agent_login(proEmployee.mlAcct, proEmployee.mlPwd, HOME_ENV_URL)
             flowCenter.apply_qingjia_flow(loginPage, image_path)
             flowCenter.select_applied_flow(loginPage, "事假")
+
+            start_time = time.time()
+            timeout = 5
+            while time.time() - start_time < timeout:
+                try:
+                    loginPage.wait_for_selector("text=事假", timeout=2000)
+                    break
+                except:
+                    flowCenter.select_applied_flow(loginPage, "事假")
+                    time.sleep(1)
+            else:
+                raise Exception(f"在{timeout}秒内未找到发起的请假流程")
         with allure.step("1.流程检查-撤销发起的请假流程"):
             flowDetailPage = flowCenter.chocie_first_flow(loginPage)
             flowCenter.undo_applied_flow(flowDetailPage, "请假-事假")
