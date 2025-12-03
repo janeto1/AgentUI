@@ -88,7 +88,8 @@ class TestFlowCenterCheckP0:
         :param proEmployee:
         :return:
         """
-        with allure.step("1.流程检查-发起请假流程"):
+
+        with allure.step("1.幕僚登录管理系统"):
             loginPage = login.agent_login(proEmployee.mlAcct, proEmployee.mlPwd, HOME_ENV_URL)
             flowCenter.apply_qingjia_flow(loginPage, image_path)
             flowCenter.select_applied_flow(loginPage, "事假")
