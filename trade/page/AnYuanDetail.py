@@ -326,10 +326,16 @@ class AnYuanDetail(BasePage):
         newPage.get_by_label("内支付金额").click()
         newPage.get_by_label("内支付金额").fill("5000000")
         newPage.locator("label").filter(has_text="一次性付款").locator("span").nth(1).click()
-        newPage.get_by_label("过户手续：于").click()
-        newPage.get_by_label("过户手续：于").fill(now_str("%Y-%m-%d"))
-        newPage.locator("div").filter(has_text=re.compile(r"^过户当日支付金额:$")).first.click()
+        # 逻辑变更 2025-12-11
+        # newPage.get_by_label("过户手续：于").click()
+        # newPage.get_by_label("过户手续：于").fill(now_str("%Y-%m-%d"))
 
+        newPage.get_by_label("过户手续：于").get_by_placeholder("选择日期").click()
+        newPage.get_by_label("过户手续：于").get_by_placeholder("选择日期").fill(now_str("%Y-%m-%d"))
+        newPage.get_by_label("前甲乙双方共同申请办理过户，产权转移日期以").click()
+        newPage.get_by_role("option", name="浦东").click()
+
+        newPage.locator("div").filter(has_text=re.compile(r"^过户当日支付金额:$")).first.click()
         newPage.wait_for_timeout(500)
         newPage.get_by_label("过户当日支付金额:").click()
         newPage.get_by_label("过户当日支付金额:").fill("0")

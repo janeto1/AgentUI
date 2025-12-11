@@ -112,7 +112,7 @@ class Customer(BasePage):
             "div:nth-child(2) > .el-form-item > .el-form-item__content > .el-select > .el-input > .el-input__inner").first.click()
         newPage.get_by_text("刚需 - 婚房").click()
         newPage.locator(".w-105 > .el-input__inner").first.click()
-        newPage.locator(".w-105 > .el-input__inner").first.fill("300")
+        newPage.locator(".w-105 > .el-input__inner").first.fill("500")
         newPage.locator("div:nth-child(3) > .el-input__inner").first.click()
         newPage.locator("div").filter(has_text=re.compile(r"^万元-万元$")).get_by_placeholder("请输入").nth(1).fill(
             "500")

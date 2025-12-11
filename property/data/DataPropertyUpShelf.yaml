@@ -1,8 +1,8 @@
 propertyUpShelf:
   title: 买卖房源上架
   phone: "15821495276"
-  listPrice: '300'
-  bottomPrice: '280'
+  listPrice: '500'
+  bottomPrice: '480'
 rentUpShelf:
   title: 租赁房源上架
   phone: "15821495276"
