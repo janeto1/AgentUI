@@ -201,19 +201,39 @@ class PropertyDetail(BasePage):
         :param newPage:
         :return:
         """
+        newPage.wait_for_load_state("load")
         newPage.wait_for_timeout(timeout=1000)
         newPage.get_by_role("tab", name="发布信息").click()
         newPage.get_by_text("编辑发布").click()
         priceLoc = newPage.locator("div").filter(has_text=re.compile(r"^内网挂牌价：.*万元$")).get_by_role("textbox")
         priceLoc.click()
-        priceLoc.fill("230")
-        newPage.locator("div").filter(has_text=re.compile(r"^发布标题：.* 使用范文$")).locator("span").nth(
-            3).click()
-        newPage.locator("div").filter(has_text=re.compile(r"^小区介绍：使用范文$")).locator("span").click()
-        newPage.locator("div").filter(has_text=re.compile(r"^税费解析：使用范文$")).locator("span").click()
-        newPage.locator("div").filter(has_text=re.compile(r"^周边配套：使用范文$")).locator("span").click()
-        newPage.locator("div").filter(has_text=re.compile(r"^交通出行：使用范文$")).locator("span").click()
-        newPage.locator("div").filter(has_text=re.compile(r"^业主心态：使用范文$")).locator("span").click()
+        priceLoc.fill("500")
+        newPage.get_by_text("使用范文").click()
+        # 页面改造去掉了，2025-12-11
+        # newPage.locator("div").filter(has_text=re.compile(r"^发布标题：.* 使用范文$")).locator("span").nth(
+        #     3).click()
+        # newPage.locator("div").filter(has_text=re.compile(r"^小区介绍：使用范文$")).locator("span").click()
+        # newPage.locator("div").filter(has_text=re.compile(r"^税费解析：使用范文$")).locator("span").click()
+        # newPage.locator("div").filter(has_text=re.compile(r"^周边配套：使用范文$")).locator("span").click()
+        # newPage.locator("div").filter(has_text=re.compile(r"^交通出行：使用范文$")).locator("span").click()
+        # newPage.locator("div").filter(has_text=re.compile(r"^业主心态：使用范文$")).locator("span").click()
+        newPage.get_by_role("button", name="保存提交").click()
+
+    @UIlogging
+    def edit_publish_rent_message(self, newPage: Page) -> None:
+        """
+        编辑租赁房源发布信息
+        :param newPage:
+        :return:
+        """
+        newPage.wait_for_load_state("load")
+        newPage.wait_for_timeout(timeout=1000)
+        newPage.get_by_role("tab", name="发布信息").click()
+        newPage.get_by_text("编辑发布").click()
+        priceLoc = newPage.locator("div").filter(has_text=re.compile(r"^内网挂牌价：.*元$")).get_by_role("textbox")
+        priceLoc.click()
+        priceLoc.fill("5000")
+        newPage.get_by_text("使用范文").click()
         newPage.get_by_role("button", name="保存提交").click()
 
     @UIlogging
@@ -247,7 +267,9 @@ class PropertyDetail(BasePage):
         :param newPage:
         :return:
         """
+        newPage.wait_for_load_state("load")
         newPage.get_by_role("tab", name="发布信息").click()
+        newPage.wait_for_timeout(timeout=1000)
         newPage.get_by_text("发布", exact=True).first.click()
         self.wait_for_alert(newPage, '操作成功')
 
@@ -311,7 +333,7 @@ class PropertyDetail(BasePage):
         return phoneNum
 
     @UIlogging
-    def manager_properyty_detail_follow(self, newPage: Page)-> str:
+    def manager_properyty_detail_follow(self, newPage: Page) -> str:
         """
         房源详情跟进
         :param newPage:

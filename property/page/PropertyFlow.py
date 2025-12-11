@@ -4,7 +4,6 @@
 
 import re
 from playwright.sync_api import Page
-from base.BasePage import BasePage
 from flow.page.FlowCenter import FlowCenter
 from utils.LoggerDecorator import UIlogging
 from utils.TimeTool import time_after
@@ -452,3 +451,70 @@ class PropertyFlow(FlowCenter):
         newPage.get_by_role("button", name="提交").click()
         # 等待提交成功
         self.wait_for_alert(newPage, "申请成功")
+
+    @UIlogging
+    def image_vr_uplod(self, newPage: Page, filePath: str, cnt: int, typeName: str, ) -> None:
+        """
+        实勘流程上传照片
+        :param type:
+        :return:
+        """
+        for i in range(cnt):
+            newPage.wait_for_load_state("load")
+            newPage.locator(
+                f"//p[contains(text(),'{typeName}{i + 1}')]/following-sibling::div//input[@type='file']").set_input_files(
+                filePath)
+            newPage.wait_for_timeout(1000)
+
+    @UIlogging
+    def flow_image_vr(self, newPage: Page, filePath: str, vedioPath: str) -> None:
+        """
+        发起图片VR流程
+        :param newPage:
+        :return:
+        """
+        newPage.wait_for_load_state("load")
+        newPage.wait_for_timeout(timeout=1000)
+        newPage.get_by_role("tab", name="照片及VR").click()
+        with newPage.expect_popup() as page_info:
+            newPage.get_by_role("button", name="编辑图片和视频").click()
+
+        # 流程页面
+        newPage.wait_for_load_state("load")
+        newPage.wait_for_timeout(timeout=1000)
+        imagePage = page_info.value
+
+        # 获取房屋户型信息，例如："1室1厅0卫"
+        house_type_locator = imagePage.locator("//label[contains(text(),'房屋户型')]/following-sibling::div/span")
+        house_type_text = house_type_locator.text_content().strip()  # 例如："1室1厅0卫"
+
+        # 解析房屋户型中的厅和卫数量
+        room_match = re.search(r'(\d+)室', house_type_text)
+        hall_match = re.search(r'(\d+)厅', house_type_text)
+        toilet_match = re.search(r'(\d+)卫', house_type_text)
+
+        room_count = int(room_match.group(1)) if room_match else 0
+        hall_count = int(hall_match.group(1)) if hall_match else 0
+        toilet_count = int(toilet_match.group(1)) if toilet_match else 0
+
+        # 只有当厅数量大于0时才上传客厅图片
+        if hall_count > 0:
+            imagePage.get_by_text("客厅", exact=True).click()
+            self.image_vr_uplod(imagePage, filePath, hall_count, "客厅")
+            imagePage.wait_for_timeout(1000)
+
+        # 卧室是必须的，所以总是上传
+        imagePage.get_by_text("卧室", exact=True).click()
+        self.image_vr_uplod(imagePage, filePath, room_count, "卧室")
+        imagePage.wait_for_timeout(1000)
+
+        # 只有当卫数量大于0时才上传卫生间图片
+        if toilet_count > 0:
+            imagePage.get_by_text("卫生间", exact=True).click()
+            self.image_vr_uplod(imagePage, filePath, toilet_count, "卫生间")
+            imagePage.wait_for_timeout(1000)
+
+        imagePage.locator("div").filter(has_text=re.compile(r"^.*房屋内部视频视频播放$")).locator(
+            "input[type='file']").set_input_files(vedioPath)
+        imagePage.wait_for_timeout(3000)
+        imagePage.get_by_role("button", name="提交").click()

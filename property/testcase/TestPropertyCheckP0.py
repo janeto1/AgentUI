@@ -26,7 +26,6 @@ class TestPropertyCheckP0:
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("经纪人-二手房源列表P0用例")
-    @pytest.mark.run(order=1)
     def test_agent_property_search(self,
                                    login,
                                    proSearch,
@@ -108,7 +107,6 @@ class TestPropertyCheckP0:
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("店长-二手房源详情P0用例")
-    @pytest.mark.run(order=2)
     def test_shop_ershou_property_detail(self,
                                          login,
                                          proSearch,
@@ -205,7 +203,6 @@ class TestPropertyCheckP0:
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("店长-租赁房源详情P0用例")
-    @pytest.mark.run(order=3)
     def test_shop_rent_property_detail(self,
                                        login,
                                        proSearch,
@@ -295,7 +292,6 @@ class TestPropertyCheckP0:
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("总监-二手房源列表P0用例")
-    @pytest.mark.run(order=4)
     def test_zj_property_search(self,
                                 login,
                                 proSearch,
@@ -342,7 +338,6 @@ class TestPropertyCheckP0:
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("总监-二手房源详情P0用例")
-    @pytest.mark.run(order=5)
     def test_zj_ershou_property_detail(self,
                                        login,
                                        proSearch,
@@ -440,7 +435,6 @@ class TestPropertyCheckP0:
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("总监-租赁房源详情P0用例")
-    @pytest.mark.run(order=6)
     def test_zj_rent_property_detail(self,
                                      login,
                                      proSearch,
