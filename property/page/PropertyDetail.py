@@ -267,8 +267,8 @@ class PropertyDetail(BasePage):
         :param newPage:
         :return:
         """
-        newPage.get_by_role("tab", name="发布信息").click()
         newPage.wait_for_load_state("load")
+        newPage.get_by_role("tab", name="发布信息").click()
         newPage.wait_for_timeout(timeout=1000)
         newPage.get_by_text("发布", exact=True).first.click()
         self.wait_for_alert(newPage, '操作成功')
