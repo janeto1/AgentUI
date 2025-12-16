@@ -28,6 +28,22 @@ class PropertySearch(BasePage):
         self.page.get_by_role("menuitem", name=menu_name).nth(index).click()
 
     @UIlogging
+    def select_rent_property_list(self, index: int, menu_name: str) -> None:
+        """
+        租赁房源详情，走该查询，限定整租房源
+        :param index: index=0 二手 index=1 租赁
+        :param menu_name: 房源菜单名称
+        :return:
+        """
+        self.page.get_by_role("menuitem", name=menu_name).nth(index).click()
+        if index == 1:
+            self.page.get_by_role("button", name="出租类型 ").click()
+            self.page.get_by_role("menuitem", name="整租").click()
+            self.page.wait_for_load_state("load")
+            self.page.wait_for_timeout(timeout=500)
+        self.page.get_by_role("button", name="搜索").click()
+
+    @UIlogging
     def select_invalid_property(self, ) -> None:
         """
         二手筛选无效房源+划盘内+无电话
