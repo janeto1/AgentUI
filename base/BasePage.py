@@ -141,11 +141,6 @@ class BasePage:
             # 给弹窗一些出现的时间，但使用更短的固定等待
             newPage.wait_for_timeout(1000)
 
-            # 店长及以上关闭管理层弹框
-            manage_buttons = newPage.locator(".w-24")
-            if manage_buttons.count() > 0:
-                manage_buttons.click()
-
             # 循环关闭所有匹配的关闭按钮
             close_buttons = newPage.get_by_role("button", name=name)
             while close_buttons.count() > 0:
@@ -176,6 +171,12 @@ class BasePage:
             if zhouer_button.count() > 0:
                 zhouer_button.click()
                 logger.debug("成功关闭值班安排弹窗")
+
+            # 店长及以上关闭管理层弹框
+            manage_buttons = newPage.locator(".w-24")
+            if manage_buttons.count() > 0:
+                manage_buttons.click()
+
         except:
             pass
 
