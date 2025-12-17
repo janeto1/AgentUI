@@ -25,7 +25,6 @@ class TestHomePageP0:
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("经纪人首页白板用例检查")
-    @pytest.mark.run(order=1)
     def test_agent_write_board(self,
                                login,
                                homePage,
@@ -122,7 +121,6 @@ class TestHomePageP0:
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("店长首页白板用例检查")
-    @pytest.mark.run(order=1)
     def test_shop_write_board(self,
                               login,
                               homePage,
@@ -215,7 +213,6 @@ class TestHomePageP0:
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("总监首页白板用例检查")
-    @pytest.mark.run(order=1)
     def test_zj_write_board(self,
                             login,
                             homePage,

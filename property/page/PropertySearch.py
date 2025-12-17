@@ -28,20 +28,22 @@ class PropertySearch(BasePage):
         self.page.get_by_role("menuitem", name=menu_name).nth(index).click()
 
     @UIlogging
-    def select_rent_property_list(self, index: int, menu_name: str) -> None:
+    def select_rent_property_list(self, newPage: Page, index: int, menu_name: str) -> None:
         """
         租赁房源详情，走该查询，限定整租房源
-        :param index: index=0 二手 index=1 租赁
+        :param index: index=0 管理端 index=1 经纪人端
         :param menu_name: 房源菜单名称
         :return:
         """
-        self.page.get_by_role("menuitem", name=menu_name).nth(index).click()
-        if index == 1:
-            self.page.get_by_role("button", name="出租类型 ").click()
-            self.page.get_by_role("menuitem", name="整租").click()
-            self.page.wait_for_load_state("load")
-            self.page.wait_for_timeout(timeout=500)
-        self.page.get_by_role("button", name="搜索").click()
+        if index == 0:
+            newPage.get_by_text(text=menu_name).click()
+        else:
+            newPage.get_by_role("menuitem", name=menu_name).nth(index).click()
+        newPage.get_by_role("button", name="出租类型 ").click()
+        newPage.get_by_role("menuitem", name="整租").click()
+        newPage.wait_for_load_state("load")
+        newPage.wait_for_timeout(timeout=500)
+        newPage.get_by_role("button", name="搜索").click()
 
     @UIlogging
     def select_invalid_property(self, ) -> None:

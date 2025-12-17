@@ -6,6 +6,7 @@ import pytest
 
 from login.page.model import AgentInfo
 from setting import HOME_ENV_URL
+
 """
 全部楼盘P0用例
 经纪人空间：
@@ -17,13 +18,13 @@ from setting import HOME_ENV_URL
     角色：总监
 """
 
+
 @allure.feature("全部楼盘P0用例检查")
 class TestEstateManagerP0:
 
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("经纪人-全部楼盘P0用例检查")
-    @pytest.mark.run(order=1)
     def test_agent_estate_manager(self,
                                   login,
                                   estateMan,
@@ -61,11 +62,10 @@ class TestEstateManagerP0:
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("总监-全部楼盘P0用例检查")
-    @pytest.mark.run(order=2)
     def test_zj_estate_manager(self,
-                                    login,
-                                    estateMan,
-                                    proEmployee: AgentInfo) -> None:
+                               login,
+                               estateMan,
+                               proEmployee: AgentInfo) -> None:
         """
         总监全部楼盘P0用例检查
         :param login:
@@ -84,8 +84,12 @@ class TestEstateManagerP0:
             login.check_page(estatePage)
             login.close_page(estatePage)
 
-        with allure.step("1.打开楼盘管理-我的责任盘"):
+        with allure.step("3.打开楼盘管理-我的责任盘"):
             login.select_by_text(loginPage, "我的责任盘")
+            login.check_page(loginPage)
+
+        with allure.step("4.打开楼盘管理-责任盘看板"):
+            login.select_by_text(loginPage, "责任盘看板")
             login.check_page(loginPage)
 
         login.logout_manager(proEmployee.zjName, loginPage)

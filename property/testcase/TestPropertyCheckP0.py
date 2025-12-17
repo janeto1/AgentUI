@@ -220,7 +220,7 @@ class TestPropertyCheckP0:
             loginPage = login.agent_login(proEmployee.shopAcct, proEmployee.shopPwd, HOME_ENV_URL)
             login.select_by_text(loginPage, "房源管理")
             login.select_by_text(loginPage, "租赁房源")
-            proSearch.select_rent_property_list(1, "我的房源")
+            proSearch.select_rent_property_list(loginPage, 1, "我的房源")
             proDetailPage = proSearch.choice_first_property()
             login.check_page(proDetailPage)
 
@@ -452,7 +452,7 @@ class TestPropertyCheckP0:
             loginPage = login.agent_login(proEmployee.zjAcct, proEmployee.zjPwd, HOME_ENV_URL)
             login.select_by_text(loginPage, "房源管理")
             login.select_by_role(loginPage, "menuitem", "房源列表")
-            proSearch.select_by_text(loginPage, "租赁房源")
+            proSearch.select_rent_property_list(loginPage, 0, "租赁房源")
             login.wait_for_page(loginPage, timeout=1000)
             proDetailPage = proSearch.choice_first_property()
             login.check_page(proDetailPage)
