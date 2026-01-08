@@ -139,7 +139,7 @@ class BasePage:
             newPage.wait_for_load_state("networkidle")
 
             # 给弹窗一些出现的时间，但使用更短的固定等待
-            newPage.wait_for_timeout(1000)
+            newPage.wait_for_timeout(1500)
 
             # 店长及以上关闭管理层弹框
             manage_buttons = newPage.locator(".w-24")
@@ -476,7 +476,7 @@ class BasePage:
         """
         pageLoc = newPage.get_by_text(menu, exact=True).first
         pageLoc.wait_for(state="visible", timeout=2000)
-        pageLoc.first.click()
+        pageLoc.click()
 
     @UIlogging
     def open_newpage_by_text(self, newPage: Page, tab_name: str):
