@@ -25,7 +25,9 @@ class HomePage(BasePage):
         :param list_name:
         :return:
         """
-        newPage.locator("xpath=//*[@id='app']//div[contains(text(),' 流程')]").click()
+        # 兼容新首页
+        # newPage.locator("xpath=//*[@id='app']//div[contains(text(),' 流程')]").click()
+        newPage.locator("#app li").filter(has_text="流程").get_by_role("img").click()
         with self.page.expect_popup() as page_info:
             self.page.get_by_text(list_name).click()
             flowSearchPage = page_info.value

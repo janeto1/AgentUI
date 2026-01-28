@@ -162,7 +162,16 @@ class Login(BasePage):
         :return:
         """
         page.wait_for_timeout(1000)
-        page.get_by_role("button", name=f"{login_name} ").click()
+        user_button = page.get_by_role("button", name=f"{login_name} ")
+        if user_button.is_visible() and user_button.count() > 0:
+            user_button.click()
+        else:
+            # 兼容新首页
+            user_text = page.get_by_role("banner").get_by_text(f"{login_name}").nth(1)
+            if user_text.is_visible() and user_text.count() > 0:
+                user_text.click()
+
+        # page.get_by_role("button", name=f"{login_name} ").click()
         page.get_by_text("安全退出").click()
         page.get_by_role("button", name="确定").click()
 

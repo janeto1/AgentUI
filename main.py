@@ -17,6 +17,14 @@ def main(level=None, timestamp=None, **kwargs):
       level: 执行的测试等级（P0 / P1 / P2 / smoke / regression）
     """
 
+    # 指定要运行的文件（可手动维护）
+    target_files = [
+        # 只运行这两个文件中的用例（路径相对于项目根目录）
+        # "property\\testcase\\TestPropertyCheckP0.py",
+        # "customer\\testcase\\TestCustomerCheckP0.py"
+        # "login\\testcase\\TestHomePageP0.py"
+    ]
+
     # 当前工程根目录（pytest.ini 所在目录）
     ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
 
@@ -32,9 +40,18 @@ def main(level=None, timestamp=None, **kwargs):
     os.makedirs(results_dir, exist_ok=True)
     os.makedirs(report_dir, exist_ok=True)
 
-    # 拼接 pytest 参数
+    # === 1. 确定测试收集路径 ===
+    if target_files:
+        test_paths = [os.path.join(ROOT_DIR, f) for f in target_files]
+        scope_desc = f"指定文件：{target_files}"
+    else:
+        test_paths = [ROOT_DIR]
+        scope_desc = "全项目"
+    logger.info(f"将要执行的文件路径:{test_paths}")
+
+    # === 2. 构建 pytest 参数 ===
     pytest_args = [
-        ROOT_DIR,  # 项目根目录开始收集用例
+        *test_paths,
         "-v",
         "--alluredir", str(results_dir),
         "--capture=no",
@@ -47,7 +64,13 @@ def main(level=None, timestamp=None, **kwargs):
     else:
         logger.info("未指定等级，将执行全部用例")
 
-    # 执行 pytest
+    # === 3. 统一日志输出 ===
+    if level:
+        logger.info(f"执行 {scope_desc} 中标记为 '{level}' 的用例")
+    else:
+        logger.info(f"执行 {scope_desc} 中的所有用例")
+
+    # === 4. 执行 ===
     logger.info(f"开始执行测试，报告输出目录: {results_dir}")
     exit_code = pytest.main(pytest_args)
 
@@ -74,6 +97,7 @@ if __name__ == '__main__':
         sys.exit(1)
 
     # 解析 RUN_ENV
+    # run_env_arg = "prod"
     try:
         run_env_arg = sys.argv[1]
     except (ValueError, IndexError):
@@ -81,6 +105,7 @@ if __name__ == '__main__':
         run_env_arg = "uat"
 
     # 解析 RUN_TYPE
+    # run_type_arg = 1
     try:
         run_type_arg = int(sys.argv[2])
     except (ValueError, IndexError):
@@ -88,6 +113,7 @@ if __name__ == '__main__':
         run_type_arg = 0
 
     # 解析 LEVEL
+    # level_arg = 'P4'
     level_arg = sys.argv[3] if len(sys.argv) > 3 else 'P0'
 
     # 解析 TIMESTAMP

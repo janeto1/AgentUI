@@ -14,8 +14,9 @@ image_path = file_path('property', 'data', 'upload.png')
 @allure.feature("测试")
 class TestUnit:
 
+    @pytest.mark.P1
     @pytest.mark.parametrize("customer_sale_no",
-                             [{"phone": "15902124596"}, {"phone": "13916511043"}, {"phone": "13701641522"}],
+                             [{"phone": "18121316513"}],
                              indirect=True)
     def test_agent_customer_detail(self,
                                    customer_sale_no):

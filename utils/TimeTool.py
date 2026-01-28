@@ -116,4 +116,5 @@ def running_time(func):
 
 
 if __name__ == '__main__':
-    print(next_monday())
+    for i in range(1):
+        print(i)

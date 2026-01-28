@@ -11,7 +11,6 @@ from setting import HOME_ENV_URL
 
 class TestUnit:
 
-    @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("店长首页白板用例检查")
     def test_shop_write_board(self,

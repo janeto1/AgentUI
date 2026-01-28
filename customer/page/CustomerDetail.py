@@ -68,3 +68,29 @@ class CustomerDetail(BasePage):
         except Exception as e:
             logger.debug(f"检查元素存在性时发生异常: {e}")
             return typeName
+
+    @UIlogging
+    def take_look_tab_select(self, newPage: Page) -> str:
+        """
+        带看记录状态查询
+        :param newPage:
+        :return:
+        """
+        newPage.get_by_role("tab", name="带看记录").click()
+        newPage.get_by_text("已反馈(待判定)").click()
+        dkNumLoc = newPage.locator('span:has-text("带看编号：")').first
+        dkNumContent = dkNumLoc.text_content().strip()
+        dkNum = dkNumContent.split("：")[-1].strip()
+        return dkNum
+
+    @UIlogging
+    def take_look_tab_feedback(self, newPage: Page):
+        """
+        带看记录状态查询
+        :param newPage:
+        :return:
+        """
+        with newPage.expect_popup() as page_info:
+            newPage.get_by_role("button", name="查看反馈").first.click()
+        feedbackPage = page_info.value
+        return feedbackPage

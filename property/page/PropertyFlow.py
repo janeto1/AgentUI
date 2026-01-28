@@ -65,7 +65,7 @@ class PropertyFlow(FlowCenter):
             raise Exception("委托流程打印失败'")
 
     @UIlogging
-    def flow_common_entrust_house(self, newPage: Page) -> None:
+    def flow_common_entrust_house(self, newPage: Page, trade_type: str) -> None:
         """
         一般委托-房屋信息填写
         :param newPage:
@@ -83,6 +83,17 @@ class PropertyFlow(FlowCenter):
         newPage.locator("li").filter(has_text="否").nth(1).click()
         newPage.get_by_placeholder("请选择户口情况").click()
         newPage.locator("text=无").last.click()
+        # 新增 - 只有买卖有这个场景
+        if trade_type == "买卖":
+            newPage.locator(
+                "xpath=//label[contains(text(),'产权车位：')]/following-sibling::div/div[1]//input[@placeholder='请选择']").click()
+            newPage.locator("xpath=(//div[@class='el-scrollbar'])[last()]/div//span[text()='有']").click()
+            newPage.locator(
+                "xpath=//label[contains(text(),'产权车位：')]/following-sibling::div/div[2]//input[@placeholder='请选择']").click()
+            newPage.locator("li").filter(has_text=re.compile(r"^地上$")).click()
+            newPage.locator(
+                "xpath=//label[contains(text(),'开发类型：')]/following-sibling::div//input[@placeholder='请选择']").click()
+            newPage.get_by_text("一手开发/前置报盘").click()
 
     @UIlogging
     def flow_vip_entrust_house(self, newPage: Page) -> None:
@@ -127,6 +138,15 @@ class PropertyFlow(FlowCenter):
         # newPage.locator("li").filter(has_text="有").nth(4).click()
         newPage.get_by_placeholder("请选择户口迁出").click()
         newPage.locator("li").filter(has_text="否").nth(4).click()
+        newPage.locator(
+            "xpath=//label[contains(text(),'产权车位：')]/following-sibling::div/div[1]//input[@placeholder='请选择']").click()
+        newPage.locator("xpath=(//div[@class='el-scrollbar'])[last()]/div//span[text()='有']").click()
+        newPage.locator(
+            "xpath=//label[contains(text(),'产权车位：')]/following-sibling::div/div[2]//input[@placeholder='请选择']").click()
+        newPage.locator("li").filter(has_text=re.compile(r"^地上$")).click()
+        newPage.locator(
+            "xpath=//label[contains(text(),'开发类型：')]/following-sibling::div//input[@placeholder='请选择']").click()
+        newPage.get_by_text("一手开发/前置报盘").click()
 
     @UIlogging
     def flow_rent_vip_entrust_house(self, newPage: Page) -> None:
@@ -336,7 +356,7 @@ class PropertyFlow(FlowCenter):
         ownerPhoneNumTpLoc = newPage.locator(
             "xpath=//label[@for='entrust.ownerPhoneNum']/following-sibling::div//input[@placeholder='请选择']")
         ownerPhoneNumTpLoc.click()
-        newPage.get_by_text("手机").nth(1).click()
+        newPage.locator("li").filter(has_text="手机").nth(1).click()
         ownerPhoneNumVlLoc = newPage.locator(
             "xpath=//label[@for='entrust.ownerPhoneNum']/following-sibling::div//input[@placeholder='11位手机号码']")
         ownerPhoneNumVlLoc.click()

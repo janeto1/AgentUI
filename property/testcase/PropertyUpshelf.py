@@ -94,6 +94,7 @@ class PropertyUpShelf:
         with allure.step("1.无效盘上架"):
             loginPage = self.login.agent_login(employee.agentAcct, employee.agentPwd, HOME_ENV_URL)
             self.proSearch.select_by_text(loginPage, '房源管理')
+            loginPage.wait_for_timeout(timeout=1000)
             self.proSearch.select_by_text(loginPage, '租赁房源')
 
         with allure.step("2.完善号码信息"):

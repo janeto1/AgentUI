@@ -126,77 +126,94 @@ class TestPropertyCheckP0:
             proDetailPage = proSearch.choice_first_property()
             login.check_page(proDetailPage)
 
-        with allure.step("2.检查二手-我的房源详情TAB-跟进记录"):
-            login.select_by_role(proDetailPage, "tab", "跟进记录")
+        with allure.step("2.检查二手-我的房源详情TAB-维护记录-跟进记录"):
+            login.select_by_role(proDetailPage, "tab", "维护记录")
             login.check_page(proDetailPage)
 
-        with allure.step("3.检查二手-我的房源详情TAB-权益人"):
+        with allure.step("3.检查二手-我的房源详情TAB-维护记录-拜访"):
+            login.select_by_role(proDetailPage, "radio", "拜访")
+            login.check_page(proDetailPage)
+
+        with allure.step("4.检查二手-我的房源详情TAB-维护记录-带看"):
+            login.select_by_role(proDetailPage, "radio", "带看")
+            login.check_page(proDetailPage)
+
+        with allure.step("5.检查二手-我的房源详情TAB-维护记录-委托"):
+            login.select_by_role(proDetailPage, "radio", "委托")
+            login.check_page(proDetailPage)
+
+        with allure.step("6.检查二手-我的房源详情TAB-维护记录-意向"):
+            login.select_by_role(proDetailPage, "radio", "意向")
+            login.check_page(proDetailPage)
+
+        with allure.step("7.检查二手-我的房源详情TAB-维护记录-操作日志"):
+            login.select_by_role(proDetailPage, "radio", "操作日志")
+            login.check_page(proDetailPage)
+
+        with allure.step("8.检查二手-我的房源详情TAB-权益人"):
             login.select_by_role(proDetailPage, "tab", "权益人")
             login.check_page(proDetailPage)
 
-        with allure.step("4.检查二手-我的房源详情TAB-照片及VR"):
+        with allure.step("9.检查二手-我的房源详情TAB-照片及VR"):
             login.select_by_role(proDetailPage, "tab", "照片及VR")
             login.check_page(proDetailPage)
 
-        with allure.step("5.检查二手-我的房源详情TAB-楼盘信息"):
+        with allure.step("10.检查二手-我的房源详情TAB-楼盘信息"):
             login.select_by_role(proDetailPage, "tab", "楼盘信息")
             login.check_page(proDetailPage)
 
-        with allure.step("6.检查二手-我的房源详情TAB-带看记录"):
-            login.select_by_role(proDetailPage, "tab", "带看记录")
-            login.check_page(proDetailPage)
-
-        with allure.step("7.检查二手-我的房源详情TAB-委托记录"):
-            login.select_by_role(proDetailPage, "tab", "委托记录")
-            login.check_page(proDetailPage)
-
-        with allure.step("8.检查二手-我的房源详情TAB-意向记录"):
-            login.select_by_role(proDetailPage, "tab", "意向记录")
-            login.check_page(proDetailPage)
-
-        with allure.step("9.检查二手-我的房源详情TAB-发布信息"):
+        with allure.step("11.检查二手-我的房源详情TAB-发布信息"):
             login.select_by_role(proDetailPage, "tab", "发布信息")
             login.check_page(proDetailPage)
 
-        with allure.step("10.检查二手-我的房源详情TAB-操作日志"):
-            login.select_by_role(proDetailPage, "tab", "操作日志")
-            login.check_page(proDetailPage)
-
-        with allure.step("11.检查二手-我的房源详情TAB-推荐客源"):
+        with allure.step("12.检查二手-我的房源详情TAB-推荐客源"):
             login.select_by_role(proDetailPage, "tab", "推荐客源")
             login.check_page(proDetailPage)
 
-        with allure.step("12.检查二手-我的房源详情TAB-成交信息"):
+        with allure.step("13.检查二手-我的房源详情TAB-成交信息"):
             login.select_by_role(proDetailPage, "tab", "成交信息")
             login.check_page(proDetailPage)
 
-        with allure.step("13.检查二手-我的房源详情TAB-任务跟踪"):
+        with allure.step("14.检查二手-我的房源详情TAB-任务跟踪"):
             login.select_by_role(proDetailPage, "tab", "任务跟踪")
             login.check_page(proDetailPage)
 
-        with allure.step("14.检查二手-我的房源详情-维护度"):
+        with allure.step("15.检查二手-我的房源详情-房源维护"):
+            login.select_by_text(proDetailPage, "房源维护")
+            login.check_page(proDetailPage)
+
+        with allure.step("16.检查二手-我的房源详情-理盘"):
+            login.select_by_text(proDetailPage, "理盘")
+            login.check_page(proDetailPage)
+
+        with allure.step("17.检查二手-我的房源详情-发任务"):
+            login.select_by_text(proDetailPage, "发任务")
+            login.check_page(proDetailPage)
+            login.close_popup(proDetailPage, "Close")
+
+        with allure.step("18.检查二手-我的房源详情-维护度"):
             maintancePage = login.open_newpage_by_text(proDetailPage, "维护度")
             login.check_page(maintancePage)
             login.close_page(maintancePage)
 
-        with allure.step("15.检查二手-我的房源详情-房源分"):
+        with allure.step("19.检查二手-我的房源详情-房源分"):
             login.select_by_text(proDetailPage, "房源分")
             login.check_page(proDetailPage)
             login.close_popup(proDetailPage, "Close")
 
-        with allure.step("16.检查二手-房源详情-拨打跟进"):
+        with allure.step("20.检查二手-房源详情-拨打跟进"):
             phoneNum = proDetail.properyty_detail_follow(proDetailPage)
             assert re.fullmatch(r'\d+', phoneNum.strip()), f"返回的电话号码不是连续的数字: {phoneNum}"
 
-        with allure.step("17.检查二手-我的房源详情-下一套"):
+        with allure.step("21.检查二手-我的房源详情-下一套"):
             login.select_by_text(proDetailPage, "下一套")
             login.check_page(proDetailPage)
 
-        with allure.step("18.检查二手-我的房源详情-上一套"):
+        with allure.step("22.检查二手-我的房源详情-上一套"):
             login.select_by_text(proDetailPage, "上一套")
             login.check_page(proDetailPage)
 
-        with allure.step("19.清理数据"):
+        with allure.step("23.清理数据"):
             login.close_page(proDetailPage)
             login.logout_agent(proEmployee.shopName, loginPage)
 
@@ -219,41 +236,42 @@ class TestPropertyCheckP0:
         with allure.step("1.检查租赁-选择我的房源第一套房源"):
             loginPage = login.agent_login(proEmployee.shopAcct, proEmployee.shopPwd, HOME_ENV_URL)
             login.select_by_text(loginPage, "房源管理")
+            login.wait_for_page(loginPage, timeout=1000)
             login.select_by_text(loginPage, "租赁房源")
             proSearch.select_rent_property_list(loginPage, 1, "我的房源")
             proDetailPage = proSearch.choice_first_property()
             login.check_page(proDetailPage)
 
-        with allure.step("2.检查租赁-我的房源详情TAB-跟进记录"):
-            login.select_by_role(proDetailPage, "tab", "跟进记录")
+        with allure.step("2.检查租赁-我的房源详情TAB-维护记录-跟进"):
+            login.select_by_role(proDetailPage, "tab", "维护记录")
             login.check_page(proDetailPage)
 
-        with allure.step("3.检查租赁-我的房源详情TAB-权益人"):
+        with allure.step("3.检查租赁-我的房源详情TAB-维护记录-带看"):
+            login.select_by_role(proDetailPage, "radio", "带看")
+            login.check_page(proDetailPage)
+
+        with allure.step("4.检查租赁-我的房源详情TAB-维护记录-委托"):
+            login.select_by_role(proDetailPage, "radio", "委托")
+            login.check_page(proDetailPage)
+
+        with allure.step("5.检查租赁-我的房源详情TAB-维护记录-操作日志"):
+            login.select_by_role(proDetailPage, "radio", "操作日志")
+            login.check_page(proDetailPage)
+
+        with allure.step("6.检查租赁-我的房源详情TAB-权益人"):
             login.select_by_role(proDetailPage, "tab", "权益人")
             login.check_page(proDetailPage)
 
-        with allure.step("4.检查租赁-我的房源详情TAB-照片及VR"):
+        with allure.step("7.检查租赁-我的房源详情TAB-照片及VR"):
             login.select_by_role(proDetailPage, "tab", "照片及VR")
             login.check_page(proDetailPage)
 
-        with allure.step("5.检查租赁-我的房源详情TAB-楼盘信息"):
+        with allure.step("8.检查租赁-我的房源详情TAB-楼盘信息"):
             login.select_by_role(proDetailPage, "tab", "楼盘信息")
             login.check_page(proDetailPage)
 
-        with allure.step("6.检查租赁-我的房源详情TAB-带看记录"):
-            login.select_by_role(proDetailPage, "tab", "带看记录")
-            login.check_page(proDetailPage)
-
-        with allure.step("7.检查租赁-我的房源详情TAB-委托记录"):
-            login.select_by_role(proDetailPage, "tab", "委托记录")
-            login.check_page(proDetailPage)
-
-        with allure.step("8.检查租赁-我的房源详情TAB-发布信息"):
+        with allure.step("9.检查租赁-我的房源详情TAB-发布信息"):
             login.select_by_role(proDetailPage, "tab", "发布信息")
-            login.check_page(proDetailPage)
-
-        with allure.step("9.检查租赁-我的房源详情TAB-操作日志"):
-            login.select_by_role(proDetailPage, "tab", "操作日志")
             login.check_page(proDetailPage)
 
         with allure.step("10.检查租赁-我的房源详情TAB-推荐客源"):
@@ -268,24 +286,33 @@ class TestPropertyCheckP0:
             login.select_by_role(proDetailPage, "tab", "任务跟踪")
             login.check_page(proDetailPage)
 
-        with allure.step("13.检查二手-我的房源详情-房源分"):
+        with allure.step("13.检查租赁-我的房源详情-房源维护"):
+            login.select_by_text(proDetailPage, "房源维护")
+            login.check_page(proDetailPage)
+
+        with allure.step("14.检查二手-我的房源详情-发任务"):
+            login.select_by_text(proDetailPage, "发任务")
+            login.check_page(proDetailPage)
+            login.close_popup(proDetailPage, "Close")
+
+        with allure.step("15.检查二手-我的房源详情-房源分"):
             login.select_by_text(proDetailPage, "房源分")
             login.check_page(proDetailPage)
             login.close_popup(proDetailPage, "Close")
 
-        with allure.step("14.检查租赁-房源详情-拨打跟进"):
+        with allure.step("16.检查租赁-房源详情-拨打跟进"):
             phoneNum = proDetail.properyty_detail_follow(proDetailPage)
             assert re.fullmatch(r'\d+', phoneNum.strip()), f"返回的电话号码不是连续的数字: {phoneNum}"
 
-        with allure.step("15.检查租赁-我的房源详情-下一套"):
+        with allure.step("17.检查租赁-我的房源详情-下一套"):
             login.select_by_text(proDetailPage, "下一套")
             login.check_page(proDetailPage)
 
-        with allure.step("16.检查租赁-我的房源详情-上一套"):
+        with allure.step("18.检查租赁-我的房源详情-上一套"):
             login.select_by_text(proDetailPage, "上一套")
             login.check_page(proDetailPage)
 
-        with allure.step("17.清理数据"):
+        with allure.step("19.清理数据"):
             login.close_page(proDetailPage)
             login.logout_agent(proEmployee.shopName, loginPage)
 
@@ -358,77 +385,98 @@ class TestPropertyCheckP0:
             proDetailPage = proSearch.choice_first_property()
             login.check_page(proDetailPage)
 
-        with allure.step("2.检查二手-我的房源详情TAB-跟进记录"):
-            login.select_by_role(proDetailPage, "tab", "跟进记录")
+        with allure.step("2.检查二手-我的房源详情TAB-维护记录-拜访"):
+            login.select_by_role(proDetailPage, "radio", "拜访")
             login.check_page(proDetailPage)
 
-        with allure.step("3.检查二手-我的房源详情TAB-权益人"):
+        with allure.step("3.检查二手-我的房源详情TAB-维护记录-带看"):
+            login.select_by_role(proDetailPage, "radio", "带看")
+            login.check_page(proDetailPage)
+
+        with allure.step("4.检查二手-我的房源详情TAB-维护记录-委托"):
+            login.select_by_role(proDetailPage, "radio", "委托")
+            login.check_page(proDetailPage)
+
+        with allure.step("5.检查二手-我的房源详情TAB-维护记录-意向"):
+            login.select_by_role(proDetailPage, "radio", "意向")
+            login.check_page(proDetailPage)
+
+        with allure.step("6.检查二手-我的房源详情TAB-维护记录-操作日志"):
+            login.select_by_role(proDetailPage, "radio", "操作日志")
+            login.check_page(proDetailPage)
+
+        with allure.step("7.检查二手-我的房源详情TAB-维护记录-跟进"):
+            login.select_by_role(proDetailPage, "radio", "跟进")
+            login.check_page(proDetailPage)
+
+        with allure.step("8.检查二手-我的房源详情TAB-房源信息"):
+            login.select_by_role(proDetailPage, "tab", "房源信息")
+            login.check_page(proDetailPage)
+
+        with allure.step("9.检查二手-我的房源详情TAB-权益人"):
             login.select_by_role(proDetailPage, "tab", "权益人")
             login.check_page(proDetailPage)
 
-        with allure.step("4.检查二手-我的房源详情TAB-照片及VR"):
+        with allure.step("10.检查二手-我的房源详情TAB-照片及VR"):
             login.select_by_role(proDetailPage, "tab", "照片及VR")
             login.check_page(proDetailPage)
 
-        with allure.step("5.检查二手-我的房源详情TAB-楼盘信息"):
+        with allure.step("11.检查二手-我的房源详情TAB-楼盘信息"):
             login.select_by_role(proDetailPage, "tab", "楼盘信息")
             login.check_page(proDetailPage)
 
-        with allure.step("6.检查二手-我的房源详情TAB-带看记录"):
-            login.select_by_role(proDetailPage, "tab", "带看记录")
-            login.check_page(proDetailPage)
-
-        with allure.step("7.检查二手-我的房源详情TAB-委托记录"):
-            login.select_by_role(proDetailPage, "tab", "委托记录")
-            login.check_page(proDetailPage)
-
-        with allure.step("8.检查二手-我的房源详情TAB-意向记录"):
-            login.select_by_role(proDetailPage, "tab", "意向记录")
-            login.check_page(proDetailPage)
-
-        with allure.step("9.检查二手-我的房源详情TAB-发布信息"):
+        with allure.step("12.检查二手-我的房源详情TAB-发布信息"):
             login.select_by_role(proDetailPage, "tab", "发布信息")
             login.check_page(proDetailPage)
 
-        with allure.step("10.检查二手-我的房源详情TAB-操作日志"):
-            login.select_by_role(proDetailPage, "tab", "操作日志")
-            login.check_page(proDetailPage)
-
-        with allure.step("11.检查二手-我的房源详情TAB-推荐客源"):
+        with allure.step("13.检查二手-我的房源详情TAB-推荐客源"):
             login.select_by_role(proDetailPage, "tab", "推荐客源")
             login.check_page(proDetailPage)
 
-        with allure.step("12.检查二手-我的房源详情TAB-成交信息"):
+        with allure.step("14.检查二手-我的房源详情TAB-成交信息"):
             login.select_by_role(proDetailPage, "tab", "成交信息")
             login.check_page(proDetailPage)
 
-        with allure.step("13.检查二手-我的房源详情TAB-任务跟踪"):
+        with allure.step("15.检查二手-我的房源详情TAB-任务跟踪"):
             login.select_by_role(proDetailPage, "tab", "任务跟踪")
             login.check_page(proDetailPage)
 
-        with allure.step("14.检查二手-我的房源详情-维护度"):
+        with allure.step("16.检查二手-我的房源详情-维护度"):
             maintancePage = login.open_newpage_by_text(proDetailPage, "维护度")
             login.check_page(maintancePage)
             login.close_page(maintancePage)
 
-        with allure.step("15.检查二手-我的房源详情-房源分"):
+        with allure.step("17.检查二手-我的房源详情-房源分"):
             login.select_by_text(proDetailPage, "房源分")
             login.check_page(proDetailPage)
             login.close_popup(proDetailPage, "Close")
 
-        with allure.step("16.检查二手-房源详情-拨打跟进"):
+        with allure.step("18.检查二手-我的房源详情-房源维护"):
+            login.select_by_text(proDetailPage, "房源维护")
+            login.check_page(proDetailPage)
+
+        with allure.step("19.检查二手-我的房源详情-理盘"):
+            login.select_by_text(proDetailPage, "理盘")
+            login.check_page(proDetailPage)
+
+        with allure.step("20.检查二手-我的房源详情-发任务"):
+            login.select_by_text(proDetailPage, "发任务")
+            login.check_page(proDetailPage)
+            login.close_popup(proDetailPage, "Close")
+
+        with allure.step("21.检查二手-房源详情-拨打跟进"):
             phoneNum = proDetail.manager_properyty_detail_follow(proDetailPage)
             assert re.fullmatch(r'\d+', phoneNum.strip()), f"返回的电话号码不是连续的数字: {phoneNum}"
 
-        with allure.step("17.检查二手-我的房源详情-下一套"):
+        with allure.step("22.检查二手-我的房源详情-下一套"):
             login.select_by_text(proDetailPage, "下一套")
             login.check_page(proDetailPage)
 
-        with allure.step("18.检查二手-我的房源详情-上一套"):
+        with allure.step("23.检查二手-我的房源详情-上一套"):
             login.select_by_text(proDetailPage, "上一套")
             login.check_page(proDetailPage)
 
-        with allure.step("19.清理数据"):
+        with allure.step("24.清理数据"):
             login.close_page(proDetailPage)
             login.logout_manager(proEmployee.zjName, loginPage)
 
@@ -457,67 +505,80 @@ class TestPropertyCheckP0:
             proDetailPage = proSearch.choice_first_property()
             login.check_page(proDetailPage)
 
-        with allure.step("2.检查租赁-我的房源详情TAB-跟进记录"):
-            login.select_by_role(proDetailPage, "tab", "跟进记录")
+        with allure.step("2.检查租赁-我的房源详情TAB-维护记录-带看"):
+            login.select_by_role(proDetailPage, "radio", "带看")
             login.check_page(proDetailPage)
 
-        with allure.step("3.检查租赁-我的房源详情TAB-权益人"):
+        with allure.step("3.检查租赁-我的房源详情TAB-维护记录-委托"):
+            login.select_by_role(proDetailPage, "radio", "委托")
+            login.check_page(proDetailPage)
+
+        with allure.step("4.检查租赁-我的房源详情TAB-维护记录-操作日志"):
+            login.select_by_role(proDetailPage, "radio", "操作日志")
+            login.check_page(proDetailPage)
+
+        with allure.step("5.检查租赁-我的房源详情TAB-维护记录-跟进"):
+            login.select_by_role(proDetailPage, "radio", "跟进")
+            login.check_page(proDetailPage)
+
+        with allure.step("6.检查租赁-我的房源详情TAB-房源信息"):
+            login.select_by_role(proDetailPage, "tab", "房源信息")
+            login.check_page(proDetailPage)
+
+        with allure.step("7.检查租赁-我的房源详情TAB-权益人"):
             login.select_by_role(proDetailPage, "tab", "权益人")
             login.check_page(proDetailPage)
 
-        with allure.step("4.检查租赁-我的房源详情TAB-照片及VR"):
+        with allure.step("8.检查租赁-我的房源详情TAB-照片及VR"):
             login.select_by_role(proDetailPage, "tab", "照片及VR")
             login.check_page(proDetailPage)
 
-        with allure.step("5.检查租赁-我的房源详情TAB-楼盘信息"):
+        with allure.step("9.检查租赁-我的房源详情TAB-楼盘信息"):
             login.select_by_role(proDetailPage, "tab", "楼盘信息")
             login.check_page(proDetailPage)
 
-        with allure.step("6.检查租赁-我的房源详情TAB-带看记录"):
-            login.select_by_role(proDetailPage, "tab", "带看记录")
-            login.check_page(proDetailPage)
-
-        with allure.step("7.检查租赁-我的房源详情TAB-委托记录"):
-            login.select_by_role(proDetailPage, "tab", "委托记录")
-            login.check_page(proDetailPage)
-
-        with allure.step("8.检查租赁-我的房源详情TAB-发布信息"):
+        with allure.step("10.检查租赁-我的房源详情TAB-发布信息"):
             login.select_by_role(proDetailPage, "tab", "发布信息")
             login.check_page(proDetailPage)
 
-        with allure.step("9.检查租赁-我的房源详情TAB-操作日志"):
-            login.select_by_role(proDetailPage, "tab", "操作日志")
-            login.check_page(proDetailPage)
-
-        with allure.step("10.检查租赁-我的房源详情TAB-推荐客源"):
+        with allure.step("11.检查租赁-我的房源详情TAB-推荐客源"):
             login.select_by_role(proDetailPage, "tab", "推荐客源")
             login.check_page(proDetailPage)
 
-        with allure.step("11.检查租赁-我的房源详情TAB-成交信息"):
+        with allure.step("12.检查租赁-我的房源详情TAB-成交信息"):
             login.select_by_role(proDetailPage, "tab", "成交信息")
             login.check_page(proDetailPage)
 
-        with allure.step("12.检查租赁-我的房源详情TAB-任务跟踪"):
+        with allure.step("13.检查租赁-我的房源详情TAB-任务跟踪"):
             login.select_by_role(proDetailPage, "tab", "任务跟踪")
             login.check_page(proDetailPage)
 
-        with allure.step("13.检查二手-我的房源详情-房源分"):
+        with allure.step("14.检查租赁-我的房源详情-房源分"):
             login.select_by_text(proDetailPage, "房源分")
             login.check_page(proDetailPage)
             login.close_popup(proDetailPage, "Close")
 
-        with allure.step("14.检查租赁-房源详情-拨打跟进"):
+        with allure.step("15.检查租赁-我的房源详情-房源维护"):
+            login.select_by_text(proDetailPage, "房源维护")
+            login.check_page(proDetailPage)
+
+        with allure.step("16.检查租赁-我的房源详情-发任务"):
+            login.select_by_text(proDetailPage, "发任务")
+            login.check_page(proDetailPage)
+            login.close_popup(proDetailPage, "Close")
+
+        with allure.step("17.检查租赁-房源详情-拨打跟进"):
             phoneNum = proDetail.manager_properyty_detail_follow(proDetailPage)
             assert re.fullmatch(r'\d+', phoneNum.strip()), f"返回的电话号码不是连续的数字: {phoneNum}"
 
-        with allure.step("15.检查租赁-我的房源详情-下一套"):
+        with allure.step("18.检查租赁-我的房源详情-下一套"):
             login.select_by_text(proDetailPage, "下一套")
             login.check_page(proDetailPage)
 
-        with allure.step("16.检查租赁-我的房源详情-上一套"):
+        with allure.step("19.检查租赁-我的房源详情-上一套"):
             login.select_by_text(proDetailPage, "上一套")
             login.check_page(proDetailPage)
 
-        with allure.step("17.清理数据"):
+        with allure.step("20.清理数据"):
             login.close_page(proDetailPage)
             login.logout_manager(proEmployee.zjName, loginPage)

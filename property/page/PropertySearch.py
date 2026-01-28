@@ -84,12 +84,13 @@ class PropertySearch(BasePage):
         """
         self.page.wait_for_load_state("networkidle")
         proManLoc = self.page.get_by_text("房源管理")
-        proManLoc.wait_for(state="visible", timeout=2000)
+        proManLoc.wait_for(state="visible", timeout=1000)
         proManLoc.click()
 
         if trade_type == "买卖":
             self.page.get_by_role("menuitem", name="我的房源").click()
         else:
+            self.page.wait_for_timeout(timeout=1000)
             self.page.get_by_text("租赁房源").click()
             self.page.get_by_role("menuitem", name="我的房源").nth(1).click()
         self.page.get_by_placeholder("房源编号").click()

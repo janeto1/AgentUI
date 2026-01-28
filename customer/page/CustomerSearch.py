@@ -6,7 +6,7 @@ from xml.etree.ElementPath import xpath_tokenizer
 
 from playwright.async_api import Page
 from playwright.sync_api import Locator
-from base.BasePage import BasePage, auto_check_errors
+from base.BasePage import BasePage
 from utils.LoggerDecorator import UIlogging
 
 """

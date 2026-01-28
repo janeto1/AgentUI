@@ -12,7 +12,7 @@ from utils.BaseTool import file_path
 from setting import *
 
 """
-房源发布外网：上架二手房源+房源验真+房源实勘+房源发布
+房源发布外网：上架二手房源+房源验真+房源实勘+房源发布 -- 20260112 暂时不用
 """
 
 
