@@ -141,11 +141,11 @@ class FlowCenter(BasePage):
         newPage.wait_for_load_state(state="load")
         newPage.wait_for_timeout(1000)
         flowAuditPage = None
-        # yearStr = now_str(fmt="%Y")
+        yearStr = now_str(fmt="%Y")
         # findStr = "委托申请"
         # 域账号取消
         for frame in newPage.frames:
-            locator = frame.get_by_text(account)
+            locator = frame.get_by_text(yearStr)
             newPage.wait_for_timeout(500)
             if locator.count() > 0:
                 with newPage.expect_popup() as popup_info:
