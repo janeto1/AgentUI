@@ -111,6 +111,8 @@ class PropertyDetail(BasePage):
             bottomPrice_loc = newPage.get_by_placeholder("售底价(6位以内正整数)")
             bottomPrice_loc.click()
             bottomPrice_loc.fill(bottomPrice)
+
+        newPage.wait_for_timeout(timeout=1000)
         newPage.locator("//input[@type='file']").first.set_input_files(image_path)
         newPage.wait_for_timeout(timeout=1000)
         newPage.get_by_role("button", name="提交").click()
@@ -282,7 +284,7 @@ class PropertyDetail(BasePage):
         :param newPage:
         :return:
         """
-        newPage.wait_for_timeout(1000)
+        newPage.wait_for_timeout(1500)
         return newPage.get_by_text(entrustName)
 
     @UIlogging

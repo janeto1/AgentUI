@@ -21,13 +21,14 @@ class TestTakeLook:
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("经纪人买卖带看")
     @pytest.mark.parametrize("customer_sale_no",
-                             [{"phone": "13661880950"}], indirect=True)
+                             [{"phone": "13817751640"}], indirect=True)
     def test_ershou_take_look(self,
                               login,
                               takeLook,
                               custSearch,
                               custDetail,
                               customer_sale_no,
+                              property_efftive_no,
                               custEmployee: AgentInfo):
         with allure.step("1.经纪人打开客源详情页面"):
             # customer_sale_no = 'K0001406527'
@@ -36,7 +37,7 @@ class TestTakeLook:
             customerDetailPage = custSearch.choice_first_customer(agentLogin, "agent")
 
         with allure.step("2.经纪人发起约带看"):
-            yuekanPage = takeLook.start_take_look(customerDetailPage)
+            yuekanPage = takeLook.start_take_look(customerDetailPage, property_efftive_no)
 
         with allure.step("3.经纪人填写带看内容"):
             takeLook.fill_take_look_content(yuekanPage, image_path)
@@ -67,14 +68,15 @@ class TestTakeLook:
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("经纪人租赁带看")
     @pytest.mark.parametrize("customer_rent_no",
-                             [{"phone": "13661880950"}], indirect=True)
-    def test_ershou_take_look(self,
-                              login,
-                              takeLook,
-                              custSearch,
-                              custDetail,
-                              customer_rent_no,
-                              custEmployee: AgentInfo):
+                             [{"phone": "13817751640"}], indirect=True)
+    def test_rent_take_look(self,
+                            login,
+                            takeLook,
+                            custSearch,
+                            custDetail,
+                            customer_rent_no,
+                            property_rent_no,
+                            custEmployee: AgentInfo):
         with allure.step("1.经纪人打开客源详情页面"):
             # customer_rent_no = 'K0001406528'
             agentLogin = login.agent_login(custEmployee.agentAcct, custEmployee.agentPwd, HOME_ENV_URL)
@@ -82,7 +84,7 @@ class TestTakeLook:
             customerDetailPage = custSearch.choice_first_customer(agentLogin, "agent")
 
         with allure.step("2.经纪人发起约带看"):
-            yuekanPage = takeLook.start_take_look(customerDetailPage)
+            yuekanPage = takeLook.start_take_look(customerDetailPage, property_rent_no)
 
         with allure.step("3.经纪人填写带看内容"):
             takeLook.fill_take_look_content(yuekanPage, image_path)

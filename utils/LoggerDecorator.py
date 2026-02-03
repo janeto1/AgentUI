@@ -31,6 +31,7 @@ class GlobalLoggingDriver:
         return self._instance
 
 
+# ==================== 核心装饰器：严格模式（主流程使用） ====================
 def UIlogging(func):
     @functools.wraps(func)
     def wrapper(*args, **kwargs):
@@ -67,6 +68,37 @@ def UIloggingTest(logger):
                 logger.error(f"Function {func.__name__}\nDescription: {{{func.__doc__}}} failed with an exception: {e}")
                 logger.error(f"Stack trace: {traceback.format_exc()}")
                 raise
+
+        return wrapper
+
+    return decorator
+
+
+# ==================== 新增装饰器：宽松模式（弹框操作专用） ====================
+def safe_popup_operation(operation_name: str = None):
+    """
+    弹框安全操作装饰器：捕获异常+记录日志，不中断流程
+    专用于弹框/提示等辅助操作，失败不影响主流程
+    :param operation_name: 操作名称（用于日志），默认为函数名
+    """
+
+    def decorator(func):
+        @functools.wraps(func)
+        def wrapper(*args, **kwargs):
+            logger = logging.getLogger(__name__)
+            name = operation_name or func.__name__.replace('_', ' ').title()
+            try:
+                result = func(*args, **kwargs)
+                logger.debug(f"[{name}] 执行成功")
+                return result
+            except Exception as e:
+                # 关键：仅记录警告，不抛出异常（保证流程继续）
+                error_summary = str(e).split('\n')[0][:150]  # 取首行摘要
+                logger.warning(
+                    f"[{name}] 执行失败（已跳过）: {error_summary}\n"
+                    f"详细: {traceback.format_exc()[:500]}"  # 限制堆栈长度
+                )
+                return None
 
         return wrapper
 

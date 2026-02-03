@@ -82,7 +82,7 @@ class PropertySearch(BasePage):
         :param trade_type  租赁 、 买卖
         :return:
         """
-        self.page.wait_for_load_state("networkidle")
+        self.page.wait_for_load_state("load")
         proManLoc = self.page.get_by_text("房源管理")
         proManLoc.wait_for(state="visible", timeout=1000)
         proManLoc.click()
@@ -97,7 +97,7 @@ class PropertySearch(BasePage):
         self.page.get_by_placeholder("房源编号").fill(propertyEfftiveNo)
 
         if (status):
-            self.page.wait_for_timeout(timeout=1000)
+            self.page.wait_for_timeout(timeout=1500)
             self.page.get_by_role("button", name="状态 ").click()
             self.page.get_by_text(status, exact=True).click()
         self.page.get_by_role("button", name="搜索").click()

@@ -19,7 +19,7 @@ class TestRentTrade:
     @allure.severity(allure.severity_level.CRITICAL)
     @allure.story("经纪人创建租赁合同-签约完成")
     @pytest.mark.parametrize("customer_rent_no",
-                             [{"phone": "13564442888"}], indirect=True)
+                             [{"phone": "13601795331"}], indirect=True)
     def test_create_rent_contract(self,
                                   login,
                                   homePage,

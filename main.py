@@ -20,7 +20,7 @@ def main(level=None, timestamp=None, **kwargs):
     # 指定要运行的文件（可手动维护）
     target_files = [
         # 只运行这两个文件中的用例（路径相对于项目根目录）
-        # "property\\testcase\\TestPropertyCheckP0.py",
+        "login\\testcase\\TestHomePageP0.py",
         # "customer\\testcase\\TestCustomerCheckP0.py"
         # "login\\testcase\\TestHomePageP0.py"
     ]

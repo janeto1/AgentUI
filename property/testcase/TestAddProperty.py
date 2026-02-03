@@ -44,6 +44,7 @@ class TestAddProperty:
         :param property_efftive_no: 房源编号
         :return:
         """
+        # property_efftive_no="TWS2026013000005"
         with allure.step("1.查询下架房源"):
             agentLoginPage = login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, HOME_ENV_URL)
             proSearch.select_property_byNo(property_efftive_no, "买卖")

@@ -6,7 +6,7 @@ import re
 from playwright.sync_api import Page
 from flow.page.FlowCenter import FlowCenter
 from utils.LoggerDecorator import UIlogging
-from utils.TimeTool import time_after
+from utils.TimeTool import time_after, now_str
 
 """
 房源流程页面
@@ -24,13 +24,30 @@ class PropertyFlow(FlowCenter):
         :param newPage:
         :return:
         """
-        timeout = 2000
-        reasonLoc = newPage.locator(
-            "xpath=//div/span[contains(text(),'申请原因')]/following-sibling::div//input[@placeholder='请选择']")
-        reasonLoc.click()
-        newPage.locator("li").filter(has_text="房东不卖了").click()
+        # timeout = 2000
+        # reasonLoc = newPage.locator(
+        #     "xpath=//div/span[contains(text(),'申请原因')]/following-sibling::div//input[@placeholder='请选择']")
+        # reasonLoc.click()
+        # newPage.locator("li").filter(has_text="房东不卖了").click()
+        # newPage.locator("//input[@type='file']").first.set_input_files(filePath)
+        # newPage.wait_for_selector(".loading-box", state="detached", timeout=timeout)
+        # newPage.get_by_role("button", name="提交").click()
+
+        # 下架优化+销假核销 20260203
+        newPage.locator("div").filter(has_text=re.compile(r"^申请原因：不售已售其他$")).get_by_placeholder(
+            "请选择").click()
+        newPage.locator("li").filter(has_text="已售").click()
+        newPage.get_by_placeholder("成交公司").click()
+        newPage.locator("li").filter(has_text="链家房地产").click()
+        newPage.get_by_placeholder("成交价格").click()
+        newPage.get_by_placeholder("成交价格").fill("500")
+        newPage.get_by_placeholder("成交日期").click()
+        newPage.get_by_placeholder("成交日期").fill(now_str("%Y-%m-%d"))
+        newPage.keyboard.press("Enter")
         newPage.locator("//input[@type='file']").first.set_input_files(filePath)
-        newPage.wait_for_selector(".loading-box", state="detached", timeout=timeout)
+        newPage.wait_for_timeout(timeout=500)
+        newPage.get_by_placeholder("请输入", exact=True).click()
+        newPage.get_by_placeholder("请输入", exact=True).fill("下架审核通过")
         newPage.get_by_role("button", name="提交").click()
         self.wait_for_alert(newPage, "申请成功")
 
@@ -40,6 +57,8 @@ class PropertyFlow(FlowCenter):
          选择打印空白协议
         :return:
         """
+        newPage.wait_for_load_state("load")
+        newPage.wait_for_timeout(timeout=1500)
         with newPage.expect_popup() as printPage:
             newPage.get_by_role("button", name="打印空白协议").click()
         self.check_page(printPage.value)
@@ -53,7 +72,7 @@ class PropertyFlow(FlowCenter):
         """
         newPage.wait_for_timeout(1000)
         newPage.reload()
-        newPage.wait_for_timeout(2000)
+        newPage.wait_for_timeout(1500)
         if trade_type == "买卖":  # 买卖房源才有保证金提示
             self.close_popup(newPage, "我已知晓")
         newPage.get_by_role("button", name="打印协议").click()
@@ -93,7 +112,7 @@ class PropertyFlow(FlowCenter):
             newPage.locator("li").filter(has_text=re.compile(r"^地上$")).click()
             newPage.locator(
                 "xpath=//label[contains(text(),'开发类型：')]/following-sibling::div//input[@placeholder='请选择']").click()
-            newPage.get_by_text("一手开发/前置报盘").click()
+            newPage.get_by_text("前置报盘").click()
 
     @UIlogging
     def flow_vip_entrust_house(self, newPage: Page) -> None:
@@ -146,7 +165,7 @@ class PropertyFlow(FlowCenter):
         newPage.locator("li").filter(has_text=re.compile(r"^地上$")).click()
         newPage.locator(
             "xpath=//label[contains(text(),'开发类型：')]/following-sibling::div//input[@placeholder='请选择']").click()
-        newPage.get_by_text("一手开发/前置报盘").click()
+        newPage.get_by_text("前置报盘").click()
 
     @UIlogging
     def flow_rent_vip_entrust_house(self, newPage: Page) -> None:

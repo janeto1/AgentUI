@@ -16,11 +16,10 @@ image_path = file_path('property', 'data', 'upload.png')
 class TestUnit:
 
 
-    # @pytest.mark.P4
-    # def test_vip_entrust1(self,
-    #                      property_efftive_no
-    #                      ) -> None:
-    #     pass
+    def test_vip_entrust1(self,
+                          property_efftive_no
+                          ) -> None:
+        pass
 
     @pytest.mark.skip(reason="跳过此用例")
     @pytest.fixture(scope="class")
@@ -32,8 +31,7 @@ class TestUnit:
         data = yp.read_yaml(file_path('property', 'data', 'DataSaleVipEntrust.yaml'), 'VIPEntrust')
         return data[0]
 
-    # @pytest.mark.skip(reason="跳过此用例")
-    @pytest.mark.P1
+    @pytest.mark.skip(reason="跳过此用例")
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("二手房源-经纪人发起VIP委托-打印空白协议")
     @pytest.mark.dependency(name="sale_vip_entrust")

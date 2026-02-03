@@ -19,14 +19,13 @@ class TakeLook(BasePage):
         super().__init__(page)
 
     @UIlogging
-    def start_take_look(self, newPage: Page) -> Page:
+    def start_take_look(self, newPage: Page, property_efftive_no: str) -> Page:
         """
         经纪人发起约带看
         :param newPage:
         :return:
         """
         # 打开约看页面
-        newPage.pause()
         newPage.get_by_text("发起带看").nth(1).click()
         with newPage.expect_popup() as page_info:
             newPage.get_by_role("button", name="预约带看").click()
@@ -44,9 +43,14 @@ class TakeLook(BasePage):
 
         # 选3套房子
         yuekan.get_by_role("tab", name="全部房源").click()
+        yuekan.get_by_placeholder("请输入房源编号").click()
+        yuekan.get_by_placeholder("请输入房源编号").fill(property_efftive_no)
+        yuekan.get_by_role("button", name="搜索").click()
         yuekan.locator("xpath=//div[@class='tl-list']/div/div[1]//label[@class='el-checkbox']").click()
-        yuekan.locator("xpath=//div[@class='tl-list']/div/div[2]//label[@class='el-checkbox']").click()
-        yuekan.locator("xpath=//div[@class='tl-list']/div/div[3]//label[@class='el-checkbox']").click()
+
+        # 优化-取新增房源测试
+        # yuekan.locator("xpath=//div[@class='tl-list']/div/div[2]//label[@class='el-checkbox']").click()
+        # yuekan.locator("xpath=//div[@class='tl-list']/div/div[3]//label[@class='el-checkbox']").click()
         yuekan.get_by_role("button", name="发起约带看").click()
 
         return yuekan
@@ -72,19 +76,20 @@ class TakeLook(BasePage):
         contentPage.locator("li").get_by_placeholder("请输入备注").first.fill(
             "第1套房子看中了，客户很满意，业主也很满意，成交概览很高。注：自动化测试备注")
 
-        contentPage.get_by_role("radio", name="看中", exact=True).nth(1).click()
-        contentPage.locator("xpath=//span[text()='房源方陪看人：']/following-sibling::div//input").nth(1).click()
-        contentPage.locator("xpath=(//div[@class='el-scrollbar'])[last()]//li[1]").click()
-        contentPage.locator("li").get_by_placeholder("请输入备注").nth(1).click()
-        contentPage.locator("li").get_by_placeholder("请输入备注").nth(1).fill(
-            "第2套房子看中了，客户很满意，业主也很满意，成交概览很高。注：自动化测试备注")
-
-        contentPage.get_by_role("radio", name="看中", exact=True).nth(2).click()
-        contentPage.locator("xpath=//span[text()='房源方陪看人：']/following-sibling::div//input").nth(2).click()
-        contentPage.locator("xpath=(//div[@class='el-scrollbar'])[last()]//li[1]").click()
-        contentPage.locator("li").get_by_placeholder("请输入备注").nth(2).click()
-        contentPage.locator("li").get_by_placeholder("请输入备注").nth(2).fill(
-            "第3套房子看中了，客户很满意，业主也很满意，成交概览很高。注：自动化测试备注")
+        # 优化-取新增房源测试
+        # contentPage.get_by_role("radio", name="看中", exact=True).nth(1).click()
+        # contentPage.locator("xpath=//span[text()='房源方陪看人：']/following-sibling::div//input").nth(1).click()
+        # contentPage.locator("xpath=(//div[@class='el-scrollbar'])[last()]//li[1]").click()
+        # contentPage.locator("li").get_by_placeholder("请输入备注").nth(1).click()
+        # contentPage.locator("li").get_by_placeholder("请输入备注").nth(1).fill(
+        #     "第2套房子看中了，客户很满意，业主也很满意，成交概览很高。注：自动化测试备注")
+        #
+        # contentPage.get_by_role("radio", name="看中", exact=True).nth(2).click()
+        # contentPage.locator("xpath=//span[text()='房源方陪看人：']/following-sibling::div//input").nth(2).click()
+        # contentPage.locator("xpath=(//div[@class='el-scrollbar'])[last()]//li[1]").click()
+        # contentPage.locator("li").get_by_placeholder("请输入备注").nth(2).click()
+        # contentPage.locator("li").get_by_placeholder("请输入备注").nth(2).fill(
+        #     "第3套房子看中了，客户很满意，业主也很满意，成交概览很高。注：自动化测试备注")
 
         # 填写右侧附件及反馈
         contentPage.wait_for_timeout(timeout=500)
