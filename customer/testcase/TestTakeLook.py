@@ -21,7 +21,7 @@ class TestTakeLook:
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("经纪人买卖带看")
     @pytest.mark.parametrize("customer_sale_no",
-                             [{"phone": "13817751640"}], indirect=True)
+                             [{"phone": "15821496231"}], indirect=True)
     def test_ershou_take_look(self,
                               login,
                               takeLook,
@@ -68,7 +68,7 @@ class TestTakeLook:
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("经纪人租赁带看")
     @pytest.mark.parametrize("customer_rent_no",
-                             [{"phone": "13817751640"}], indirect=True)
+                             [{"phone": "15821496231"}], indirect=True)
     def test_rent_take_look(self,
                             login,
                             takeLook,
