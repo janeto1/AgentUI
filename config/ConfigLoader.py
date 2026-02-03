@@ -15,7 +15,7 @@ def load_config(config_name="uat"):
     config_path = f"C:\\autoTesting\\config\\settings_{config_name}.json"
 
     # 测试路径
-    # config_path = f"D:\code\AgentUI\config\settings_uat.json"
+    # config_path = f"D:\code\AgentUI\config\settings_{config_name}.json"
 
     if not os.path.exists(config_path):
         raise FileNotFoundError(f"配置文件未找到: {config_path}")

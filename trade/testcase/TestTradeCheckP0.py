@@ -19,9 +19,8 @@ class TestTradeCheckP0:
 
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
-    @allure.story("经纪人-交易列表P0用例")
-    @pytest.mark.run(order=1)
-    def test_agent_trade_search(self,
+    @allure.story("店长-交易列表P0用例")
+    def test_shop_trade_search(self,
                                 login,
                                 anyuan,
                                 custEmployee: AgentInfo):
@@ -31,7 +30,7 @@ class TestTradeCheckP0:
         :return:
         """
         with allure.step("1.检查列表-二手交易"):
-            loginPage = login.agent_login(custEmployee.agentAcct, custEmployee.agentPwd, HOME_ENV_URL)
+            loginPage = login.agent_login(custEmployee.shopAcct, custEmployee.shopPwd, HOME_ENV_URL)
             login.select_by_text(loginPage, "交易管理")
             login.select_by_role(loginPage, "menuitem", "二手交易")
             login.check_page(loginPage)
@@ -52,13 +51,16 @@ class TestTradeCheckP0:
             login.select_by_role(loginPage, "menuitem", "点评管理")
             login.check_page(loginPage)
 
-        with allure.step("6.清理数据"):
-            login.logout_agent(custEmployee.agentName, loginPage)
+        with allure.step("6.检查列表-任务分配"):
+            login.select_by_role(loginPage, "menuitem", "任务分配")
+            login.check_page(loginPage)
+
+        with allure.step("7.清理数据"):
+            login.logout_agent(custEmployee.shopName, loginPage)
 
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("店长-二手交易详情P0用例")
-    @pytest.mark.run(order=2)
     def test_shop_trade_detail(self,
                                login,
                                anyuan,
@@ -126,7 +128,6 @@ class TestTradeCheckP0:
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("店长-租赁交易详情P0用例")
-    @pytest.mark.run(order=3)
     def test_shop_rent_trade_detail(self,
                                     login,
                                     anyuan,

@@ -53,14 +53,14 @@ class TestSaleVipEntrust:
         :param property_efftive_no: 房源编号
         :return:
         """
-        # property_efftive_no = "TWS2025090100002"
+        # property_efftive_no = "TWS2026011200004"
         login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, HOME_ENV_URL)
         with allure.step("1.经纪人根据房源编号搜索，选择第一套房源"):
             proSearch.select_property_byNo(property_efftive_no, "买卖")
             newPage = proSearch.choice_first_property()
 
         with allure.step("2.预防页面提示操作过于频繁"):
-            newPage.wait_for_timeout(2000)
+            newPage.wait_for_timeout(1000)
 
         with allure.step("3.经纪人点击房源委托，选择VIP委托"):
             proDetail.select_entrust_type(newPage, '申请VIP委托')
@@ -117,7 +117,7 @@ class TestSaleVipEntrust:
         :param property_efftive_no: 房源编号
         :return:
         """
-        # property_efftive_no = "TWS2025090100001"
+        # property_efftive_no = "TWS2026020300007"
         assertEntustName = 'VIP委托'
         with allure.step("1.经纪人打开我的房源"):
             agentLoginPage = login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, HOME_ENV_URL)

@@ -34,14 +34,16 @@ class PropertyDetail(BasePage):
         房源电话管理
         :return:
         """
-        newPage.get_by_text("房源维护").click()
+        newPage.get_by_text("房源维护").first.click()
         newPage.get_by_text("房源电话管理").click()
         newPage.wait_for_timeout(timeout=2000)
         newPage.get_by_role("button", name="增加新联系人").click()
         newPage.get_by_role("cell", name="", exact=True).get_by_placeholder("请选择").click()
         newPage.get_by_text("业主", exact=True).click()
-        newPage.get_by_placeholder("请输入").first.click()
-        newPage.get_by_placeholder("请输入").first.fill("测试")
+        newPage.wait_for_timeout(timeout=500)
+        newPage.get_by_placeholder("请输入").nth(1).click()
+        newPage.get_by_placeholder("请输入").nth(1).fill("测试")
+        newPage.wait_for_timeout(timeout=300)
         newPage.get_by_placeholder("位手机号码").click()
         newPage.get_by_placeholder("位手机号码").fill(phone)
         self.close_popup(newPage, "Close")
@@ -109,6 +111,8 @@ class PropertyDetail(BasePage):
             bottomPrice_loc = newPage.get_by_placeholder("售底价(6位以内正整数)")
             bottomPrice_loc.click()
             bottomPrice_loc.fill(bottomPrice)
+
+        newPage.wait_for_timeout(timeout=1000)
         newPage.locator("//input[@type='file']").first.set_input_files(image_path)
         newPage.wait_for_timeout(timeout=1000)
         newPage.get_by_role("button", name="提交").click()
@@ -280,7 +284,7 @@ class PropertyDetail(BasePage):
         :param newPage:
         :return:
         """
-        newPage.wait_for_timeout(1000)
+        newPage.wait_for_timeout(1500)
         return newPage.get_by_text(entrustName)
 
     @UIlogging
@@ -304,7 +308,8 @@ class PropertyDetail(BasePage):
         :param newPage:
         :return:
         """
-        newPage.get_by_role("tab", name="委托记录").click()
+        newPage.get_by_role("tab", name="维护记录").click()
+        newPage.get_by_role("radio", name="委托").click()
         newPage.wait_for_timeout(1000)
         return newPage.locator("p").filter(has_text=entrustName)
 

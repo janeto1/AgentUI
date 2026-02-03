@@ -238,7 +238,7 @@ def pytest_runtest_makereport(item, call):
     if report.when == "call" and report.failed:
         # 尝试多种方式获取页面对象
         page = None
-        page_names = ["page", "agentLogin", "shopPage", "auditPage", "newPage", "proDetailPage"]
+        page_names = ["page", "agentLogin", "shopPage", "auditPage", "newPage", "proDetailPage", "customerDetail"]
 
         # 遍历所有可能的页面对象名称
         for page_name in page_names:

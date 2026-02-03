@@ -31,17 +31,17 @@ class TestRentVIPEntrust:
 
     @pytest.mark.P2
     @allure.severity(allure.severity_level.BLOCKER)
-    @allure.story("二手房源-经纪人发起VIP委托-打印空白协议")
+    @allure.story("租赁房源-经纪人发起VIP委托-打印空白协议")
     @pytest.mark.dependency(name="rent_vip_entrust")
-    def test_vip_entrust(self,
-                         caseData,
-                         login,
-                         proSearch,
-                         proDetail,
-                         proFlow,
-                         homePage,
-                         property_rent_no,
-                         proEmployee: AgentInfo) -> None:
+    def test_rent_vip_entrust(self,
+                              caseData,
+                              login,
+                              proSearch,
+                              proDetail,
+                              proFlow,
+                              homePage,
+                              property_rent_no,
+                              proEmployee: AgentInfo) -> None:
         """
         经纪人发起VIP委托
         :param caseData: 测试数据
@@ -59,7 +59,7 @@ class TestRentVIPEntrust:
             newPage = proSearch.choice_first_property()
 
         with allure.step("2.预防页面提示操作过于频繁"):
-            newPage.wait_for_timeout(2000)
+            newPage.wait_for_timeout(1000)
 
         with allure.step("3.经纪人点击房源委托，选择VIP委托"):
             proDetail.select_entrust_type(newPage, '申请VIP委托')

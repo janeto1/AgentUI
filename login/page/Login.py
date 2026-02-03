@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 # @Time : 2024/4/15 19:25
 # @Author : ruanyf1
+import re
+
 from setting import *
 from utils.YamlParse import YamlParse as yp
 from playwright.sync_api import Page, Locator, sync_playwright
@@ -22,7 +24,8 @@ class Login(BasePage):
         :param url:
         :return:
         """
-        self.page.goto(url)
+        # 允许页面重定向
+        self.page.goto(url, wait_until="commit", timeout=1000)
 
     @UIlogging
     def input_user_name(self, user: str) -> None:
@@ -139,6 +142,7 @@ class Login(BasePage):
         self.input_password(password)
         self.click_login_btn('登 录')
         self.close_login_popup(self.page, "Close")
+        self.open_menu(self.page)
         # self.close_recommend_pop()
         return self.page
 
@@ -148,12 +152,17 @@ class Login(BasePage):
         退出管理后台登录
         :return:
         """
-        page.get_by_role("menuitem", name=f"{login_name} ").locator("div").first.click(timeout=2000)
-        page.get_by_role("menuitem", name=f"{login_name} ").locator("div").first.hover()
-        logout_menu = page.get_by_role("menuitem", name="退出")
-        logout_menu.click()
-        confirm_button = page.get_by_role("button", name="确定")
-        confirm_button.click()
+        # page.get_by_role("menuitem", name=f"{login_name} ").locator("div").first.click(timeout=2000)
+        # page.get_by_role("menuitem", name=f"{login_name} ").locator("div").first.hover()
+        # logout_menu = page.get_by_role("menuitem", name="退出")
+        # logout_menu.click()
+        # confirm_button = page.get_by_role("button", name="确定")
+        # confirm_button.click()
+
+        # 新首页管理后台登出
+        page.locator("header span").filter(has_text=re.compile(fr"^{login_name}$")).click()
+        page.get_by_text("安全退出").click()
+        page.get_by_role("button", name="确定").click()
 
     @UIlogging
     def logout_agent(self, login_name: str, page: Page) -> None:
@@ -162,7 +171,16 @@ class Login(BasePage):
         :return:
         """
         page.wait_for_timeout(1000)
-        page.get_by_role("button", name=f"{login_name} ").click()
+        user_button = page.get_by_role("button", name=f"{login_name} ")
+        if user_button.is_visible() and user_button.count() > 0:
+            user_button.click()
+        else:
+            # 兼容新首页
+            user_text = page.get_by_role("banner").get_by_text(f"{login_name}").nth(1)
+            if user_text.is_visible() and user_text.count() > 0:
+                user_text.click()
+
+        # page.get_by_role("button", name=f"{login_name} ").click()
         page.get_by_text("安全退出").click()
         page.get_by_role("button", name="确定").click()
 

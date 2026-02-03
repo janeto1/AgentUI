@@ -19,9 +19,9 @@ class TestSaleTrade:
 
     @pytest.mark.P3
     @allure.severity(allure.severity_level.BLOCKER)
-    @allure.story("创建二手案源")
+    @allure.story("经纪人创建二手案源-居间完成")
     @pytest.mark.parametrize("customer_sale_no",
-                             [{"phone": "18964844036"}], indirect=True)
+                             [{"phone": "13601795331"}], indirect=True)
     def test_create_ershou_anyuan(self,
                                   login,
                                   homePage,

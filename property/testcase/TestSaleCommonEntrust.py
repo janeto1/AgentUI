@@ -63,7 +63,7 @@ class TestSaleCommonEntrust:
             newPage = proSearch.choice_first_property()
 
         with allure.step("2.预防页面提示操作过于频繁"):
-            newPage.wait_for_timeout(2000)
+            newPage.wait_for_timeout(1000)
 
         with allure.step("3.经纪人点击房源委托，选择挂牌委托"):
             proDetail.select_entrust_type(newPage, '申请挂牌委托')
@@ -71,7 +71,7 @@ class TestSaleCommonEntrust:
             proFlow.flow_common_entrust_flow(makePage, "买卖")
 
         with allure.step("4.经纪人发起挂牌委托流程"):
-            proFlow.flow_common_entrust_house(makePage)
+            proFlow.flow_common_entrust_house(makePage, "买卖")
             proFlow.flow_common_entrust_certificate(makePage, "买卖", caseData)
             proFlow.flow_common_info_entrust(makePage, caseData)
             proFlow.flow_common_entrust_upload(makePage, image_path)
@@ -133,8 +133,6 @@ class TestSaleCommonEntrust:
         with allure.step("6.经纪人关闭业务操作窗口"):
             login.close_page(newPage)
             login.logout_agent(proEmployee.agentName, agentLoginPage)
-
-
 
 
 if __name__ == '__main__':

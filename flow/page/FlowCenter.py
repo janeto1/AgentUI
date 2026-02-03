@@ -138,12 +138,13 @@ class FlowCenter(BasePage):
         :return:
         """
         # 因iframe动态生成结构，所以默认按照文字匹配，当前默认关键字取年份
-        newPage.wait_for_load_state(state="networkidle")
+        newPage.wait_for_load_state(state="load")
         newPage.wait_for_timeout(1000)
         flowAuditPage = None
         yearStr = now_str(fmt="%Y")
+        findStr = "委托申请"
         for frame in newPage.frames:
-            locator = frame.get_by_text(yearStr).nth(0)
+            locator = frame.get_by_text(findStr)
             newPage.wait_for_timeout(500)
             if locator.count() > 0:
                 with newPage.expect_popup() as popup_info:

@@ -15,11 +15,11 @@ image_path = file_path('property', 'data', 'upload.png')
 @allure.feature("制作租赁合同")
 class TestRentTrade:
 
-    @pytest.mark.P1
+    @pytest.mark.P3
     @allure.severity(allure.severity_level.CRITICAL)
-    @allure.story("创建租赁合同")
+    @allure.story("经纪人创建租赁合同-签约完成")
     @pytest.mark.parametrize("customer_rent_no",
-                             [{"phone": "15102154338"}], indirect=True)
+                             [{"phone": "13601795331"}], indirect=True)
     def test_create_rent_contract(self,
                                   login,
                                   homePage,

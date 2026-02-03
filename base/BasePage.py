@@ -128,6 +128,23 @@ class BasePage:
             newPage.wait_for_timeout(timeout=1000)
 
     @UIlogging
+    def open_menu(self, newPage: Page):
+        """
+        打开折叠菜单，没有跳过
+        :param newPage:
+        :param menu:
+        :return:
+        """
+        defult_time_wait = 1000
+        try:
+            zhedie_buttons = newPage.locator(".el-menu-vertical > div")
+            zhedie_buttons.wait_for(state="visible", timeout=defult_time_wait)
+            if zhedie_buttons.is_enabled(timeout=defult_time_wait) and zhedie_buttons.count() > 0:
+                zhedie_buttons.click()
+        except:
+            pass
+
+    @UIlogging
     def close_login_popup(self, newPage: Page, name: str):
         """
         登录弹框统一关闭控制
@@ -136,54 +153,72 @@ class BasePage:
         """
         try:
             # 等待页面基本加载完成
-            newPage.wait_for_load_state("networkidle")
+            newPage.wait_for_load_state("load")
 
             # 给弹窗一些出现的时间，但使用更短的固定等待
-            newPage.wait_for_timeout(1500)
+            newPage.wait_for_timeout(2000)
+
+            # 统一控制元素默认等待时间
+            defult_time_wait = 1000
 
             # 经纪人新年激励 临时
-            new_year_buttons = newPage.locator(".boss-close > img")
-            if new_year_buttons.is_visible() and new_year_buttons.count() > 0:
-                new_year_buttons.click()
-
+            try:
+                new_year_buttons = newPage.locator(".boss-close > img")
+                new_year_buttons.wait_for(state="visible", timeout=defult_time_wait)
+                if new_year_buttons.is_enabled(timeout=defult_time_wait) and new_year_buttons.count() > 0:
+                    new_year_buttons.click()
+            except:
+                pass
 
             # 店长及以上关闭管理层弹框
-            manage_buttons = newPage.locator(".w-24")
-            if manage_buttons.is_visible() and manage_buttons.count() > 0:
-                manage_buttons.click()
+            try:
+                manage_buttons = newPage.locator(".w-24")
+                manage_buttons.wait_for(state="visible", timeout=defult_time_wait)
+                if manage_buttons.is_enabled(timeout=defult_time_wait) and manage_buttons.count() > 0:
+                    manage_buttons.click()
+            except:
+                pass
 
             # 循环关闭所有匹配的关闭按钮
-            close_buttons = newPage.get_by_role("button", name=name)
-            while close_buttons.is_visible() and close_buttons.count() > 0:
-                close_buttons.first.click()
-                newPage.wait_for_timeout(500)  # 等待按钮点击生效
+            try:
+                close_buttons = newPage.get_by_role("button", name=name)
+                close_buttons.wait_for(state="visible", timeout=defult_time_wait)
+                while close_buttons.is_enabled(timeout=defult_time_wait) and close_buttons.count() > 0:
+                    close_buttons.first.click()
+                    newPage.wait_for_timeout(500)  # 等待按钮点击生效
+            except:
+                pass
 
             # S盘推荐弹框
-            recommend_button = newPage.get_by_text("跳过")
-            if recommend_button.is_visible() and recommend_button.count() > 0:
-                recommend_button.click()
+            try:
+                recommend_button = newPage.get_by_text("跳过")
+                recommend_button.wait_for(state="visible", timeout=defult_time_wait)
+                if recommend_button.is_enabled(timeout=defult_time_wait) and recommend_button.count() > 0:
+                    recommend_button.click()
+            except:
+                pass
 
             # 推广弹框
-            tuiguang_pop = newPage.locator(".moo-close")
             try:
+                tuiguang_pop = newPage.locator(".moo-close")
                 # 等待元素出现，最多等待1秒
-                tuiguang_pop.wait_for(state="visible", timeout=1000)
-                if tuiguang_pop.is_visible() and tuiguang_pop.count() > 0:
+                tuiguang_pop.wait_for(state="visible", timeout=defult_time_wait)
+                if tuiguang_pop.is_enabled(timeout=defult_time_wait) and tuiguang_pop.count() > 0:
                     tuiguang_pop.click()
             except:
-                # 如果元素未出现，不抛出异常，继续执行其他逻辑
                 pass
 
             # 周二弹框
-            zhouer_button = newPage.locator(
-                "xpath=//span[contains(text(), '值班安排')]/following-sibling::button[@type='button']")
-            # 检查按钮是否存在并点击
-            zhouer_button.wait_for(state="visible", timeout=1000)
-            if zhouer_button.is_visible() and zhouer_button.count() > 0:
-                zhouer_button.click()
-                logger.debug("成功关闭值班安排弹窗")
-
-
+            try:
+                zhouer_button = newPage.locator(
+                    "xpath=//span[contains(text(), '值班安排')]/following-sibling::button[@type='button']")
+                # 检查按钮是否存在并点击
+                zhouer_button.wait_for(state="visible", timeout=defult_time_wait)
+                if zhouer_button.is_enabled(timeout=defult_time_wait) and zhouer_button.count() > 0:
+                    zhouer_button.click()
+                    logger.debug("成功关闭值班安排弹窗")
+            except:
+                pass
         except:
             pass
 
