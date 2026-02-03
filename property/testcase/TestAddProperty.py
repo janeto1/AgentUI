@@ -44,7 +44,7 @@ class TestAddProperty:
         :param property_efftive_no: 房源编号
         :return:
         """
-        # property_efftive_no="TWS2026013000005"
+        # property_efftive_no="TWS2026020400001"
         with allure.step("1.查询下架房源"):
             agentLoginPage = login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, HOME_ENV_URL)
             proSearch.select_property_byNo(property_efftive_no, "买卖")
@@ -80,17 +80,17 @@ class TestAddProperty:
         with allure.step("执行房源录入"):
             pass
 
-    @pytest.mark.P1
+    @pytest.mark.P4
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("二手房源重新上架")
-    @pytest.mark.dependency(depends=["sale_down"])
+    # @pytest.mark.dependency(depends=["sale_down"])
     def test_sale_property_up(self,
                               login,
                               homePage,
                               proSearch,
                               proDetail,
                               proFlow,
-                              property_efftive_no,
+                              # property_efftive_no,
                               proEmployee: AgentInfo):
         """
         二手房源重新上架
@@ -103,7 +103,7 @@ class TestAddProperty:
         :param proEmployee:
         :return:
         """
-
+        property_efftive_no = "TWS2026020400001"
         with allure.step("1.查询房源"):
             agentLoginPage = login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, HOME_ENV_URL)
             proSearch.select_property_byNo(property_efftive_no, "买卖", "下架")
