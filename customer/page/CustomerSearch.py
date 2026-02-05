@@ -59,13 +59,27 @@ class CustomerSearch(BasePage):
         newPage.get_by_role("button", name="搜索").click()
 
     @UIlogging
-    def search_customer_byType(self, newPage: Page, type: str) -> None:
+    def search_customer_byType(self, newPage: Page, role: str) -> None:
         """
         租购类型筛选
         :param newPage:
         :param type: 求购 、求租:
         :return:
         """
+        channel = {
+            "agent": "//*[@id='customer-out-box']/ul//div[1]/b",
+            "manager": "//div[@class='customer-list']//ul//div[1]/b"
+        }
+        xpath = channel.get(role, "")
+        newPage.pause()
+        newPage.locator("//span[contains(text(),'租购类别')]").click()
+        newPage.locator("(//div[@class='tw-select'])[last()]//div[text()='求购']").click()
+        newPage.get_by_role("button", name="搜索").click()
+        with newPage.expect_popup() as page_info:
+            newPage.locator(xpath).first.click()
+        auditPage = page_info.value
+        self.check_page(auditPage)
+        return auditPage
 
     @UIlogging
     def choice_first_customer(self, newPage: Page, role: str) -> Page:

@@ -37,10 +37,25 @@ class PropertySearch(BasePage):
         """
         if index == 0:
             newPage.get_by_text(text=menu_name).click()
+            newPage.get_by_role("button", name="共享池类型 ").click()
+            newPage.get_by_text("非共享池", exact=True).click()
         else:
             newPage.get_by_role("menuitem", name=menu_name).nth(index).click()
         newPage.get_by_role("button", name="出租类型 ").click()
         newPage.get_by_role("menuitem", name="整租").click()
+        newPage.wait_for_load_state("load")
+        newPage.wait_for_timeout(timeout=500)
+        newPage.get_by_role("button", name="搜索").click()
+
+    @UIlogging
+    def select_sale_property_list(self, newPage: Page) -> None:
+        """
+        管理后台买卖私盘房源
+        :param newPage
+        :return:
+        """
+        newPage.get_by_role("button", name="共享池类型 ").click()
+        newPage.get_by_text("非共享池", exact=True).click()
         newPage.wait_for_load_state("load")
         newPage.wait_for_timeout(timeout=500)
         newPage.get_by_role("button", name="搜索").click()
