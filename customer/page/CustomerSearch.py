@@ -71,7 +71,6 @@ class CustomerSearch(BasePage):
             "manager": "//div[@class='customer-list']//ul//div[1]/b"
         }
         xpath = channel.get(role, "")
-        newPage.pause()
         newPage.locator("//span[contains(text(),'租购类别')]").click()
         newPage.locator("(//div[@class='tw-select'])[last()]//div[text()='求购']").click()
         newPage.get_by_role("button", name="搜索").click()
