@@ -38,7 +38,7 @@ class PropertyFlow(FlowCenter):
             "请选择").click()
         newPage.locator("li").filter(has_text="已售").click()
         newPage.get_by_placeholder("成交公司").click()
-        newPage.locator("li").filter(has_text="链家房地产").click()
+        newPage.locator("li").filter(has_text="lj").click()
         newPage.get_by_placeholder("成交价格").click()
         newPage.get_by_placeholder("成交价格").fill("500")
         newPage.get_by_placeholder("成交日期").click()

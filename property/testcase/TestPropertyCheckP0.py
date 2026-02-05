@@ -382,6 +382,7 @@ class TestPropertyCheckP0:
             loginPage = login.agent_login(proEmployee.zjAcct, proEmployee.zjPwd, HOME_ENV_URL)
             login.select_by_text(loginPage, "房源管理")
             login.select_by_role(loginPage, "menuitem", "房源列表")
+            proSearch.select_sale_property_list(loginPage)
             proDetailPage = proSearch.choice_first_property()
             login.check_page(proDetailPage)
 
