@@ -24,7 +24,6 @@ class TestCustomerCheckP0:
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("经纪人-客源列表P0用例")
-    @pytest.mark.run(order=1)
     def test_agent_customer_search(self,
                                    login,
                                    custSearch,
@@ -67,7 +66,6 @@ class TestCustomerCheckP0:
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("店长-客源详情P0用例")
-    @pytest.mark.run(order=2)
     def test_shop_customer_detail(self,
                                   login,
                                   custSearch,
@@ -84,7 +82,7 @@ class TestCustomerCheckP0:
         with allure.step("1.登录打开客源详情页面"):
             loginPage = login.agent_login(custEmployee.shopAcct, custEmployee.shopPwd, HOME_ENV_URL)
             login.select_by_text(loginPage, "客源管理")
-            customerDetail = custSearch.choice_first_customer(loginPage, "agent")
+            customerDetail = custSearch.search_customer_byType(loginPage, "agent")
             login.check_page(customerDetail)
 
         with allure.step("2.检查客源详情TAB-跟进记录"):
@@ -146,7 +144,6 @@ class TestCustomerCheckP0:
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("经纪人-业务动作P0用例")
-    @pytest.mark.run(order=3)
     def test_agent_action_page(self,
                                login,
                                custEmployee: AgentInfo):
@@ -182,7 +179,6 @@ class TestCustomerCheckP0:
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("总监-客源列表")
-    @pytest.mark.run(order=4)
     def test_zj_customer_search(self,
                                 login,
                                 custSearch,
@@ -221,7 +217,6 @@ class TestCustomerCheckP0:
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("总监-客源详情P0用例")
-    @pytest.mark.run(order=5)
     def test_zj_customer_detail(self,
                                 login,
                                 custSearch,
@@ -239,7 +234,7 @@ class TestCustomerCheckP0:
             loginPage = login.agent_login(custEmployee.zjAcct, custEmployee.zjPwd, HOME_ENV_URL)
             login.select_by_text(loginPage, "客源管理")
             login.select_by_role(loginPage, "menuitem", "客源列表")
-            customerDetail = custSearch.choice_first_customer(loginPage, "manager")
+            customerDetail = custSearch.search_customer_byType(loginPage, "manager")
             login.check_page(customerDetail)
 
         with allure.step("2.检查客源详情TAB-跟进记录"):

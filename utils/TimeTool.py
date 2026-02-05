@@ -65,6 +65,21 @@ def next_monday(fmt: str = "%Y-%m-%d") -> str:
     return next_monday_date.strftime(fmt)
 
 
+def last_month(fmt: str = "%Y-%m") -> str:
+    """
+    获取上个月的日期
+    :param fmt: 日期格式，默认为"%Y-%m"
+    :return: 格式化后的上个月日期字符串
+    """
+    today = datetime.datetime.now()
+    # 获取上个月的第一天
+    if today.month == 1:
+        last_month_first_day = today.replace(year=today.year - 1, month=12, day=1)
+    else:
+        last_month_first_day = today.replace(month=today.month - 1, day=1)
+    return last_month_first_day.strftime(fmt)
+
+
 def timestamp_conversion(time_str: Text) -> int:
     """
     将日期转换成时间戳

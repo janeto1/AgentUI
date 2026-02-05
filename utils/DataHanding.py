@@ -76,10 +76,10 @@ class DataHandler:
         script_file_path = os.path.join(target_path, script_file_name)
 
         # 收集各类数据
-        property_ids = []
-        customer_ids = []
-        flow_ids = []
-        trade_ids = []
+        property_ids = set()
+        customer_ids = set()
+        flow_ids = set()
+        trade_ids = set()
 
         # 读取各类数据文件
         # file_name = f"{data_type}_{target_date}.log"
@@ -98,13 +98,13 @@ class DataHandler:
                                 data_id = parts[3]  # 实际的ID
 
                                 if data_type_in_log == "PROPERTY":
-                                    property_ids.append(data_id)
+                                    property_ids.add(data_id)
                                 elif data_type_in_log == "CUSTOMER":
-                                    customer_ids.append(data_id)
+                                    customer_ids.add(data_id)
                                 elif data_type_in_log == "MAININFOID":
-                                    flow_ids.append(data_id)
+                                    flow_ids.add(data_id)
                                 elif data_type_in_log == "TRADENO":
-                                    trade_ids.append(data_id)
+                                    trade_ids.add(data_id)
             except Exception as e:
                 print(f"读取文件 {file_path} 失败: {e}")
 
@@ -148,4 +148,4 @@ class DataHandler:
 
 
 if __name__ == '__main__':
-    DataHandler.generate_cleanup_scripts(r'D:\code\AgentUI\report\冒烟数据_2025-11-28.log', r'D:\code\AgentUI\report')
+    DataHandler.generate_cleanup_scripts(r'D:\code\AgentUI\report\冒烟数据_2026-02-03.log', r'D:\code\AgentUI\report')
