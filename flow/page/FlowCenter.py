@@ -130,7 +130,7 @@ class FlowCenter(BasePage):
         newPage.get_by_role("button", name="提交").click()
 
     @UIlogging
-    def chocie_first_flow(self, newPage: Page, account: str) -> None:
+    def chocie_first_flow(self, newPage: Page) -> None:
         """
         筛选列表的第一条流程
         :param newPage:
