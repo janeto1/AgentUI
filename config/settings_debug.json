@@ -2,7 +2,7 @@
   "APP_TITLE": "AgentUI",
   "RUN_TYPE": 0,
   "ENV_URLS": {
-    "HOME_ENV_URL": "https://uathome.taiwu.com/login",
+    "HOME_ENV_URL": "https://uathome.taiwu.com/",
     "HOME_MAIN_URL": "https://uathome.taiwu.com/",
     "HOME_API_URL": "https://uatagentapigateway.taiwu.com/",
     "FLOW_CENTER_URL": "https://uatflow.taiwu.com/",
