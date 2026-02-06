@@ -2,7 +2,7 @@
   "APP_TITLE": "AgentUI",
   "RUN_TYPE": 0,
   "ENV_URLS": {
-    "HOME_ENV_URL": "https://home.taiwu.com/login",
+    "HOME_ENV_URL": "https://home.taiwu.com/",
     "HOME_MAIN_URL": "https://home.taiwu.com/",
     "HOME_API_URL": "https://agentapigateway.taiwu.com/",
     "FLOW_CENTER_URL": "https://flow.taiwu.com/",
@@ -47,7 +47,7 @@
     "mlAcct": "ruanyf1",
     "mlEmpNo": "1117792",
     "mlName": "阮燕飞",
-    "mlPwd": "taiwu@uat.1234"
+    "mlPwd": "tw.319021"
   },
   "PHOTOGRAPHER": {
     "ACCT": "liaoly",

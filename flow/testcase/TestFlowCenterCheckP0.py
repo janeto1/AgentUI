@@ -54,7 +54,7 @@ class TestFlowCenterCheckP0:
             login.check_page(loginPage)
 
         with allure.step("4.检查流程中心-我已处理-打开第一条流程查看"):
-            flowDetailPage = flowCenter.chocie_first_flow(loginPage)
+            flowDetailPage = flowCenter.chocie_first_flow(loginPage, "委托申请")
             login.check_page(flowDetailPage)
             login.close_page(flowDetailPage)
 
@@ -109,5 +109,5 @@ class TestFlowCenterCheckP0:
                 raise Exception(f"在{timeout}秒内未找到发起的请假流程")
 
         with allure.step("3.流程检查-撤销发起的请假流程"):
-            flowDetailPage = flowCenter.chocie_first_flow(loginPage)
+            flowDetailPage = flowCenter.chocie_first_flow(loginPage, "请假申请流程")
             flowCenter.undo_applied_flow(flowDetailPage, "请假-事假")
