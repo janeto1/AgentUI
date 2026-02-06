@@ -11,7 +11,7 @@ from setting import *
 from utils.BaseTool import match_url_value
 from utils.DataHanding import DataHandler
 from utils.LoggerDecorator import UIlogging
-from utils.TimeTool import next_monday, last_month
+from utils.TimeTool import next_monday
 
 
 class FlowCenter(BasePage):
@@ -130,7 +130,7 @@ class FlowCenter(BasePage):
         newPage.get_by_role("button", name="提交").click()
 
     @UIlogging
-    def chocie_first_flow(self, newPage: Page) -> None:
+    def chocie_first_flow(self, newPage: Page, keyWord: str) -> None:
         """
         筛选列表的第一条流程
         :param newPage:
@@ -140,10 +140,9 @@ class FlowCenter(BasePage):
         newPage.wait_for_load_state(state="load")
         newPage.wait_for_timeout(1000)
         flowAuditPage = None
-        yearStr = last_month(fmt="%Y%m")
         # 域账号取消
         for frame in newPage.frames:
-            locator = frame.get_by_text(yearStr)
+            locator = frame.get_by_text(keyWord)
             newPage.wait_for_timeout(500)
             if locator.count() > 0:
                 with newPage.expect_popup() as popup_info:
