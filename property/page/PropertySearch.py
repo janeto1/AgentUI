@@ -125,7 +125,15 @@ class PropertySearch(BasePage):
         """
         with self.page.expect_popup() as newPage:
             self.page.locator("css=#listWrapper section").get_by_role("img").first.click()
-        return newPage.value
+        properyDetailPage = newPage.value
+
+        # 统一处理房源详情页弹框
+        try:
+            self.close_popup(properyDetailPage, "Close")
+        except Exception:
+            pass
+
+        return properyDetailPage
 
     @UIlogging
     def api_property_search(self, headers: dict, propertyEffectiveNo: str, tradeType: int) -> dict:
