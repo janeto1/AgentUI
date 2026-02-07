@@ -170,7 +170,6 @@ class Login(BasePage):
         当前页面句柄退出经纪人空间
         :return:
         """
-        page.wait_for_timeout(1000)
         user_button = page.get_by_role("button", name=f"{login_name} ")
         if user_button.is_visible() and user_button.count() > 0:
             user_button.click()
@@ -183,6 +182,7 @@ class Login(BasePage):
         # page.get_by_role("button", name=f"{login_name} ").click()
         page.get_by_text("安全退出").click()
         page.get_by_role("button", name="确定").click()
+        page.wait_for_timeout(1500)
 
     @UIlogging
     def get_login_success_flag(self, ) -> Locator:
