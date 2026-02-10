@@ -106,8 +106,8 @@ class PropertyUpShelf:
         with allure.step("3.经纪人提交上架百分百"):
             upShelfPage = self.proDetail.choice_property_upshelf('出租上架', newPage)
             listPrice = self.case_rent['listPrice']
-            bottomPrice = self.case_rent['bottomPrice']
-            self.proDetail.submit_rent_upshelf(upShelfPage, listPrice, bottomPrice, '整租', image_path)
+            # bottomPrice = self.case_rent['bottomPrice']
+            self.proDetail.submit_rent_upshelf(upShelfPage, listPrice, '整租', image_path)
             currUrl = self.login.get_curr_url(upShelfPage)
             pattern1 = r'propertyEffectiveNo=([^&]*)'
             pattern2 = r'propertyLeaseNo=([^&]*)'
