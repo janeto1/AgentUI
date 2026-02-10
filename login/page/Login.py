@@ -163,6 +163,7 @@ class Login(BasePage):
         page.locator("header span").filter(has_text=re.compile(fr"^{login_name}$")).click()
         page.get_by_text("安全退出").click()
         page.get_by_role("button", name="确定").click()
+        page.wait_for_timeout(1500)
 
     @UIlogging
     def logout_agent(self, login_name: str, page: Page) -> None:
