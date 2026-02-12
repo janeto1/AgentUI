@@ -111,12 +111,28 @@ class Login(BasePage):
         :param url: url
         :return:
         """
+        # 从总部首页跳出
+        try:
+            self.open_page(url)
+            if self.is_element_visible(".avatar-img"):
+                self.logout_home()
+        except:
+            pass
         self.open_page(url)
         self.input_user_name(userName)
         self.input_password(password)
         self.click_login_btn('立即登录')
         self.close_pop_win()
         self.close_resposiblity_pop()
+
+    @UIlogging
+    def logout_home(self, ):
+        """
+        登出Home首页
+        :return:
+        """
+        self.page.locator(".avatar-img").first.click()
+        self.page.get_by_text("退出登录").click()
 
     @UIlogging
     def agent_login_resbility(self, userName: str, password: str, url: str) -> None:
@@ -167,11 +183,9 @@ class Login(BasePage):
 
         # 新首页管理后台登出
         page.locator("header span").filter(has_text=re.compile(fr"^{login_name}$")).click()
-        page.wait_for_timeout(500)
         page.get_by_text("安全退出").click()
-        page.wait_for_timeout(1000)
         page.get_by_role("button", name="确定").click()
-        page.wait_for_timeout(3000)
+        page.wait_for_timeout(1500)
 
     @UIlogging
     def logout_agent(self, login_name: str, page: Page) -> None:
@@ -189,11 +203,9 @@ class Login(BasePage):
                 user_text.click()
 
         # page.get_by_role("button", name=f"{login_name} ").click()
-        page.wait_for_timeout(500)
         page.get_by_text("安全退出").click()
-        page.wait_for_timeout(1000)
         page.get_by_role("button", name="确定").click()
-        page.wait_for_timeout(2000)
+        page.wait_for_timeout(1500)
 
     @UIlogging
     def get_login_success_flag(self, ) -> Locator:
