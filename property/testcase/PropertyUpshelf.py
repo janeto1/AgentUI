@@ -85,7 +85,7 @@ class PropertyUpShelf:
             self.login.close_page(shopPage)
             return propertyEffectiveNo
 
-    def rent_property_upshelf(self, employee: AgentInfo = None) -> None:
+    def rent_property_upshelf(self, trade_type: str, employee: AgentInfo = None) -> None:
         """
         租赁房源上架
         :param employee:  支持函数调用、默认取配置值
@@ -107,7 +107,7 @@ class PropertyUpShelf:
             upShelfPage = self.proDetail.choice_property_upshelf('出租上架', newPage)
             listPrice = self.case_rent['listPrice']
             # bottomPrice = self.case_rent['bottomPrice']
-            self.proDetail.submit_rent_upshelf(upShelfPage, listPrice, '整租', image_path)
+            self.proDetail.submit_rent_upshelf(upShelfPage, listPrice, trade_type, image_path)
             currUrl = self.login.get_curr_url(upShelfPage)
             pattern1 = r'propertyEffectiveNo=([^&]*)'
             pattern2 = r'propertyLeaseNo=([^&]*)'

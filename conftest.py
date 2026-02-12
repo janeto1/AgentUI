@@ -122,9 +122,12 @@ def create_ziyuan_fixture(browser_chrome, employees, ziyuan_type, trade_type, sc
             upshelf = PropertyUpShelf(page)
             if trade_type == 'sale':
                 property_no = upshelf.sale_property_upshelf(employees)
-            else:  # rent
-                property_no = upshelf.rent_property_upshelf(employees)
+            elif trade_type == 'rent':
+                property_no = upshelf.rent_property_upshelf('整租', employees)
+            else:
+                property_no = upshelf.rent_property_upshelf('合租', employees)
             ziyuan_no = property_no
+
         if ziyuan_type == 'customer':
             cust = AddCustomer(page)
             if trade_type == 'sale':
@@ -173,6 +176,16 @@ def property_rent_no(browser_chrome, proEmployee):
     :return:
     """
     yield from create_ziyuan_fixture(browser_chrome, proEmployee, 'property', 'rent', 'property_rent_no')
+
+
+@pytest.fixture(scope="class")
+def property_single_no(browser_chrome, proEmployee):
+    """
+    前置生成租赁-合租房源编号
+    :param browser_chrome:
+    :return:
+    """
+    yield from create_ziyuan_fixture(browser_chrome, proEmployee, 'property', 'single', 'property_single_no')
 
 
 @pytest.fixture(scope="class")
