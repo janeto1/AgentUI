@@ -111,28 +111,12 @@ class Login(BasePage):
         :param url: url
         :return:
         """
-        # 从总部首页跳出
-        try:
-            self.open_page(url)
-            if self.is_element_visible(".avatar-img"):
-                self.logout_home()
-        except:
-            pass
         self.open_page(url)
         self.input_user_name(userName)
         self.input_password(password)
         self.click_login_btn('立即登录')
         self.close_pop_win()
         self.close_resposiblity_pop()
-
-    @UIlogging
-    def logout_home(self, ):
-        """
-        登出Home首页
-        :return:
-        """
-        self.page.locator(".avatar-img").first.click()
-        self.page.get_by_text("退出登录").click()
 
     @UIlogging
     def agent_login_resbility(self, userName: str, password: str, url: str) -> None:
@@ -159,6 +143,14 @@ class Login(BasePage):
         :param url: url
         :return:
         """
+        # 从总部首页跳出
+        try:
+            self.open_page(url)
+            if self.is_element_visible(".avatar-img"):
+                self.logout_home()
+        except:
+            pass
+
         self.open_page(url)
         self.input_user_name(userName)
         self.input_password(password)
@@ -167,6 +159,15 @@ class Login(BasePage):
         self.open_menu(self.page)
         # self.close_recommend_pop()
         return self.page
+
+    @UIlogging
+    def logout_home(self, ):
+        """
+        登出Home首页
+        :return:
+        """
+        self.page.locator(".avatar-img").first.click()
+        self.page.get_by_text("退出登录").click()
 
     @UIlogging
     def logout_manager(self, login_name: str, page: Page) -> None:
