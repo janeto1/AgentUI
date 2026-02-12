@@ -10,6 +10,7 @@ from base.BasePage import BasePage, auto_check_errors
 from login.page.ServiceApi import ServerApi
 from utils.BaseTool import file_path
 from utils.LoggerDecorator import UIlogging
+import time
 
 
 class Login(BasePage):
@@ -144,13 +145,16 @@ class Login(BasePage):
         :return:
         """
         # 从总部首页跳出
-        try:
-            self.open_page(url)
-            if self.is_element_visible(".avatar-img"):
-                self.logout_home()
-        except:
-            pass
+        for _ in range(3):
+            try:
+                self.open_page(url)
+                if self.is_element_visible(".avatar-img"):
+                    self.logout_home()
+                break
+            except Exception:
+                time.sleep(0.3)
 
+        # 执行登录
         self.open_page(url)
         self.input_user_name(userName)
         self.input_password(password)
