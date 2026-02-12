@@ -129,7 +129,7 @@ class DataHandler:
         # 生成交易清理脚本
         for trade_id in trade_ids:
             scripts.append(f"call `tw_trade`.`clear_test_data`('{trade_id}');")
-
+            scripts.append(f"call `tw_bif`.`clear_test_data`('{trade_id}');")
         # 将脚本写入文件
         if scripts:
             try:
@@ -148,4 +148,4 @@ class DataHandler:
 
 
 if __name__ == '__main__':
-    DataHandler.generate_cleanup_scripts(r'D:\code\AgentUI\report\冒烟数据_2026-02-03.log', r'D:\code\AgentUI\report')
+    DataHandler.generate_cleanup_scripts(r'D:\code\AgentUI\report\冒烟数据_2026-02-12.log', r'D:\code\AgentUI\report')
