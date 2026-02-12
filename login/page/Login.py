@@ -161,9 +161,11 @@ class Login(BasePage):
 
         # 新首页管理后台登出
         page.locator("header span").filter(has_text=re.compile(fr"^{login_name}$")).click()
+        page.wait_for_timeout(500)
         page.get_by_text("安全退出").click()
+        page.wait_for_timeout(1000)
         page.get_by_role("button", name="确定").click()
-        page.wait_for_timeout(2000)
+        page.wait_for_timeout(1000)
 
     @UIlogging
     def logout_agent(self, login_name: str, page: Page) -> None:
@@ -181,9 +183,11 @@ class Login(BasePage):
                 user_text.click()
 
         # page.get_by_role("button", name=f"{login_name} ").click()
+        page.wait_for_timeout(500)
         page.get_by_text("安全退出").click()
+        page.wait_for_timeout(1000)
         page.get_by_role("button", name="确定").click()
-        page.wait_for_timeout(2000)
+        page.wait_for_timeout(1000)
 
     @UIlogging
     def get_login_success_flag(self, ) -> Locator:
