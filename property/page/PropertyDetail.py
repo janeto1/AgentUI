@@ -142,7 +142,7 @@ class PropertyDetail(BasePage):
         newPage.get_by_role("button", name="确认").click()
 
     @UIlogging
-    def submit_rent_upshelf(self, newPage: Page, listPrice: str, bottomPrice: str, type: str, image_path: str) -> None:
+    def submit_rent_upshelf(self, newPage: Page, listPrice: str, type: str, image_path: str) -> None:
         """
         提交租赁房源上架表单
         :param newPage:
@@ -151,30 +151,29 @@ class PropertyDetail(BasePage):
         :return:
         """
         newPage.wait_for_timeout(timeout=1000)
-        newPage.get_by_placeholder("请选择来源").click()
-        newPage.locator("li").filter(has_text="驻守").click()
         if type == '整租':
+            # 租赁三价合一去除底价
+            newPage.get_by_placeholder("请选择来源").click()
+            newPage.locator("li").filter(has_text="驻守").click()
             newPage.get_by_placeholder("挂牌价格(6位以内正整数)").click()
             newPage.get_by_placeholder("挂牌价格(6位以内正整数)").fill(listPrice)
-            newPage.get_by_placeholder("底价(不能大于挂牌价)").click()
-            newPage.get_by_placeholder("底价(不能大于挂牌价)").fill(bottomPrice)
+            # newPage.get_by_placeholder("底价(不能大于挂牌价)").click()
+            # newPage.get_by_placeholder("底价(不能大于挂牌价)").fill(bottomPrice)
             newPage.locator("//input[@type='file']").first.set_input_files(image_path)
-            newPage.wait_for_timeout(timeout=1000)
         else:
-            pass
-
-            # newPage.get_by_placeholder("请选择", exact=True).click()
-            # newPage.get_by_text("出租-合租").click()
-            # newPage.locator("xpath=//span[contains(text(),'间')]/following-sibling::span[@class='icon-span']").click()
-            # newPage.get_by_placeholder("房间名称").click()
-            # newPage.get_by_placeholder("房间名称").fill("房间1")
-            # newPage.get_by_placeholder("租金(6位以内正整数)").click()
-            # newPage.get_by_placeholder("租金(6位以内正整数)").fill(rentPrice)
-            # newPage.locator("xpath=//span[contains(text(),'间')]/following-sibling::span[@class='icon-span']").click()
-            # newPage.get_by_placeholder("房间名称").nth(1).click()
-            # newPage.get_by_placeholder("房间名称").nth(1).fill("房间2")
-            # newPage.get_by_placeholder("租金(6位以内正整数)").nth(1).click()
-            # newPage.get_by_placeholder("租金(6位以内正整数)").nth(1).fill(rentPrice)
+            newPage.get_by_role("radio", name="出租-合租 可上架").click()
+            newPage.get_by_placeholder("请选择来源").click()
+            newPage.locator("li").filter(has_text="驻守").click()
+            newPage.locator("div").filter(has_text=re.compile(r"^上架类型.*共0间$")).locator("i").nth(3).click()
+            newPage.get_by_placeholder("单间类型").click()
+            newPage.get_by_text("单间").click()
+            newPage.get_by_placeholder("请选择", exact=True).click()
+            newPage.get_by_text("主卧").click()
+            newPage.get_by_text("朝东", exact=True).click()
+            newPage.get_by_placeholder("租金(6位以内正整数)").click()
+            newPage.get_by_placeholder("租金(6位以内正整数)").fill(listPrice)
+            newPage.locator("//input[@type='file']").first.set_input_files(image_path)
+        newPage.wait_for_timeout(timeout=1000)
         newPage.get_by_role("button", name="提交").click()
         newPage.get_by_role("button", name="我已知晓，继续").click()
         newPage.wait_for_timeout(1000)
