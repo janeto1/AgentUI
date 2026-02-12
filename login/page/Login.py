@@ -24,6 +24,12 @@ class Login(BasePage):
         :param url:
         :return:
         """
+        # 重置URL
+        try:
+            self.page.goto("about:blank", wait_until="commit", timeout=500)
+        except Exception as e:
+            pass
+
         # 允许页面重定向
         self.page.goto(url, wait_until="commit", timeout=1000)
 
@@ -165,7 +171,7 @@ class Login(BasePage):
         page.get_by_text("安全退出").click()
         page.wait_for_timeout(1000)
         page.get_by_role("button", name="确定").click()
-        page.wait_for_timeout(1000)
+        page.wait_for_timeout(3000)
 
     @UIlogging
     def logout_agent(self, login_name: str, page: Page) -> None:
@@ -187,7 +193,7 @@ class Login(BasePage):
         page.get_by_text("安全退出").click()
         page.wait_for_timeout(1000)
         page.get_by_role("button", name="确定").click()
-        page.wait_for_timeout(1000)
+        page.wait_for_timeout(2000)
 
     @UIlogging
     def get_login_success_flag(self, ) -> Locator:
