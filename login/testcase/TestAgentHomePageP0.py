@@ -9,7 +9,7 @@ from setting import HOME_ENV_URL
 
 
 @allure.feature("业务首页P0用例检查")
-class TestHomePageP0:
+class TestAgentHomePageP0:
 
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
