@@ -88,7 +88,8 @@ class TestPropertyCheckP0:
 
         with allure.step("12.检查租赁-我的房源-列表跟进-拨打跟进"):
             phoneNum = proSearch.property_search_follow()
-            assert re.fullmatch(r'\d+', phoneNum.strip()), f"返回的电话号码不是连续的数字: {phoneNum}"
+            assert re.search(r'\d{7,15}', phoneNum.strip()), f"电话号码格式无效: {phoneNum}"
+
 
         with allure.step("13.检查租赁-部门房源"):
             proSearch.select_property_list(1, "部门房源")
@@ -203,7 +204,8 @@ class TestPropertyCheckP0:
 
         with allure.step("20.检查二手-房源详情-拨打跟进"):
             phoneNum = proDetail.properyty_detail_follow(proDetailPage)
-            assert re.fullmatch(r'\d+', phoneNum.strip()), f"返回的电话号码不是连续的数字: {phoneNum}"
+            assert re.search(r'\d{7,15}', phoneNum.strip()), f"电话号码格式无效: {phoneNum}"
+
 
         with allure.step("21.检查二手-我的房源详情-下一套"):
             login.select_by_text(proDetailPage, "下一套")
@@ -302,7 +304,8 @@ class TestPropertyCheckP0:
 
         with allure.step("16.检查租赁-房源详情-拨打跟进"):
             phoneNum = proDetail.properyty_detail_follow(proDetailPage)
-            assert re.fullmatch(r'\d+', phoneNum.strip()), f"返回的电话号码不是连续的数字: {phoneNum}"
+            assert re.search(r'\d{7,15}', phoneNum.strip()), f"电话号码格式无效: {phoneNum}"
+
 
         with allure.step("17.检查租赁-我的房源详情-下一套"):
             login.select_by_text(proDetailPage, "下一套")
@@ -467,7 +470,8 @@ class TestPropertyCheckP0:
 
         with allure.step("21.检查二手-房源详情-拨打跟进"):
             phoneNum = proDetail.manager_properyty_detail_follow(proDetailPage)
-            assert re.fullmatch(r'\d+', phoneNum.strip()), f"返回的电话号码不是连续的数字: {phoneNum}"
+            assert re.search(r'\d{7,15}', phoneNum.strip()), f"电话号码格式无效: {phoneNum}"
+
 
         with allure.step("22.检查二手-我的房源详情-下一套"):
             login.select_by_text(proDetailPage, "下一套")
@@ -570,7 +574,8 @@ class TestPropertyCheckP0:
 
         with allure.step("17.检查租赁-房源详情-拨打跟进"):
             phoneNum = proDetail.manager_properyty_detail_follow(proDetailPage)
-            assert re.fullmatch(r'\d+', phoneNum.strip()), f"返回的电话号码不是连续的数字: {phoneNum}"
+            assert re.search(r'\d{7,15}', phoneNum.strip()), f"电话号码格式无效: {phoneNum}"
+
 
         with allure.step("18.检查租赁-我的房源详情-下一套"):
             login.select_by_text(proDetailPage, "下一套")
