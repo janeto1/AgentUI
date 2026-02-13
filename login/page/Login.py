@@ -26,12 +26,18 @@ class Login(BasePage):
         :return:
         """
         # 重置URL
+        self.page.wait_for_timeout(1000)
+
+        # 清除用例失败后，未退出登录的情况
         try:
-            self.page.goto("about:blank", wait_until="commit", timeout=500)
-        except Exception as e:
+            logout_buttons = self.page.locator(".avatar-img")
+            logout_buttons.wait_for(state="visible", timeout=1000)
+            if logout_buttons.is_enabled() and logout_buttons.count() > 0:
+                self.logout_home()
+        except:
             pass
 
-        # 允许页面重定向
+            # 允许页面重定向
         self.page.goto(url, wait_until="commit", timeout=1000)
 
     @UIlogging
@@ -144,16 +150,6 @@ class Login(BasePage):
         :param url: url
         :return:
         """
-        # 从总部首页跳出
-        for _ in range(3):
-            try:
-                self.open_page(url)
-                if self.is_element_visible(".avatar-img"):
-                    self.logout_home()
-                break
-            except Exception:
-                time.sleep(0.3)
-
         # 执行登录
         self.open_page(url)
         self.input_user_name(userName)

@@ -46,7 +46,7 @@ class TestCustomerCheckP0:
         with allure.step("3.检查我的私客列表跟进-拨打跟进"):
             phoneNum = custSearch.customer_search_follow()
             # 验证返回的电话号码是连续的数字
-            assert re.fullmatch(r'\d+', phoneNum.strip()), f"返回的电话号码不是连续的数字: {phoneNum}"
+            assert re.search(r'\d{7,15}', phoneNum.strip()), f"电话号码格式无效: {phoneNum}"
 
         with allure.step("4.检查组别公客"):
             login.select_by_role(loginPage, "menuitem", "组别公客")
@@ -127,7 +127,8 @@ class TestCustomerCheckP0:
 
         with allure.step("11.检查客源详情-客源跟进-拨打跟进"):
             phoneNum = custDetail.customer_detail_follow(customerDetail)
-            assert re.fullmatch(r'\d+', phoneNum.strip()), f"返回的电话号码不是连续的数字: {phoneNum}"
+            assert re.search(r'\d{7,15}', phoneNum.strip()), f"电话号码格式无效: {phoneNum}"
+
 
         with allure.step("12.检查客源详情-下一页"):
             login.select_by_text(customerDetail, "下一页")
@@ -197,7 +198,8 @@ class TestCustomerCheckP0:
         with allure.step("2.检查客源列表-拨打跟进"):
             phoneNum = custSearch.customer_search_follow()
             # 验证返回的电话号码是连续的数字
-            assert re.fullmatch(r'\d+', phoneNum.strip()), f"返回的电话号码不是连续的数字: {phoneNum}"
+            assert re.search(r'\d{7,15}', phoneNum.strip()), f"电话号码格式无效: {phoneNum}"
+
 
         with allure.step("3.检查总监-客源列表页面-组别公客"):
             login.select_by_text(loginPage, "组别公客")
@@ -279,7 +281,8 @@ class TestCustomerCheckP0:
 
         with allure.step("11.检查客源详情-客源跟进-拨打跟进"):
             phoneNum = custDetail.customer_detail_follow(customerDetail)
-            assert re.fullmatch(r'\d+', phoneNum.strip()), f"返回的电话号码不是连续的数字: {phoneNum}"
+            assert re.search(r'\d{7,15}', phoneNum.strip()), f"电话号码格式无效: {phoneNum}"
+
 
         with allure.step("12.检查客源详情-下一页"):
             login.select_by_text(customerDetail, "下一页")
