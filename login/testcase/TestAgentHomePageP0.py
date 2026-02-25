@@ -68,6 +68,7 @@ class TestAgentHomePageP0:
             login.check_page(loginPage)
         login.logout_manager(proEmployee.zjName, loginPage)
 
+    @pytest.mark.skip(reason="暂无副总测试账号")
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("副总首页检查")
