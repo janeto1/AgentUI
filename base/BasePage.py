@@ -540,6 +540,18 @@ class BasePage:
         """
         newPage.wait_for_timeout(timeout)
 
+    @UIlogging
+    def fill_price_reason_if_exists(self, page: Page):
+        """
+        房客源：填充均价监测原因（如果存在）
+        :param page:
+        :return:
+        """
+        if page.get_by_text("填写原因>").is_visible(timeout=2000):
+            page.get_by_text("填写原因>").click()
+            page.get_by_role("radio", name="复式").click()
+            page.get_by_role("button", name="保存").click()
+
 
 def auto_check_errors(check_type="soft"):
     """
