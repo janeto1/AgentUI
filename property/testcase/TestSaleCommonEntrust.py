@@ -63,7 +63,7 @@ class TestSaleCommonEntrust:
             newPage = proSearch.choice_first_property()
 
         with allure.step("2.预防页面提示操作过于频繁"):
-            newPage.wait_for_timeout(1000)
+            newPage.wait_for_timeout(2000)
 
         with allure.step("3.经纪人点击房源委托，选择挂牌委托"):
             proDetail.select_entrust_type(newPage, '申请挂牌委托')

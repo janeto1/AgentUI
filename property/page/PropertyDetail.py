@@ -111,14 +111,9 @@ class PropertyDetail(BasePage):
             bottomPrice_loc = newPage.get_by_placeholder("售底价(6位以内正整数)")
             bottomPrice_loc.click()
             bottomPrice_loc.fill(bottomPrice)
-
             # 均价监测，没有不影响上架
-            try:
-                if (newPage.get_by_text("填写原因>").is_visible() and newPage.get_by_text("填写原因>").count() > 0):
-                    newPage.get_by_role("radio", name="复式").click()
-                    newPage.get_by_role("button", name="保存").click()
-            except:
-                pass
+            newPage.wait_for_timeout(timeout=1000)
+            self.fill_price_reason_if_exists(newPage)
 
         newPage.wait_for_timeout(timeout=1000)
         newPage.locator("//input[@type='file']").first.set_input_files(image_path)

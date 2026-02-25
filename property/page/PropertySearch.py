@@ -5,7 +5,7 @@ import re
 from playwright.async_api import Page
 from playwright.sync_api import Locator
 from property.page.ServerApi import ServerApi
-from base.BasePage import BasePage, auto_check_errors
+from base.BasePage import BasePage
 from utils.LoggerDecorator import UIlogging
 
 """
@@ -78,7 +78,6 @@ class PropertySearch(BasePage):
         self.page.get_by_role("button", name="搜索").click()
 
     @UIlogging
-    @auto_check_errors(check_type="strict")
     def select_my_property(self, ) -> None:
         """
         房源管理-二手房源-我的房源

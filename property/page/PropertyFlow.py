@@ -70,9 +70,7 @@ class PropertyFlow(FlowCenter):
          选择打印空白协议 (不区分挂牌和VIP)
         :return:
         """
-        newPage.wait_for_timeout(1000)
-        newPage.reload()
-        newPage.wait_for_timeout(1500)
+        newPage.wait_for_timeout(2000)
         if trade_type == "买卖":  # 买卖房源才有保证金提示
             self.close_popup(newPage, "我已知晓")
         newPage.get_by_role("button", name="打印协议").click()
@@ -316,8 +314,14 @@ class PropertyFlow(FlowCenter):
             "xpath=//label[@for='entrust.ownerIdNo']/following-sibling::div//input[@placeholder='请输入证件号码']")
         ownerIdNoVl.click()
         ownerIdNoVl.fill(entrust["entrustNo"])
+
+        # 房源委托价格
         newPage.get_by_placeholder("请输入", exact=True).click()
         newPage.get_by_placeholder("请输入", exact=True).fill(entrust["entrustPrice"])
+        # 均价监测，没有不影响制作委托
+        newPage.wait_for_timeout(timeout=1000)
+        self.fill_price_reason_if_exists(newPage)
+
         newPage.get_by_placeholder("开始日期").click()
         newPage.get_by_placeholder("开始日期").fill(start)
         newPage.get_by_placeholder("结束日期").click()
@@ -349,8 +353,14 @@ class PropertyFlow(FlowCenter):
             "xpath=//label[@for='entrust.ownerIdNo']/following-sibling::div//input[@placeholder='请输入证件号码']")
         ownerIdNoVlLoc.click()
         ownerIdNoVlLoc.fill(entrust["entrustNo"])
+
+        # 委托价格填写，价格会回写房源挂牌价
         newPage.get_by_placeholder("请输入", exact=True).first.click()
         newPage.get_by_placeholder("请输入", exact=True).first.fill(entrust["entrustPrice"])
+        # 均价监测，没有不影响制作委托
+        newPage.wait_for_timeout(timeout=1000)
+        self.fill_price_reason_if_exists(newPage)
+
         startDateloc = newPage.get_by_placeholder("开始日期").nth(1)
         startDateloc.click()
         startDateloc.fill(start)
