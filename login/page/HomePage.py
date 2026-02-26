@@ -48,6 +48,29 @@ class HomePage(BasePage):
             newPage.get_by_text(content, exact=True).nth(1).click()
 
     @UIlogging
+    def write_board_new(self, newPage: Page, content: str):
+        """
+        首页升级 - 经纪人空间 白板点击检查 20260225
+        :param newPage:
+        :return:
+        """
+        newPage.locator("#anchor-whiteboard").get_by_role("textbox", name="请选择").first.click()
+        if content == "自定义":
+            newPage.get_by_text(content, exact=True).click()
+        else:
+            newPage.get_by_text(content, exact=True).nth(1).click()
+
+    @UIlogging
+    def write_board_manager_new(self, newPage: Page, content: str):
+        """
+        首页升级 - 管理后台 白板点击检查 20260226
+        :param newPage:
+        :return:
+        """
+        newPage.locator("#anchor-whiteboard").get_by_role("textbox", name="请选择").first.click()
+        newPage.get_by_text(content, exact=True).click()
+
+    @UIlogging
     def write_board_manager(self, newPage: Page, content: str):
         """
         管理后台白板点击检查
@@ -56,6 +79,16 @@ class HomePage(BasePage):
         """
         newPage.get_by_role("textbox", name="请选择").first.click()
         newPage.get_by_text(content, exact=True).click()
+
+    @UIlogging
+    def write_board_manager_match_new(self, newPage: Page, content: str):
+        """
+        首页升级 - 管理后台 白板点击检查 20260226 - 模糊
+        :param newPage:
+        :return:
+        """
+        newPage.locator("#anchor-whiteboard").get_by_role("textbox", name="请选择").first.click()
+        newPage.locator("li").filter(has_text=re.compile(f"^{content}$")).click()
 
     @UIlogging
     def write_board_manager_match(self, newPage: Page, content: str):
@@ -68,17 +101,17 @@ class HomePage(BasePage):
         newPage.locator("li").filter(has_text=re.compile(f"^{content}$")).click()
 
     @UIlogging
-    def home_keyword_exact(self, newPage: Page, tab_name: str):
+    def home_keyword_exact(self, newPage: Page, tab_name: str) -> None:
         """
         精确搜索关键词：业绩、商机、权益、责任
         :param newPage:
         :param tab_name:
         :return:
         """
-        newPage.get_by_text(tab_name, exact=True).click()
+        newPage.get_by_text(tab_name, exact=True).first.click()
 
     @UIlogging
-    def home_keyword_match(self, newPage: Page, tab_name: str):
+    def home_keyword_match(self, newPage: Page, tab_name: str) -> None:
         """
         模糊搜索关键词：业绩排名
         :param newPage:
@@ -88,7 +121,7 @@ class HomePage(BasePage):
         newPage.get_by_text(tab_name, exact=False).first.click()
 
     @UIlogging
-    def home_newpage(self, newPage: Page, tab_name: str):
+    def home_newpage(self, newPage: Page, tab_name: str) -> Page:
         """
         精确匹配：考勤、积分
         :param newPage:
@@ -97,23 +130,38 @@ class HomePage(BasePage):
         with newPage.expect_popup() as page_info:
             newPage.get_by_text(tab_name, exact=True).first.click()
         homeNewPage = page_info.value
-        homeNewPage.wait_for_load_state("networkidle")  # 等待页面加载完成
+        homeNewPage.wait_for_load_state("load")  # 等待页面加载完成
         return homeNewPage
 
     @UIlogging
-    def home_newpage_match(self, newPage: Page, tab_name: str):
+    def home_newpage_match(self, newPage: Page, tab_name: str, index: int = 0) -> Page:
         """
         模糊匹配：积分
         :param newPage:
         :return:
         """
         with newPage.expect_popup() as page_info:
-            newPage.get_by_text(tab_name, exact=False).first.click()
+            newPage.get_by_text(tab_name, exact=False).nth(index).click()
         homeNewPage = page_info.value
+        homeNewPage.wait_for_load_state("load")  # 等待页面加载完成
         return homeNewPage
 
     @UIlogging
-    def home_group_board(self, newPage: Page):
+    def home_newpage_locator(self, newPage: Page, loc_str: str) -> Page:
+        """
+        跟进loc定位打开新页面：人员盘点
+        :param newPage:
+        :param loc_str:
+        :return:
+        """
+        with newPage.expect_popup() as page_info:
+            newPage.locator(loc_str).first.click()
+        homeNewPage = page_info.value
+        homeNewPage.wait_for_load_state("load")  # 等待页面加载完成
+        return homeNewPage
+
+    @UIlogging
+    def home_group_board(self, newPage: Page) -> None:
         """
         管理后台- 店组下钻
         :return:
@@ -122,3 +170,92 @@ class HomePage(BasePage):
         groupLoc = newPage.get_by_role("cell", name=re.compile(r".*）人$")).locator("div")
         groupLoc.first.wait_for(state="visible", timeout=2000)
         groupLoc.first.click()
+
+    @UIlogging
+    def home_locator(self, newPage: Page, locatorStr: str = None) -> None:
+        """
+        根据页面路径定位，支持xpath、css
+        :param newPage:
+        :return:
+        """
+        newPage.locator(locatorStr).click()
+
+    @UIlogging
+    def home_locator_count(self, newPage: Page, locatorStr: str = None) -> int:
+        """
+        根据页面路径定位，返回统计数字
+        :param newPage:
+        :param locatorStr: 定位器字符串
+        :return: 提取的数字
+        """
+        return self.get_content_by_int(newPage, locatorStr)
+
+    @UIlogging
+    def add_work_schedule(self, newPage: Page) -> None:
+        """
+        添加个人行程
+        :param newPage:
+        :return:
+        """
+        newPage.locator("#app").get_by_text("添加行程").click()
+
+    @UIlogging
+    def get_text_by_index(self, newPage: Page, textName: str) -> None:
+        """
+        经纪人空间，个人信息入口：包含档案、考勤、积分等 get_text_by_index
+        :param newPage:
+        :return:
+        """
+        newPage.get_by_text(textName).nth(1).click()
+
+    @UIlogging
+    def get_personal_information(self, newPage: Page, accountName: str) -> None:
+        """
+        管理后台：考勤入口
+        :param newPage:
+        :return:
+        """
+        newPage.locator("span").filter(has_text=re.compile(rf"^{accountName}$")).click()
+
+    @UIlogging
+    def shop_group_schedule(self, newPage: Page) -> None:
+        """
+        店组行程
+        :param newPage:
+        :return:
+        """
+        newPage.locator("div").filter(has_text=re.compile(r"^每日必做 每日必管 组内行程$")).locator("div").click()
+
+    @UIlogging
+    def shop_new_video(self, newPage: Page) -> None:
+        """
+        店组-新媒体
+        :param newPage:
+        :return:
+        """
+        newPage.locator("section").get_by_text("新媒体").click()
+
+    @UIlogging
+    def mannager_select_dept(self, newPage: Page) -> None:
+        """
+        管理后台选择第一个店组
+        :param newPage:
+        :return:
+        """
+        existDept = False
+        try:
+            newPage.get_by_role("textbox", name="请选择店组").click()
+            # 点击一级架构
+            firstLoc = "(//div[@class='el-cascader-panel'])[last()]/div[1]//li[1]"
+            if newPage.locator(firstLoc).count() > 0:
+                newPage.locator(firstLoc).click()
+                newPage.wait_for_timeout(timeout=500)
+                # 点击二级架构
+                secondLoc = "(//div[@class='el-cascader-panel'])[last()]/div[2]//li[1]"
+                if newPage.locator(secondLoc).count() > 0:
+                    newPage.locator(secondLoc).click()
+                    existDept = True
+            return existDept
+        except Exception as e:
+            # 元素不存在不影响执行
+            return existDept

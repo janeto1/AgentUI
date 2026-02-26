@@ -199,11 +199,10 @@ class Login(BasePage):
             user_button.click()
         else:
             # 兼容新首页
-            user_text = page.get_by_role("banner").get_by_text(f"{login_name}").nth(1)
-            if user_text.is_visible() and user_text.count() > 0:
+            user_text = page.locator(f"xpath=//span[text()='{login_name}']/following-sibling::i")
+            if user_text.is_visible():
                 user_text.click()
 
-        # page.get_by_role("button", name=f"{login_name} ").click()
         page.get_by_text("安全退出").click()
         page.get_by_role("button", name="确定").click()
         page.wait_for_timeout(1500)

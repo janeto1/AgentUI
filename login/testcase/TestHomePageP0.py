@@ -84,7 +84,7 @@ class TestHomePageP0:
             login.close_page(attendancePage)
 
         with allure.step("12.检查积分"):
-            pointPage = homePage.home_newpage_match(loginPage, "积分")
+            pointPage = homePage.home_newpage_match(loginPage, "积分", 0)
             login.check_page(pointPage)
             login.close_page(pointPage)
 
