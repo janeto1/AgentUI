@@ -476,10 +476,9 @@ class TestAgentHomePageP0:
             homePage.write_board_manager_match_new(loginPage, "周")
             login.check_page(loginPage)
 
-        # todo 提交代码放开，UAT环境没有数据
-        # with allure.step("9.总监-店组下钻"):
-        #     homePage.home_group_board(loginPage)
-        #     login.check_page(loginPage)
+        with allure.step("9.总监-店组下钻"):
+            homePage.home_group_board(loginPage)
+            login.check_page(loginPage)
 
         with allure.step("10.检查人资数据"):
             homePage.home_keyword_exact(loginPage, "人资数据")
