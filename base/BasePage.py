@@ -2,10 +2,9 @@
 # @Time : 2024/6/27 22:25
 # @Author : ruanyf1
 import os
+import re
 from functools import wraps
 from playwright.sync_api import Page, Browser, Locator
-
-from setting import DATA_PATH
 from utils.LoggerDecorator import UIlogging
 import logging
 
@@ -248,7 +247,7 @@ class BasePage:
         # 使用load状态替代networkidle以提高稳定性
         page_to_check.wait_for_load_state("load")
         critical_errors = [
-            "校验失败",
+            "失败",
             "科技中心",
             "异常",
             "科技资讯中心",
@@ -541,6 +540,17 @@ class BasePage:
         newPage.wait_for_timeout(timeout)
 
     @UIlogging
+    def wait_for_page_load(self, newPage: Page, mode: str):
+        """
+        用于在case用例中直接使用
+        :param self:
+        :param newPage:
+        :param mode: load、networkidle
+        :return:
+        """
+        newPage.wait_for_load_state(mode)
+
+    @UIlogging
     def fill_price_reason_if_exists(self, page: Page):
         """
         房客源：填充均价监测原因（如果存在）
@@ -551,6 +561,20 @@ class BasePage:
             page.get_by_text("填写原因>").click()
             page.get_by_role("radio", name="复式").click()
             page.get_by_role("button", name="保存").click()
+
+    @UIlogging
+    def get_content_by_int(self, newPage: Page, locatorStr: str) -> int:
+        """
+        提取文本返回中的数字，暂用于首页校验
+        :param newPage:
+        :param locatorStr:
+        :return:
+        """
+        text = newPage.locator(locatorStr).text_content().strip()
+        match = re.search(r'\d+', text)
+        if not match:
+            return 0
+        return int(match.group())
 
 
 def auto_check_errors(check_type="soft"):
