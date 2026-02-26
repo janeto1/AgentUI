@@ -83,7 +83,7 @@ class HomePage(BasePage):
     @UIlogging
     def write_board_manager_match_new(self, newPage: Page, content: str):
         """
-        管理后台白板点击检查 - 模糊
+        首页升级 - 管理后台 白板点击检查 20260226 - 模糊
         :param newPage:
         :return:
         """
