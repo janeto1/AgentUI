@@ -428,7 +428,7 @@ class TestAgentHomePageP0:
         with allure.step("13.店长退出登录"):
             login.logout_agent(proEmployee.shopName, loginPage)
 
-    @pytest.mark.P4
+    @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("总监-首页中间模块检查")
     def test_zj_home_middle_module(self,
