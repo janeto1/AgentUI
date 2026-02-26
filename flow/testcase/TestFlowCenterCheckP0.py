@@ -73,7 +73,6 @@ class TestFlowCenterCheckP0:
         with allure.step("8.清理数据"):
             login.logout_manager(proEmployee.zjName, loginPage)
 
-    @pytest.mark.skip(reason="春节暂停执行")
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("发起流程检查-请假流程")
