@@ -244,7 +244,7 @@ class HomePage(BasePage):
         """
         existDept = False
         try:
-            newPage.get_by_role("textbox", name="请选择店组").click()
+            newPage.get_by_role("textbox", name="请选择",exact=False).last.click()
             # 点击一级架构
             firstLoc = "(//div[@class='el-cascader-panel'])[last()]/div[1]//li[1]"
             if newPage.locator(firstLoc).count() > 0:
