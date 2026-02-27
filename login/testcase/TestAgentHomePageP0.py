@@ -543,6 +543,112 @@ class TestAgentHomePageP0:
         with allure.step("21.总监登出系统"):
             login.logout_manager(proEmployee.zjName, loginPage)
 
+    @pytest.mark.P0
+    @allure.severity(allure.severity_level.BLOCKER)
+    @allure.story("总监-首页左侧模块检查")
+    def test_zj_home_left_module(self,
+                                 login,
+                                 homePage,
+                                 proEmployee: AgentInfo) -> None:
+        """
+        包含：我的责任盘、资源漏斗、小区挂牌、成交分析、3D
+        :param login:
+        :param homePage:
+        :param proEmployee:
+        :return:
+        """
+
+        with allure.step("1.我的责任盘-总户数-总户数大于0-触发检查"):
+            loginPage = login.agent_login(proEmployee.zjAcct, proEmployee.zjPwd, HOME_ENV_URL)
+            login.debug_pause()
+            responsibilityLoc = "//div[text()='总户数']/following-sibling::div"
+            roomCnt = homePage.home_locator_count(loginPage, responsibilityLoc)
+            if roomCnt > 0:
+                homePage.home_locator(loginPage, responsibilityLoc)
+                login.check_page(loginPage)
+
+        with allure.step("2.我的责任盘-总户数-总户数大于0-触发检查-责任室号"):
+            if roomCnt > 0:
+                homePage.home_locator(loginPage, "//tbody/tr[1]/td[3]/div/span")
+                login.check_page(loginPage)
+
+        with allure.step("3.我的责任盘-总户数-总户数大于0-筛选架构"):
+            existDept = homePage.mannager_select_dept(loginPage)
+            if existDept:
+                login.check_page(loginPage)
+                login.close_popup(loginPage, "close drawer")
+
+        with allure.step("4.责任盘资源漏斗-完备-完备数大于0-触发检查"):
+            wanbeiLoc = "//div/span[text()='完备']/parent::div/following-sibling::div"
+            wanbeiCnt = homePage.home_locator_count(loginPage, wanbeiLoc)
+            if wanbeiCnt > 0:
+                homePage.home_locator(loginPage, wanbeiLoc)
+                login.check_page(loginPage)
+
+        with allure.step("5.责任盘资源漏斗-未标记-未标记数大于0-筛选架构"):
+            existDept = homePage.mannager_select_dept(loginPage)
+            if existDept:
+                login.check_page(loginPage)
+                login.close_popup(loginPage, "close drawer")
+
+        with allure.step("6.小区挂牌-市场挂牌"):
+            markerListingPage = homePage.home_newpage(loginPage, "市场挂牌")
+            login.check_page(markerListingPage)
+            login.close_page(markerListingPage)
+
+        with allure.step("7.小区挂牌-未标记"):
+            weiBiaoJiPage = homePage.home_newpage(loginPage, "未标记")
+            login.check_page(weiBiaoJiPage)
+            login.close_page(weiBiaoJiPage)
+
+        with allure.step("8.小区挂牌-新上"):
+            xinShangPage = homePage.home_newpage_match(loginPage, "新上")
+            login.check_page(xinShangPage)
+            login.close_page(xinShangPage)
+
+        with allure.step("9.成交分析-成交分析-买卖"):
+            marketDealLoc = "//div/span[text()='市场成交']/parent::div/following-sibling::div"
+            marketDealCnt = homePage.home_locator_count(loginPage, marketDealLoc)
+            if marketDealCnt > 0:
+                homePage.home_locator(loginPage, marketDealLoc)
+                login.check_page(loginPage)
+                login.close_popup(loginPage, "Close")
+
+        with allure.step("10.3D2D交互检查-3D或2D"):
+            # 这里不确定当前登录人是否有责任信息、3D信息，根据具体情况而定，存在数据则检查
+            map3D2DLoc = "//div[@class='card-border display-if']/div[1]/div[1]"
+            map3D2DLocFlag = homePage.is_element_visible(map3D2DLoc)
+            if map3D2DLocFlag:
+                homePage.home_locator(loginPage, map3D2DLoc)
+                login.check_page(loginPage)
+
+        with allure.step("10.3D2D交互检查-2D"):
+            # 存在2D则检查
+            map2DLoc = "text=2D"
+            map3DLoc = "text=3D"
+            map2DLocFlag = homePage.is_element_visible(map2DLoc)
+            map3DLocFlag = homePage.is_element_visible(map3DLoc)
+
+            if map2DLocFlag and not map3DLocFlag:
+                homePage.home_keyword_exact(loginPage, "2D")
+                login.check_page(loginPage)
+
+        with allure.step("11.3D2D交互检查-热力地图"):
+            if map3D2DLocFlag:
+                homePage.home_keyword_exact(loginPage, "热力地图")
+                login.wait_for_page_load(loginPage, "load")
+                login.check_page(loginPage)
+
+        with allure.step("12.3D2D交互检查-销控表"):
+            if map3D2DLocFlag:
+                homePage.home_keyword_exact(loginPage, "销控表")
+                login.wait_for_page_load(loginPage, "load")
+                login.check_page(loginPage)
+                homePage.home_keyword_exact(loginPage, "返回")
+
+        with allure.step("13.总监退出登录"):
+            login.logout_manager(proEmployee.zjName, loginPage)
+
     @pytest.mark.skip(reason="暂无副总测试账号")
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
