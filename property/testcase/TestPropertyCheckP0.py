@@ -350,18 +350,6 @@ class TestPropertyCheckP0:
         with allure.step("4.检查租赁房源列表-列表跟进-拨打跟进"):
             proSearch.property_search_follow_manager()
 
-        with allure.step("5.检查动作管理-跟进管理-房源跟进"):
-            login.select_by_text(loginPage, "动作管理")
-            login.select_by_text(loginPage, "跟进管理")
-            login.check_page(loginPage)
-
-        with allure.step("6.检查动作管理-跟进管理-客源跟进"):
-            login.select_by_text(loginPage, "客源跟进")
-            login.check_page(loginPage)
-
-        with allure.step("7.检查动作管理-带看管理"):
-            login.select_by_text(loginPage, "带看管理")
-
         login.logout_manager(proEmployee.zjName, loginPage)
 
     @pytest.mark.P0

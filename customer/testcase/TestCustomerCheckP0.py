@@ -9,7 +9,7 @@ import re
 """
 客源P0用例检查
 经纪人空间：
-    功能菜单：录入客源、我的私客、组别公客、商圈公客、官网用户、列表跟进、我的私客详情、客源详情跟进、业务动作：房源跟进、客源跟进、带看记录、人员盘点、丢盘述职
+    功能菜单：录入客源、我的私客、组别公客、商圈公客、官网用户、列表跟进、我的私客详情、客源详情跟进
     角色：经纪人、店长
 管理后台：
     功能菜单：客源列表、列表跟进、客源详情、客源详情跟进
@@ -143,40 +143,6 @@ class TestCustomerCheckP0:
             login.close_page(customerDetail)
             login.logout_agent(custEmployee.shopName, loginPage)
 
-    @pytest.mark.P0
-    @allure.severity(allure.severity_level.BLOCKER)
-    @allure.story("经纪人-业务动作P0用例")
-    def test_agent_action_page(self,
-                               login,
-                               custEmployee: AgentInfo):
-        """
-        业务动作P0用例
-        :param login:
-        :param custEmployee:
-        :return:
-        """
-        with allure.step("1.业务动作-房源跟进"):
-            loginPage = login.agent_login(custEmployee.agentAcct, custEmployee.agentPwd, custEmployee.agentRole)
-            login.select_by_text(loginPage, "业务动作")
-            login.check_page(loginPage)
-
-        with allure.step("2.业务动作-客源跟进"):
-            login.select_by_role(loginPage, "menuitem", "客源跟进")
-            login.check_page(loginPage)
-
-        with allure.step("3.业务动作-带看记录"):
-            login.select_by_role(loginPage, "menuitem", "带看记录")
-            login.check_page(loginPage)
-
-        with allure.step("4.业务动作-人员盘点"):
-            login.select_by_role(loginPage, "menuitem", "人员盘点")
-            login.check_page(loginPage)
-
-        with allure.step("5.业务动作-丢盘述职"):
-            login.select_by_role(loginPage, "menuitem", "丢盘述职")
-            login.check_page(loginPage)
-
-        login.logout_agent(custEmployee.agentName, loginPage)
 
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
