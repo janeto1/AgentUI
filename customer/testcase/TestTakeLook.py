@@ -4,7 +4,6 @@
 import allure
 import pytest
 from login.page.model import AgentInfo
-from setting import HOME_ENV_URL
 from utils.BaseTool import file_path
 
 """
@@ -32,7 +31,7 @@ class TestTakeLook:
                               custEmployee: AgentInfo):
         with allure.step("1.经纪人打开客源详情页面"):
             # customer_sale_no = 'K0001406527'
-            agentLogin = login.agent_login(custEmployee.agentAcct, custEmployee.agentPwd, HOME_ENV_URL)
+            agentLogin = login.agent_login(custEmployee.agentAcct, custEmployee.agentPwd,custEmployee.agentRole)
             custSearch.search_customer_byNo(customer_sale_no)
             customerDetailPage = custSearch.choice_first_customer(agentLogin, "agent")
 
@@ -57,7 +56,7 @@ class TestTakeLook:
             login.logout_agent(custEmployee.agentName, agentLogin)
 
         with allure.step("7.店长审批挂牌委托流程"):
-            shopPage = login.agent_login(custEmployee.shopAcct, custEmployee.shopPwd, HOME_ENV_URL)
+            shopPage = login.agent_login(custEmployee.shopAcct, custEmployee.shopPwd, custEmployee.shopRole)
             auditPage = takeLook.take_look_audit(shopPage, dkNum, image_path)
 
         with allure.step("8.店长退出登录"):
@@ -79,7 +78,7 @@ class TestTakeLook:
                             custEmployee: AgentInfo):
         with allure.step("1.经纪人打开客源详情页面"):
             # customer_rent_no = 'K0001406528'
-            agentLogin = login.agent_login(custEmployee.agentAcct, custEmployee.agentPwd, HOME_ENV_URL)
+            agentLogin = login.agent_login(custEmployee.agentAcct, custEmployee.agentPwd, custEmployee.agentRole)
             custSearch.search_customer_byNo(customer_rent_no)
             customerDetailPage = custSearch.choice_first_customer(agentLogin, "agent")
 
@@ -104,7 +103,7 @@ class TestTakeLook:
             login.logout_agent(custEmployee.agentName, agentLogin)
 
         with allure.step("7.店长审批挂牌委托流程"):
-            shopPage = login.agent_login(custEmployee.shopAcct, custEmployee.shopPwd, HOME_ENV_URL)
+            shopPage = login.agent_login(custEmployee.shopAcct, custEmployee.shopPwd, custEmployee.shopRole)
             auditPage = takeLook.take_look_audit(shopPage, dkNum, image_path)
 
         with allure.step("8.店长退出登录"):

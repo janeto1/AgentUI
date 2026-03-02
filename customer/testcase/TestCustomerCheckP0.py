@@ -4,7 +4,6 @@
 import allure
 import pytest
 from login.page.model import AgentInfo
-from setting import HOME_ENV_URL
 import re
 
 """
@@ -34,7 +33,7 @@ class TestCustomerCheckP0:
         :return:
         """
         with allure.step("1.检查录入客源"):
-            loginPage = login.agent_login(custEmployee.agentAcct, custEmployee.agentPwd, HOME_ENV_URL)
+            loginPage = login.agent_login(custEmployee.agentAcct, custEmployee.agentPwd,custEmployee.agentRole)
             login.select_by_text(loginPage, "客源管理")
             login.select_by_role(loginPage, "menuitem", "录入客户")
             login.check_page(loginPage)
@@ -80,7 +79,7 @@ class TestCustomerCheckP0:
         """
 
         with allure.step("1.登录打开客源详情页面"):
-            loginPage = login.agent_login(custEmployee.shopAcct, custEmployee.shopPwd, HOME_ENV_URL)
+            loginPage = login.agent_login(custEmployee.shopAcct, custEmployee.shopPwd, custEmployee.shopRole)
             login.select_by_text(loginPage, "客源管理")
             customerDetail = custSearch.search_customer_byType(loginPage, "agent")
             login.check_page(customerDetail)
@@ -155,7 +154,7 @@ class TestCustomerCheckP0:
         :return:
         """
         with allure.step("1.业务动作-房源跟进"):
-            loginPage = login.agent_login(custEmployee.agentAcct, custEmployee.agentPwd, HOME_ENV_URL)
+            loginPage = login.agent_login(custEmployee.agentAcct, custEmployee.agentPwd, custEmployee.agentRole)
             login.select_by_text(loginPage, "业务动作")
             login.check_page(loginPage)
 
@@ -190,7 +189,7 @@ class TestCustomerCheckP0:
         :param custEmployee:
         """
         with allure.step("1.登录打开总监-客源列表页面"):
-            loginPage = login.agent_login(custEmployee.zjAcct, custEmployee.zjPwd, HOME_ENV_URL)
+            loginPage = login.agent_login(custEmployee.zjAcct, custEmployee.zjPwd, custEmployee.zjRole)
             login.select_by_text(loginPage, "客源管理")
             login.select_by_role(loginPage, "menuitem", "客源列表")
             login.check_page(loginPage)
@@ -233,7 +232,7 @@ class TestCustomerCheckP0:
         """
 
         with allure.step("1.登录打开客源详情页面"):
-            loginPage = login.agent_login(custEmployee.zjAcct, custEmployee.zjPwd, HOME_ENV_URL)
+            loginPage = login.agent_login(custEmployee.zjAcct, custEmployee.zjPwd, custEmployee.zjRole)
             login.select_by_text(loginPage, "客源管理")
             login.select_by_role(loginPage, "menuitem", "客源列表")
             customerDetail = custSearch.search_customer_byType(loginPage, "manager")

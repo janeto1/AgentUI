@@ -10,7 +10,6 @@ import allure
 import pytest
 
 from login.page.model import AgentInfo
-from setting import HOME_ENV_URL
 from utils.BaseTool import file_path, match_url_value
 from utils.DataHanding import DataHandler
 
@@ -46,7 +45,7 @@ class TestAddProperty:
         """
         # property_efftive_no="TWS2026020400001"
         with allure.step("1.查询下架房源"):
-            agentLoginPage = login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, HOME_ENV_URL)
+            agentLoginPage = login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, proEmployee.agentRole)
             proSearch.select_property_byNo(property_efftive_no, "买卖")
             newPage = proSearch.choice_first_property()
             downPage = proDetail.property_options("申请下架", newPage)
@@ -60,7 +59,7 @@ class TestAddProperty:
             login.close_page(newPage)
 
         with allure.step("店长审批房源下架流程"):
-            shopPage = login.agent_login(proEmployee.shopAcct, proEmployee.shopPwd, HOME_ENV_URL)
+            shopPage = login.agent_login(proEmployee.shopAcct, proEmployee.shopPwd, proEmployee.shopRole)
             flowSearchPage = homePage.open_flow_center(shopPage, "待我处理")
             flowAuditPage = proFlow.flow_center(flowSearchPage, flow_type="房客源流程", key_word="房源下架流程")
             proFlow.flow_center_audit_base(newPage=flowAuditPage, role="店长", key_word="买卖房源下架流程")
@@ -105,7 +104,7 @@ class TestAddProperty:
         """
         # property_efftive_no = "TWS2026020400001"
         with allure.step("1.查询房源"):
-            agentLoginPage = login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, HOME_ENV_URL)
+            agentLoginPage = login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, proEmployee.agentRole)
             proSearch.select_property_byNo(property_efftive_no, "买卖", "下架")
             newPage = proSearch.choice_first_property()
             upShelfPage = proDetail.property_options("重新上架", newPage)
@@ -123,7 +122,7 @@ class TestAddProperty:
             login.close_page(upShelfPage)
 
         with allure.step("4.店长审核"):
-            shopPage = login.agent_login(proEmployee.shopAcct, proEmployee.shopPwd, HOME_ENV_URL)
+            shopPage = login.agent_login(proEmployee.shopAcct, proEmployee.shopPwd, proEmployee.shopRole)
             proSearch.select_property_byNo(property_efftive_no, "买卖", "待确认")
             shopPage = proSearch.choice_first_property()
             proDetail.audit_property(shopPage, "重新上架")

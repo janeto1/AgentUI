@@ -4,13 +4,10 @@
 import re
 
 from setting import *
-from utils.YamlParse import YamlParse as yp
 from playwright.sync_api import Page, Locator, sync_playwright
 from base.BasePage import BasePage, auto_check_errors
 from login.page.ServiceApi import ServerApi
-from utils.BaseTool import file_path
 from utils.LoggerDecorator import UIlogging
-import time
 
 
 class Login(BasePage):
@@ -25,20 +22,15 @@ class Login(BasePage):
         :param url:
         :return:
         """
-        # 重置URL
-        self.page.wait_for_timeout(1000)
-
-        # 清除用例失败后，未退出登录的情况
-        try:
-            logout_buttons = self.page.locator(".avatar-img")
-            logout_buttons.wait_for(state="visible", timeout=1000)
-            if logout_buttons.is_enabled() and logout_buttons.count() > 0:
-                self.logout_home()
-        except:
-            pass
-
-            # 允许页面重定向
         self.page.goto(url, wait_until="commit", timeout=1000)
+        # self.debug_pause()
+        # 存在未登出情况，再次退出重新登录
+        # 老总部首页
+        logout_buttons = self.page.locator(".avatar-img")
+        self.logout_home(url, logout_buttons)
+        # 新总部首页
+        logout_buttons_new = self.page.get_by_role("banner").locator("svg")
+        self.logout_home(url, logout_buttons_new)
 
     @UIlogging
     def input_user_name(self, user: str) -> None:
@@ -142,32 +134,41 @@ class Login(BasePage):
 
     @UIlogging
     @auto_check_errors(check_type="strict")
-    def agent_login(self, userName: str, password: str, url: str) -> Page:
+    def agent_login(self, userName: str, password: str, role: str) -> Page:
         """
-        经纪人登录用户空间
-        :param userName: 用户名
-        :param password: 密码
-        :param url: url
+        统一登录
+        :param role: 角色编号 ml: 幕僚 ,agent: 经纪人, shop: 店长, zj: 总监, fz: 副总, syz: 事业总
+        :param userName:
+        :param password:
+        :param url:
         :return:
         """
         # 执行登录
-        self.open_page(url)
+        self.open_page(HOME_ENV_URL)
         self.input_user_name(userName)
         self.input_password(password)
         self.click_login_btn('登 录')
-        self.close_login_popup(self.page, "Close")
+        # self.close_login_popup(self.page, "Close")
+        self.close_home_popup_by_role(self.page, role)
         self.open_menu(self.page)
         # self.close_recommend_pop()
         return self.page
 
     @UIlogging
-    def logout_home(self, ):
+    def logout_home(self, url: str, locator: Locator):
         """
         登出Home首页
         :return:
         """
-        self.page.locator(".avatar-img").first.click()
-        self.page.get_by_text("退出登录").click()
+        try:
+            locator.wait_for(state="visible", timeout=1000)
+            if locator.is_enabled() and locator.count() > 0:
+                locator.first.click()
+                self.page.get_by_text("退出登录").click()
+                self.page.goto(url, wait_until="commit", timeout=1000)
+        except Exception:
+            # 元素不存在或超时，说明没有未登出情况，继续正常流程
+            pass
 
     @UIlogging
     def logout_manager(self, login_name: str, page: Page) -> None:
@@ -175,18 +176,11 @@ class Login(BasePage):
         退出管理后台登录
         :return:
         """
-        # page.get_by_role("menuitem", name=f"{login_name} ").locator("div").first.click(timeout=2000)
-        # page.get_by_role("menuitem", name=f"{login_name} ").locator("div").first.hover()
-        # logout_menu = page.get_by_role("menuitem", name="退出")
-        # logout_menu.click()
-        # confirm_button = page.get_by_role("button", name="确定")
-        # confirm_button.click()
-
         # 新首页管理后台登出
         page.locator("header span").filter(has_text=re.compile(fr"^{login_name}$")).click()
         page.get_by_text("安全退出").click()
         page.get_by_role("button", name="确定").click()
-        page.wait_for_timeout(1500)
+        page.wait_for_timeout(1000)
 
     @UIlogging
     def logout_agent(self, login_name: str, page: Page) -> None:
@@ -205,7 +199,7 @@ class Login(BasePage):
 
         page.get_by_text("安全退出").click()
         page.get_by_role("button", name="确定").click()
-        page.wait_for_timeout(1500)
+        page.wait_for_timeout(1000)
 
     @UIlogging
     def get_login_success_flag(self, ) -> Locator:
@@ -245,41 +239,17 @@ class Login(BasePage):
             acount_agent = AGENT_INFO
         else:
             # 调用接口获取员工信息
-            acount_agent = self.api_employees_card(user, pwd, empNo)
-        # 增加管理端账号
-        acount_agent.update(MANAGE_INFO)
+            acount_agent = self.api_employees_card(user, pwd, empNo, MANAGE_INFO)
         return acount_agent
 
     @UIlogging
-    def api_employees_card(self, user: str, pwd: str, empNo: str) -> dict:
+    def api_employees_card(self, user: str, pwd: str, empNo: str, manage_info: dict) -> dict:
         """
-        跟进经纪人信息，查询一条线账号，房源列表查询接口，样例如下
-        {
-            "agentAcct": "rencx",
-            "agentEmpNo": "1110486",
-            "agentName": "任春旭",
-            "agentPwd": "888888888888",
-            "shopAcct": "yangtq1",
-            "shopEmpNo": "1090566",
-            "shopName": "杨天琪",
-            "shopPwd": "99999999",
-            "zjAcct": "wangting3",
-            "zjEmpNo": "1085547",
-            "zjName": "王婷",
-            "zjPwd": "taiwu@uat.1234",
-            "fzAcct": "liulang",
-            "fzEmpNo": "1021693",
-            "fzName": "刘浪",
-            "fzPwd": "taiwu@uat.1234",
-            "syzAcct": "heqx",
-            "syzEmpNo": "1001856",
-            "syzName": "何庆霞",
-            "syzPwd": "taiwu@uat.1234"
-        }
-
-        :param user: 用户账号
-        :param pwd: 用户密码
-        :param empNo: 用户number
+        登录信息集合
+        :param user: 业务员账号
+        :param pwd:  业务员密码
+        :param empNo: 业务员工号
+        :param manage_info: 幕僚账号
         :return:
         """
         api = ServerApi()
@@ -294,10 +264,15 @@ class Login(BasePage):
             for key, val in emplevelDict.items():
                 for item in data:
                     if item['empLevel'] == key:
+                        result[val + 'Role'] = val
                         result[val + 'Acct'] = item['empAccount']
                         result[val + 'EmpNo'] = item['empNo']
                         result[val + 'Name'] = item['empName']
                         result[val + 'Pwd'] = DEFAULT_PWD
+            # 扩展幕僚账号
+            result.update(manage_info)
+            result['mlPwd'] = DEFAULT_PWD
+
             return result
         except Exception as e:
             raise Exception(f"人事接口数据异常: {str(e)}")

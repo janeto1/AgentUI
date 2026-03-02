@@ -12,7 +12,6 @@ from login.testcase.EmployeeCards import EmployeeCards
 from property.testcase.PropertyUpshelf import PropertyUpShelf
 from setting import *
 from utils.LoggerDecorator import GlobalLoggingDriver
-from utils.SendMsg import send_wechat_msg
 import os
 from utils.TimeTool import now_str
 
