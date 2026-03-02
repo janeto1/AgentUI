@@ -91,7 +91,7 @@ class BasePage:
         #     raise AssertionError(f"页面alert {msg} 弹框提示响应超时！！！'")
 
     @UIlogging
-    def open_new_page(self, menu: str, newPage: Page) -> Page:
+    def open_new_page(self, locator: Locator, newPage: Page) -> Page:
         """
         功能按钮打开新页面资源
         :param menu: 选择菜单
@@ -99,7 +99,7 @@ class BasePage:
         :return:
         """
         with newPage.expect_popup() as openNewPage:
-            newPage.get_by_text(menu).first.click()
+            locator.first.click()
         return openNewPage.value
 
     @UIlogging
