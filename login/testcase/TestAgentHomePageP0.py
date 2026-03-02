@@ -5,7 +5,6 @@ import allure
 import pytest
 
 from login.page.model import AgentInfo
-from setting import HOME_ENV_URL
 
 
 @allure.feature("业务首页工作台")
@@ -26,7 +25,7 @@ class TestAgentHomePageP0:
         :return:
         """
         with allure.step("1.登录检查首次加载页面"):
-            loginPage = login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, HOME_ENV_URL)
+            loginPage = login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, proEmployee.agentRole)
             login.check_page(loginPage)
 
         with allure.step("2.检查自定义白板"):
@@ -137,7 +136,7 @@ class TestAgentHomePageP0:
         :return:
         """
         with allure.step("1.我的责任盘-责任户数-责任户数大于0-触发检查"):
-            loginPage = login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, HOME_ENV_URL)
+            loginPage = login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, proEmployee.agentRole)
             responsibilityLoc = "//div[text()='责任户数']/following-sibling::div"
             roomCnt = homePage.home_locator_count(loginPage, responsibilityLoc)
             if roomCnt > 0:
@@ -229,7 +228,7 @@ class TestAgentHomePageP0:
         :return:
         """
         with allure.step("1.登录检查首次加载页面"):
-            loginPage = login.agent_login(proEmployee.shopAcct, proEmployee.shopPwd, HOME_ENV_URL)
+            loginPage = login.agent_login(proEmployee.shopAcct, proEmployee.shopPwd, proEmployee.shopRole)
             login.check_page(loginPage)
 
         with allure.step("2.每日必管"):
@@ -346,7 +345,7 @@ class TestAgentHomePageP0:
         """
 
         with allure.step("1.我的责任盘-总户数-总户数大于0-触发检查"):
-            loginPage = login.agent_login(proEmployee.shopAcct, proEmployee.shopPwd, HOME_ENV_URL)
+            loginPage = login.agent_login(proEmployee.shopAcct, proEmployee.shopPwd, proEmployee.shopRole)
             responsibilityLoc = "//div[text()='总户数']/following-sibling::div"
             roomCnt = homePage.home_locator_count(loginPage, responsibilityLoc)
             if roomCnt > 0:
@@ -443,7 +442,7 @@ class TestAgentHomePageP0:
         :return:
         """
         with allure.step("1.登录检查首次加载页面"):
-            loginPage = login.agent_login(proEmployee.zjAcct, proEmployee.zjPwd, HOME_ENV_URL)
+            loginPage = login.agent_login(proEmployee.zjAcct, proEmployee.zjPwd, proEmployee.zjRole)
             login.check_page(loginPage)
 
         with allure.step("2.每日必管"):
@@ -559,8 +558,7 @@ class TestAgentHomePageP0:
         """
 
         with allure.step("1.我的责任盘-总户数-总户数大于0-触发检查"):
-            loginPage = login.agent_login(proEmployee.zjAcct, proEmployee.zjPwd, HOME_ENV_URL)
-            login.debug_pause()
+            loginPage = login.agent_login(proEmployee.zjAcct, proEmployee.zjPwd, proEmployee.zjRole)
             responsibilityLoc = "//div[text()='总户数']/following-sibling::div"
             roomCnt = homePage.home_locator_count(loginPage, responsibilityLoc)
             if roomCnt > 0:
@@ -665,6 +663,6 @@ class TestAgentHomePageP0:
         :return:
         """
         with allure.step("1.登录检查首次加载页面"):
-            loginPage = login.agent_login(proEmployee.fzAcct, proEmployee.fzPwd, HOME_ENV_URL)
+            loginPage = login.agent_login(proEmployee.fzAcct, proEmployee.fzPwd, proEmployee.fzRole)
             login.check_page(loginPage)
         login.logout_manager(proEmployee.fzName, loginPage)

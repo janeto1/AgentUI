@@ -5,9 +5,7 @@ import logging
 
 import allure
 import pytest
-from utils.YamlParse import YamlParse as yp
 from login.page.model import AgentInfo
-from setting import HOME_ENV_URL
 from utils.BaseTool import file_path
 
 # 附件图片
@@ -36,7 +34,7 @@ class TestSaleTrade:
         with allure.step("1.经纪人创建二手案源"):
             # property_efftive_no = 'TWS2025082200002'
             # customer_sale_no = 'K0001406295'
-            agentLogin = login.agent_login(custEmployee.agentAcct, custEmployee.agentPwd, HOME_ENV_URL)
+            agentLogin = login.agent_login(custEmployee.agentAcct, custEmployee.agentPwd, custEmployee.agentRole)
             custSearch.search_customer_byNo(customer_sale_no)
             customerDetailPage = custSearch.choice_first_customer(agentLogin, "agent")
             anyuanPopPage = anyuanDetail.create_anyuan(customerDetailPage, "创建二手案源")
@@ -56,7 +54,7 @@ class TestSaleTrade:
             login.logout_agent(custEmployee.agentName, agentLogin)
 
         with allure.step("5.店长审核签字合同"):
-            shopPage = login.agent_login(custEmployee.shopAcct, custEmployee.shopPwd, HOME_ENV_URL)
+            shopPage = login.agent_login(custEmployee.shopAcct, custEmployee.shopPwd, custEmployee.shopRole)
             flowSearchPage = homePage.open_flow_center(shopPage, "待我处理")
             flowAuditPage = proFlow.flow_center(flowSearchPage, flow_type="交易流程", key_word="居间签字合同审批")
             proFlow.flow_center_trade_audit_base(newPage=flowAuditPage, role="店长", key_word="居间签字合同审批")
@@ -64,7 +62,7 @@ class TestSaleTrade:
             login.logout_agent(custEmployee.shopName, shopPage)
 
         with allure.step("6.总监审核签字合同"):
-            zjLoginPage = login.agent_login(custEmployee.zjAcct, custEmployee.zjPwd, HOME_ENV_URL)
+            zjLoginPage = login.agent_login(custEmployee.zjAcct, custEmployee.zjPwd, custEmployee.zjRole)
             proFlow.flow_center_mananger(zjLoginPage)
             flowAuditPage = proFlow.flow_center(zjLoginPage, flow_type="交易流程", key_word="居间签字合同审批")
             proFlow.flow_center_trade_audit_manager(flowAuditPage, "总监")

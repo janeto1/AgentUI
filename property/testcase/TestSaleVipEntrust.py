@@ -54,7 +54,7 @@ class TestSaleVipEntrust:
         :return:
         """
         # property_efftive_no = "TWS2026021300009"
-        login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, HOME_ENV_URL)
+        login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, proEmployee.agentRole)
         with allure.step("1.经纪人根据房源编号搜索，选择第一套房源"):
             proSearch.select_property_byNo(property_efftive_no, "买卖")
             newPage = proSearch.choice_first_property()
@@ -77,7 +77,7 @@ class TestSaleVipEntrust:
             login.close_page(newPage)
 
         with allure.step("5.店长审批VIP委托流程"):
-            shopPage = login.agent_login(proEmployee.shopAcct, proEmployee.shopPwd, HOME_ENV_URL)
+            shopPage = login.agent_login(proEmployee.shopAcct, proEmployee.shopPwd, proEmployee.shopRole)
             flowSearchPage = homePage.open_flow_center(shopPage, "待我处理")
             flowAuditPage = proFlow.flow_center(flowSearchPage, flow_type="房客源流程", key_word="VIP委托申请")
             proFlow.flow_center_audit_base(newPage=flowAuditPage, role="店长", key_word="VIP委托申请")
@@ -85,14 +85,14 @@ class TestSaleVipEntrust:
             login.logout_agent(proEmployee.shopName, shopPage)
 
         with allure.step("6.总监审核"):
-            ZJLoginPage = login.agent_login(proEmployee.zjAcct, proEmployee.zjPwd, HOME_ENV_URL)
+            ZJLoginPage = login.agent_login(proEmployee.zjAcct, proEmployee.zjPwd, proEmployee.zjRole)
             proFlow.flow_center_mananger(ZJLoginPage)
             flowAuditPage = proFlow.flow_center(ZJLoginPage, flow_type="房客源流程", key_word="VIP委托申请")
             proFlow.flow_center_audit_manager(flowAuditPage, "总监")
             login.logout_manager(proEmployee.zjName, ZJLoginPage)
 
         with allure.step("7.副总审核"):
-            FZLoginPage = login.agent_login(proEmployee.fzAcct, proEmployee.fzPwd, HOME_ENV_URL)
+            FZLoginPage = login.agent_login(proEmployee.fzAcct, proEmployee.fzPwd, proEmployee.fzRole)
             proFlow.flow_center_mananger(FZLoginPage)
             flowAuditPage = proFlow.flow_center(FZLoginPage, flow_type="房客源流程", key_word="VIP委托申请")
             proFlow.flow_center_audit_manager(flowAuditPage, "副总")
@@ -120,7 +120,7 @@ class TestSaleVipEntrust:
         # property_efftive_no = "TWS2026020300007"
         assertEntustName = 'VIP委托'
         with allure.step("1.经纪人打开我的房源"):
-            agentLoginPage = login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, HOME_ENV_URL)
+            agentLoginPage = login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, proEmployee.agentRole)
             proSearch.select_property_byNo(property_efftive_no, "买卖")
 
         with allure.step("2.房源列表标签检查"):

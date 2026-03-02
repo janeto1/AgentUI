@@ -56,7 +56,7 @@ class TestRentCommonEntrust:
          :return:
          """
         with allure.step("1.经纪人根据房源编号搜索，选择第一套房源"):
-            login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, HOME_ENV_URL)
+            login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, proEmployee.agentRole)
             proSearch.select_property_byNo(property_rent_no, "租赁")
             newPage = proSearch.choice_first_property()
 
@@ -77,7 +77,7 @@ class TestRentCommonEntrust:
             login.close_page(newPage)
 
         with allure.step("5.店长审批挂牌委托流程"):
-            shopPage = login.agent_login(proEmployee.shopAcct, proEmployee.shopPwd, HOME_ENV_URL)
+            shopPage = login.agent_login(proEmployee.shopAcct, proEmployee.shopPwd, proEmployee.shopRole)
             flowSearchPage = homePage.open_flow_center(shopPage, "待我处理")
             flowAuditPage = proFlow.flow_center(flowSearchPage, flow_type="房客源流程", key_word="挂牌委托申请")
             proFlow.flow_center_audit_base(newPage=flowAuditPage, role="店长", key_word="租赁挂牌委托申请")
@@ -106,7 +106,7 @@ class TestRentCommonEntrust:
         """
         assertEntustName = '挂牌委托'
         with allure.step("1.经纪人打开我的房源"):
-            agentLoginPage = login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, HOME_ENV_URL)
+            agentLoginPage = login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, proEmployee.agentRole)
             proSearch.select_property_byNo(property_rent_no, "租赁")
 
         with allure.step("2.房源列表标签检查"):

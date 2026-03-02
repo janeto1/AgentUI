@@ -5,7 +5,6 @@ import allure
 import pytest
 
 from login.page.model import AgentInfo
-from setting import HOME_ENV_URL
 
 """
 首页P0检查
@@ -38,7 +37,7 @@ class TestHomePageP0:
         """
         # todo
         with allure.step("1.登录打开首页"):
-            loginPage = login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, HOME_ENV_URL)
+            loginPage = login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, proEmployee.agentRole)
             login.check_page(loginPage)
 
         with allure.step("2.检查自定义白板"):
@@ -136,7 +135,7 @@ class TestHomePageP0:
         """
         # todo
         with allure.step("1.登录打开首页"):
-            loginPage = login.agent_login(proEmployee.shopAcct, proEmployee.shopPwd, HOME_ENV_URL)
+            loginPage = login.agent_login(proEmployee.shopAcct, proEmployee.shopPwd, proEmployee.shopRole)
             login.check_page(loginPage)
 
         with allure.step("2.检查自定义白板"):
@@ -230,7 +229,7 @@ class TestHomePageP0:
         """
         # todo
         with allure.step("1.登录打开首页"):
-            loginPage = login.agent_login(proEmployee.zjAcct, proEmployee.zjPwd, HOME_ENV_URL)
+            loginPage = login.agent_login(proEmployee.zjAcct, proEmployee.zjPwd, proEmployee.zjRole)
             login.check_page(loginPage)
 
         with allure.step("2.检查自定义白板"):

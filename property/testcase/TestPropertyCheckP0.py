@@ -6,7 +6,6 @@ import re
 import allure
 import pytest
 from login.page.model import AgentInfo
-from setting import HOME_ENV_URL
 
 """
 房源P0用例
@@ -40,7 +39,7 @@ class TestPropertyCheckP0:
         :return:
         """
         with allure.step("1.检查上架房源"):
-            loginPage = login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, HOME_ENV_URL)
+            loginPage = login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, proEmployee.agentRole)
             login.select_by_text(loginPage, "房源管理")
             login.select_by_role(loginPage, "menuitem", "上架房源")
             login.check_page(loginPage)
@@ -122,7 +121,7 @@ class TestPropertyCheckP0:
         :return:
         """
         with allure.step("1.检查二手-选择我的房源第一套房源"):
-            loginPage = login.agent_login(proEmployee.shopAcct, proEmployee.shopPwd, HOME_ENV_URL)
+            loginPage = login.agent_login(proEmployee.shopAcct, proEmployee.shopPwd, proEmployee.shopRole)
             login.select_by_text(loginPage, "房源管理")
             proDetailPage = proSearch.choice_first_property()
             login.check_page(proDetailPage)
@@ -236,7 +235,7 @@ class TestPropertyCheckP0:
         :return:
         """
         with allure.step("1.检查租赁-选择我的房源第一套房源"):
-            loginPage = login.agent_login(proEmployee.shopAcct, proEmployee.shopPwd, HOME_ENV_URL)
+            loginPage = login.agent_login(proEmployee.shopAcct, proEmployee.shopPwd, proEmployee.shopRole)
             login.select_by_text(loginPage, "房源管理")
             login.wait_for_page(loginPage, timeout=1000)
             login.select_by_text(loginPage, "租赁房源")
@@ -336,7 +335,7 @@ class TestPropertyCheckP0:
         :return:
         """
         with allure.step("1.检查二手房源列表"):
-            loginPage = login.agent_login(proEmployee.zjAcct, proEmployee.zjPwd, HOME_ENV_URL)
+            loginPage = login.agent_login(proEmployee.zjAcct, proEmployee.zjPwd, proEmployee.zjRole)
             login.select_by_text(loginPage, "房源管理")
             login.select_by_role(loginPage, "menuitem", "房源列表")
             login.check_page(loginPage)
@@ -382,7 +381,7 @@ class TestPropertyCheckP0:
         :return:
         """
         with allure.step("1.检查二手-选择我的房源第一套房源"):
-            loginPage = login.agent_login(proEmployee.zjAcct, proEmployee.zjPwd, HOME_ENV_URL)
+            loginPage = login.agent_login(proEmployee.zjAcct, proEmployee.zjPwd, proEmployee.zjRole)
             login.select_by_text(loginPage, "房源管理")
             login.select_by_role(loginPage, "menuitem", "房源列表")
             proSearch.select_sale_property_list(loginPage)
@@ -502,7 +501,7 @@ class TestPropertyCheckP0:
         :return:
         """
         with allure.step("1.检查租赁-选择我的房源第一套房源"):
-            loginPage = login.agent_login(proEmployee.zjAcct, proEmployee.zjPwd, HOME_ENV_URL)
+            loginPage = login.agent_login(proEmployee.zjAcct, proEmployee.zjPwd, proEmployee.zjRole)
             login.select_by_text(loginPage, "房源管理")
             login.select_by_role(loginPage, "menuitem", "房源列表")
             proSearch.select_rent_property_list(loginPage, 0, "租赁房源")

@@ -8,6 +8,8 @@ from playwright.sync_api import Page, Browser, Locator
 from utils.LoggerDecorator import UIlogging
 import logging
 
+from utils.TimeTool import is_tuesday
+
 logger = logging.getLogger(__name__)
 
 
@@ -142,6 +144,137 @@ class BasePage:
                 zhedie_buttons.click()
         except:
             pass
+
+    @UIlogging
+    def wait_and_click(self, locator, timeout=1000):
+        try:
+            locator.first.wait_for(state="visible", timeout=timeout)
+            if locator.first.is_enabled(timeout=timeout) and locator.count() > 0:
+                locator.first.click()
+                logger.debug(f"首页弹框-成功点击元素: {locator}")
+        except Exception as e:
+            logger.debug(f"首页弹框-未找到或无法点击元素: {locator}, 错误: {e}")
+
+    @UIlogging
+    def _handle_new_year(self, newPage: Page):
+        """
+        经纪人新年激励
+        适用范围：经纪人
+        :param newPage:
+        :return:
+        """
+        new_year_buttons = newPage.locator(".boss-close > img")
+        self.wait_and_click(new_year_buttons)
+
+    @UIlogging
+    def _handle_shop_uper(self, newPage: Page):
+        """
+        店长及以上关闭管理层弹框
+        适用范围：店长
+        :param newPage:
+        :return:
+        """
+        manage_buttons = newPage.locator(".w-24")
+        self.wait_and_click(manage_buttons)
+
+    @UIlogging
+    def _handle_manager_uper(self, newPage: Page):
+        """
+        店长及以上关闭管理层弹框
+        适用范围：总监、副总、事业总
+        :param newPage:
+        :return:
+        """
+        manage_buttons = newPage.locator(".boss-close > .w-24")
+        self.wait_and_click(manage_buttons)
+
+    @UIlogging
+    def _handle_all(self, newPage: Page):
+        """
+        循环关闭所有匹配的关闭按钮,目前只关闭name="Close"，后续可拓展，责任盘待分配、资源告警目前走的是这个类型
+        适用范围：所有角色
+        :param newPage:
+        :return:
+        """
+        # close_buttons = newPage.get_by_role("button", name="Close")
+        # while close_buttons.count() > 0:
+        #     self.wait_and_click(close_buttons.first)
+        #     newPage.wait_for_timeout(500)  # 等待按钮点击生效
+        try:
+            close_buttons = newPage.get_by_role("button", name="Close")
+            close_buttons.first.wait_for(state="visible", timeout=1000)
+            while close_buttons.count() > 0:
+                close_buttons.first.click()
+                newPage.wait_for_timeout(500)  # 等待按钮点击生效
+        except:
+            pass
+
+    @UIlogging
+    def _handle_good_property(self, newPage: Page):
+        """
+        S盘推荐弹框
+        适用范围：经纪人、店长
+        :param newPage:
+        :return:
+        """
+        recommend_button = newPage.get_by_text("跳过")
+        self.wait_and_click(recommend_button)
+
+    @UIlogging
+    def _handle_new_feature(self, newPage: Page):
+        """
+        新功能推广弹框
+        适用范围：业务体所有
+        :param newPage:
+        :return:
+        """
+        tuiguang_pop = newPage.locator(".moo-close")
+        self.wait_and_click(tuiguang_pop)
+
+    @UIlogging
+    def _handle_zhouer(self, newPage: Page):
+        """
+        周二弹框
+        适用范围：店长及以上管理刚，只在周二
+        :param newPage:
+        :return:
+        """
+        if not is_tuesday():
+            return
+
+        zhouer_button = newPage.locator(
+            "xpath=//span[contains(text(), '值班安排')]/following-sibling::button[@type='button']")
+        self.wait_and_click(zhouer_button)
+
+    @UIlogging
+    def close_home_popup_by_role(self, newPage: Page, role: str):
+        """
+        首页根据角色关闭弹框
+        :param newPage:
+        :param role: 角色编号 {0:'ml', 1: 'agent', 2: 'shop', 3: 'zj', 4: 'fz', 5: 'syz'}
+        :return:
+        """
+
+        ROLE_HANDLERS = {
+            'agent': [self._handle_new_year, self._handle_all, self._handle_good_property, self._handle_new_feature],
+            'shop': [self._handle_shop_uper, self._handle_all, self._handle_good_property, self._handle_new_feature,
+                     self._handle_zhouer],
+            'zj': [self._handle_manager_uper, self._handle_all, self._handle_new_feature, self._handle_zhouer],
+            'fz': [self._handle_manager_uper, self._handle_all, self._handle_new_feature, self._handle_zhouer],
+            'syz': [self._handle_manager_uper, self._handle_all, self._handle_new_feature, self._handle_zhouer],
+            'ml': [],
+        }
+
+        # 给弹窗一些出现的时间，但使用更短的固定等待
+        newPage.wait_for_load_state("load")
+        newPage.wait_for_timeout(2000)
+
+        handlers = ROLE_HANDLERS.get(role, [])
+        for handler in handlers:
+            try:
+                handler(newPage)
+            except Exception as e:
+                logger.warning(f"关闭弹框时出错 (handler={handler.__name__}): {e}")
 
     @UIlogging
     def close_login_popup(self, newPage: Page, name: str):

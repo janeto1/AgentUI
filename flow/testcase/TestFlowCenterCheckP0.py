@@ -14,7 +14,6 @@ import allure
 import pytest
 
 from login.page.model import AgentInfo
-from setting import HOME_ENV_URL
 from utils.BaseTool import file_path
 
 # 附件图片
@@ -40,7 +39,7 @@ class TestFlowCenterCheckP0:
         :return:
         """
         with allure.step("1.打开流程中心检查-待我处理"):
-            loginPage = login.agent_login(proEmployee.zjAcct, proEmployee.zjPwd, HOME_ENV_URL)
+            loginPage = login.agent_login(proEmployee.zjAcct, proEmployee.zjPwd, proEmployee.zjRole)
             flowCenter.open_flow_menu(loginPage)
             login.select_by_text(loginPage, "待我处理")
             login.check_page(loginPage)
@@ -90,7 +89,7 @@ class TestFlowCenterCheckP0:
         """
 
         with allure.step("1.幕僚登录管理系统"):
-            loginPage = login.agent_login(proEmployee.mlAcct, proEmployee.mlPwd, HOME_ENV_URL)
+            loginPage = login.agent_login(proEmployee.mlAcct, proEmployee.mlPwd, proEmployee.mlRole)
 
         with allure.step("2.流程检查-发起请假流程"):
             flowCenter.apply_qingjia_flow(loginPage, image_path)

@@ -10,44 +10,52 @@
   },
   "C_AGENT": {
     "ACCT": "huby1",
-    "NO": "1087989",
-    "PWD": "uEeoQMoiRBUcSDOP18K0",
-	"PWD_ENTRY": "Lga5xdu7csSH33ft1o0mRw8M13QwGJ6iZ9BbxrzkhzuykKKqobkNaiygOcItcBd3ddLGlfWGir+JS9bfyVNTcX3P4Sz1OnSBm+DwSpbZPz3hDZeXX05Md0BaOdFDIdnlGhXNKUVL/y2GgGzDuyUKSvImx6pHOqAtQWgLrM/WHvmJFUnZDF3ozWdKXdsNJygBZWv1ONQrKUZ+9+Mx/EJgfZlYjzmnhCdAdb2dGJn8VDqgCdpQ4rPGdI9hIgBvrYJUZLRL47KvG3wXPbJjKtoHOMvcHc1GU35IUuTG/B/sRWYqQO+V3uRUsoQCH5mYlTS5l03JpxcFqDIFdhAzC/fzKw=="
+    "NO": "1087989"
   },
   "P_AGENT": {
     "ACCT": "heyx7",
-    "NO": "1104824",
-    "PWD": "uEeoQMoiRBUcSDOP18K0",
-	"PWD_ENTRY": "Lga5xdu7csSH33ft1o0mRw8M13QwGJ6iZ9BbxrzkhzuykKKqobkNaiygOcItcBd3ddLGlfWGir+JS9bfyVNTcX3P4Sz1OnSBm+DwSpbZPz3hDZeXX05Md0BaOdFDIdnlGhXNKUVL/y2GgGzDuyUKSvImx6pHOqAtQWgLrM/WHvmJFUnZDF3ozWdKXdsNJygBZWv1ONQrKUZ+9+Mx/EJgfZlYjzmnhCdAdb2dGJn8VDqgCdpQ4rPGdI9hIgBvrYJUZLRL47KvG3wXPbJjKtoHOMvcHc1GU35IUuTG/B/sRWYqQO+V3uRUsoQCH5mYlTS5l03JpxcFqDIFdhAzC/fzKw=="
+    "NO": "1104824"
   },
   "DEFAULT_PWD": "uEeoQMoiRBUcSDOP18K0",
+  "PWD_ENTRY": "Lga5xdu7csSH33ft1o0mRw8M13QwGJ6iZ9BbxrzkhzuykKKqobkNaiygOcItcBd3ddLGlfWGir+JS9bfyVNTcX3P4Sz1OnSBm+DwSpbZPz3hDZeXX05Md0BaOdFDIdnlGhXNKUVL/y2GgGzDuyUKSvImx6pHOqAtQWgLrM/WHvmJFUnZDF3ozWdKXdsNJygBZWv1ONQrKUZ+9+Mx/EJgfZlYjzmnhCdAdb2dGJn8VDqgCdpQ4rPGdI9hIgBvrYJUZLRL47KvG3wXPbJjKtoHOMvcHc1GU35IUuTG/B/sRWYqQO+V3uRUsoQCH5mYlTS5l03JpxcFqDIFdhAzC/fzKw==",
   "AGENT_INFO": {
     "agentAcct": "wangcc39",
     "agentEmpNo": "1132130",
     "agentName": "王聪聪",
     "agentPwd": "tw.416991",
+    "agentRole": "agent",
     "shopAcct": "liqy18",
     "shopEmpNo": "1103360",
     "shopName": "李青玉",
     "shopPwd": "tw.771158",
+    "shopRole": "shop",
     "zjAcct": "wangyl4",
     "zjEmpNo": "1019287",
     "zjName": "王亚立",
     "zjPwd": "wyl.168188",
+    "zjRole": "zj",
     "fzAcct": "dengchuan",
     "fzEmpNo": "1021693",
     "fzName": "邓川",
     "fzPwd": "taiwu@uat.1234",
+    "fzRole": "fz",
     "syzAcct": "heqx",
     "syzEmpNo": "1001856",
     "syzName": "何庆霞",
-    "syzPwd": "taiwu@uat.1234"
+    "syzPwd": "taiwu@uat.1234",
+    "syzRole": "syz",
+    "mlAcct": "ruanyf1",
+    "mlEmpNo": "1117792",
+    "mlName": "阮燕飞",
+    "mlPwd": "tw.319021",
+    "mlRole": "ml"
   },
   "MANAGE_INFO": {
     "mlAcct": "ruanyf1",
     "mlEmpNo": "1117792",
     "mlName": "阮燕飞",
-    "mlPwd": "tw.319021"
+    "mlPwd": "TW12345678",
+    "mlRole": "ml"
   },
   "PHOTOGRAPHER": {
     "ACCT": "liaoly",

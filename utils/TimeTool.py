@@ -129,6 +129,19 @@ def running_time(func):
 
     return wrapper
 
+def get_weekday() -> int:
+    """
+    获取当前星期几
+    :return: 0=周一, 1=周二, 2=周三, 3=周四, 4=周五, 5=周六, 6=周日
+    """
+    return datetime.datetime.now().weekday()
+
+def is_tuesday() -> bool:
+    """
+    判断今天是否是周二
+    :return: True表示今天是周二，False表示不是
+    """
+    return datetime.datetime.now().weekday() == 1
 
 if __name__ == '__main__':
     for i in range(1):
