@@ -7,6 +7,8 @@
 import allure
 import pytest
 
+from setting import CUST_PHONE
+
 
 @allure.feature("录入客源")
 class TestAddCustomer:
@@ -15,7 +17,7 @@ class TestAddCustomer:
     @allure.story("经纪人-录入求购客源")
     @allure.severity(allure.severity_level.BLOCKER)
     @pytest.mark.parametrize("customer_sale_no",
-                             [{"phone": "13611677664"}],
+                             [{"phone": CUST_PHONE}],
                              indirect=True)
     def test_add_sale_customer(self, customer_sale_no):
         """
@@ -30,7 +32,7 @@ class TestAddCustomer:
     @allure.story("经纪人-录入求租客源")
     @allure.severity(allure.severity_level.BLOCKER)
     @pytest.mark.parametrize("customer_rent_no",
-                             [{"phone": "13917965400"}],
+                             [{"phone": CUST_PHONE}],
                              indirect=True)
     def test_add_rent_customer(self, customer_rent_no):
         """
