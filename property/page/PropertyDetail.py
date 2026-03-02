@@ -250,8 +250,9 @@ class PropertyDetail(BasePage):
         :return:
         """
         newPage.get_by_text("房源维护").click()
-        newPage.locator("div").filter(has_text=re.compile(r"^实勘管理$")).click()
-        picPage = self.open_new_page(menu='预约实勘', newPage=newPage)
+        newPage.get_by_text("实勘管理").click()
+        picLoc = newPage.get_by_role("button", name="预约实勘")
+        picPage = self.open_new_page(locator=picLoc, newPage=newPage)
         picPage.get_by_role("button", name="选择时间及摄影师").click()
         picPage.locator("xpath=//span[text()='可选']").first.click()
         picPage.get_by_label("预约拍摄").get_by_role("button", name="提交").click()
@@ -260,11 +261,21 @@ class PropertyDetail(BasePage):
         picPage.get_by_role("radio", name="有").click()
         picPage.get_by_role("radio", name="是").nth(1).click()
         picPage.get_by_role("textbox").click()
-        picPage.get_by_role("textbox").fill("")
         picPage.get_by_role("textbox").press("CapsLock")
-        picPage.get_by_role("textbox").fill("自动化测试")
+        picPage.get_by_role("textbox").fill("自动化测试发起实勘申请")
         picPage.locator(".el-checkbox__inner").click()
         picPage.get_by_role("button", name="提交").click()
+
+    @UIlogging
+    def check_picture_flow(self, newPage: Page) -> int:
+        """
+        实勘管理-检查实勘是否发起成功
+        :param newPage:
+        :return:
+        """
+        newPage.get_by_text("房源维护").click()
+        newPage.get_by_text("实勘管理").click()
+        return newPage.get_by_role("button", name="申请变更").count()
 
     @UIlogging
     def publish_by_sale(self, newPage: Page) -> None:
