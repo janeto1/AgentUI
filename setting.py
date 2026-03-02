@@ -29,6 +29,10 @@ MANAGER_PHOTOGRAPHER = ""
 MANAGER_PHOTOGRAPHER_PWD = ""
 MANAGER_PHOTOGRAPHER_NAME = ""
 WEBHOOK = None
+CUST_PHONE = ""
+PROPERTY_PHONE = ""
+ENTRUST_PHONE = ""
+TRADE_PHONE=""
 
 
 def init(config_name="uat", run_type=0):
@@ -40,6 +44,7 @@ def init(config_name="uat", run_type=0):
     global LOG_PATH, DATA_PATH, REPORT_PATH
     global MANAGER_PHOTOGRAPHER, MANAGER_PHOTOGRAPHER_PWD, MANAGER_PHOTOGRAPHER_NAME
     global WEBHOOK
+    global CUST_PHONE, PROPERTY_PHONE, ENTRUST_PHONE,TRADE_PHONE
 
     # 加载配置
     config = load_config(config_name)
@@ -92,3 +97,13 @@ def init(config_name="uat", run_type=0):
 
     # 企微 webhook
     WEBHOOK = config.get("WEBHOOK")
+
+    # 号码管理
+    # 客源号码
+    CUST_PHONE = config.get("PHONE_MANAGER")["CUST_PHONE"]
+    # 房源号码
+    PROPERTY_PHONE = config.get("PHONE_MANAGER")["PROPERTY_PHONE"]
+    # 委托号码
+    ENTRUST_PHONE = config.get("PHONE_MANAGER")["ENTRUST_PHONE"]
+    # 交易号码
+    TRADE_PHONE = config.get("PHONE_MANAGER")["TRADE_PHONE"]

@@ -32,7 +32,7 @@ class AddCustomer:
         self.case_sale = yp.read_yaml(file_path('customer', 'data', 'DataCustomer.yaml'), 'saleCustomer')
         self.case_rent = yp.read_yaml(file_path('customer', 'data', 'DataCustomer.yaml'), 'rentCustomer')
 
-    def add_sale_customer(self, phone: str = None, employee: AgentInfo = None) -> None:
+    def add_sale_customer(self, phone: str = None, employee: AgentInfo = None) -> str:
         """
         新增买客
         :param phone: 电话信息

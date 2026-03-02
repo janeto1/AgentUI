@@ -8,6 +8,12 @@
     "FLOW_CENTER_URL": "https://uatflow.taiwu.com/",
     "EXTERNAL_URL": "https://uatexternalapigateway.taiwu.com/"
   },
+  "PHONE_MANAGER": {
+    "CUST_PHONE": "15821495276",
+    "PROPERTY_PHONE": "15821495276",
+    "ENTRUST_PHONE": "15821495276",
+    "TRADE_PHONE": "15821495276"
+  },
   "C_AGENT": {
     "ACCT": "huby1",
     "NO": "1087989"

@@ -33,7 +33,7 @@ class TestCustomerCheckP0:
         :return:
         """
         with allure.step("1.检查录入客源"):
-            loginPage = login.agent_login(custEmployee.agentAcct, custEmployee.agentPwd,custEmployee.agentRole)
+            loginPage = login.agent_login(custEmployee.agentAcct, custEmployee.agentPwd, custEmployee.agentRole)
             login.select_by_text(loginPage, "客源管理")
             login.select_by_role(loginPage, "menuitem", "录入客户")
             login.check_page(loginPage)
@@ -128,16 +128,18 @@ class TestCustomerCheckP0:
             phoneNum = custDetail.customer_detail_follow(customerDetail)
             assert re.search(r'\d{7,15}', phoneNum.strip()), f"电话号码格式无效: {phoneNum}"
 
-
         with allure.step("12.检查客源详情-下一页"):
             login.select_by_text(customerDetail, "下一页")
             login.check_page(customerDetail)
 
-        with allure.step("13.检查客源详情-上一页"):
+        with allure.step("13.翻页操作增加缓冲，避免操作太快"):
+            customerDetail.wait_for_timeout(timeout=1000)
+
+        with allure.step("14.检查客源详情-上一页"):
             login.select_by_text(customerDetail, "上一页")
             login.check_page(customerDetail)
 
-        with allure.step("14.清理登录数据"):
+        with allure.step("15.清理登录数据"):
             login.close_page(customerDetail)
             login.logout_agent(custEmployee.shopName, loginPage)
 
@@ -198,7 +200,6 @@ class TestCustomerCheckP0:
             phoneNum = custSearch.customer_search_follow()
             # 验证返回的电话号码是连续的数字
             assert re.search(r'\d{7,15}', phoneNum.strip()), f"电话号码格式无效: {phoneNum}"
-
 
         with allure.step("3.检查总监-客源列表页面-组别公客"):
             login.select_by_text(loginPage, "组别公客")
@@ -282,15 +283,17 @@ class TestCustomerCheckP0:
             phoneNum = custDetail.customer_detail_follow(customerDetail)
             assert re.search(r'\d{7,15}', phoneNum.strip()), f"电话号码格式无效: {phoneNum}"
 
-
         with allure.step("12.检查客源详情-下一页"):
             login.select_by_text(customerDetail, "下一页")
             login.check_page(customerDetail)
 
-        with allure.step("13.检查客源详情-上一页"):
+        with allure.step("13.翻页操作增加缓冲，避免操作太快"):
+            customerDetail.wait_for_timeout(timeout=1000)
+
+        with allure.step("14.检查客源详情-上一页"):
             login.select_by_text(customerDetail, "上一页")
             login.check_page(customerDetail)
 
-        with allure.step("14.清理登录数据"):
+        with allure.step("15.清理登录数据"):
             login.close_page(customerDetail)
             login.logout_manager(custEmployee.zjName, loginPage)
