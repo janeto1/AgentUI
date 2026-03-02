@@ -13,11 +13,11 @@ FLOW_CENTER_URL = ""
 EXTERNAL_URL = ""
 C_AGENT_ACCT = ""
 C_AGENT_NO = ""
-C_AGENT_PWD = ""
+# C_AGENT_PWD = ""
 C_AGENT_PWD_ENTRY = ""
 P_AGENT_ACCT = ""
 P_AGENT_NO = ""
-P_AGENT_PWD = ""
+# P_AGENT_PWD = ""
 P_AGENT_PWD_ENTRY = ""
 DEFAULT_PWD = ""
 AGENT_INFO = {}
@@ -60,14 +60,14 @@ def init(config_name="uat", run_type=0):
     # 客源方
     C_AGENT_ACCT = config["C_AGENT"]["ACCT"]
     C_AGENT_NO = config["C_AGENT"]["NO"]
-    C_AGENT_PWD = config["C_AGENT"]["PWD"]
-    C_AGENT_PWD_ENTRY = config["C_AGENT"]["PWD_ENTRY"]
+    # C_AGENT_PWD = config["C_AGENT"]["PWD"]
+    C_AGENT_PWD_ENTRY = config["PWD_ENTRY"]
 
     # 房源方
     P_AGENT_ACCT = config["P_AGENT"]["ACCT"]
     P_AGENT_NO = config["P_AGENT"]["NO"]
-    P_AGENT_PWD = config["P_AGENT"]["PWD"]
-    P_AGENT_PWD_ENTRY = config["P_AGENT"]["PWD_ENTRY"]
+    # P_AGENT_PWD = config["P_AGENT"]["PWD"]
+    P_AGENT_PWD_ENTRY = config["PWD_ENTRY"]
 
     # 密码管理-默认密码
     DEFAULT_PWD = config["DEFAULT_PWD"]

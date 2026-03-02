@@ -5,7 +5,6 @@ import allure
 import pytest
 
 from login.page.model import AgentInfo
-from setting import HOME_ENV_URL
 
 """
 全部楼盘P0用例
@@ -37,7 +36,7 @@ class TestEstateManagerP0:
         :return:
         """
         with allure.step("1.打开全部楼盘我的责任盘"):
-            loginPage = login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, HOME_ENV_URL)
+            loginPage = login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, proEmployee.agentRole)
             estateMan.my_responsibility()
             login.check_page(loginPage)
 
@@ -74,7 +73,7 @@ class TestEstateManagerP0:
         :return:
         """
         with allure.step("1.打开楼盘管理-全部楼盘"):
-            loginPage = login.agent_login(proEmployee.zjAcct, proEmployee.zjPwd, HOME_ENV_URL)
+            loginPage = login.agent_login(proEmployee.zjAcct, proEmployee.zjPwd, proEmployee.zjRole)
             estateMan.open_estate_manager()
             login.select_by_text(loginPage, "全部楼盘")
             login.check_page(loginPage)

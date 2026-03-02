@@ -53,7 +53,7 @@ class TestRentVIPEntrust:
         :return:
         """
         # property_rent_no = "TWZ2025090100016"
-        login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, HOME_ENV_URL)
+        login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, proEmployee.agentRole)
         with allure.step("1.经纪人根据房源编号搜索，选择第一套房源"):
             proSearch.select_property_byNo(property_rent_no, "租赁")
             newPage = proSearch.choice_first_property()
@@ -75,7 +75,7 @@ class TestRentVIPEntrust:
             login.close_page(newPage)
 
         with allure.step("5.店长审批VIP委托流程"):
-            shopPage = login.agent_login(proEmployee.shopAcct, proEmployee.shopPwd, HOME_ENV_URL)
+            shopPage = login.agent_login(proEmployee.shopAcct, proEmployee.shopPwd, proEmployee.shopRole)
             flowSearchPage = homePage.open_flow_center(shopPage, "待我处理")
             flowAuditPage = proFlow.flow_center(flowSearchPage, flow_type="房客源流程", key_word="租赁VIP委托申请")
             proFlow.flow_center_audit_base(newPage=flowAuditPage, role="店长", key_word="租赁VIP委托申请")
@@ -83,7 +83,7 @@ class TestRentVIPEntrust:
             login.logout_agent(proEmployee.shopName, shopPage)
 
         with allure.step("6.总监审核"):
-            ZJLoginPage = login.agent_login(proEmployee.zjAcct, proEmployee.zjPwd, HOME_ENV_URL)
+            ZJLoginPage = login.agent_login(proEmployee.zjAcct, proEmployee.zjPwd, proEmployee.zjRole)
             proFlow.flow_center_mananger(ZJLoginPage)
             flowAuditPage = proFlow.flow_center(ZJLoginPage, flow_type="房客源流程", key_word="租赁VIP委托申请")
             proFlow.flow_center_audit_manager(flowAuditPage, "总监")
@@ -112,7 +112,7 @@ class TestRentVIPEntrust:
         # property_rent_no = "TWZ2025090100016"
         assertEntustName = "VIP委托"
         with allure.step("1.经纪人打开我的房源"):
-            agentLoginPage = login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, HOME_ENV_URL)
+            agentLoginPage = login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, proEmployee.agentRole)
             proSearch.select_property_byNo(property_rent_no, "租赁")
 
         with allure.step("2.经纪人检查列表标签"):

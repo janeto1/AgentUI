@@ -44,13 +44,13 @@ class AddCustomer:
             custPhone = phone if phone else self.case_sale['phone']
 
         with allure.step("2.经纪人录入买卖客源"):
-            agentLogin = self.login.agent_login(employee.agentAcct, employee.agentPwd, HOME_ENV_URL)
+            agentLogin = self.login.agent_login(employee.agentAcct, employee.agentPwd, employee.agentRole)
             result = self.cust.edit_customer_info(agentLogin, custName, custPhone)
             assert result == True
             self.login.logout_agent(employee.agentName, agentLogin)
 
         with allure.step("3.店长审核"):
-            shopPage = self.login.agent_login(employee.shopAcct, employee.shopPwd, HOME_ENV_URL)
+            shopPage = self.login.agent_login(employee.shopAcct, employee.shopPwd, employee.shopRole)
             self.custSearch.search_customer_byPhone(shopPage, custPhone)
             auditPage = self.custSearch.choice_first_customer(shopPage, "agent")
             customerNo = self.cust.audit_customer(auditPage)
@@ -77,13 +77,13 @@ class AddCustomer:
             custPhone = phone if phone else self.case_rent['phone']
 
         with allure.step("1.经纪人录入租赁客源"):
-            agentLogin = self.login.agent_login(employee.agentAcct, employee.agentPwd, HOME_ENV_URL)
+            agentLogin = self.login.agent_login(employee.agentAcct, employee.agentPwd, employee.agentRole)
             result = self.cust.edit_rent_customer_info(agentLogin, custName, custPhone)
             assert result == True
             self.login.logout_agent(employee.agentName, agentLogin)
 
         with allure.step("2.店长审核"):
-            shopPage = self.login.agent_login(employee.shopAcct, employee.shopPwd, HOME_ENV_URL)
+            shopPage = self.login.agent_login(employee.shopAcct, employee.shopPwd,employee.shopRole)
             self.custSearch.search_customer_byPhone(shopPage, custPhone)
             auditPage = self.custSearch.choice_first_customer(shopPage, "agent")
             customerNo = self.cust.audit_customer(auditPage)

@@ -21,7 +21,7 @@ class TestUnit:
         """
         单元测试
         """
-        loginPage = login.agent_login(custEmployee.agentAcct, custEmployee.agentPwd, HOME_ENV_URL)
+        loginPage = login.agent_login(custEmployee.agentAcct, custEmployee.agentPwd, custEmployee.agentRole)
         loginPage.get_by_text("交易管理").click()
         with loginPage.expect_popup() as page1_info:
             loginPage.get_by_text("MT3100025092600023").click()

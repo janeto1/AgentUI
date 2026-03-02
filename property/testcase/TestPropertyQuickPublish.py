@@ -5,7 +5,6 @@ import allure
 import pytest
 
 from login.page.model import AgentInfo
-from setting import HOME_ENV_URL
 from utils.BaseTool import file_path
 
 # 附件图片
@@ -37,7 +36,7 @@ class TestPropertyQuickPublish:
         """
         # property_efftive_no = "TWS2025121100003"
         with allure.step("1.经纪人登录系统"):
-            agentPage = login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, HOME_ENV_URL)
+            agentPage = login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, proEmployee.agentRole)
 
         with allure.step("2.经纪人打开房源详情页，并发起照片及VR流程"):
             proSearch.select_property_byNo(property_efftive_no, "买卖")
@@ -47,7 +46,7 @@ class TestPropertyQuickPublish:
             login.logout_agent(proEmployee.agentName, agentPage)
 
         with allure.step("3.店长审核实勘图片视频修改申请流程"):
-            shopPage = login.agent_login(proEmployee.shopAcct, proEmployee.shopPwd, HOME_ENV_URL)
+            shopPage = login.agent_login(proEmployee.shopAcct, proEmployee.shopPwd, proEmployee.shopRole)
             flowSearchPage = homePage.open_flow_center(shopPage, "待我处理")
             flowAuditPage = proFlow.flow_center(flowSearchPage, flow_type="房客源流程",
                                                 key_word="实勘图片视频修改申请流程")
@@ -56,7 +55,7 @@ class TestPropertyQuickPublish:
             login.logout_agent(proEmployee.shopName, shopPage)
 
         with allure.step("4.经纪人编辑发布外网信息"):
-            agentPage = login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, HOME_ENV_URL)
+            agentPage = login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, proEmployee.agentRole)
             proSearch.select_property_byNo(property_efftive_no, "买卖")
             detailPage = proSearch.choice_first_property()
             proDetail.edit_publish_message(detailPage)
@@ -86,7 +85,7 @@ class TestPropertyQuickPublish:
         :return:
         """
         with allure.step("1.经纪人登录系统"):
-            agentPage = login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, HOME_ENV_URL)
+            agentPage = login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, proEmployee.agentRole)
 
         with allure.step("2.经纪人打开房源详情页，并发起照片及VR流程"):
             proSearch.select_property_byNo(property_rent_no, "租赁")
@@ -96,7 +95,7 @@ class TestPropertyQuickPublish:
             login.logout_agent(proEmployee.agentName, agentPage)
 
         with allure.step("3.店长审核实勘图片视频修改申请流程"):
-            shopPage = login.agent_login(proEmployee.shopAcct, proEmployee.shopPwd, HOME_ENV_URL)
+            shopPage = login.agent_login(proEmployee.shopAcct, proEmployee.shopPwd, proEmployee.shopRole)
             flowSearchPage = homePage.open_flow_center(shopPage, "待我处理")
             flowAuditPage = proFlow.flow_center(flowSearchPage, flow_type="房客源流程",
                                                 key_word="实勘图片视频修改申请流程")
@@ -105,7 +104,7 @@ class TestPropertyQuickPublish:
             login.logout_agent(proEmployee.shopName, shopPage)
 
         with allure.step("4.经纪人编辑发布外网信息"):
-            agentPage = login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, HOME_ENV_URL)
+            agentPage = login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, proEmployee.agentRole)
             proSearch.select_property_byNo(property_rent_no, "租赁")
             detailPage = proSearch.choice_first_property()
             proDetail.edit_publish_rent_message(detailPage)
