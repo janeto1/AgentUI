@@ -133,7 +133,7 @@ class TestCustomerCheckP0:
             login.check_page(customerDetail)
 
         with allure.step("13.翻页操作增加缓冲，避免操作太快"):
-            loginPage.wait_for_timeout(timeout=1000)
+            customerDetail.wait_for_timeout(timeout=1000)
 
         with allure.step("14.检查客源详情-上一页"):
             login.select_by_text(customerDetail, "上一页")
@@ -287,10 +287,13 @@ class TestCustomerCheckP0:
             login.select_by_text(customerDetail, "下一页")
             login.check_page(customerDetail)
 
-        with allure.step("13.检查客源详情-上一页"):
+        with allure.step("13.翻页操作增加缓冲，避免操作太快"):
+            customerDetail.wait_for_timeout(timeout=1000)
+
+        with allure.step("14.检查客源详情-上一页"):
             login.select_by_text(customerDetail, "上一页")
             login.check_page(customerDetail)
 
-        with allure.step("14.清理登录数据"):
+        with allure.step("15.清理登录数据"):
             login.close_page(customerDetail)
             login.logout_manager(custEmployee.zjName, loginPage)
