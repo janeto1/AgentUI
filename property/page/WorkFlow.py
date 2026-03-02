@@ -153,7 +153,8 @@ class WorkFlow(BasePage):
         self.page.get_by_placeholder("请输入房源编号").fill(propertyEfftiveNo)
         self.page.get_by_role("button", name=" 查询").click()
         self.page.wait_for_timeout(timeout=1000)
-        uploadPage = self.open_new_page(menu="上传照片", newPage=self.page)
+        uploadLoc = self.page.get_by_text("上传照片")
+        uploadPage = self.open_new_page(locator=uploadLoc, newPage=self.page)
         uploadPage.wait_for_selector("text='卧室'", state="visible")
         uploadPage.wait_for_timeout(timeout=1000)
         # 卧室
