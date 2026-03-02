@@ -5,6 +5,7 @@
 import re
 from playwright.sync_api import Page
 from flow.page.FlowCenter import FlowCenter
+from setting import ENTRUST_PHONE
 from utils.LoggerDecorator import UIlogging
 from utils.TimeTool import time_after, now_str
 
@@ -305,7 +306,7 @@ class PropertyFlow(FlowCenter):
         ownerPhoneNumVl = newPage.locator(
             "xpath=//label[@for='entrust.ownerPhoneNum']/following-sibling::div//input[@placeholder='11位手机号码']")
         ownerPhoneNumVl.click()
-        ownerPhoneNumVl.fill(entrust["entrustPhone"])
+        ownerPhoneNumVl.fill(ENTRUST_PHONE)
         ownerIdNoTp = newPage.locator(
             "xpath=//label[@for='entrust.ownerIdNo']/following-sibling::div//input[@placeholder='请选择']")
         ownerIdNoTp.click()
@@ -344,7 +345,7 @@ class PropertyFlow(FlowCenter):
         ownerPhoneNumVlLoc = newPage.locator(
             "xpath=//label[@for='entrust.ownerPhoneNum']/following-sibling::div//input[@placeholder='11位手机号码']")
         ownerPhoneNumVlLoc.click()
-        ownerPhoneNumVlLoc.fill(entrust["entrustPhone"])
+        ownerPhoneNumVlLoc.fill(ENTRUST_PHONE)
         ownerIdNoTpLoc = newPage.locator(
             "xpath=//label[@for='entrust.ownerIdNo']/following-sibling::div//input[@placeholder='请选择']")
         ownerIdNoTpLoc.click()
@@ -389,7 +390,7 @@ class PropertyFlow(FlowCenter):
         ownerPhoneNumVlLoc = newPage.locator(
             "xpath=//label[@for='entrust.ownerPhoneNum']/following-sibling::div//input[@placeholder='11位手机号码']")
         ownerPhoneNumVlLoc.click()
-        ownerPhoneNumVlLoc.fill(entrust["entrustPhone"])
+        ownerPhoneNumVlLoc.fill(ENTRUST_PHONE)
         ownerIdNoTpLoc = newPage.locator(
             "xpath=//label[@for='entrust.ownerIdNo']/following-sibling::div//input[@placeholder='请选择']")
         ownerIdNoTpLoc.click()

@@ -8,13 +8,19 @@
     "FLOW_CENTER_URL": "https://flow.taiwu.com/",
     "EXTERNAL_URL": "https://externalapigateway.taiwu.com/"
   },
+  "PHONE_MANAGER": {
+    "CUST_PHONE": "15821495276",
+    "PROPERTY_PHONE": "15821495276",
+    "ENTRUST_PHONE": "15821495276",
+    "TRADE_PHONE": "15821495276"
+  },
   "C_AGENT": {
     "ACCT": "huby1",
     "NO": "1087989"
   },
   "P_AGENT": {
-    "ACCT": "heyx7",
-    "NO": "1104824"
+    "ACCT": "cuixq",
+    "NO": "1096089"
   },
   "DEFAULT_PWD": "uEeoQMoiRBUcSDOP18K0",
   "PWD_ENTRY": "Lga5xdu7csSH33ft1o0mRw8M13QwGJ6iZ9BbxrzkhzuykKKqobkNaiygOcItcBd3ddLGlfWGir+JS9bfyVNTcX3P4Sz1OnSBm+DwSpbZPz3hDZeXX05Md0BaOdFDIdnlGhXNKUVL/y2GgGzDuyUKSvImx6pHOqAtQWgLrM/WHvmJFUnZDF3ozWdKXdsNJygBZWv1ONQrKUZ+9+Mx/EJgfZlYjzmnhCdAdb2dGJn8VDqgCdpQ4rPGdI9hIgBvrYJUZLRL47KvG3wXPbJjKtoHOMvcHc1GU35IUuTG/B/sRWYqQO+V3uRUsoQCH5mYlTS5l03JpxcFqDIFdhAzC/fzKw==",

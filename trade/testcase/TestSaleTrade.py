@@ -6,6 +6,7 @@ import logging
 import allure
 import pytest
 from login.page.model import AgentInfo
+from setting import TRADE_PHONE
 from utils.BaseTool import file_path
 
 # 附件图片
@@ -19,7 +20,7 @@ class TestSaleTrade:
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("经纪人创建二手案源-居间完成")
     @pytest.mark.parametrize("customer_sale_no",
-                             [{"phone": "13601795331"}], indirect=True)
+                             [{"phone": TRADE_PHONE}], indirect=True)
     def test_create_ershou_anyuan(self,
                                   login,
                                   homePage,

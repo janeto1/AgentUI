@@ -36,7 +36,7 @@ class PropertyUpShelf:
         self.case_sale = yp.read_yaml(file_path('property', 'data', 'DataPropertyUpShelf.yaml'), 'propertyUpShelf')
         self.case_rent = yp.read_yaml(file_path('property', 'data', 'DataPropertyUpShelf.yaml'), 'rentUpShelf')
 
-    def sale_property_upshelf(self, employee: AgentInfo = None) -> None:
+    def sale_property_upshelf(self, employee: AgentInfo = None) -> str:
         """
         买卖房源上架
         :param employee:  支持函数调用、默认取配置值
@@ -51,7 +51,7 @@ class PropertyUpShelf:
             self.proSearch.select_property_list(index=0, menu_name="全部房源")
             self.proSearch.select_invalid_property()
             newPage = self.proSearch.choice_first_property()
-            self.proDetail.property_phone_manage(newPage, self.case_sale['phone'])
+            self.proDetail.property_phone_manage(newPage,PROPERTY_PHONE)
 
         with allure.step("3.经纪人提交上架百分百"):
             upShelfPage = self.proDetail.choice_property_upshelf("出售上架", newPage)
@@ -101,7 +101,7 @@ class PropertyUpShelf:
             self.proSearch.select_property_list(index=1, menu_name='全部房源')
             self.proSearch.select_invalid_property()
             newPage = self.proSearch.choice_first_property()
-            self.proDetail.property_phone_manage(newPage, self.case_rent['phone'])
+            self.proDetail.property_phone_manage(newPage, PROPERTY_PHONE)
 
         with allure.step("3.经纪人提交上架百分百"):
             upShelfPage = self.proDetail.choice_property_upshelf('出租上架', newPage)

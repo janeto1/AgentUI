@@ -4,6 +4,7 @@
 import allure
 import pytest
 from login.page.model import AgentInfo
+from setting import CUST_PHONE, TRADE_PHONE
 from utils.BaseTool import file_path
 
 # 附件图片
@@ -17,7 +18,7 @@ class TestRentTrade:
     @allure.severity(allure.severity_level.CRITICAL)
     @allure.story("经纪人创建租赁合同-签约完成")
     @pytest.mark.parametrize("customer_rent_no",
-                             [{"phone": "13601795331"}], indirect=True)
+                             [{"phone": TRADE_PHONE}], indirect=True)
     def test_create_rent_contract(self,
                                   login,
                                   homePage,
