@@ -10,7 +10,7 @@ from login.page.model import AgentInfo
 @allure.feature("业务首页工作台")
 class TestAgentHomePageP0:
 
-    @pytest.mark.P4
+    @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("经纪人-首页中间模块检查")
     def test_agent_home_middle_module(self,
@@ -121,7 +121,7 @@ class TestAgentHomePageP0:
         with allure.step("21.经纪人登出系统"):
             login.logout_agent(proEmployee.agentName, loginPage)
 
-    @pytest.mark.P4
+    @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("经纪人-首页左侧模块检查")
     def test_agent_home_left_module(self,
