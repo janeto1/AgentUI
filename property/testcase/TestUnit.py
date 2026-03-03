@@ -15,8 +15,7 @@ image_path = file_path('property', 'data', 'upload.png')
 @allure.feature("增加测试测试123-feature提交变更")
 class TestUnit:
 
-    # @pytest.mark.P4
-    def test_vip_entrust1(self,
+     def test_vip_entrust1(self,
                           property_efftive_no
                           ) -> None:
         pass

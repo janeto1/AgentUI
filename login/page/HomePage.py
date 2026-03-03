@@ -178,7 +178,7 @@ class HomePage(BasePage):
         :param newPage:
         :return:
         """
-        newPage.locator(locatorStr).click()
+        newPage.locator(locatorStr).last.click()
 
     @UIlogging
     def home_locator_count(self, newPage: Page, locatorStr: str = None) -> int:

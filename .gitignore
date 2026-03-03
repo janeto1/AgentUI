@@ -7,6 +7,8 @@ allure-results_*/
 screenshot/
 report/
 log/
+config/
+main.py
 *.iml
 *.pyc
 *.pyo
@@ -14,3 +16,5 @@ log/
 *-result.json
 *-container.json
 *-attachment.txt
+
+

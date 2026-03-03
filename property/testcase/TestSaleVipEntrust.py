@@ -28,7 +28,7 @@ class TestSaleVipEntrust:
         data = yp.read_yaml(file_path('property', 'data', 'DataSaleVipEntrust.yaml'), 'VIPEntrust')
         return data[0]
 
-    @pytest.mark.P2
+    @pytest.mark.P4
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("二手房源-经纪人发起VIP委托-打印空白协议")
     @pytest.mark.dependency(name="sale_vip_entrust")
@@ -39,7 +39,7 @@ class TestSaleVipEntrust:
                          proDetail,
                          proFlow,
                          homePage,
-                         property_efftive_no,
+                         # property_efftive_no,
                          proEmployee: AgentInfo
                          ) -> None:
         """
@@ -53,7 +53,7 @@ class TestSaleVipEntrust:
         :param property_efftive_no: 房源编号
         :return:
         """
-        # property_efftive_no = "TWS2026021300009"
+        property_efftive_no = "TWS2026030200005"
         login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, proEmployee.agentRole)
         with allure.step("1.经纪人根据房源编号搜索，选择第一套房源"):
             proSearch.select_property_byNo(property_efftive_no, "买卖")

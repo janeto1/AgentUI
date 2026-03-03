@@ -15,8 +15,9 @@ image_path = file_path('property', 'data', 'upload.png')
 class TestUnit:
 
 
+
     @pytest.mark.parametrize("customer_sale_no",
-                             [{"phone": "13901958939"}],
+                             [{"phone": CUST_PHONE}],
                              indirect=True)
     def test_agent_customer_detail(self,
                                    customer_sale_no):
@@ -27,4 +28,4 @@ class TestUnit:
         :param custEmployee:
         :return:
         """
-        print(customer_rent_no)
+        print(customer_sale_no)

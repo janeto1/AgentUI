@@ -14,6 +14,8 @@ from setting import *
 from utils.LoggerDecorator import GlobalLoggingDriver
 import os
 from utils.TimeTool import now_str
+from utils.SessionManager import GlobalSessionManager
+from collections import namedtuple
 
 # 初始化全局日志对象
 logger = GlobalLoggingDriver.get_instance().get_logger()
@@ -28,10 +30,43 @@ def browser_chrome():
     p.stop()
 
 
+@pytest.fixture(scope="session")
+def role_sessions(browser_chrome):
+    """
+    为每个角色创建独立的浏览器上下文（session 级别）
+    整个测试周期只创建一次，不同角色之间互不干扰
+    :param browser_chrome:
+    :return: {role_name: {'context': context, 'page': page}}
+    """
+    # 定义所有可能的角色
+    # roles = ['agent', 'shop', 'zj', 'fz', 'syz', 'ml']
+    roles = ['agent', 'shop', 'zj']
+    sessions = {}
+
+    for role in roles:
+        context = browser_chrome.new_context(no_viewport=True)
+        page = context.new_page()
+        sessions[role] = {'context': context, 'page': page}
+        # 注册到会话管理器
+        GlobalSessionManager.register_role(role, context, page)
+
+    yield sessions
+
+    # 清理所有会话
+    GlobalSessionManager.close_all()
+
+
 @pytest.fixture(scope="class")
 def page(browser_chrome) -> None:
     """
-    初始化页面对象
+    Class级别的 page fixture（手动控制模式）
+    每个测试类创建独立的浏览器上下文和页面
+    
+    适用场景：
+    1. P1/P2 用例：需要每次独立登录，严格隔离
+    2. 特殊场景：需要完全手动控制登录行为
+    3. 复杂工作流：需要在用例中切换多个角色
+    
     :param browser_chrome:
     :return:
     """
@@ -52,11 +87,163 @@ def login(page):
     return Login(page)
 
 
+# ========== 角色级别的 fixture（每个角色只登录一次）==========
+# 适用场景：P0 用例，需要聚合登录，减少重复登录耗时
+
+@pytest.fixture(scope="class")
+def agent_session(role_sessions):
+    """
+    经纪人登录控制，（session 级别，只登录一次）
+    :param role_sessions:
+    :return:
+    """
+    role = 'agent'
+    page = role_sessions[role]['page']
+    SessionBundle = namedtuple('SessionBundle', ['page', 'login', 'homePage', 'loginName'])
+
+    # 初始化账户信息
+    employee = EmployeeCards(page)
+    proEmployee = employee.employee_cards(user=P_AGENT_ACCT, pwd=P_AGENT_PWD_ENTRY, empNo=P_AGENT_NO)
+
+    # 检查是否已登录
+    if not GlobalSessionManager.is_logged_in(role):
+        logger.info(f"\n{'=' * 60}")
+        logger.info(f"[首次] {role} 角色执行登录...")
+        logger.info(f"{'=' * 60}\n")
+
+        role_login = Login(page)
+        role_login.agent_login(
+            proEmployee.agentAcct,
+            proEmployee.agentPwd,
+            proEmployee.agentRole
+        )
+
+        # 标记为已登录
+        user_info = {
+            'userName': proEmployee.agentAcct,
+            'role': role,
+            'empNo': proEmployee.agentEmpNo,
+            'name': proEmployee.agentName
+        }
+
+        GlobalSessionManager.mark_logged_in(role, user_info)
+    else:
+        logger.info(f"\n[复用] {role} 角色已登录，复用会话\n")
+
+    bundle = SessionBundle(
+        page=page,
+        login=Login(page),
+        homePage=HomePage(page),
+        loginName=proEmployee.agentName
+    )
+
+    yield bundle
+
+
+@pytest.fixture(scope="class")
+def shop_session(role_sessions):
+    """
+    店长角色登录 fixture（session 级别，只登录一次）
+    :param login:
+    :param role_sessions:
+    :return:
+    """
+    role = 'shop'
+    page = role_sessions[role]['page']
+    SessionBundle = namedtuple('SessionBundle', ['page', 'login', 'homePage', 'loginName'])
+
+    # 初始化账户信息
+    employee = EmployeeCards(page)
+    proEmployee=employee.employee_cards(user=P_AGENT_ACCT, pwd=P_AGENT_PWD_ENTRY, empNo=P_AGENT_NO)
+
+    # 检查是否已登录
+    if not GlobalSessionManager.is_logged_in(role):
+        logger.info(f"\n{'=' * 60}")
+        logger.info(f"[首次] {role} 角色执行登录...")
+        logger.info(f"{'=' * 60}\n")
+
+        role_login = Login(page)
+        role_login.agent_login(
+            proEmployee.shopAcct,
+            proEmployee.shopPwd,
+            proEmployee.shopRole
+        )
+
+        user_info = {
+            'userName': proEmployee.shopAcct,
+            'role': role,
+            'empNo': proEmployee.shopEmpNo,
+            'name': proEmployee.shopName
+        }
+        GlobalSessionManager.mark_logged_in(role, user_info)
+    else:
+        logger.info(f"\n[复用] {role} 角色已登录，复用会话\n")
+
+    bundle = SessionBundle(
+        page=page,
+        login=Login(page),
+        homePage=HomePage(page),
+        loginName=proEmployee.shopName
+
+    )
+
+    yield bundle
+
+
+@pytest.fixture(scope="class")
+def zj_session(role_sessions):
+    """
+    总监角色登录 fixture（class级别，但通过 GlobalSessionManager 实现 session 效果）
+    :param login:
+    :param role_sessions:
+    :return:
+    """
+    role = 'zj'
+    page = role_sessions[role]['page']
+    SessionBundle = namedtuple('SessionBundle', ['page', 'login', 'homePage', 'loginName'])
+
+    # 初始化账户信息
+    employee = EmployeeCards(page)
+    proEmployee = employee.employee_cards(user=P_AGENT_ACCT, pwd=P_AGENT_PWD_ENTRY, empNo=P_AGENT_NO)
+
+    # 检查是否已登录
+    if not GlobalSessionManager.is_logged_in(role):
+        logger.info(f"\n{'=' * 60}")
+        logger.info(f"[首次] {role} 角色执行登录...")
+        logger.info(f"{'=' * 60}\n")
+
+        role_login = Login(page)
+        role_login.agent_login(
+            proEmployee.zjAcct,
+            proEmployee.zjPwd,
+            proEmployee.zjRole
+        )
+
+        user_info = {
+            'userName': proEmployee.zjAcct,
+            'role': role,
+            'empNo': proEmployee.zjEmpNo,
+            'name': proEmployee.zjName
+        }
+        GlobalSessionManager.mark_logged_in(role, user_info)
+    else:
+        logger.info(f"\n[复用] {role} 角色已登录，复用会话\n")
+
+    bundle = SessionBundle(
+        page=page,
+        login=Login(page),
+        homePage=HomePage(page),
+        loginName=proEmployee.zjName
+    )
+
+    yield bundle
+
+
 @pytest.fixture(scope="class")
 def homePage(page):
     """
-    初始化首页
-    :param page:
+    初始化首页（Class级别 - 手动控制模式）
+    :param page: class级别的 page
     :return:
     """
     return HomePage(page)
