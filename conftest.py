@@ -2,23 +2,42 @@
 # @Time : 2024/4/15 20:11
 # @Author : ruanyf1
 import shutil
+
+import os
 import allure
 from playwright.sync_api import sync_playwright, Page
 import pytest
-from customer.testcase.AddCustomer import AddCustomer
 from login.page.HomePage import HomePage
 from login.page.Login import Login
 from login.testcase.EmployeeCards import EmployeeCards
 from property.testcase.PropertyUpshelf import PropertyUpShelf
 from setting import *
 from utils.LoggerDecorator import GlobalLoggingDriver
-import os
 from utils.TimeTool import now_str
 from utils.SessionManager import GlobalSessionManager
-from collections import namedtuple
+from customer.testcase.AddCustomer import AddCustomer
+from typing import Any, Generator, NamedTuple, TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from login.page.HomePage import HomePage
+    from login.page.Login import Login
 
 # 初始化全局日志对象
 logger = GlobalLoggingDriver.get_instance().get_logger()
+
+
+class SessionBundle(NamedTuple):
+    """
+    角色会话捆绑包
+    :param page: 页面对象
+    :param login: 登录页面对象
+    :param home_page: 首页页面对象
+    :param login_name: 登录名称
+    """
+    page: 'Page'
+    login: 'Login'
+    home_page: 'HomePage'
+    login_name: str
 
 
 @pytest.fixture(scope="session")
@@ -57,24 +76,59 @@ def role_sessions(browser_chrome):
 
 
 @pytest.fixture(scope="class")
-def page(browser_chrome) -> None:
+def page(browser_chrome, request) -> Generator[Page, Any, None]:
     """
-    Class级别的 page fixture（手动控制模式）
-    每个测试类创建独立的浏览器上下文和页面
-    
-    适用场景：
-    1. P1/P2 用例：需要每次独立登录，严格隔离
-    2. 特殊场景：需要完全手动控制登录行为
-    3. 复杂工作流：需要在用例中切换多个角色
+    创建一个浏览器上下文，并返回一个页面对象
+    支持两种模式：
+    1. 独立模式：创建新的浏览器上下文（默认）
+    2. 角色会话模式：如果测试请求了角色 session fixture，则复用该角色的 page
     
     :param browser_chrome:
+    :param request: pytest request 对象，用于获取当前测试的 fixture 信息
     :return:
     """
-    context = browser_chrome.new_context(no_viewport=True)
-    page = context.new_page()
+    # 检查当前测试是否使用了角色 session fixture
+    # 通过检查 request.fixturenames 判断
+    role_session_map = {
+        'agent_session': 'agent',
+        'shop_session': 'shop',
+        'zj_session': 'zj'
+    }
+
+    # 查找是否有角色 session fixture
+    used_role = None
+    for fixture_name, role_name in role_session_map.items():
+        if fixture_name in request.fixturenames:
+            used_role = role_name
+            break
+
+    # 如果有角色 session，复用该角色的 page；否则创建独立的 page
+    if used_role:
+        # 从 GlobalSessionManager 获取已注册的角色 page
+        page = GlobalSessionManager.get_page(used_role)
+        if page:
+            logger.debug(f"[page] 复用角色 '{used_role}' 的 session page")
+        else:
+            # Fallback: 创建独立 page
+            context = browser_chrome.new_context(no_viewport=True)
+            page = context.new_page()
+            logger.warning(f"[page] 未找到角色 '{used_role}' 的 session，创建独立 page")
+            yield page
+            page.close()
+            context.close()
+            return
+    else:
+        # 独立模式：创建新的浏览器上下文
+        context = browser_chrome.new_context(no_viewport=True)
+        page = context.new_page()
+        logger.debug("[page] 创建独立 page")
+        yield page
+        page.close()
+        context.close()
+        return
+
+    # 复用角色 session 的 page
     yield page
-    page.close()
-    context.close()
 
 
 @pytest.fixture(scope="class")
@@ -91,18 +145,18 @@ def login(page):
 # 适用场景：P0 用例，需要聚合登录，减少重复登录耗时
 
 @pytest.fixture(scope="class")
-def agent_session(role_sessions):
+# def agent_session(role_sessions)-> Generator[SessionBundle, Any, None]:
+def agent_session(role_sessions) -> None:
     """
     经纪人登录控制，（session 级别，只登录一次）
     :param role_sessions:
-    :return:
+    :return: SessionBundle - 包含 page, login, homePage, loginName
     """
     role = 'agent'
-    page = role_sessions[role]['page']
-    SessionBundle = namedtuple('SessionBundle', ['page', 'login', 'homePage', 'loginName'])
+    session_page = role_sessions[role]['page']
 
     # 初始化账户信息
-    employee = EmployeeCards(page)
+    employee = EmployeeCards(session_page)
     proEmployee = employee.employee_cards(user=P_AGENT_ACCT, pwd=P_AGENT_PWD_ENTRY, empNo=P_AGENT_NO)
 
     # 检查是否已登录
@@ -111,7 +165,7 @@ def agent_session(role_sessions):
         logger.info(f"[首次] {role} 角色执行登录...")
         logger.info(f"{'=' * 60}\n")
 
-        role_login = Login(page)
+        role_login = Login(session_page)
         role_login.agent_login(
             proEmployee.agentAcct,
             proEmployee.agentPwd,
@@ -130,31 +184,27 @@ def agent_session(role_sessions):
     else:
         logger.info(f"\n[复用] {role} 角色已登录，复用会话\n")
 
-    bundle = SessionBundle(
-        page=page,
-        login=Login(page),
-        homePage=HomePage(page),
-        loginName=proEmployee.agentName
-    )
-
-    yield bundle
+    # yield SessionBundle(
+    #     page=session_page,
+    #     login=Login(session_page),
+    #     home_page=HomePage(session_page),
+    #     login_name=proEmployee.agentName
+    # )
 
 
 @pytest.fixture(scope="class")
-def shop_session(role_sessions):
+def shop_session(role_sessions) -> Generator[SessionBundle, Any, None]:
     """
     店长角色登录 fixture（session 级别，只登录一次）
-    :param login:
     :param role_sessions:
-    :return:
+    :return: SessionBundle - 包含 page, login, homePage, loginName
     """
     role = 'shop'
-    page = role_sessions[role]['page']
-    SessionBundle = namedtuple('SessionBundle', ['page', 'login', 'homePage', 'loginName'])
+    session_page = role_sessions[role]['page']
 
     # 初始化账户信息
-    employee = EmployeeCards(page)
-    proEmployee=employee.employee_cards(user=P_AGENT_ACCT, pwd=P_AGENT_PWD_ENTRY, empNo=P_AGENT_NO)
+    employee = EmployeeCards(session_page)
+    proEmployee = employee.employee_cards(user=P_AGENT_ACCT, pwd=P_AGENT_PWD_ENTRY, empNo=P_AGENT_NO)
 
     # 检查是否已登录
     if not GlobalSessionManager.is_logged_in(role):
@@ -162,7 +212,7 @@ def shop_session(role_sessions):
         logger.info(f"[首次] {role} 角色执行登录...")
         logger.info(f"{'=' * 60}\n")
 
-        role_login = Login(page)
+        role_login = Login(session_page)
         role_login.agent_login(
             proEmployee.shopAcct,
             proEmployee.shopPwd,
@@ -179,31 +229,27 @@ def shop_session(role_sessions):
     else:
         logger.info(f"\n[复用] {role} 角色已登录，复用会话\n")
 
-    bundle = SessionBundle(
-        page=page,
-        login=Login(page),
-        homePage=HomePage(page),
-        loginName=proEmployee.shopName
+    yield SessionBundle(
+        page=session_page,
+        login=Login(session_page),
+        home_page=HomePage(session_page),
+        login_name=proEmployee.shopName
 
     )
 
-    yield bundle
-
 
 @pytest.fixture(scope="class")
-def zj_session(role_sessions):
+def zj_session(role_sessions) -> Generator[SessionBundle, Any, None]:
     """
     总监角色登录 fixture（class级别，但通过 GlobalSessionManager 实现 session 效果）
-    :param login:
     :param role_sessions:
-    :return:
+    :return: SessionBundle - 包含 page, login, homePage, loginName
     """
     role = 'zj'
-    page = role_sessions[role]['page']
-    SessionBundle = namedtuple('SessionBundle', ['page', 'login', 'homePage', 'loginName'])
+    session_page = role_sessions[role]['page']
 
     # 初始化账户信息
-    employee = EmployeeCards(page)
+    employee = EmployeeCards(session_page)
     proEmployee = employee.employee_cards(user=P_AGENT_ACCT, pwd=P_AGENT_PWD_ENTRY, empNo=P_AGENT_NO)
 
     # 检查是否已登录
@@ -212,7 +258,7 @@ def zj_session(role_sessions):
         logger.info(f"[首次] {role} 角色执行登录...")
         logger.info(f"{'=' * 60}\n")
 
-        role_login = Login(page)
+        role_login = Login(session_page)
         role_login.agent_login(
             proEmployee.zjAcct,
             proEmployee.zjPwd,
@@ -229,14 +275,12 @@ def zj_session(role_sessions):
     else:
         logger.info(f"\n[复用] {role} 角色已登录，复用会话\n")
 
-    bundle = SessionBundle(
-        page=page,
-        login=Login(page),
-        homePage=HomePage(page),
-        loginName=proEmployee.zjName
+    yield SessionBundle(
+        page=session_page,
+        login=Login(session_page),
+        home_page=HomePage(session_page),
+        login_name=proEmployee.zjName
     )
-
-    yield bundle
 
 
 @pytest.fixture(scope="class")

@@ -2,8 +2,7 @@
 # @Time : 2025/8/20
 # @Author : ruanyf1
 import re
-import time
-from playwright.async_api import Page, Locator
+from playwright.async_api import Page
 from base.BasePage import BasePage
 from utils.LoggerDecorator import UIlogging
 
@@ -236,7 +235,7 @@ class HomePage(BasePage):
         newPage.locator("section").get_by_text("新媒体").click()
 
     @UIlogging
-    def mannager_select_dept(self, newPage: Page) -> None:
+    def mannager_select_dept(self, newPage: Page) -> bool:
         """
         管理后台选择第一个店组
         :param newPage:

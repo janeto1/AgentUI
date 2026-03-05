@@ -11,7 +11,7 @@ class EmployeeCards:
     def __init__(self, page: Page):
         self.login = Login(page)
 
-    def employee_cards(self, user: str, pwd: str, empNo: str) -> str:
+    def employee_cards(self, user: str, pwd: str, empNo: str) -> AgentInfo:
         """
         获取人员组织架构信息
         :param acct: 域账号
