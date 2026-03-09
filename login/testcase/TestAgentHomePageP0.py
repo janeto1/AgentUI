@@ -228,7 +228,6 @@ class TestAgentHomePageP0:
         :return:
         """
         with allure.step("1.登录检查首次加载页面"):
-            login.debug_pause()
             loginPage = login.agent_login(proEmployee.shopAcct, proEmployee.shopPwd, proEmployee.shopRole)
             login.check_page(loginPage)
 
