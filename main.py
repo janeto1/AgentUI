@@ -21,9 +21,12 @@ def main(level=None, timestamp=None, **kwargs):
     target_files = [
         # 只运行这两个文件中的用例（路径相对于项目根目录）
         "login\\testcase\\TestAgentHomePageP0.py",
-        # "customer\\testcase\\TestCustomerCheckP0.py"
-        # "property\\testcase\\TestPropertyCheckP0.py"
-        # "login\\testcase\\TestHomePageP0.py"
+        "customer\\testcase\\TestCustomerCheckP0.py",
+        "property\\testcase\\TestPropertyCheckP0.py",
+        "property\\testcase\\TestEstateManagerP0.py",
+        "login\\testcase\\TestHomePageP0.py",
+        "trade\\testcase\\TestTradeCheckP0.py"
+        # "flow\\testcase\\TestFlowCenterCheckP0.py"
     ]
 
     # 当前工程根目录（pytest.ini 所在目录）
