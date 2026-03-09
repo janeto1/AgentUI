@@ -115,7 +115,7 @@ class TestAgentHomePageP0:
 
         with allure.step("20.添加行程"):
             homePage.add_work_schedule(loginPage)
-            login.check_page(xinwenPage)
+            login.check_page(loginPage)
             login.close_popup(loginPage, "Close")
 
         with allure.step("21.经纪人登出系统"):

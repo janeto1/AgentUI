@@ -197,7 +197,8 @@ class HomePage(BasePage):
         :param newPage:
         :return:
         """
-        newPage.locator("#app").get_by_text("添加行程").click()
+        # newPage.locator("#app").get_by_text("添加行程").click()
+        newPage.locator("span").filter(has_text="添加行程").click()
 
     @UIlogging
     def get_text_by_index(self, newPage: Page, textName: str) -> None:
