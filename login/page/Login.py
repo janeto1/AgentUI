@@ -26,7 +26,7 @@ class Login(BasePage):
         # self.debug_pause()
         # 存在未登出情况，再次退出重新登录
         # 老总部首页
-        logout_buttons = self.page.locator(".avatar-img")
+        logout_buttons = self.page.locator("//span/img[@class='avatar-img']")
         self.logout_home(url, logout_buttons)
         # 新总部首页
         logout_buttons_new = self.page.get_by_role("banner").locator("svg")
