@@ -328,7 +328,7 @@ class TestPropertyCheckP0:
         with allure.step("- 检查租赁房源列表-列表跟进-拨打跟进"):
             proSearch.property_search_follow_manager()
 
-    @pytest.mark.P4
+    @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("总监-二手房源详情P0用例")
     def test_zj_ershou_property_detail(self, pro_zj: SessionBundle):

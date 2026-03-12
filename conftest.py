@@ -127,11 +127,11 @@ def role_page(session, role: str, acct: str, pwd: str, empNo: str) -> SessionBun
     """
     # 检查是否已登录
     if not GlobalSessionManager.is_logged_in(role):
-        # 初始化账户信息
+        # 初始化账户信息      
         session_page = session[role]['page']
         employee = EmployeeCards(session_page)
         employee_info = employee.employee_cards(user=acct, pwd=pwd, empNo=empNo)
-
+        
         logger.info(f"\n{'=' * 60}")
         logger.info(f"[首次] {role} 角色执行登录...")
         logger.info(f"{'=' * 60}\n")
@@ -163,17 +163,22 @@ def role_page(session, role: str, acct: str, pwd: str, empNo: str) -> SessionBun
             emp_role
         )
 
-        # 标记为已登录
+        # 创建 SessionBundle
+        session_bundle = SessionPageFactory.create_session_bundle(role_login_page, employee_info, role)
+        
+        # 标记为已登录（同时保存 session_bundle）
         user_info = {
             'userName': emp_acct,
             'role': role,
             'empNo': emp_no,
             'name': emp_name
         }
-        GlobalSessionManager.mark_logged_in(role, user_info)
-        return SessionPageFactory.create_session_bundle(role_login_page, employee_info, role)
+        GlobalSessionManager.mark_logged_in(role, user_info, session_bundle)
+        return session_bundle
     else:
         logger.info(f"\n[复用] {role} 角色已登录，复用会话\n")
+        # 直接返回之前保存的 SessionBundle
+        return GlobalSessionManager.get_session_bundle(role)
 
 
 @pytest.fixture(scope="class")

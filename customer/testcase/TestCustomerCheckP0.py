@@ -79,6 +79,7 @@ class TestCustomerCheckP0:
 
         with allure.step("- 登录打开客源详情页面"):
             login.select_by_text(loginPage, "客源管理")
+            login.select_by_role(loginPage, "menuitem", "我的私客")
             customerDetail = custSearch.search_customer_byType(loginPage, "agent")
             login.check_page(customerDetail)
 
@@ -178,7 +179,7 @@ class TestCustomerCheckP0:
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("总监-客源详情P0用例")
-    def test_zj_customer_detail(self,cust_zj: SessionBundle):
+    def test_zj_customer_detail(self, cust_zj: SessionBundle):
         """
         客源详情P0用例
         :param cust_zj:
@@ -193,6 +194,7 @@ class TestCustomerCheckP0:
         with allure.step("- 登录打开客源详情页面"):
             login.select_by_text(loginPage, "客源管理")
             login.select_by_role(loginPage, "menuitem", "客源列表")
+            login.select_by_role(loginPage, "tab", "客源列表")
             customerDetail = custSearch.search_customer_byType(loginPage, "manager")
             login.check_page(customerDetail)
 

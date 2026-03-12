@@ -301,7 +301,6 @@ class TestAgentHomePageP0:
             login.close_popup(loginPage, "Close")
 
         with allure.step("- 检查考勤"):
-            login.debug_pause()
             homePage.get_text_by_index(loginPage, pro_shop.loginName)
             attendance_page = homePage.home_newpage(loginPage, "考勤")
             login.check_page(attendance_page)

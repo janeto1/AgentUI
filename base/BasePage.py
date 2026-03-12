@@ -147,6 +147,12 @@ class BasePage:
 
     @UIlogging
     def wait_and_click(self, locator, timeout=1000):
+        """
+        控制首页登录弹框
+        :param locator:
+        :param timeout:
+        :return:
+        """
         try:
             locator.first.wait_for(state="visible", timeout=timeout)
             if locator.first.is_enabled(timeout=timeout) and locator.count() > 0:
@@ -247,6 +253,17 @@ class BasePage:
         self.wait_and_click(zhouer_button)
 
     @UIlogging
+    def _handle_vedio_personal(self, newPage: Page):
+        """
+        个人视频号未连接弹框 - 20260312
+        :param newPage:
+        :return:
+        """
+        vedio_button = newPage.locator(
+            "xpath=//div[text()='视频号']/following-sibling::img")
+        self.wait_and_click(vedio_button)
+
+    @UIlogging
     def close_home_popup_by_role(self, newPage: Page, role: str):
         """
         首页根据角色关闭弹框
@@ -256,12 +273,17 @@ class BasePage:
         """
 
         ROLE_HANDLERS = {
-            'agent': [self._handle_new_year, self._handle_all, self._handle_good_property, self._handle_new_feature],
-            'shop': [self._handle_shop_uper, self._handle_all, self._handle_good_property, self._handle_new_feature,
+            'agent': [self._handle_vedio_personal, self._handle_new_year, self._handle_all, self._handle_good_property,
+                      self._handle_new_feature],
+            'shop': [self._handle_vedio_personal, self._handle_shop_uper, self._handle_all, self._handle_good_property,
+                     self._handle_new_feature,
                      self._handle_zhouer],
-            'zj': [self._handle_manager_uper, self._handle_all, self._handle_new_feature, self._handle_zhouer],
-            'fz': [self._handle_manager_uper, self._handle_all, self._handle_new_feature, self._handle_zhouer],
-            'syz': [self._handle_manager_uper, self._handle_all, self._handle_new_feature, self._handle_zhouer],
+            'zj': [self._handle_vedio_personal, self._handle_manager_uper, self._handle_all, self._handle_new_feature,
+                   self._handle_zhouer],
+            'fz': [self._handle_vedio_personal, self._handle_manager_uper, self._handle_all, self._handle_new_feature,
+                   self._handle_zhouer],
+            'syz': [self._handle_vedio_personal, self._handle_manager_uper, self._handle_all, self._handle_new_feature,
+                    self._handle_zhouer],
             'ml': [],
         }
 
