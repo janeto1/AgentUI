@@ -237,15 +237,20 @@ class HomePage(BasePage):
         newPage.locator("section").get_by_text("新媒体").click()
 
     @UIlogging
-    def mannager_select_dept(self, newPage: Page) -> None:
+    def mannager_select_dept(self, newPage: Page, source: str) -> None:
         """
         管理后台选择第一个店组
         :param newPage:
+        :param source: left 左侧架构, middle 中间架构
         :return:
         """
         existDept = False
         try:
-            newPage.get_by_role("textbox", name="请选择",exact=False).last.click()
+            if source == "left":
+                newPage.get_by_placeholder("部门").click()
+            else:
+                newPage.get_by_role("textbox", name="请选择", exact=False).last.click()
+
             # 点击一级架构
             firstLoc = "(//div[@class='el-cascader-panel'])[last()]/div[1]//li[1]"
             if newPage.locator(firstLoc).count() > 0:
