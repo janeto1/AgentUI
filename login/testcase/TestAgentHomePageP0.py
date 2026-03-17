@@ -145,7 +145,7 @@ class TestAgentHomePageP0:
 
         with allure.step("2.我的责任-责任户数-责任户数大于0-触发检查-责任室号"):
             if roomCnt > 0:
-                homePage.home_locator(loginPage, "//tbody/tr[1]/td[3]/div/span")
+                homePage.home_locator(loginPage, "//tbody/tr[1]/td[2]/div/span")
                 login.check_page(loginPage)
                 login.close_popup(loginPage, "close drawer")
 
@@ -354,7 +354,7 @@ class TestAgentHomePageP0:
 
         with allure.step("2.我的责任盘-总户数-总户数大于0-触发检查-责任室号"):
             if roomCnt > 0:
-                homePage.home_locator(loginPage, "//tbody/tr[1]/td[3]/div/span")
+                homePage.home_locator(loginPage, "//tbody/tr[1]/td[2]/div/span")
                 login.check_page(loginPage)
                 login.close_popup(loginPage, "close drawer")
 
@@ -567,7 +567,7 @@ class TestAgentHomePageP0:
 
         with allure.step("2.我的责任盘-总户数-总户数大于0-触发检查-责任室号"):
             if roomCnt > 0:
-                homePage.home_locator(loginPage, "//tbody/tr[1]/td[3]/div/span")
+                homePage.home_locator(loginPage, "//tbody/tr[1]/td[2]/div/span")
                 login.check_page(loginPage)
 
         with allure.step("3.我的责任盘-总户数-总户数大于0-筛选架构"):
