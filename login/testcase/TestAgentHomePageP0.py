@@ -354,7 +354,7 @@ class TestAgentHomePageP0:
 
         with allure.step("2.我的责任盘-总户数-总户数大于0-触发检查-责任室号"):
             if roomCnt > 0:
-                homePage.home_locator(loginPage, "//tbody/tr[1]/td[2]/div/span")
+                homePage.home_locator(loginPage, "//tbody/tr[1]/td[3]/div/span")
                 login.check_page(loginPage)
                 login.close_popup(loginPage, "close drawer")
 
@@ -454,7 +454,7 @@ class TestAgentHomePageP0:
             login.check_page(loginPage)
 
         with allure.step("4.检查行程-选择行程中的第一个店组"):
-            existDept = homePage.mannager_select_dept(loginPage)
+            existDept = homePage.mannager_select_dept(loginPage, "middle")
             if existDept:
                 login.check_page(loginPage)
             login.close_popup(loginPage, "close drawer")
@@ -492,7 +492,7 @@ class TestAgentHomePageP0:
             login.check_page(loginPage)
 
         with allure.step("13.团队数据-人员盘点"):
-            existDept = homePage.mannager_select_dept(loginPage)
+            existDept = homePage.mannager_select_dept(loginPage, "middle")
             if existDept:
                 hasEmpLoc = "(//tbody/tr[1]/td[last()]/div/span[text()='盘点'])[last()]"
                 hasEmpFlag = homePage.is_element_visible(hasEmpLoc)
@@ -567,11 +567,11 @@ class TestAgentHomePageP0:
 
         with allure.step("2.我的责任盘-总户数-总户数大于0-触发检查-责任室号"):
             if roomCnt > 0:
-                homePage.home_locator(loginPage, "//tbody/tr[1]/td[2]/div/span")
+                homePage.home_locator(loginPage, "//tbody/tr[1]/td[3]/div/span")
                 login.check_page(loginPage)
 
         with allure.step("3.我的责任盘-总户数-总户数大于0-筛选架构"):
-            existDept = homePage.mannager_select_dept(loginPage)
+            existDept = homePage.mannager_select_dept(loginPage, "left")
             if existDept:
                 login.check_page(loginPage)
                 login.close_popup(loginPage, "close drawer")
@@ -584,7 +584,7 @@ class TestAgentHomePageP0:
                 login.check_page(loginPage)
 
         with allure.step("5.责任盘资源漏斗-未标记-未标记数大于0-筛选架构"):
-            existDept = homePage.mannager_select_dept(loginPage)
+            existDept = homePage.mannager_select_dept(loginPage, "left")
             if existDept:
                 login.check_page(loginPage)
                 login.close_popup(loginPage, "close drawer")
