@@ -69,8 +69,6 @@ def role_sessions(browser_chrome):
     :return: {role_name: {'context': context, 'page': page}}
     """
     # 定义所有可能的角色
-    # roles = ['agent', 'shop', 'zj', 'fz', 'syz', 'ml']
-    roles = ['pro_agent', 'pro_shop', 'pro_zj', 'cust_agent', 'cust_shop', 'cust_zj']
     sessions = {}
 
     class LazyRoleSessions:

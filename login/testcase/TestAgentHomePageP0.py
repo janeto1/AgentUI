@@ -426,6 +426,7 @@ class TestAgentHomePageP0:
             loginPage = pro_zj.page  # 直接使用已登录的 page
             login = pro_zj.login
             homePage = pro_zj.homePage
+            homePage.manager_locator_home_page(loginPage)
 
         with allure.step("- 登录检查首次加载页面"):
             login.check_page(loginPage)
@@ -537,6 +538,7 @@ class TestAgentHomePageP0:
             loginPage = pro_zj.page  # 直接使用已登录的 page
             login = pro_zj.login
             homePage = pro_zj.homePage
+            homePage.manager_locator_home_page(loginPage)
 
         with allure.step("- 我的责任盘-总户数-总户数大于0-触发检查"):
             responsibilityloc = "//div[text()='总户数']/following-sibling::div"

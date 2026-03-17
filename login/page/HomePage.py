@@ -260,3 +260,19 @@ class HomePage(BasePage):
         except Exception as e:
             # 元素不存在不影响执行
             return existDept
+
+    @UIlogging
+    def manager_locator_home_page(self, newPage: Page) -> None:
+        """
+        管理后台 - 定位首页
+        :param newPage:
+        :return:
+        """
+        homeLoc = newPage.get_by_role("menuitem", name="首页")
+        if homeLoc.count() > 0:
+            homeLoc.click()
+        else:
+            newPage.get_by_text("个人中心").click()
+            newPage.get_by_role("menuitem", name="首页").click()
+        newPage.wait_for_timeout(timeout=1000)
+        self.open_menu(newPage)

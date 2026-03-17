@@ -28,7 +28,7 @@ class EstateManager(BasePage):
         我的责任盘
         :return:
         """
-        self.page.wait_for_load_state(state="networkidle")
+        self.page.wait_for_load_state(state="load")
         estateManLoc = self.page.get_by_text("楼盘管理")
         estateManLoc.wait_for(state="visible", timeout=2000)
         estateManLoc.click()

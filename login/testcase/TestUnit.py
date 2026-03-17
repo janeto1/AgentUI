@@ -10,7 +10,7 @@ from login.page.model import AgentInfo
 @allure.feature("业务首页工作台")
 class TestAgentHomePageP0UIIT:
 
-    @pytest.mark.P4
+    @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("登录测试")
     def test_agent_home_middle_module(self,
