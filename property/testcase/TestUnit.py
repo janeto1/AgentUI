@@ -1,23 +1,25 @@
+# -*- coding: utf-8 -*-
+# @Time : 2025/9/2
+# @Author : ruanyf1
+import re
+
 import allure
 import pytest
 
+from base.SessionPageFactory import SessionBundle
 from login.page.model import AgentInfo
-from setting import *
-from utils.BaseTool import file_path
-from utils.YamlParse import YamlParse as yp
-
-"""
-上架二手房源+挂牌委托
-"""
-image_path = file_path('property', 'data', 'upload.png')
 
 
-@allure.feature("增加测试测试123-feature提交变更")
-class TestUnit:
+@allure.feature("房源P0用例检查")
+class TestPropertyCheckP0Unit:
 
-    # @pytest.mark.P4
-    def test_vip_entrust1(self,
-                          property_efftive_no
-                          ) -> None:
-        pass
-
+    @pytest.mark.P0
+    @allure.severity(allure.severity_level.BLOCKER)
+    @allure.story("经纪人-二手房源列表P0用例")
+    def test_agent_property_search(self, property_single_no):
+        """
+        二手房源P0用例检查
+        :param agent_session:
+        :return:
+        """
+        print(1234)

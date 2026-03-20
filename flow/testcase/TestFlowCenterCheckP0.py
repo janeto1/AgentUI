@@ -13,6 +13,7 @@ import time
 import allure
 import pytest
 
+from base.SessionPageFactory import SessionBundle
 from login.page.model import AgentInfo
 from utils.BaseTool import file_path
 
@@ -27,50 +28,47 @@ class TestFlowCenterCheckP0:
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("流程中心P0用例检查")
     @pytest.mark.run(order=1)
-    def test_zj_flow_center_check(self,
-                                  login,
-                                  flowCenter,
-                                  proEmployee: AgentInfo) -> None:
+    def test_zj_flow_center_check(self, pro_zj: SessionBundle) -> None:
         """
         检查流程中心P0用例
-        :param login:
-        :param homePage:
-        :param proEmployee:
+        :param pro_zj:
         :return:
         """
-        with allure.step("1.打开流程中心检查-待我处理"):
-            loginPage = login.agent_login(proEmployee.zjAcct, proEmployee.zjPwd, proEmployee.zjRole)
+        with allure.step("- 初始化页面对象"):
+            loginPage = pro_zj.page
+            login = pro_zj.login
+            flowCenter = pro_zj.flowCenter
+
+        with allure.step("- 打开流程中心检查-待我处理"):
             flowCenter.open_flow_menu(loginPage)
             login.select_by_text(loginPage, "待我处理")
             login.check_page(loginPage)
 
-        with allure.step("2.检查流程中心-我发起的"):
+        with allure.step("- 检查流程中心-我发起的"):
             login.select_by_role(loginPage, "menuitem", "我发起的")
             login.check_page(loginPage)
 
-        with allure.step("3.检查流程中心-我已处理"):
+        with allure.step("- 检查流程中心-我已处理"):
             login.select_by_role(loginPage, "menuitem", "我已处理")
             login.check_page(loginPage)
 
-        with allure.step("4.检查流程中心-我已处理-打开第一条流程查看"):
+        with allure.step("- 检查流程中心-我已处理-打开第一条流程查看"):
             flowDetailPage = flowCenter.chocie_first_flow(loginPage, "委托申请")
             login.check_page(flowDetailPage)
             login.close_page(flowDetailPage)
 
-        with allure.step("5.检查流程中心-抄送我的"):
+        with allure.step("- 检查流程中心-抄送我的"):
             login.select_by_role(loginPage, "menuitem", "抄送我的")
             login.check_page(loginPage)
 
-        with allure.step("6.检查流程中心-流程查询"):
+        with allure.step("- 检查流程中心-流程查询"):
             login.select_by_role(loginPage, "menuitem", "流程查询")
             login.check_page(loginPage)
 
-        with allure.step("7.检查流程中心-流程统计"):
+        with allure.step("- 检查流程中心-流程统计"):
             login.select_by_text(loginPage, "发起流程")
             login.check_page(loginPage)
 
-        with allure.step("8.清理数据"):
-            login.logout_manager(proEmployee.zjName, loginPage)
 
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
@@ -88,10 +86,10 @@ class TestFlowCenterCheckP0:
         :return:
         """
 
-        with allure.step("1.幕僚登录管理系统"):
+        with allure.step("- 幕僚登录管理系统"):
             loginPage = login.agent_login(proEmployee.mlAcct, proEmployee.mlPwd, proEmployee.mlRole)
 
-        with allure.step("2.流程检查-发起请假流程"):
+        with allure.step("- 流程检查-发起请假流程"):
             flowCenter.apply_qingjia_flow(loginPage, image_path)
             flowCenter.select_applied_flow(loginPage, "事假")
 
@@ -107,6 +105,6 @@ class TestFlowCenterCheckP0:
             else:
                 raise Exception(f"在{timeout}秒内未找到发起的请假流程")
 
-        with allure.step("3.流程检查-撤销发起的请假流程"):
+        with allure.step("- 流程检查-撤销发起的请假流程"):
             flowDetailPage = flowCenter.chocie_first_flow(loginPage, "请假申请流程")
             flowCenter.undo_applied_flow(flowDetailPage, "请假-事假")

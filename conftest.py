@@ -2,18 +2,23 @@
 # @Time : 2024/4/15 20:11
 # @Author : ruanyf1
 import shutil
+
+import os
 import allure
 from playwright.sync_api import sync_playwright, Page
 import pytest
-from customer.testcase.AddCustomer import AddCustomer
+
+from base.SessionPageFactory import SessionBundle, SessionPageFactory
 from login.page.HomePage import HomePage
 from login.page.Login import Login
 from login.testcase.EmployeeCards import EmployeeCards
 from property.testcase.PropertyUpshelf import PropertyUpShelf
 from setting import *
 from utils.LoggerDecorator import GlobalLoggingDriver
-import os
 from utils.TimeTool import now_str
+from utils.SessionManager import GlobalSessionManager
+from customer.testcase.AddCustomer import AddCustomer
+from typing import Any, Generator
 
 # 初始化全局日志对象
 logger = GlobalLoggingDriver.get_instance().get_logger()
@@ -52,11 +57,205 @@ def login(page):
     return Login(page)
 
 
+# ========== 角色级别的 fixture（每个角色只登录一次）==========
+# 适用场景：P0 用例，需要聚合登录，减少重复登录耗时
+
+@pytest.fixture(scope="session")
+def role_sessions(browser_chrome):
+    """
+    为每个角色创建独立的浏览器上下文（session 级别）
+    整个测试周期只创建一次，不同角色之间互不干扰
+    :param browser_chrome:
+    :return: {role_name: {'context': context, 'page': page}}
+    """
+    # 定义所有可能的角色
+    sessions = {}
+
+    class LazyRoleSessions:
+        """懒加载角色会话管理器"""
+
+        def __getitem__(self, role: str):
+            """当访问 sessions[role] 时，如果不存在则创建"""
+            if role not in sessions:
+                logger.info(f"[懒加载] 首次创建角色 {role} 的会话...")
+                # 创建浏览器上下文和页面
+                context = browser_chrome.new_context(no_viewport=True)
+                page = context.new_page()
+                # 注册到会话管理器
+                GlobalSessionManager.register_role(role, context, page)
+                # 保存到 sessions 字典
+                sessions[role] = {'context': context, 'page': page}
+                logger.info(f"[懒加载] 角色 {role} 会话创建完成")
+            return sessions[role]
+
+        def get(self, role: str, default=None):
+            """支持 .get() 方法"""
+            try:
+                return self[role]
+            except KeyError:
+                return default
+
+        def keys(self):
+            """返回已创建的角色列表"""
+            return sessions.keys()
+
+        def close_all(self):
+            """关闭所有已创建的会话"""
+            logger.info(f"关闭 {len(sessions)} 个角色的会话...")
+            for session_data in sessions.values():
+                session_data['context'].close()
+            sessions.clear()
+
+    # 返回懒加载代理对象
+    lazy_sessions = LazyRoleSessions()
+    yield lazy_sessions
+
+    lazy_sessions.close_all()
+
+
+def role_page(session, role: str, acct: str, pwd: str, empNo: str) -> SessionBundle:
+    """
+    获取指定角色的页面
+    :param session:
+    :param role:
+    :param acct:
+    :param pwd:
+    :param empNo:
+    :return:
+    """
+    # 检查是否已登录
+    if not GlobalSessionManager.is_logged_in(role):
+        # 初始化账户信息      
+        session_page = session[role]['page']
+        employee = EmployeeCards(session_page)
+        employee_info = employee.employee_cards(user=acct, pwd=pwd, empNo=empNo)
+        
+        logger.info(f"\n{'=' * 60}")
+        logger.info(f"[首次] {role} 角色执行登录...")
+        logger.info(f"{'=' * 60}\n")
+
+        # 处理及注册账号信息
+        emp_acct = employee_info.agentAcct
+        emp_pwd = employee_info.agentPwd
+        emp_role = employee_info.agentRole
+        emp_name = employee_info.agentName
+        emp_no = employee_info.agentEmpNo
+
+        if role.endswith('_shop'):
+            emp_acct = employee_info.shopAcct
+            emp_pwd = employee_info.shopPwd
+            emp_role = employee_info.shopRole
+            emp_name = employee_info.shopName
+            emp_no = employee_info.shopEmpNo
+        elif role.endswith('_zj'):
+            emp_acct = employee_info.zjAcct
+            emp_pwd = employee_info.zjPwd
+            emp_role = employee_info.zjRole
+            emp_name = employee_info.zjName
+            emp_no = employee_info.zjEmpNo
+
+        role_login = Login(session_page)
+        role_login_page = role_login.agent_login(
+            emp_acct,
+            emp_pwd,
+            emp_role
+        )
+
+        # 创建 SessionBundle
+        session_bundle = SessionPageFactory.create_session_bundle(role_login_page, employee_info, role)
+        
+        # 标记为已登录（同时保存 session_bundle）
+        user_info = {
+            'userName': emp_acct,
+            'role': role,
+            'empNo': emp_no,
+            'name': emp_name
+        }
+        GlobalSessionManager.mark_logged_in(role, user_info, session_bundle)
+        return session_bundle
+    else:
+        logger.info(f"\n[复用] {role} 角色已登录，复用会话\n")
+        # 直接返回之前保存的 SessionBundle
+        return GlobalSessionManager.get_session_bundle(role)
+
+
+@pytest.fixture(scope="class")
+def pro_agent(role_sessions) -> Generator[SessionBundle, Any, None]:
+    """
+    房源方-经纪人登录控制，（session 级别，只登录一次）
+    :param role_sessions:
+    :return: SessionBundle
+    """
+    role = 'pro_agent'
+    sessions = role_page(session=role_sessions, role=role, acct=P_AGENT_ACCT, pwd=P_AGENT_PWD_ENTRY, empNo=P_AGENT_NO)
+    yield sessions
+
+
+@pytest.fixture(scope="class")
+def cust_agent(role_sessions) -> Generator[SessionBundle, Any, None]:
+    """
+    客源方-经纪人登录控制，（session 级别，只登录一次）
+    :param role_sessions:
+    :return: SessionBundle
+    """
+    role = 'cust_agent'
+    sessions = role_page(session=role_sessions, role=role, acct=C_AGENT_ACCT, pwd=C_AGENT_PWD_ENTRY, empNo=C_AGENT_NO)
+    yield sessions
+
+
+@pytest.fixture(scope="class")
+def pro_shop(role_sessions) -> Generator[SessionBundle, Any, None]:
+    """
+    房源方-店长角色登录 fixture（session 级别，只登录一次）
+    :param role_sessions:
+    :return: SessionBundle - 包含 page, login, homePage, loginName
+    """
+    role = 'pro_shop'
+    sessions = role_page(session=role_sessions, role=role, acct=P_AGENT_ACCT, pwd=P_AGENT_PWD_ENTRY, empNo=P_AGENT_NO)
+    yield sessions
+
+
+@pytest.fixture(scope="class")
+def cust_shop(role_sessions) -> Generator[SessionBundle, Any, None]:
+    """
+    客源方-店长角色登录 fixture（session 级别，只登录一次）
+    :param role_sessions:
+    :return: SessionBundle - 包含 page, login, homePage, loginName
+    """
+    role = 'cust_shop'
+    sessions = role_page(session=role_sessions, role=role, acct=C_AGENT_ACCT, pwd=C_AGENT_PWD_ENTRY, empNo=C_AGENT_NO)
+    yield sessions
+
+
+@pytest.fixture(scope="class")
+def pro_zj(role_sessions) -> Generator[SessionBundle, Any, None]:
+    """
+    房源方-总监角色登录 fixture（class级别，但通过 GlobalSessionManager 实现 session 效果）
+    :param role_sessions:
+    :return: SessionBundle - 包含 page, login, homePage, loginName
+    """
+    role = 'pro_zj'
+    sessions = role_page(session=role_sessions, role=role, acct=P_AGENT_ACCT, pwd=P_AGENT_PWD_ENTRY, empNo=P_AGENT_NO)
+    yield sessions
+
+
+@pytest.fixture(scope="class")
+def cust_zj(role_sessions) -> Generator[SessionBundle, Any, None]:
+    """
+    客源方-总监角色登录 fixture（class级别，但通过 GlobalSessionManager 实现 session 效果）
+    :param role_sessions:
+    :return: SessionBundle - 包含 page, login, homePage, loginName
+    """
+    role = 'cust_zj'
+    sessions = role_page(session=role_sessions, role=role, acct=C_AGENT_ACCT, pwd=C_AGENT_PWD_ENTRY, empNo=C_AGENT_NO)
+    yield sessions
+
+
 @pytest.fixture(scope="class")
 def homePage(page):
     """
-    初始化首页
-    :param page:
+    初始化首页（Class级别 - 手动控制模式）
+    :param page: class级别的 page
     :return:
     """
     return HomePage(page)

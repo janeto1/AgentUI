@@ -59,7 +59,7 @@ class CustomerSearch(BasePage):
         newPage.get_by_role("button", name="搜索").click()
 
     @UIlogging
-    def search_customer_byType(self, newPage: Page, role: str) -> None:
+    def search_customer_byType(self, newPage: Page, role: str) -> Page:
         """
         租购类型筛选
         :param newPage:

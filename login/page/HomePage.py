@@ -2,8 +2,7 @@
 # @Time : 2025/8/20
 # @Author : ruanyf1
 import re
-import time
-from playwright.async_api import Page, Locator
+from playwright.async_api import Page
 from base.BasePage import BasePage
 from utils.LoggerDecorator import UIlogging
 
@@ -178,7 +177,9 @@ class HomePage(BasePage):
         :param newPage:
         :return:
         """
-        newPage.locator(locatorStr).click()
+        loc = newPage.locator(locatorStr).last
+        loc.wait_for(state="visible", timeout=1000)
+        loc.click()
 
     @UIlogging
     def home_locator_count(self, newPage: Page, locatorStr: str = None) -> int:
@@ -265,3 +266,19 @@ class HomePage(BasePage):
         except Exception as e:
             # 元素不存在不影响执行
             return existDept
+
+    @UIlogging
+    def manager_locator_home_page(self, newPage: Page) -> None:
+        """
+        管理后台 - 定位首页
+        :param newPage:
+        :return:
+        """
+        homeLoc = newPage.get_by_role("menuitem", name="首页")
+        if homeLoc.count() > 0:
+            homeLoc.click()
+        else:
+            newPage.get_by_text("个人中心").click()
+            newPage.get_by_role("menuitem", name="首页").click()
+        newPage.wait_for_timeout(timeout=1000)
+        self.open_menu(newPage)
