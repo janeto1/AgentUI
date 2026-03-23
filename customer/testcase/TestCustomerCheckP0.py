@@ -192,7 +192,7 @@ class TestCustomerCheckP0:
             custDetail = cust_zj.custDetail
 
         with allure.step("- 登录打开客源详情页面"):
-            login.select_by_text(loginPage, "客源管理")
+            # login.select_by_text(loginPage, "客源管理")
             login.select_by_role(loginPage, "menuitem", "客源列表")
             login.select_by_role(loginPage, "tab", "客源列表")
             customerDetail = custSearch.search_customer_byType(loginPage, "manager")
