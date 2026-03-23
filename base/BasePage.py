@@ -299,7 +299,7 @@ class BasePage:
 
         # 给弹窗一些出现的时间，但使用更短的固定等待
         newPage.wait_for_load_state("load")
-        newPage.wait_for_timeout(3000)
+        newPage.wait_for_timeout(5000)
 
         handlers = ROLE_HANDLERS.get(role, [])
         for handler in handlers:

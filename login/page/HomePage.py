@@ -217,7 +217,7 @@ class HomePage(BasePage):
         :param newPage:
         :return:
         """
-        newPage.locator("span").filter(has_text=re.compile(rf"^{accountName}$")).click()
+        newPage.locator("span").filter(has_text=re.compile(rf"^{accountName}$")).first.click()
 
     @UIlogging
     def shop_group_schedule(self, newPage: Page) -> None:
