@@ -13,7 +13,7 @@ from login.page.model import AgentInfo
 @allure.feature("房源P0用例检查")
 class TestPropertyCheckP0Unit:
 
-    @pytest.mark.P0
+
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("经纪人-二手房源列表P0用例")
     def test_agent_property_search(self, property_single_no):

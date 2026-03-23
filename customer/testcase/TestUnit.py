@@ -16,7 +16,7 @@ class TestUnit:
 
 
 
-    @pytest.mark.P0
+
     @pytest.mark.parametrize("customer_rent_no",
                              [{"phone": CUST_PHONE}],
                              indirect=True)
