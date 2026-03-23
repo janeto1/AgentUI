@@ -373,3 +373,12 @@ class PropertyDetail(BasePage):
         newPage.wait_for_timeout(1000)
         newPage.get_by_role("button", name="取消").click()
         return phoneNum
+
+    @UIlogging
+    def property_weihu_menu(self, newPage: Page, menuName: str) -> None:
+        """
+         房源维护-打开钥匙
+        :param newPage:
+        :return:
+        """
+        newPage.locator("dd").filter(has_text=menuName).click()

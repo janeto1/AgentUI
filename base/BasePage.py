@@ -155,7 +155,8 @@ class BasePage:
         """
         try:
             locator.first.wait_for(state="visible", timeout=timeout)
-            if locator.first.is_enabled(timeout=timeout) and locator.count() > 0:
+            # if locator.first.is_enabled(timeout=timeout) and locator.count() > 0:
+            if locator.count() > 0:
                 locator.first.click()
                 logger.debug(f"首页弹框-成功点击元素: {locator}")
         except Exception as e:
@@ -253,14 +254,23 @@ class BasePage:
         self.wait_and_click(zhouer_button)
 
     @UIlogging
-    def _handle_vedio_personal(self, newPage: Page):
+    def _handle_vedio_agent(self, newPage: Page):
         """
-        个人视频号未连接弹框 - 20260312
+        经纪人-个人视频号未连接弹框 - 20260312
         :param newPage:
         :return:
         """
-        vedio_button = newPage.locator(
-            "xpath=//div[text()='视频号']/following-sibling::img")
+        vedio_button = newPage.locator(".w-18")
+        self.wait_and_click(vedio_button)
+
+    @UIlogging
+    def _handle_vedio_manager(self, newPage: Page):
+        """
+        经纪人-个人视频号未连接弹框 - 20260312
+        :param newPage:
+        :return:
+        """
+        vedio_button = newPage.locator(".flex-between-align-center > .w-18")
         self.wait_and_click(vedio_button)
 
     @UIlogging
@@ -273,23 +283,23 @@ class BasePage:
         """
 
         ROLE_HANDLERS = {
-            'agent': [self._handle_vedio_personal, self._handle_new_year, self._handle_all, self._handle_good_property,
+            'agent': [self._handle_vedio_agent, self._handle_new_year, self._handle_all, self._handle_good_property,
                       self._handle_new_feature],
-            'shop': [self._handle_vedio_personal, self._handle_shop_uper, self._handle_all, self._handle_good_property,
+            'shop': [self._handle_vedio_agent, self._handle_shop_uper, self._handle_all, self._handle_good_property,
                      self._handle_new_feature,
                      self._handle_zhouer],
-            'zj': [self._handle_vedio_personal, self._handle_manager_uper, self._handle_all, self._handle_new_feature,
+            'zj': [self._handle_vedio_manager, self._handle_manager_uper, self._handle_all, self._handle_new_feature,
                    self._handle_zhouer],
-            'fz': [self._handle_vedio_personal, self._handle_manager_uper, self._handle_all, self._handle_new_feature,
+            'fz': [self._handle_vedio_manager, self._handle_manager_uper, self._handle_all, self._handle_new_feature,
                    self._handle_zhouer],
-            'syz': [self._handle_vedio_personal, self._handle_manager_uper, self._handle_all, self._handle_new_feature,
+            'syz': [self._handle_vedio_manager, self._handle_manager_uper, self._handle_all, self._handle_new_feature,
                     self._handle_zhouer],
             'ml': [],
         }
 
         # 给弹窗一些出现的时间，但使用更短的固定等待
         newPage.wait_for_load_state("load")
-        newPage.wait_for_timeout(2000)
+        newPage.wait_for_timeout(3000)
 
         handlers = ROLE_HANDLERS.get(role, [])
         for handler in handlers:
@@ -681,6 +691,20 @@ class BasePage:
         """
         with newPage.expect_popup() as page_info:
             newPage.get_by_text(tab_name, exact=True).click()
+        openNewPage = page_info.value
+        return openNewPage
+
+    @UIlogging
+    def open_newpage_by_role(self, newPage: Page, tab_name: str, button_name: str):
+        """
+         关键字打开新页面,例如预约实勘
+        :param newPage:
+        :param tab_name:
+        :param button_name:
+        :return:
+        """
+        with newPage.expect_popup() as page_info:
+            newPage.get_by_role(tab_name, name=button_name).click()
         openNewPage = page_info.value
         return openNewPage
 

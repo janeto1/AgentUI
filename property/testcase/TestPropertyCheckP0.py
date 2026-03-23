@@ -95,6 +95,231 @@ class TestPropertyCheckP0:
 
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
+    @allure.story("经纪人-二手房源详情-房源维护")
+    def test_agent_property_detail(self, pro_agent: SessionBundle):
+        """
+        二手房源P0用例检查
+        :param pro_agent:
+        :return:
+        """
+        with allure.step("- 初始化页面对象"):
+            loginPage = pro_agent.page
+            login = pro_agent.login
+            proSearch = pro_agent.proSearch
+            proDetail = pro_agent.proDetail
+
+        with allure.step("- 检查二手-选择我的房源第一套房源"):
+            login.select_by_text(loginPage, "房源管理")
+            proDetailPage = proSearch.choice_first_property()
+            login.check_page(proDetailPage)
+
+        with allure.step("- 检查二手-我的房源详情-房源维护"):
+            login.select_by_text(proDetailPage, "房源维护")
+            login.check_page(proDetailPage)
+
+        with allure.step("- 检查二手-我的房源详情-房源维护-申请验真"):
+            login.select_by_text(proDetailPage, "申请验真")
+            login.check_page(proDetailPage)
+            login.close_popup(proDetailPage, "Close")
+
+        with allure.step("- 检查二手-我的房源详情-房源维护-申请挂牌委托"):
+            login.select_by_text(proDetailPage, "申请挂牌委托")
+            login.check_page(proDetailPage)
+            login.close_popup(proDetailPage, "Close")
+
+        with allure.step("- 检查二手-我的房源详情-房源维护-申请VIP委托"):
+            login.select_by_text(proDetailPage, "申请VIP委托")
+            login.check_page(proDetailPage)
+            login.close_popup(proDetailPage, "Close")
+
+        with allure.step("- 检查二手-我的房源详情-房源维护-申请实勘"):
+            login.select_by_text(proDetailPage, "实勘管理")
+            shikanPage = login.open_newpage_by_role(proDetailPage, "button", "预约实勘")
+            login.check_page(shikanPage)
+            login.close_page(shikanPage)
+
+        with allure.step("- 检查二手-我的房源详情-房源维护-钥匙管理"):
+            proDetail.property_weihu_menu(proDetailPage, '钥匙管理')
+            login.check_page(proDetailPage)
+            login.close_popup(proDetailPage, "Close")
+
+        with allure.step("- 检查二手-我的房源详情-房源维护-申请下架"):
+            login.select_by_text(proDetailPage, "房源维护")
+            downPage = login.open_newpage_by_text(proDetailPage, "申请下架")
+            login.check_page(downPage)
+            login.close_page(downPage)
+
+        with allure.step("- 检查二手-我的房源详情-房源维护-售价调整"):
+            pricePage = login.open_newpage_by_text(proDetailPage, "售价调整")
+            login.check_page(pricePage)
+            login.close_page(pricePage)
+
+        with allure.step("- 检查二手-我的房源详情-房源维护-出售信息维护"):
+            proDetail.property_weihu_menu(proDetailPage, '出售信息维护')
+            login.check_page(proDetailPage)
+            login.close_popup(proDetailPage, "Close")
+
+        with allure.step("- 检查二手-我的房源详情-房源维护-交易条件维护"):
+            login.select_by_text(proDetailPage, "交易条件维护")
+            login.check_page(proDetailPage)
+            login.close_popup(proDetailPage, "取消")
+
+        with allure.step("- 检查二手-我的房源详情-房源维护-产权背景维护"):
+            proDetail.property_weihu_menu(proDetailPage, '产权背景维护')
+            login.check_page(proDetailPage)
+            login.close_popup(proDetailPage, "Close")
+
+        with allure.step("- 检查二手-我的房源详情-房源维护-证件材料管理"):
+            login.select_by_text(proDetailPage, '证件材料管理')
+            login.check_page(proDetailPage)
+            login.close_popup(proDetailPage, "关闭")
+
+        with allure.step("- 检查二手-我的房源详情-房源维护-房源电话管理"):
+            login.select_by_text(proDetailPage, '房源电话管理')
+            login.check_page(proDetailPage)
+            login.close_popup(proDetailPage, "关闭")
+
+        with allure.step("- 检查二手-我的房源详情-房源维护-带看要求管理"):
+            login.select_by_text(proDetailPage, "房源维护")
+            login.select_by_text(proDetailPage, '带看要求管理')
+            login.check_page(proDetailPage)
+            login.close_popup(proDetailPage, "取消")
+
+        with allure.step("- 检查二手-我的房源详情-房源维护-带看要求管理"):
+            proDetail.property_weihu_menu(proDetailPage, '改盘')
+            login.check_page(proDetailPage)
+            login.close_popup(proDetailPage, "Close")
+
+        with allure.step("- 检查二手-我的房源详情-房源维护-带看要求管理"):
+            login.select_by_text(proDetailPage, '业主信息维护')
+            login.check_page(proDetailPage)
+            login.close_popup(proDetailPage, "Close")
+
+        with allure.step("- 检查二手-我的房源详情-房源维护-放公"):
+            login.select_by_text(proDetailPage, "房源维护")
+            fanggongPage = login.open_newpage_by_text(proDetailPage, "放公")
+            login.check_page(fanggongPage)
+            login.close_page(fanggongPage)
+
+        with allure.step("- 检查二手-我的房源详情-房源维护-官网账号权限"):
+            proDetail.property_weihu_menu(proDetailPage, '官网账号权限')
+            login.check_page(proDetailPage)
+            login.close_popup(proDetailPage, "Close")
+
+        with allure.step("- 检查二手-我的房源详情-房源维护-必看好房"):
+            proDetail.select_by_text(proDetailPage, '必看好房')
+            login.check_page(proDetailPage)
+            login.close_popup(proDetailPage, "Close")
+
+        with allure.step("- 清理数据"):
+            login.close_page(proDetailPage)
+
+    @pytest.mark.P0
+    @allure.severity(allure.severity_level.BLOCKER)
+    @allure.story("经纪人-租赁房源详情-房源维护")
+    def test_agent_rent_detail(self, pro_agent: SessionBundle):
+        """
+        租赁房源P0用例检查
+        :param pro_agent:
+        :return:
+        """
+        with allure.step("- 初始化页面对象"):
+            loginPage = pro_agent.page  # 直接使用已登录的 page
+            login = pro_agent.login
+            proSearch = pro_agent.proSearch
+            proDetail = pro_agent.proDetail
+
+        with allure.step("- 检查租赁-选择我的房源第一套房源"):
+            login.select_by_text(loginPage, "房源管理")
+            login.wait_for_page(loginPage, timeout=1000)
+            login.select_by_text(loginPage, "租赁房源")
+            proSearch.select_rent_property_list(loginPage, 1, "我的房源")
+            proDetailPage = proSearch.choice_first_property()
+            login.check_page(proDetailPage)
+
+        with allure.step("- 检查租赁-我的房源详情-房源维护"):
+            login.select_by_text(proDetailPage, "房源维护")
+            login.check_page(proDetailPage)
+
+        with allure.step("- 检查租赁-我的房源详情-房源维护-申请验真"):
+            login.select_by_text(proDetailPage, "申请验真")
+            login.check_page(proDetailPage)
+            login.close_popup(proDetailPage, "Close")
+
+        with allure.step("- 检查租赁-我的房源详情-房源维护-申请挂牌委托"):
+            login.select_by_text(proDetailPage, "申请挂牌委托")
+            login.check_page(proDetailPage)
+            login.close_popup(proDetailPage, "Close")
+
+        with allure.step("- 检查租赁-我的房源详情-房源维护-申请VIP委托"):
+            login.select_by_text(proDetailPage, "申请VIP委托")
+            login.check_page(proDetailPage)
+            login.close_popup(proDetailPage, "Close")
+
+        with allure.step("- 检查租赁-我的房源详情-房源维护-照片管理"):
+            proDetail.property_weihu_menu(proDetailPage, "照片管理")
+            picturePage = login.open_newpage_by_role(proDetailPage, "button", "申请")
+            login.check_page(picturePage)
+            login.close_page(picturePage)
+            login.close_popup(proDetailPage, "Close")
+
+        with allure.step("- 检查租赁-我的房源详情-房源维护-房屋核验"):
+            proDetail.property_weihu_menu(proDetailPage, '房屋核验')
+            login.check_page(proDetailPage)
+            login.close_popup(proDetailPage, "关闭")
+
+        with allure.step("- 检查租赁-我的房源详情-房源维护-钥匙管理"):
+            proDetail.property_weihu_menu(proDetailPage, '钥匙管理')
+            login.check_page(proDetailPage)
+            login.close_popup(proDetailPage, "Close")
+
+        with allure.step("- 检查租赁-我的房源详情-房源维护-申请下架"):
+            login.select_by_text(proDetailPage, "房源维护")
+            downPage = login.open_newpage_by_text(proDetailPage, "申请下架")
+            login.check_page(downPage)
+            login.close_page(downPage)
+
+        with allure.step("- 检查租赁-我的房源详情-房源维护-出租类型变更"):
+            typeChangePage = login.open_newpage_by_text(proDetailPage, "出租类型变更")
+            login.check_page(typeChangePage)
+            login.close_page(typeChangePage)
+
+        with allure.step("- 检查租赁-我的房源详情-房源维护-租金调整"):
+            login.select_by_text(proDetailPage, "租金调整")
+            login.check_page(proDetailPage)
+            login.close_popup(proDetailPage, "取消")
+
+        with allure.step("- 检查租赁-我的房源详情-房源维护-出租信息维护"):
+            proDetail.property_weihu_menu(proDetailPage, '出租信息维护')
+            login.check_page(proDetailPage)
+            login.close_popup(proDetailPage, "Close")
+
+        with allure.step("- 检查租赁-我的房源详情-房源维护-房源等级修改"):
+            login.select_by_text(proDetailPage, "房源等级修改")
+            login.check_page(proDetailPage)
+            login.close_popup(proDetailPage, "Close")
+
+        with allure.step("- 检查租赁-我的房源详情-房源维护-房源电话管理"):
+            login.select_by_text(proDetailPage, '房源电话管理')
+            login.check_page(proDetailPage)
+            login.close_popup(proDetailPage, "关闭")
+
+        with allure.step("- 检查租赁-我的房源详情-房源维护-放公"):
+            login.select_by_text(proDetailPage, "房源维护")
+            fanggongPage = login.open_newpage_by_text(proDetailPage, "放公")
+            login.check_page(fanggongPage)
+            login.close_page(fanggongPage)
+
+        with allure.step("- 检查租赁-我的房源详情-房源维护-官网账号权限"):
+            proDetail.property_weihu_menu(proDetailPage, '官网账号权限')
+            login.check_page(proDetailPage)
+            login.close_popup(proDetailPage, "Close")
+
+        with allure.step("- 清理数据"):
+            login.close_page(proDetailPage)
+
+    @pytest.mark.P0
+    @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("店长-二手房源详情P0用例")
     def test_shop_ershou_property_detail(self, pro_shop: SessionBundle):
         """
@@ -165,8 +390,8 @@ class TestPropertyCheckP0:
             login.select_by_role(proDetailPage, "tab", "任务跟踪")
             login.check_page(proDetailPage)
 
-        with allure.step("- 检查二手-我的房源详情-房源维护"):
-            login.select_by_text(proDetailPage, "房源维护")
+        with allure.step("- 检查二手-我的房源详情TAB-同业动态"):
+            login.select_by_role(proDetailPage, "tab", "同业动态")
             login.check_page(proDetailPage)
 
         with allure.step("- 检查二手-我的房源详情-理盘"):

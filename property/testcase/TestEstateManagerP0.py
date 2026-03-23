@@ -46,6 +46,11 @@ class TestEstateManagerP0:
             login.check_page(estatePage)
             login.close_page(estatePage)
 
+        with allure.step("- 检查小区挂牌页面"):
+            login.select_by_role(loginPage, "menuitem", "小区挂牌")
+            login.check_page(loginPage)
+
+
         with allure.step("- 检查楼盘看板"):
             login.select_by_role(loginPage, "menuitem", "楼盘看板")
             login.check_page(loginPage)

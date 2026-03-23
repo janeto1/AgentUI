@@ -23,7 +23,6 @@ class Login(BasePage):
         :return:
         """
         self.page.goto(url, wait_until="commit", timeout=1000)
-        # self.debug_pause()
         # 存在未登出情况，再次退出重新登录
         # 老总部首页
         logout_buttons = self.page.locator("//span/img[@class='avatar-img']")

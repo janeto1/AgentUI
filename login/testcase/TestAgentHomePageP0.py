@@ -478,7 +478,7 @@ class TestAgentHomePageP0:
             login.check_page(loginPage)
 
         with allure.step("- 团队数据-人员盘点"):
-            existDept = homePage.mannager_select_dept(loginPage)
+            existDept = homePage.mannager_select_dept(loginPage, "middle")
             if existDept:
                 has_emploc = "(//tbody/tr[1]/td[last()]/div/span[text()='盘点'])[last()]"
                 has_empflag = homePage.is_element_visible(has_emploc)
@@ -566,7 +566,7 @@ class TestAgentHomePageP0:
                 login.check_page(loginPage)
 
         with allure.step("- 责任盘资源漏斗-未标记-未标记数大于0-筛选架构"):
-            existDept = homePage.mannager_select_dept(loginPage)
+            existDept = homePage.mannager_select_dept(loginPage, "left")
             if existDept:
                 login.check_page(loginPage)
                 login.close_popup(loginPage, "close drawer")
