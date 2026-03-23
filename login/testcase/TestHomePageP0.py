@@ -22,7 +22,6 @@ from login.page.model import AgentInfo
 class TestHomePageP0:
 
     @pytest.mark.skip(reason="首页改造跳过")
-    @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("经纪人首页白板用例检查")
     def test_agent_write_board(self,
@@ -120,7 +119,6 @@ class TestHomePageP0:
         login.logout_agent(proEmployee.agentName, loginPage)
 
     @pytest.mark.skip(reason="首页改造跳过")
-    @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("店长首页白板用例检查")
     def test_shop_write_board(self,
@@ -214,7 +212,6 @@ class TestHomePageP0:
         login.logout_agent(proEmployee.shopName, loginPage)
 
     @pytest.mark.skip(reason="首页改造跳过")
-    @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("总监首页白板用例检查")
     def test_zj_write_board(self,
