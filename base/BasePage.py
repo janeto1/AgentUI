@@ -5,6 +5,8 @@ import os
 import re
 from functools import wraps
 from playwright.sync_api import Page, Browser, Locator
+
+from setting import AGENT_HOME_URL, MANAGER_HOME_URL
 from utils.LoggerDecorator import UIlogging
 import logging
 
@@ -271,6 +273,20 @@ class BasePage:
         :param role: 角色编号 {0:'ml', 1: 'agent', 2: 'shop', 3: 'zj', 4: 'fz', 5: 'syz'}
         :return:
         """
+        ROLE_URLS = {
+            'zj': MANAGER_HOME_URL,
+            'fz': MANAGER_HOME_URL,
+            'syz': MANAGER_HOME_URL,
+            'agent': AGENT_HOME_URL,
+            'shop': AGENT_HOME_URL
+        }
+
+        # 根据角色重新加载对应页面
+        newPage.wait_for_load_state("load")
+        if role in ROLE_URLS:
+            target_url = ROLE_URLS[role]
+            logger.info(f"角色 {role} 重新加载页面：{target_url}")
+            newPage.goto(target_url)
 
         ROLE_HANDLERS = {
             'agent': [self._handle_vedio_personal, self._handle_new_year, self._handle_all, self._handle_good_property,
