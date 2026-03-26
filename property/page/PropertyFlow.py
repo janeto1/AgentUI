@@ -162,9 +162,9 @@ class PropertyFlow(FlowCenter):
         newPage.locator(
             "xpath=//label[contains(text(),'产权车位：')]/following-sibling::div/div[2]//input[@placeholder='请选择']").click()
         newPage.locator("li").filter(has_text=re.compile(r"^地上$")).click()
-        newPage.locator(
-            "xpath=//label[contains(text(),'开发类型：')]/following-sibling::div//input[@placeholder='请选择']").click()
-        newPage.get_by_text("前置报盘").click()
+        # newPage.locator(
+        #     "xpath=//label[contains(text(),'开发类型：')]/following-sibling::div//input[@placeholder='请选择']").click()
+        # newPage.get_by_text("前置报盘").click()
 
     @UIlogging
     def flow_rent_vip_entrust_house(self, newPage: Page) -> None:

@@ -8,7 +8,6 @@ from playwright.sync_api import Page
 from login.page.HomePage import HomePage
 from login.page.Login import Login
 from login.page.model import AgentInfo
-from login.testcase.EmployeeCards import EmployeeCards
 from property.page.PropertySearch import PropertySearch
 from property.page.PropertyDetail import PropertyDetail
 from property.page.EstateManager import EstateManager
@@ -63,7 +62,7 @@ class SessionPageFactory:
         }
 
     @staticmethod
-    def create_session_bundle(role_page: Page, employee: AgentInfo, role: str) -> SessionBundle:
+    def create_session_bundle(role_page: Page, login_name: str) -> SessionBundle:
         """
         创建完整的 SessionBundle
         :param session_page: 角色会话的 page
@@ -72,17 +71,6 @@ class SessionPageFactory:
         :return: SessionBundle
         """
         pages = SessionPageFactory.create_all_pages(role_page)
-
-        # 根据角色获取对应的登录名
-        login_name_map = {
-            'pro_agent': employee.agentName,
-            'cust_agent': employee.agentName,
-            'pro_shop': employee.shopName,
-            'cust_shop': employee.shopName,
-            'pro_zj': employee.zjName,
-            'cust_zj': employee.zjName
-        }
-        login_name = login_name_map.get(role, '')
 
         return SessionBundle(
             page=pages['page'],

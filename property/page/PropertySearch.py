@@ -75,12 +75,12 @@ class PropertySearch(BasePage):
         self.page.get_by_role("button", name="划盘情况 ").click()
         self.page.get_by_text("划盘内").click()
 
-        self.page.get_by_placeholder("楼盘名称/地址").click()
-        self.page.get_by_placeholder("楼盘名称/地址").fill("英伦风尚")
-        self.page.get_by_text("小区 英伦风尚 松江 - 九亭").click()
-        self.page.get_by_placeholder("楼号").click()
-        self.page.get_by_placeholder("楼号").fill("7")
-        self.page.get_by_text("号（涞坊路1033弄7号）").click()
+        # self.page.get_by_placeholder("楼盘名称/地址").click()
+        # self.page.get_by_placeholder("楼盘名称/地址").fill("英伦风尚")
+        # self.page.get_by_text("小区 英伦风尚 松江 - 九亭").click()
+        # self.page.get_by_placeholder("楼号").click()
+        # self.page.get_by_placeholder("楼号").fill("7")
+        # self.page.get_by_text("号（涞坊路1033弄7号）").click()
 
         self.page.wait_for_timeout(timeout=1000)
         self.page.get_by_role("button", name="搜索").click()

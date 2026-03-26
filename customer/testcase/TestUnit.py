@@ -17,11 +17,12 @@ class TestUnit:
 
 
 
-    @pytest.mark.parametrize("customer_rent_no",
-                             [{"phone": CUST_PHONE}],
+    # @pytest.mark.P4
+    @pytest.mark.parametrize("customer_sale_no",
+                             [{"phone": "15821536562"}],
                              indirect=True)
     def test_agent_customer_detail(self,
-                                   customer_rent_no):
+                                   customer_sale_no):
         """
         客源详情P0用例
         :param login:
@@ -29,4 +30,4 @@ class TestUnit:
         :param custEmployee:
         :return:
         """
-        print(customer_rent_no)
+        print(customer_sale_no)

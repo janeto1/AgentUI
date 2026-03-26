@@ -28,7 +28,7 @@ class AddCustomer:
         self.homePage = HomePage(page)
         self.cust = Customer(page)
         self.custSearch = CustomerSearch(page)
-        self.employee = EmployeeCards(page)
+        self.employee = EmployeeCards()
         self.case_sale = yp.read_yaml(file_path('customer', 'data', 'DataCustomer.yaml'), 'saleCustomer')
         self.case_rent = yp.read_yaml(file_path('customer', 'data', 'DataCustomer.yaml'), 'rentCustomer')
 

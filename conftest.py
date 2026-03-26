@@ -113,141 +113,172 @@ def role_sessions(browser_chrome):
     lazy_sessions.close_all()
 
 
-def role_page(session, role: str, acct: str, pwd: str, empNo: str) -> SessionBundle:
+def role_page(session,
+              role_page: str,
+              acct: str,
+              pwd: str,
+              emp_no: str,
+              emp_name: str,
+              role: str) -> SessionBundle:
     """
     获取指定角色的页面
-    :param session:
-    :param role:
-    :param acct:
-    :param pwd:
-    :param empNo:
-    :return:
+    :param session: 
+    :param role_page: 
+    :param acct: 
+    :param pwd: 
+    :param emp_no:
+    :param emp_name: 
+    :param role: 
+    :return: 
     """
     # 检查是否已登录
-    if not GlobalSessionManager.is_logged_in(role):
+    if not GlobalSessionManager.is_logged_in(role_page):
         # 初始化账户信息      
-        session_page = session[role]['page']
-        employee = EmployeeCards(session_page)
-        employee_info = employee.employee_cards(user=acct, pwd=pwd, empNo=empNo)
-        
+        session_page = session[role_page]['page']
+
         logger.info(f"\n{'=' * 60}")
-        logger.info(f"[首次] {role} 角色执行登录...")
+        logger.info(f"[首次] {role_page} 角色执行登录...")
         logger.info(f"{'=' * 60}\n")
-
-        # 处理及注册账号信息
-        emp_acct = employee_info.agentAcct
-        emp_pwd = employee_info.agentPwd
-        emp_role = employee_info.agentRole
-        emp_name = employee_info.agentName
-        emp_no = employee_info.agentEmpNo
-
-        if role.endswith('_shop'):
-            emp_acct = employee_info.shopAcct
-            emp_pwd = employee_info.shopPwd
-            emp_role = employee_info.shopRole
-            emp_name = employee_info.shopName
-            emp_no = employee_info.shopEmpNo
-        elif role.endswith('_zj'):
-            emp_acct = employee_info.zjAcct
-            emp_pwd = employee_info.zjPwd
-            emp_role = employee_info.zjRole
-            emp_name = employee_info.zjName
-            emp_no = employee_info.zjEmpNo
 
         role_login = Login(session_page)
         role_login_page = role_login.agent_login(
-            emp_acct,
-            emp_pwd,
-            emp_role
+            acct,
+            pwd,
+            role
         )
-
         # 创建 SessionBundle
-        session_bundle = SessionPageFactory.create_session_bundle(role_login_page, employee_info, role)
-        
+        session_bundle = SessionPageFactory.create_session_bundle(role_login_page, emp_name)
+
         # 标记为已登录（同时保存 session_bundle）
         user_info = {
-            'userName': emp_acct,
+            'userName': acct,
             'role': role,
             'empNo': emp_no,
             'name': emp_name
         }
-        GlobalSessionManager.mark_logged_in(role, user_info, session_bundle)
+        GlobalSessionManager.mark_logged_in(role_page, user_info, session_bundle)
         return session_bundle
     else:
-        logger.info(f"\n[复用] {role} 角色已登录，复用会话\n")
+        logger.info(f"\n[复用] {role}: {role_page} 角色已登录，复用会话\n")
         # 直接返回之前保存的 SessionBundle
-        return GlobalSessionManager.get_session_bundle(role)
+        return GlobalSessionManager.get_session_bundle(role_page)
 
 
 @pytest.fixture(scope="class")
 def pro_agent(role_sessions) -> Generator[SessionBundle, Any, None]:
     """
-    房源方-经纪人登录控制，（session 级别，只登录一次）
-    :param role_sessions:
-    :return: SessionBundle
+    房源方 - 经纪人登录控制
     """
-    role = 'pro_agent'
-    sessions = role_page(session=role_sessions, role=role, acct=P_AGENT_ACCT, pwd=P_AGENT_PWD_ENTRY, empNo=P_AGENT_NO)
+    employee = EmployeeCards()
+    employee_info = employee.employee_cards(user=P_AGENT_ACCT, pwd=P_AGENT_PWD_ENTRY, empNo=P_AGENT_NO)
+    role_name = employee_info.agentAcct
+    sessions = role_page(session=role_sessions,
+                         role_page=role_name,
+                         acct=employee_info.agentAcct,
+                         pwd=employee_info.agentPwd,
+                         emp_no=employee_info.agentEmpNo,
+                         emp_name=employee_info.agentName,
+                         role=employee_info.agentRole)
     yield sessions
 
 
 @pytest.fixture(scope="class")
 def cust_agent(role_sessions) -> Generator[SessionBundle, Any, None]:
     """
-    客源方-经纪人登录控制，（session 级别，只登录一次）
-    :param role_sessions:
-    :return: SessionBundle
+    客源方 - 经纪人登录控制，（session
     """
-    role = 'cust_agent'
-    sessions = role_page(session=role_sessions, role=role, acct=C_AGENT_ACCT, pwd=C_AGENT_PWD_ENTRY, empNo=C_AGENT_NO)
+    employee = EmployeeCards()
+    employee_info = employee.employee_cards(user=C_AGENT_ACCT, pwd=C_AGENT_PWD_ENTRY, empNo=C_AGENT_NO)
+    role_name = employee_info.agentAcct
+    sessions = role_page(session=role_sessions,
+                         role_page=role_name,
+                         acct=employee_info.agentAcct,
+                         pwd=employee_info.agentPwd,
+                         emp_no=employee_info.agentEmpNo,
+                         emp_name=employee_info.agentName,
+                         role=employee_info.agentRole)
+
     yield sessions
 
 
 @pytest.fixture(scope="class")
 def pro_shop(role_sessions) -> Generator[SessionBundle, Any, None]:
     """
-    房源方-店长角色登录 fixture（session 级别，只登录一次）
-    :param role_sessions:
-    :return: SessionBundle - 包含 page, login, homePage, loginName
+    房源方 - 店长角色登录
     """
-    role = 'pro_shop'
-    sessions = role_page(session=role_sessions, role=role, acct=P_AGENT_ACCT, pwd=P_AGENT_PWD_ENTRY, empNo=P_AGENT_NO)
+    employee = EmployeeCards()
+    employee_info = employee.employee_cards(user=P_AGENT_ACCT, pwd=P_AGENT_PWD_ENTRY, empNo=P_AGENT_NO)
+    role_name = employee_info.agentAcct
+    sessions = role_page(session=role_sessions,
+                         role_page=role_name,
+                         acct=employee_info.shopAcct,
+                         pwd=employee_info.shopPwd,
+                         emp_no=employee_info.shopEmpNo,
+                         emp_name=employee_info.shopName,
+                         role=employee_info.shopRole)
     yield sessions
 
 
 @pytest.fixture(scope="class")
 def cust_shop(role_sessions) -> Generator[SessionBundle, Any, None]:
     """
-    客源方-店长角色登录 fixture（session 级别，只登录一次）
-    :param role_sessions:
-    :return: SessionBundle - 包含 page, login, homePage, loginName
+    客源方 - 店长角色登录
     """
-    role = 'cust_shop'
-    sessions = role_page(session=role_sessions, role=role, acct=C_AGENT_ACCT, pwd=C_AGENT_PWD_ENTRY, empNo=C_AGENT_NO)
+    employee = EmployeeCards()
+    employee_info = employee.employee_cards(user=C_AGENT_ACCT, pwd=C_AGENT_PWD_ENTRY, empNo=C_AGENT_NO)
+    role_name = employee_info.agentAcct
+    sessions = role_page(session=role_sessions,
+                         role_page=role_name,
+                         acct=employee_info.shopAcct,
+                         pwd=employee_info.shopPwd,
+                         emp_no=employee_info.shopEmpNo,
+                         emp_name=employee_info.shopName,
+                         role=employee_info.shopRole)
     yield sessions
 
 
 @pytest.fixture(scope="class")
 def pro_zj(role_sessions) -> Generator[SessionBundle, Any, None]:
     """
-    房源方-总监角色登录 fixture（class级别，但通过 GlobalSessionManager 实现 session 效果）
-    :param role_sessions:
-    :return: SessionBundle - 包含 page, login, homePage, loginName
+    房源方 - 总监角色登录
     """
-    role = 'pro_zj'
-    sessions = role_page(session=role_sessions, role=role, acct=P_AGENT_ACCT, pwd=P_AGENT_PWD_ENTRY, empNo=P_AGENT_NO)
+    employee = EmployeeCards()
+    employee_info = employee.employee_cards(user=P_AGENT_ACCT, pwd=P_AGENT_PWD_ENTRY, empNo=P_AGENT_NO)
+    role_name = employee_info.agentAcct
+    sessions = role_page(session=role_sessions,
+                         role_page=role_name,
+                         acct=employee_info.zjAcct,
+                         pwd=employee_info.zjPwd,
+                         emp_no=employee_info.zjEmpNo,
+                         emp_name=employee_info.zjName,
+                         role=employee_info.zjRole)
     yield sessions
 
 
 @pytest.fixture(scope="class")
 def cust_zj(role_sessions) -> Generator[SessionBundle, Any, None]:
     """
-    客源方-总监角色登录 fixture（class级别，但通过 GlobalSessionManager 实现 session 效果）
-    :param role_sessions:
-    :return: SessionBundle - 包含 page, login, homePage, loginName
+    客源方 - 总监角色登录
+    fixture（class级别，但通过
+    GlobalSessionManager
+    实现
+    session
+    效果）
+    :param
+    role_sessions:
+    :return: SessionBundle - 包含
+    page, login, homePage, loginName
     """
-    role = 'cust_zj'
-    sessions = role_page(session=role_sessions, role=role, acct=C_AGENT_ACCT, pwd=C_AGENT_PWD_ENTRY, empNo=C_AGENT_NO)
+    employee = EmployeeCards()
+    employee_info = employee.employee_cards(user=C_AGENT_ACCT, pwd=C_AGENT_PWD_ENTRY, empNo=C_AGENT_NO)
+    role_name = employee_info.agentAcct
+    sessions = role_page(session=role_sessions,
+                         role_page=role_name,
+                         acct=employee_info.zjAcct,
+                         pwd=employee_info.zjPwd,
+                         emp_no=employee_info.zjEmpNo,
+                         emp_name=employee_info.zjName,
+                         role=employee_info.zjRole)
     yield sessions
 
 
@@ -255,7 +286,9 @@ def cust_zj(role_sessions) -> Generator[SessionBundle, Any, None]:
 def homePage(page):
     """
     初始化首页（Class级别 - 手动控制模式）
-    :param page: class级别的 page
+    :param
+    page: class级别的
+    page
     :return:
     """
     return HomePage(page)
@@ -265,10 +298,11 @@ def homePage(page):
 def proEmployee(page):
     """
     初始化房源经纪人
-    :param page:
+    :param
+    page:
     :return:
     """
-    employee = EmployeeCards(page)
+    employee = EmployeeCards()
     yield employee.employee_cards(user=P_AGENT_ACCT, pwd=P_AGENT_PWD_ENTRY, empNo=P_AGENT_NO)
 
 
@@ -276,42 +310,55 @@ def proEmployee(page):
 def custEmployee(page):
     """
     初始化客户经纪人
-    :param page:
+    :param
+    page:
     :return:
     """
-    employee = EmployeeCards(page)
+    employee = EmployeeCards()
     yield employee.employee_cards(user=C_AGENT_ACCT, pwd=C_AGENT_PWD_ENTRY, empNo=C_AGENT_NO)
 
 
 @pytest.fixture(scope="class")
 def employees(page, request):
     """
-     获取人员组织架构，架构密码在login模块控制
-     使用demo
-     @pytest.mark.parametrize("employees", [{"empAcct": "rencx", "empPwd": "taiwu@uat.1234", "empNo": "1110486"}],
+    获取人员组织架构，架构密码在login模块控制
+    使用demo
+
+    @pytest.mark.parametrize("employees", [{"empAcct": "rencx", "empPwd": "taiwu@uat.1234", "empNo": "1110486"}],
                              indirect=True)
-     def test_check_common_entrust(self, employees) -> None:
-         print(employees)
-    :param page:
+    def test_check_common_entrust(self, employees) -> None:
+        print(employees)
+
+    :param
+    page:
     :return:
     """
+
     params = getattr(request, 'param', {})
     user = params.get('empAcct')
     pwd = params.get('empPwd')
     empNo = params.get('empNo')
-    employee = EmployeeCards(page)
+    employee = EmployeeCards()
     yield employee.employee_cards(user=user, pwd=pwd, empNo=empNo)
 
 
 def create_ziyuan_fixture(browser_chrome, employees, ziyuan_type, trade_type, screenshot_name, phone=None):
     """
     创建房客fixture的通用函数
-    :param browser_chrome:
-    :param ziyuan_type: property customer
-    :param trade_type:  sale rent single
-    :param screenshot_name: 截图名称
+    :param
+    browser_chrome:
+    :param
+    ziyuan_type: property
+    customer
+    :param
+    trade_type: sale
+    rent
+    single
+    :param
+    screenshot_name: 截图名称
     :return:
     """
+
     context = browser_chrome.new_context(no_viewport=True)
     page = context.new_page()
     ziyuan_no = None
@@ -360,9 +407,11 @@ def create_ziyuan_fixture(browser_chrome, employees, ziyuan_type, trade_type, sc
 def property_efftive_no(browser_chrome, proEmployee):
     """
     前置生成二手房源编号
-    :param browser_chrome:
+    :param
+    browser_chrome:
     :return:
     """
+
     yield from create_ziyuan_fixture(browser_chrome, proEmployee, 'property', 'sale', 'property_sale_no')
 
 
@@ -370,19 +419,23 @@ def property_efftive_no(browser_chrome, proEmployee):
 def property_rent_no(browser_chrome, proEmployee):
     """
     前置生成租赁房源编号
-    :param browser_chrome:
+    :param
+    browser_chrome:
     :return:
     """
+
     yield from create_ziyuan_fixture(browser_chrome, proEmployee, 'property', 'rent', 'property_rent_no')
 
 
 @pytest.fixture(scope="class")
 def property_single_no(browser_chrome, proEmployee):
     """
-    前置生成租赁-合租房源编号
-    :param browser_chrome:
+    前置生成租赁 - 合租房源编号
+    :param
+    browser_chrome:
     :return:
     """
+
     yield from create_ziyuan_fixture(browser_chrome, proEmployee, 'property', 'single', 'property_single_no')
 
 
@@ -391,12 +444,16 @@ def customer_sale_no(browser_chrome, custEmployee, request):
     """
     前置生成二手房源编号
     使用样例：
-    @pytest.mark.parametrize("customer_sale_no", [{"phone": "13917141480"}],indirect=True)
+
+    @pytest.mark.parametrize("customer_sale_no", [{"phone": "13917141480"}], indirect=True)
     def test_check_common_entrust(self, customer_sale_no) -> None:
         print(customer_sale_no)
-    :param browser_chrome:
+
+    :param
+    browser_chrome:
     :return:
     """
+
     params = getattr(request, 'param', {})
     phone = params.get('phone')
     yield from create_ziyuan_fixture(browser_chrome, custEmployee, 'customer', 'sale', 'customer_sale_no', phone)
@@ -406,9 +463,11 @@ def customer_sale_no(browser_chrome, custEmployee, request):
 def customer_rent_no(browser_chrome, custEmployee, request):
     """
     前置生成租赁房源编号
-    :param browser_chrome:
+    :param
+    browser_chrome:
     :return:
     """
+
     params = getattr(request, 'param', {})
     phone = params.get('phone')
     yield from create_ziyuan_fixture(browser_chrome, custEmployee, 'customer', 'rent', 'customer_rent_no', phone)
@@ -420,6 +479,7 @@ def pytest_sessionstart():
     清理之前的allure报告数据
     :return:
     """
+
     allure_report_dir = "report/allure-results"
     if os.path.exists(allure_report_dir):
         shutil.rmtree(allure_report_dir)
@@ -432,10 +492,13 @@ def pytest_sessionstart():
 def pytest_runtest_makereport(item, call):
     """
     失败截图报告
-    :param item:
-    :param call:
+    :param
+    item:
+    :param
+    call:
     :return:
     """
+
     report_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "report", "screenshot")
 
     # 确保截图目录存在

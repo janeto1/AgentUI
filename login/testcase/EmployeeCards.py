@@ -2,14 +2,14 @@
 # @Time : 2025/8/30
 # @Author : ruanyf1
 from playwright.async_api import Page
-from login.page.Login import Login
+from login.page.ServiceApi import ServerApi
 from login.page.model import AgentInfo
 
 
 class EmployeeCards:
 
-    def __init__(self, page: Page):
-        self.login = Login(page)
+    def __init__(self, ):
+        self.server_api = ServerApi()
 
     def employee_cards(self, user: str, pwd: str, empNo: str) -> AgentInfo:
         """
@@ -19,6 +19,6 @@ class EmployeeCards:
         :param empNo: 域账ID
         :return:
         """
-        employees = self.login.load_employees_card(user=user, pwd=pwd, empNo=empNo)
+        employees = self.server_api.load_employees_card(user=user, pwd=pwd, empNo=empNo)
         agent_info = AgentInfo(**employees)
         return agent_info

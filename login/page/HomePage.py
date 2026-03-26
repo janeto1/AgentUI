@@ -281,4 +281,5 @@ class HomePage(BasePage):
             newPage.get_by_text("个人中心").click()
             newPage.get_by_role("menuitem", name="首页").click()
         newPage.wait_for_timeout(timeout=1000)
+        self.close_home_popup_by_role(newPage)
         self.open_menu(newPage)

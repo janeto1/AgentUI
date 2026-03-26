@@ -32,7 +32,7 @@ class PropertyUpShelf:
         self.homePage = HomePage(page)
         self.proSearch = PropertySearch(page)
         self.proDetail = PropertyDetail(page)
-        self.employee = EmployeeCards(page)
+        self.employee = EmployeeCards()
         self.case_sale = yp.read_yaml(file_path('property', 'data', 'DataPropertyUpShelf.yaml'), 'propertyUpShelf')
         self.case_rent = yp.read_yaml(file_path('property', 'data', 'DataPropertyUpShelf.yaml'), 'rentUpShelf')
 
