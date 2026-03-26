@@ -281,9 +281,10 @@ class BasePage:
             'shop': AGENT_HOME_URL
         }
 
-        # 根据角色重新加载对应页面
-        newPage.wait_for_load_state("load")
         if role in ROLE_URLS:
+            # 根据角色重新加载对应页面
+            newPage.wait_for_load_state("load")
+            newPage.wait_for_timeout(1000)
             target_url = ROLE_URLS[role]
             logger.info(f"角色 {role} 重新加载页面：{target_url}")
             newPage.goto(target_url)
@@ -316,7 +317,7 @@ class BasePage:
 
         # 给弹窗一些出现的时间，但使用更短的固定等待
         newPage.wait_for_load_state("load")
-        newPage.wait_for_timeout(2000)
+        newPage.wait_for_timeout(1000)
 
         handlers = ROLE_HANDLERS.get(role, [])
         for handler in handlers:
