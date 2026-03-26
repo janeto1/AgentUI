@@ -288,14 +288,25 @@ class BasePage:
             logger.info(f"角色 {role} 重新加载页面：{target_url}")
             newPage.goto(target_url)
 
+        # ROLE_HANDLERS = {
+        #     'agent': [self._handle_vedio_personal, self._handle_new_year, self._handle_all, self._handle_good_property,
+        #               self._handle_new_feature],
+        #     'shop': [self._handle_vedio_personal, self._handle_shop_uper, self._handle_all, self._handle_good_property,
+        #              self._handle_new_feature,
+        #              self._handle_zhouer],
+        #     'zj': [self._handle_vedio_personal, self._handle_manager_uper, self._handle_all, self._handle_new_feature,
+        #            self._handle_zhouer],
+        #     'fz': [self._handle_vedio_personal, self._handle_manager_uper, self._handle_all, self._handle_new_feature,
+        #            self._handle_zhouer],
+        #     'syz': [self._handle_vedio_personal, self._handle_manager_uper, self._handle_all, self._handle_new_feature,
+        #             self._handle_zhouer],
+        #     'ml': [],
+        # }
+
         ROLE_HANDLERS = {
-            'agent': [self._handle_vedio_personal, self._handle_new_year, self._handle_all, self._handle_good_property,
-                      self._handle_new_feature],
-            'shop': [self._handle_vedio_personal, self._handle_shop_uper, self._handle_all, self._handle_good_property,
-                     self._handle_new_feature,
-                     self._handle_zhouer],
-            'zj': [self._handle_vedio_personal, self._handle_manager_uper, self._handle_all, self._handle_new_feature,
-                   self._handle_zhouer],
+            'agent': [self._handle_all, self._handle_good_property, self._handle_new_feature],
+            'shop': [self._handle_all, self._handle_good_property, self._handle_new_feature, self._handle_zhouer],
+            'zj': [self._handle_all, self._handle_new_feature, self._handle_zhouer],
             'fz': [self._handle_vedio_personal, self._handle_manager_uper, self._handle_all, self._handle_new_feature,
                    self._handle_zhouer],
             'syz': [self._handle_vedio_personal, self._handle_manager_uper, self._handle_all, self._handle_new_feature,
