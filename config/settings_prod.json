@@ -6,7 +6,9 @@
     "HOME_MAIN_URL": "https://home.taiwu.com/",
     "HOME_API_URL": "https://agentapigateway.taiwu.com/",
     "FLOW_CENTER_URL": "https://flow.taiwu.com/",
-    "EXTERNAL_URL": "https://externalapigateway.taiwu.com/"
+    "EXTERNAL_URL": "https://externalapigateway.taiwu.com/",
+    "AGENT_HOME_URL": "https://agent.taiwu.com/home",
+    "MANAGER_HOME_URL": "https://manager.taiwu.com/Homepage/index"
   },
   "PHONE_MANAGER": {
     "CUST_PHONE": "15821495276",

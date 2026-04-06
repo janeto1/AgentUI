@@ -5,6 +5,8 @@ import os
 import re
 from functools import wraps
 from playwright.sync_api import Page, Browser, Locator
+
+from setting import AGENT_HOME_URL, MANAGER_HOME_URL
 from utils.LoggerDecorator import UIlogging
 import logging
 
@@ -155,8 +157,7 @@ class BasePage:
         """
         try:
             locator.first.wait_for(state="visible", timeout=timeout)
-            # if locator.first.is_enabled(timeout=timeout) and locator.count() > 0:
-            if locator.count() > 0:
+            if locator.first.is_enabled(timeout=timeout) and locator.count() > 0:
                 locator.first.click()
                 logger.debug(f"首页弹框-成功点击元素: {locator}")
         except Exception as e:
@@ -254,23 +255,14 @@ class BasePage:
         self.wait_and_click(zhouer_button)
 
     @UIlogging
-    def _handle_vedio_agent(self, newPage: Page):
+    def _handle_vedio_personal(self, newPage: Page):
         """
-        经纪人-个人视频号未连接弹框 - 20260312
+        个人视频号未连接弹框 - 20260312
         :param newPage:
         :return:
         """
-        vedio_button = newPage.locator(".w-18")
-        self.wait_and_click(vedio_button)
-
-    @UIlogging
-    def _handle_vedio_manager(self, newPage: Page):
-        """
-        经纪人-个人视频号未连接弹框 - 20260312
-        :param newPage:
-        :return:
-        """
-        vedio_button = newPage.locator(".flex-between-align-center > .w-18")
+        vedio_button = newPage.locator(
+            "xpath=//div[text()='视频号']/following-sibling::img")
         self.wait_and_click(vedio_button)
 
     @UIlogging
@@ -281,25 +273,51 @@ class BasePage:
         :param role: 角色编号 {0:'ml', 1: 'agent', 2: 'shop', 3: 'zj', 4: 'fz', 5: 'syz'}
         :return:
         """
+        ROLE_URLS = {
+            'zj': MANAGER_HOME_URL,
+            'fz': MANAGER_HOME_URL,
+            'syz': MANAGER_HOME_URL,
+            'agent': AGENT_HOME_URL,
+            'shop': AGENT_HOME_URL
+        }
+
+        if role in ROLE_URLS:
+            # 根据角色重新加载对应页面
+            newPage.wait_for_load_state("load")
+            newPage.wait_for_timeout(1000)
+            target_url = ROLE_URLS[role]
+            logger.info(f"角色 {role} 重新加载页面：{target_url}")
+            newPage.goto(target_url)
+
+        # ROLE_HANDLERS = {
+        #     'agent': [self._handle_vedio_personal, self._handle_new_year, self._handle_all, self._handle_good_property,
+        #               self._handle_new_feature],
+        #     'shop': [self._handle_vedio_personal, self._handle_shop_uper, self._handle_all, self._handle_good_property,
+        #              self._handle_new_feature,
+        #              self._handle_zhouer],
+        #     'zj': [self._handle_vedio_personal, self._handle_manager_uper, self._handle_all, self._handle_new_feature,
+        #            self._handle_zhouer],
+        #     'fz': [self._handle_vedio_personal, self._handle_manager_uper, self._handle_all, self._handle_new_feature,
+        #            self._handle_zhouer],
+        #     'syz': [self._handle_vedio_personal, self._handle_manager_uper, self._handle_all, self._handle_new_feature,
+        #             self._handle_zhouer],
+        #     'ml': [],
+        # }
 
         ROLE_HANDLERS = {
-            'agent': [self._handle_vedio_agent, self._handle_new_year, self._handle_all, self._handle_good_property,
-                      self._handle_new_feature],
-            'shop': [self._handle_vedio_agent, self._handle_shop_uper, self._handle_all, self._handle_good_property,
-                     self._handle_new_feature,
-                     self._handle_zhouer],
-            'zj': [self._handle_vedio_manager, self._handle_manager_uper, self._handle_all, self._handle_new_feature,
+            'agent': [self._handle_all, self._handle_good_property, self._handle_new_feature],
+            'shop': [self._handle_all, self._handle_good_property, self._handle_new_feature, self._handle_zhouer],
+            'zj': [self._handle_all, self._handle_new_feature, self._handle_zhouer],
+            'fz': [self._handle_manager_uper, self._handle_all, self._handle_new_feature,
                    self._handle_zhouer],
-            'fz': [self._handle_vedio_manager, self._handle_manager_uper, self._handle_all, self._handle_new_feature,
-                   self._handle_zhouer],
-            'syz': [self._handle_vedio_manager, self._handle_manager_uper, self._handle_all, self._handle_new_feature,
+            'syz': [self._handle_manager_uper, self._handle_all, self._handle_new_feature,
                     self._handle_zhouer],
             'ml': [],
         }
 
         # 给弹窗一些出现的时间，但使用更短的固定等待
         newPage.wait_for_load_state("load")
-        newPage.wait_for_timeout(3000)
+        newPage.wait_for_timeout(2000)
 
         handlers = ROLE_HANDLERS.get(role, [])
         for handler in handlers:

@@ -6,7 +6,9 @@
     "HOME_MAIN_URL": "https://uathome.taiwu.com/",
     "HOME_API_URL": "https://uatagentapigateway.taiwu.com/",
     "FLOW_CENTER_URL": "https://uatflow.taiwu.com/",
-    "EXTERNAL_URL": "https://uatexternalapigateway.taiwu.com/"
+    "EXTERNAL_URL": "https://uatexternalapigateway.taiwu.com/",
+    "AGENT_HOME_URL": "https://uatagent.taiwu.com/home",
+    "MANAGER_HOME_URL": "https://uatmanager.taiwu.com/Homepage/index"
   },
   "PHONE_MANAGER": {
     "CUST_PHONE": "13564168672",

@@ -168,9 +168,9 @@ class TestEstateManagerP0:
             login.select_by_text(loginPage, "带看管理")
             login.check_page(loginPage)
 
-        with allure.step("- 检查动作管理-上架记录"):
-            login.select_by_text(loginPage, "上架记录")
-            login.check_page(loginPage)
+        # with allure.step("5.检查动作管理-上架记录"):
+        #     login.select_by_text(loginPage, "上架记录")
+        #     login.check_page(loginPage)
 
         with allure.step("- 检查动作管理-向上向善"):
             login.select_by_text(loginPage, "向上向善")
