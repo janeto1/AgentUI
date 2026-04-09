@@ -286,9 +286,23 @@ class HomePage(BasePage):
                     return
             newPage.get_by_text("个人中心").click()
             newPage.get_by_role("menuitem", name="首页").click()
-            newPage.wait_for_timeout(timeout=1000)
             self.close_home_popup_by_role(newPage, role)
             self.open_menu(newPage)
 
+        except Exception as e:
+            pass
+
+    @UIlogging
+    def agent_locator_home_page(self, newPage: Page, role: str = 'agent') -> None:
+
+        """
+        经纪人 - 定位首页
+        :param newPage:
+        :return:
+            """
+
+        try:
+            newPage.get_by_text("首页").click()
+            self.close_home_popup_by_role(newPage, role)
         except Exception as e:
             pass

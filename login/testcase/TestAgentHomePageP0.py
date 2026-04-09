@@ -25,9 +25,11 @@ class TestAgentHomePageP0(BaseTestCase):
             loginPage = pro_agent.page
             self.register_popup_cleanup(loginPage)
             login = pro_agent.login
+            role = pro_agent.role
             homePage = pro_agent.homePage
 
         with allure.step("- 登录检查首次加载页面"):
+            homePage.agent_locator_home_page(loginPage, role)
             login.check_page(loginPage)
 
         with allure.step("- 检查自定义白板"):
@@ -133,9 +135,11 @@ class TestAgentHomePageP0(BaseTestCase):
             loginPage = pro_agent.page
             self.register_popup_cleanup(loginPage)
             login = pro_agent.login
+            role = pro_agent.role
             homePage = pro_agent.homePage
 
         with allure.step("- 我的责任盘-责任户数-责任户数大于0-触发检查"):
+            homePage.agent_locator_home_page(loginPage, role)
             responsibilityloc = "//div[text()='责任户数']/following-sibling::div"
             roomcnt = homePage.home_locator_count(loginPage, responsibilityloc)
             if roomcnt > 0:
@@ -223,9 +227,11 @@ class TestAgentHomePageP0(BaseTestCase):
             loginPage = pro_shop.page
             self.register_popup_cleanup(loginPage)
             login = pro_shop.login
+            role = pro_shop.role
             homePage = pro_shop.homePage
 
         with allure.step("- 登录检查首次加载页面"):
+            homePage.agent_locator_home_page(loginPage, role)
             login.check_page(loginPage)
 
         with allure.step("- 每日必管"):
@@ -337,9 +343,11 @@ class TestAgentHomePageP0(BaseTestCase):
             loginPage = pro_shop.page
             self.register_popup_cleanup(loginPage)
             login = pro_shop.login
+            role = pro_shop.role
             homePage = pro_shop.homePage
 
         with allure.step("- 我的责任盘-总户数-总户数大于0-触发检查"):
+            homePage.agent_locator_home_page(loginPage, role)
             responsibilityloc = "//div[text()='总户数']/following-sibling::div"
             roomcnt = homePage.home_locator_count(loginPage, responsibilityloc)
             if roomcnt > 0:

@@ -18,7 +18,7 @@ class BaseTestCase:
         if hasattr(self, 'pages_to_cleanup') and len(self.pages_to_cleanup) > 0:
             for page in self.pages_to_cleanup:
                 try:
-                    if page and not page.is_closed():
+                    if page:  # and not page.is_closed():
                         page.close()
                         print(f"[Teardown] 已关闭页面: {page.url}")
                 except Exception as e:
