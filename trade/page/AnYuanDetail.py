@@ -302,11 +302,11 @@ class AnYuanDetail(BasePage):
         """
         newPage.wait_for_load_state(state="load")
         newPage.get_by_placeholder("实际成交价").click()
-        newPage.get_by_placeholder("实际成交价").fill("5000000")
+        newPage.get_by_placeholder("实际成交价").fill("9000000")
         newPage.get_by_label("是否存在装修补偿款:").locator("label").filter(has_text="否").locator("span").nth(
             1).click()
         newPage.get_by_placeholder("请输入交易总价").click()
-        newPage.get_by_placeholder("请输入交易总价").fill("5000000")
+        newPage.get_by_placeholder("请输入交易总价").fill("9000000")
         newPage.get_by_placeholder("请输入定金总额").click()
         newPage.get_by_placeholder("请输入定金总额").fill("1")
         newPage.get_by_placeholder("请输入签订协议日支付金额").click()
@@ -324,7 +324,7 @@ class AnYuanDetail(BasePage):
 
         newPage.wait_for_timeout(500)
         newPage.get_by_label("内支付金额").click()
-        newPage.get_by_label("内支付金额").fill("5000000")
+        newPage.get_by_label("内支付金额").fill("9000000")
         newPage.locator("label").filter(has_text="一次性付款").locator("span").nth(1).click()
         # 逻辑变更 2025-12-11
         # newPage.get_by_label("过户手续：于").click()

@@ -3,6 +3,8 @@
 # @Author : ruanyf1
 import re
 import time
+from asyncio import timeout
+
 from playwright.async_api import Page, Locator
 from base.BasePage import BasePage
 from property.page.ServerApi import ServerApi
@@ -119,7 +121,7 @@ class PropertyDetail(BasePage):
         newPage.locator("//input[@type='file']").first.set_input_files(image_path)
         newPage.wait_for_timeout(timeout=1000)
         newPage.get_by_role("button", name="提交").click()
-        newPage.get_by_role("button", name="我已知晓，继续").click()
+        # newPage.get_by_role("button", name="我已知晓，继续").click()
 
     def audit_property(self, newPage: Page, type: str) -> None:
         """
@@ -170,7 +172,7 @@ class PropertyDetail(BasePage):
             newPage.locator("//input[@type='file']").first.set_input_files(image_path)
         newPage.wait_for_timeout(timeout=1000)
         newPage.get_by_role("button", name="提交").click()
-        newPage.get_by_role("button", name="我已知晓，继续").click()
+        # newPage.get_by_role("button", name="我已知晓，继续").click()
         newPage.wait_for_timeout(1000)
 
     @UIlogging
@@ -298,7 +300,7 @@ class PropertyDetail(BasePage):
         :return:
         """
         newPage.wait_for_timeout(1500)
-        return newPage.get_by_text(entrustName)
+        return newPage.get_by_text(entrustName).first
 
     @UIlogging
     def property_profit_tab(self, newPage: Page) -> str:
@@ -336,12 +338,12 @@ class PropertyDetail(BasePage):
         newPage.get_by_text("添加跟进").click()
         newPage.get_by_text("号码管理").click()
         newPage.get_by_role("button", name="关闭").click()
-        newPage.get_by_text("真实号码").first.click()
+        newPage.get_by_text("真实号码").first.click(timeout=1000)
 
         # 等待文本内容更新
         phoneLoc = newPage.locator("xpath=//dd/span[1]")
         newPage.wait_for_timeout(500)
-        current_text = phoneLoc.first.text_content()
+        current_text = phoneLoc.first.text_content(timeout=1000)
         phoneNum = current_text
 
         newPage.locator("label").filter(has_text="理盘").click()
@@ -360,12 +362,12 @@ class PropertyDetail(BasePage):
         newPage.locator("li").filter(has_text="添加跟进").locator("span").click()
         newPage.get_by_text("号码管理").click()
         newPage.get_by_role("button", name="关闭").click()
-        newPage.get_by_text("真实号码").first.click()
+        newPage.get_by_text("真实号码").first.click(timeout=1000)
 
         # 等待文本内容更新
         phoneLoc = newPage.locator("xpath=//dd/span[1]")
         newPage.wait_for_timeout(500)
-        current_text = phoneLoc.first.text_content()
+        current_text = phoneLoc.first.text_content(timeout=1000)
         phoneNum = current_text
 
         newPage.locator("label").filter(has_text="理盘").click()
@@ -382,3 +384,19 @@ class PropertyDetail(BasePage):
         :return:
         """
         newPage.locator("dd").filter(has_text=menuName).click()
+
+    @UIlogging
+    def property_survey_menu(self, newPage: Page) -> bool:
+        """
+         房源维护-实勘处理
+        :param newPage:
+        :return:
+        """
+        try:
+            picLoc = newPage.get_by_role("button", name='预约实勘')
+            picLoc.first.wait_for(state="visible", timeout=1000)
+            if picLoc.count() > 0:
+                return True
+            return False
+        except Exception as e:
+            return False

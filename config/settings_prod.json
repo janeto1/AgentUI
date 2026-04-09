@@ -21,11 +21,11 @@
     "NO": "1087989"
   },
   "P_AGENT": {
-    "ACCT": "cuixq",
-    "NO": "1096089"
+    "ACCT": "gaoyan",
+    "NO": "1000992"
   },
-  "DEFAULT_PWD": "uEeoQMoiRBUcSDOP18K0",
-  "PWD_ENTRY": "Lga5xdu7csSH33ft1o0mRw8M13QwGJ6iZ9BbxrzkhzuykKKqobkNaiygOcItcBd3ddLGlfWGir+JS9bfyVNTcX3P4Sz1OnSBm+DwSpbZPz3hDZeXX05Md0BaOdFDIdnlGhXNKUVL/y2GgGzDuyUKSvImx6pHOqAtQWgLrM/WHvmJFUnZDF3ozWdKXdsNJygBZWv1ONQrKUZ+9+Mx/EJgfZlYjzmnhCdAdb2dGJn8VDqgCdpQ4rPGdI9hIgBvrYJUZLRL47KvG3wXPbJjKtoHOMvcHc1GU35IUuTG/B/sRWYqQO+V3uRUsoQCH5mYlTS5l03JpxcFqDIFdhAzC/fzKw==",
+  "DEFAULT_PWD": "FbX89xhNju8l2AfXHXeD",
+  "PWD_ENTRY": "Vc2WB0N01CFxpdelIpFg4/KFhtKypWH6kModGl9xxOENX8eWznM3a3lW1zXr0+JQfn42P8nzYO0k/tlcNFNQWRjUcnsSn9AAVe6OhDS533fN7p9rNFW/qYBxh9o30hPGQdDdXhglSQd3rTRwzpjaZBV1h8OzpIDsL7x3Eu1mQqy0x61V37b6SPpmQAnfy84s9jiknvAY7cscaZ8pN7V3986ockMWwyH0PNswM8dGPC7ArpK4u4wCfzUMpElFto49hY6C5d6zWmyNGAx+InB33sDOMCUaVyuOEVslp8bxflybfcVBhDHm1CT9ON4a+8zwZhwLnN079CKtA6Q2u8gtdA==",
   "AGENT_INFO": {
     "agentAcct": "wangcc39",
     "agentEmpNo": "1132130",
@@ -71,9 +71,9 @@
     "NAME": "廖丽艳"
   },
   "PATHS": {
-    "LOG_PATH": "C:\\\\autoTesting\\\\log",
-    "DATA_PATH": "C:\\\\autoTesting\\\\report",
-    "REPORT_PATH": "C:\\\\autoTesting\\\\report"
+    "LOG_PATH": "D:\\\\code\\\\AgentUI\\\\log",
+    "DATA_PATH": "D:\\\\code\\\\AgentUI\\\\report",
+    "REPORT_PATH": "D:\\\\code\\\\AgentUI\\\\report"
   },
   "WEBHOOK": "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=d07fad25-c83d-4e24-a24c-944c073c75c7"
 }

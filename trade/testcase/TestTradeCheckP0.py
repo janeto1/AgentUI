@@ -4,6 +4,7 @@
 import allure
 import pytest
 
+from base.BaseTestCase import BaseTestCase
 from base.SessionPageFactory import SessionBundle
 from login.page.model import AgentInfo
 
@@ -16,7 +17,7 @@ from login.page.model import AgentInfo
 
 
 @allure.feature("交易P0用例检查")
-class TestTradeCheckP0:
+class TestTradeCheckP0(BaseTestCase):
 
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
@@ -74,6 +75,7 @@ class TestTradeCheckP0:
             login.select_by_text(loginPage, "交易管理")
             login.select_by_role(loginPage, "menuitem", "二手交易")
             tradeDetail = anyuan.choice_first_trade(loginPage, "MT31")
+            self.register_page_cleanup(tradeDetail)
             login.check_page(tradeDetail)
 
         with allure.step("- 检查二手交易详情TAB-解约信息"):
@@ -112,8 +114,8 @@ class TestTradeCheckP0:
             login.select_by_text(tradeDetail, "材料信息")
             login.check_page(tradeDetail)
 
-        with allure.step("- 检查二手交易详情TAB-代收代付"):
-            login.select_by_text(tradeDetail, "代收代付")
+        with allure.step("- 检查二手交易详情TAB-资金托管"):
+            login.select_by_text(tradeDetail, "资金托管")
             login.check_page(tradeDetail)
 
         with allure.step("- 检查二手交易详情TAB-收佣信息"):
@@ -141,6 +143,7 @@ class TestTradeCheckP0:
             login.select_by_text(loginPage, "交易管理")
             login.select_by_role(loginPage, "menuitem", "租赁交易")
             tradeDetail = anyuan.choice_first_trade(loginPage, "ZT31")
+            self.register_page_cleanup(tradeDetail)
             login.check_page(tradeDetail)
 
         with allure.step("- 检查二手交易详情TAB-解约信息"):
@@ -179,8 +182,8 @@ class TestTradeCheckP0:
             login.select_by_text(tradeDetail, "材料信息")
             login.check_page(tradeDetail)
 
-        with allure.step("- 检查二手交易详情TAB-代收代付"):
-            login.select_by_text(tradeDetail, "代收代付")
+        with allure.step("- 检查二手交易详情TAB-资金托管"):
+            login.select_by_text(tradeDetail, "资金托管")
             login.check_page(tradeDetail)
 
         with allure.step("- 检查二手交易详情TAB-收佣信息"):

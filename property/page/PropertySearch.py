@@ -45,7 +45,7 @@ class PropertySearch(BasePage):
         newPage.get_by_role("menuitem", name="整租").click()
         newPage.wait_for_load_state("load")
         newPage.wait_for_timeout(timeout=500)
-        newPage.get_by_role("button", name="搜索").click()
+        newPage.get_by_role("button", name="搜索").first.click()
 
     @UIlogging
     def select_sale_property_list(self, newPage: Page) -> None:
@@ -183,12 +183,12 @@ class PropertySearch(BasePage):
         self.page.get_by_role("button", name="跟进").first.click()
         self.page.get_by_text("号码管理").click()
         self.page.get_by_role("button", name="关闭").click()
-        self.page.get_by_text("真实号码").first.click()
+        self.page.get_by_text("真实号码").first.click(timeout=1000)
 
         # 等待文本内容更新
         phoneLoc = self.page.locator("xpath=//div[1]/dd/span[1]")
         self.page.wait_for_timeout(500)
-        current_text = phoneLoc.first.text_content()
+        current_text = phoneLoc.first.text_content(timeout=1000)
         phoneNum = current_text
 
         self.page.locator("label").filter(has_text="理盘").click()
@@ -206,7 +206,7 @@ class PropertySearch(BasePage):
         self.page.get_by_role("button", name="跟进").first.click()
         self.page.get_by_text("号码管理").click()
         self.page.get_by_role("button", name="关闭").click()
-        self.page.get_by_text("真实号码").first.click()
+        self.page.get_by_text("真实号码").first.click(timeout=1000)
 
         self.page.locator("label").filter(has_text="理盘").click()
         self.page.locator(".tw-phone-icon").first.click()

@@ -4,7 +4,9 @@
 import allure
 import pytest
 
+from base.BaseTestCase import BaseTestCase
 from base.SessionPageFactory import SessionBundle
+from conftest import homePage
 from login.page.model import AgentInfo
 import re
 
@@ -20,7 +22,7 @@ import re
 
 
 @allure.feature("客源P0用例检查")
-class TestCustomerCheckP0:
+class TestCustomerCheckP0(BaseTestCase):
 
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
@@ -33,6 +35,7 @@ class TestCustomerCheckP0:
         """
         with allure.step("- 初始化页面对象"):
             loginPage = cust_agent.page
+            self.register_popup_cleanup(loginPage)
             login = cust_agent.login
             custSearch = cust_agent.custSearch
 
@@ -81,6 +84,7 @@ class TestCustomerCheckP0:
             login.select_by_text(loginPage, "客源管理")
             login.select_by_role(loginPage, "menuitem", "我的私客")
             customerDetail = custSearch.search_customer_byType(loginPage, "agent")
+            self.register_page_cleanup(customerDetail)
             login.check_page(customerDetail)
 
         with allure.step("- 检查客源详情TAB-跟进记录"):
@@ -151,10 +155,14 @@ class TestCustomerCheckP0:
         """
         with allure.step("- 初始化页面对象"):
             loginPage = cust_zj.page
+            homePage = cust_zj.homePage
+            role = cust_zj.role
             login = cust_zj.login
             custSearch = cust_zj.custSearch
+            self.register_popup_cleanup(loginPage)
 
         with allure.step("- 登录打开总监-客源列表页面"):
+            homePage.manager_locator_home_page(homePage, role)
             login.select_by_text(loginPage, "客源管理")
             login.select_by_role(loginPage, "menuitem", "客源列表")
             login.check_page(loginPage)
@@ -188,14 +196,20 @@ class TestCustomerCheckP0:
         with allure.step("- 初始化页面对象"):
             loginPage = cust_zj.page
             login = cust_zj.login
+            homePage = cust_zj.homePage
+            role = cust_zj.role
             custSearch = cust_zj.custSearch
             custDetail = cust_zj.custDetail
 
         with allure.step("- 登录打开客源详情页面"):
-            # login.select_by_text(loginPage, "客源管理")
+            homePage.manager_locator_home_page(homePage, role)
+            kygl = login.is_element_visible("text=客源管理")
+            if not kygl:
+                login.select_by_text(loginPage, "客源管理")
             login.select_by_role(loginPage, "menuitem", "客源列表")
             login.select_by_role(loginPage, "tab", "客源列表")
             customerDetail = custSearch.search_customer_byType(loginPage, "manager")
+            self.register_page_cleanup(customerDetail)
             login.check_page(customerDetail)
 
         with allure.step("- 检查客源详情TAB-跟进记录"):

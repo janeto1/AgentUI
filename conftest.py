@@ -147,7 +147,7 @@ def role_page(session,
             role
         )
         # 创建 SessionBundle
-        session_bundle = SessionPageFactory.create_session_bundle(role_login_page, emp_name)
+        session_bundle = SessionPageFactory.create_session_bundle(role_login_page, emp_name, role)
 
         # 标记为已登录（同时保存 session_bundle）
         user_info = {
@@ -208,7 +208,7 @@ def pro_shop(role_sessions) -> Generator[SessionBundle, Any, None]:
     """
     employee = EmployeeCards()
     employee_info = employee.employee_cards(user=P_AGENT_ACCT, pwd=P_AGENT_PWD_ENTRY, empNo=P_AGENT_NO)
-    role_name = employee_info.agentAcct
+    role_name = employee_info.shopAcct
     sessions = role_page(session=role_sessions,
                          role_page=role_name,
                          acct=employee_info.shopAcct,
@@ -226,7 +226,7 @@ def cust_shop(role_sessions) -> Generator[SessionBundle, Any, None]:
     """
     employee = EmployeeCards()
     employee_info = employee.employee_cards(user=C_AGENT_ACCT, pwd=C_AGENT_PWD_ENTRY, empNo=C_AGENT_NO)
-    role_name = employee_info.agentAcct
+    role_name = employee_info.shopAcct
     sessions = role_page(session=role_sessions,
                          role_page=role_name,
                          acct=employee_info.shopAcct,
@@ -244,7 +244,7 @@ def pro_zj(role_sessions) -> Generator[SessionBundle, Any, None]:
     """
     employee = EmployeeCards()
     employee_info = employee.employee_cards(user=P_AGENT_ACCT, pwd=P_AGENT_PWD_ENTRY, empNo=P_AGENT_NO)
-    role_name = employee_info.agentAcct
+    role_name = employee_info.zjAcct
     sessions = role_page(session=role_sessions,
                          role_page=role_name,
                          acct=employee_info.zjAcct,
@@ -271,7 +271,7 @@ def cust_zj(role_sessions) -> Generator[SessionBundle, Any, None]:
     """
     employee = EmployeeCards()
     employee_info = employee.employee_cards(user=C_AGENT_ACCT, pwd=C_AGENT_PWD_ENTRY, empNo=C_AGENT_NO)
-    role_name = employee_info.agentAcct
+    role_name = employee_info.zjAcct
     sessions = role_page(session=role_sessions,
                          role_page=role_name,
                          acct=employee_info.zjAcct,

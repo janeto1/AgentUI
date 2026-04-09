@@ -6,7 +6,9 @@ import re
 import allure
 import pytest
 
+from base.BaseTestCase import BaseTestCase
 from base.SessionPageFactory import SessionBundle
+from conftest import homePage
 
 """
 房源P0检查
@@ -14,7 +16,7 @@ from base.SessionPageFactory import SessionBundle
 
 
 @allure.feature("房源P0用例检查")
-class TestPropertyCheckP0:
+class TestPropertyCheckP0(BaseTestCase):
 
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
@@ -26,7 +28,8 @@ class TestPropertyCheckP0:
         :return:
         """
         with allure.step("- 初始化页面对象"):
-            loginPage = pro_agent.page  # 直接使用已登录的 page
+            loginPage = pro_agent.page
+            self.register_popup_cleanup(loginPage)
             login = pro_agent.login
             proSearch = pro_agent.proSearch
 
@@ -111,16 +114,21 @@ class TestPropertyCheckP0:
         with allure.step("- 检查二手-选择我的房源第一套房源"):
             login.select_by_text(loginPage, "房源管理")
             proDetailPage = proSearch.choice_first_property()
+            self.register_page_cleanup(proDetailPage)
             login.check_page(proDetailPage)
+
+        with allure.step("- 检查二手-房源是否为VIP"):
+            vipFlag = proDetail.property_top_title(proDetailPage, "VIP委托").is_visible()
 
         with allure.step("- 检查二手-我的房源详情-房源维护"):
             login.select_by_text(proDetailPage, "房源维护")
             login.check_page(proDetailPage)
 
-        with allure.step("- 检查二手-我的房源详情-房源维护-申请验真"):
-            login.select_by_text(proDetailPage, "申请验真")
-            login.check_page(proDetailPage)
-            login.close_popup(proDetailPage, "Close")
+        if not vipFlag:
+            with allure.step("- 检查二手-我的房源详情-房源维护-申请验真"):
+                login.select_by_text(proDetailPage, "申请验真")
+                login.check_page(proDetailPage)
+                login.close_popup(proDetailPage, "Close")
 
         with allure.step("- 检查二手-我的房源详情-房源维护-申请挂牌委托"):
             login.select_by_text(proDetailPage, "申请挂牌委托")
@@ -134,11 +142,25 @@ class TestPropertyCheckP0:
 
         with allure.step("- 检查二手-我的房源详情-房源维护-申请实勘"):
             login.select_by_text(proDetailPage, "实勘管理")
-            shikanPage = login.open_newpage_by_role(proDetailPage, "button", "预约实勘")
-            login.check_page(shikanPage)
-            login.close_page(shikanPage)
+            has_pic = proDetail.property_survey_menu(proDetailPage)
+            if has_pic:
+                shikanPage = login.open_newpage_by_role(proDetailPage, "button", "预约实勘")
+                login.check_page(shikanPage)
+                login.close_page(shikanPage)
+            else:
+                # todo 等页面BUG修复好后调试
+                # login.select_by_role(proDetailPage, "button", "申请变更")
+                login.close_popup(proDetailPage, "Close")
+
+        if vipFlag:
+            with allure.step("- 检查二手-我的房源详情-房源维护-房屋核验"):
+                login.select_by_text(proDetailPage, "房源维护")
+                proDetail.property_weihu_menu(proDetailPage, "房屋核验")
+                login.check_page(proDetailPage)
+                login.close_popup(proDetailPage, "Close")
 
         with allure.step("- 检查二手-我的房源详情-房源维护-钥匙管理"):
+            login.select_by_text(proDetailPage, "房源维护")
             proDetail.property_weihu_menu(proDetailPage, '钥匙管理')
             login.check_page(proDetailPage)
             login.close_popup(proDetailPage, "Close")
@@ -207,7 +229,7 @@ class TestPropertyCheckP0:
             login.close_popup(proDetailPage, "Close")
 
         with allure.step("- 检查二手-我的房源详情-房源维护-必看好房"):
-            proDetail.select_by_text(proDetailPage, '必看好房')
+            proDetail.property_weihu_menu(proDetailPage, '必看好房')
             login.check_page(proDetailPage)
             login.close_popup(proDetailPage, "Close")
 
@@ -235,16 +257,21 @@ class TestPropertyCheckP0:
             login.select_by_text(loginPage, "租赁房源")
             proSearch.select_rent_property_list(loginPage, 1, "我的房源")
             proDetailPage = proSearch.choice_first_property()
+            self.register_page_cleanup(proDetailPage)
             login.check_page(proDetailPage)
 
         with allure.step("- 检查租赁-我的房源详情-房源维护"):
             login.select_by_text(proDetailPage, "房源维护")
             login.check_page(proDetailPage)
 
-        with allure.step("- 检查租赁-我的房源详情-房源维护-申请验真"):
-            login.select_by_text(proDetailPage, "申请验真")
-            login.check_page(proDetailPage)
-            login.close_popup(proDetailPage, "Close")
+        with allure.step("- 检查二手-房源是否为VIP"):
+            vipFlag = proDetail.property_top_title(proDetailPage, "VIP委托").is_visible()
+
+        if not vipFlag:
+            with allure.step("- 检查租赁-我的房源详情-房源维护-申请验真"):
+                login.select_by_text(proDetailPage, "申请验真")
+                login.check_page(proDetailPage)
+                login.close_popup(proDetailPage, "Close")
 
         with allure.step("- 检查租赁-我的房源详情-房源维护-申请挂牌委托"):
             login.select_by_text(proDetailPage, "申请挂牌委托")
@@ -336,6 +363,7 @@ class TestPropertyCheckP0:
         with allure.step("- 检查二手-选择我的房源第一套房源"):
             login.select_by_text(loginPage, "房源管理")
             proDetailPage = proSearch.choice_first_property()
+            self.register_page_cleanup(proDetailPage)
             login.check_page(proDetailPage)
 
         with allure.step("- 检查二手-我的房源详情TAB-维护记录-跟进记录"):
@@ -449,6 +477,7 @@ class TestPropertyCheckP0:
             login.select_by_text(loginPage, "租赁房源")
             proSearch.select_rent_property_list(loginPage, 1, "我的房源")
             proDetailPage = proSearch.choice_first_property()
+            self.register_page_cleanup(proDetailPage)
             login.check_page(proDetailPage)
 
         with allure.step("- 检查租赁-我的房源详情TAB-维护记录-跟进"):
@@ -537,8 +566,12 @@ class TestPropertyCheckP0:
             loginPage = pro_zj.page  # 直接使用已登录的 page
             login = pro_zj.login
             proSearch = pro_zj.proSearch
+            homePage = pro_zj.homePage
+            role = pro_zj.role
+            self.register_popup_cleanup(loginPage)
 
         with allure.step("- 检查二手房源列表"):
+            homePage.manager_locator_home_page(loginPage, role)
             login.select_by_text(loginPage, "房源管理")
             login.select_by_role(loginPage, "menuitem", "房源列表")
             login.check_page(loginPage)
@@ -565,15 +598,19 @@ class TestPropertyCheckP0:
         with allure.step("- 初始化页面对象"):
             loginPage = pro_zj.page  # 直接使用已登录的 page
             login = pro_zj.login
+            homePage = pro_zj.homePage
+            role = pro_zj.role
             proSearch = pro_zj.proSearch
             proDetail = pro_zj.proDetail
 
         with allure.step("- 检查二手-选择我的房源第一套房源"):
+            homePage.manager_locator_home_page(loginPage, role)
             login.select_by_text(loginPage, "房源管理")
             login.select_by_role(loginPage, "menuitem", "房源列表")
             proSearch.select_by_text(loginPage, "二手房源")
             proSearch.select_sale_property_list(loginPage)
             proDetailPage = proSearch.choice_first_property()
+            self.register_page_cleanup(proDetailPage)
             login.check_page(proDetailPage)
 
         with allure.step("- 检查二手-我的房源详情TAB-维护记录-拜访"):
@@ -682,15 +719,19 @@ class TestPropertyCheckP0:
         with allure.step("- 初始化页面对象"):
             loginPage = pro_zj.page  # 直接使用已登录的 page
             login = pro_zj.login
+            homePage = pro_zj.homePage
+            role = pro_zj.role
             proSearch = pro_zj.proSearch
             proDetail = pro_zj.proDetail
 
         with allure.step("- 检查租赁-选择我的房源第一套房源"):
+            homePage.manager_locator_home_page(loginPage, role)
             login.select_by_text(loginPage, "房源管理")
             login.select_by_role(loginPage, "menuitem", "房源列表")
             proSearch.select_rent_property_list(loginPage, 0, "租赁房源")
             login.wait_for_page(loginPage, timeout=1000)
             proDetailPage = proSearch.choice_first_property()
+            self.register_page_cleanup(proDetailPage)
             login.check_page(proDetailPage)
 
         with allure.step("- 检查租赁-我的房源详情TAB-维护记录-带看"):

@@ -36,6 +36,7 @@ class SessionBundle(NamedTuple):
     custDetail: 'CustomerDetail'
     flowCenter: 'FlowCenter'
     loginName: str
+    role: str
 
 
 class SessionPageFactory:
@@ -62,7 +63,7 @@ class SessionPageFactory:
         }
 
     @staticmethod
-    def create_session_bundle(role_page: Page, login_name: str) -> SessionBundle:
+    def create_session_bundle(role_page: Page, login_name: str, role: str) -> SessionBundle:
         """
         创建完整的 SessionBundle
         :param session_page: 角色会话的 page
@@ -83,5 +84,6 @@ class SessionPageFactory:
             custSearch=pages['custSearch'],
             custDetail=pages['custDetail'],
             flowCenter=pages['flowCenter'],
-            loginName=login_name
+            loginName=login_name,
+            role=role
         )

@@ -148,4 +148,4 @@ class DataHandler:
 
 
 if __name__ == '__main__':
-    DataHandler.generate_cleanup_scripts(r'D:\code\AgentUI\report\冒烟数据_2026-02-12.log', r'D:\code\AgentUI\report')
+    DataHandler.generate_cleanup_scripts(r'D:\code\AgentUI\report\冒烟数据_2026-04-08.log', r'D:\code\AgentUI\report')

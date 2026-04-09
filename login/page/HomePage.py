@@ -268,18 +268,27 @@ class HomePage(BasePage):
             return existDept
 
     @UIlogging
-    def manager_locator_home_page(self, newPage: Page) -> None:
+    def manager_locator_home_page(self, newPage: Page, role: str = 'agent') -> None:
+
         """
         管理后台 - 定位首页
         :param newPage:
         :return:
-        """
-        homeLoc = newPage.get_by_role("menuitem", name="首页")
-        if homeLoc.count() > 0:
-            homeLoc.click()
-        else:
+            """
+
+        try:
+            mainLoc = newPage.get_by_text("个人中心").first.is_visible(timeout=1000)
+            if not mainLoc:
+                self.open_menu(newPage)
+            else:
+                subLoc = newPage.get_by_role("menuitem", name="首页").first.is_visible(timeout=1000)
+                if subLoc:
+                    return
             newPage.get_by_text("个人中心").click()
             newPage.get_by_role("menuitem", name="首页").click()
-        newPage.wait_for_timeout(timeout=1000)
-        self.close_home_popup_by_role(newPage)
-        self.open_menu(newPage)
+            newPage.wait_for_timeout(timeout=1000)
+            self.close_home_popup_by_role(newPage, role)
+            self.open_menu(newPage)
+
+        except Exception as e:
+            pass

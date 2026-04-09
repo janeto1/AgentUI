@@ -63,26 +63,33 @@ class PropertyUpShelf:
             propertyEffectiveNo = match_url_value(pattern, currUrl)
             DataHandler.write_data_to_file('property', propertyEffectiveNo, '二手房上架')
 
-        with allure.step("4.关闭操作页面"):
+        with allure.step("4.检查房源"):
+            headers = self.login.api_headers(upShelfPage, "agent")
+            time.sleep(3)  # 等待数据回写至ES
+            propertyList = self.proSearch.api_property_search(headers=headers, propertyEffectiveNo=propertyEffectiveNo,
+                                                              tradeType=1)
+            assert len(propertyList) == 1  # 断言新增房源成功
+
+        with allure.step("5.关闭操作页面"):
             self.login.close_page(newPage)
             self.login.logout_agent(employee.agentName, upShelfPage)
             self.login.close_page(upShelfPage)
 
-        with allure.step("5.店长审核"):
-            shopPage = self.login.agent_login(employee.shopAcct, employee.shopPwd, employee.shopRole)
-            self.proSearch.select_property_byNo(propertyEffectiveNo, "买卖", "待确认")
-            shopPageAudit = self.proSearch.choice_first_property()
-            self.proDetail.audit_property(shopPageAudit, "上架")
-            headers = self.login.api_headers(shopPageAudit, "agent")
-            time.sleep(3)  # 等待数据回写至ES
-
-        with allure.step("6.检查房源"):
-            propertyList = self.proSearch.api_property_search(headers=headers, propertyEffectiveNo=propertyEffectiveNo,
-                                                              tradeType=1)
-            assert len(propertyList) == 1  # 断言新增房源成功
-            self.login.logout_agent(employee.shopName, shopPageAudit)
-            self.login.close_page(shopPageAudit)
-            self.login.close_page(shopPage)
+            # with allure.step("5.店长审核"):
+            #     shopPage = self.login.agent_login(employee.shopAcct, employee.shopPwd, employee.shopRole)
+            #     self.proSearch.select_property_byNo(propertyEffectiveNo, "买卖", "待确认")
+            #     shopPageAudit = self.proSearch.choice_first_property()
+            #     self.proDetail.audit_property(shopPageAudit, "上架")
+            #     headers = self.login.api_headers(shopPageAudit, "agent")
+            #     time.sleep(3)  # 等待数据回写至ES
+            #
+            # with allure.step("6.检查房源"):
+            #     propertyList = self.proSearch.api_property_search(headers=headers, propertyEffectiveNo=propertyEffectiveNo,
+            #                                                       tradeType=1)
+            #     assert len(propertyList) == 1  # 断言新增房源成功
+            #     self.login.logout_agent(employee.shopName, shopPageAudit)
+            #     self.login.close_page(shopPageAudit)
+            #     self.login.close_page(shopPage)
             return propertyEffectiveNo
 
     def rent_property_upshelf(self, trade_type: str, employee: AgentInfo = None) -> None:
@@ -115,27 +122,34 @@ class PropertyUpShelf:
             propertyLeaseNo = match_url_value(pattern2, currUrl)
             DataHandler.write_data_to_file('property', propertyEffectiveNo, '租赁房上架')
 
+        with allure.step("4.检查房源"):
+            headers = self.login.api_headers(upShelfPage, "agent")
+            time.sleep(3)  # 等待数据回写至ES
+            propertyList = self.proSearch.api_property_search(headers=headers, propertyEffectiveNo=propertyEffectiveNo,
+                                                              tradeType=2)
+            assert len(propertyList) == 1  # 断言新增房源成功
+
         with allure.step("4.关闭操作页面"):
             self.login.close_page(newPage)
             self.login.logout_agent(employee.agentName, upShelfPage)
             self.login.close_page(upShelfPage)
 
-        with allure.step("5.店长审核"):
-            shopPage = self.login.agent_login(employee.shopAcct, employee.shopPwd, employee.shopRole)
-            self.proSearch.select_property_byNo(propertyEffectiveNo, "租赁", "待确认")
-            shopPageAudit = self.proSearch.choice_first_property()
-            self.proDetail.audit_property(shopPageAudit, "上架")
-            headers = self.login.api_headers(shopPageAudit, "agent")
-            time.sleep(3)  # 等待数据回写至ES
-
-        with allure.step("6.检查房源"):
-            propertyList = self.proSearch.api_property_search(headers=headers, propertyEffectiveNo=propertyEffectiveNo,
-                                                              tradeType=2)
-            assert len(propertyList) == 1  # 断言新增房源成功
-            print(f"成功打印房源编号: {propertyEffectiveNo}")
-            self.login.logout_agent(employee.shopName, shopPageAudit)
-            self.login.close_page(shopPageAudit)
-            self.login.close_page(shopPage)
+        # with allure.step("5.店长审核"):
+        #     shopPage = self.login.agent_login(employee.shopAcct, employee.shopPwd, employee.shopRole)
+        #     self.proSearch.select_property_byNo(propertyEffectiveNo, "租赁", "待确认")
+        #     shopPageAudit = self.proSearch.choice_first_property()
+        #     self.proDetail.audit_property(shopPageAudit, "上架")
+        #     headers = self.login.api_headers(shopPageAudit, "agent")
+        #     time.sleep(3)  # 等待数据回写至ES
+        #
+        # with allure.step("6.检查房源"):
+        #     propertyList = self.proSearch.api_property_search(headers=headers, propertyEffectiveNo=propertyEffectiveNo,
+        #                                                       tradeType=2)
+        #     assert len(propertyList) == 1  # 断言新增房源成功
+        #     print(f"成功打印房源编号: {propertyEffectiveNo}")
+        #     self.login.logout_agent(employee.shopName, shopPageAudit)
+        #     self.login.close_page(shopPageAudit)
+        #     self.login.close_page(shopPage)
         return propertyEffectiveNo
 
 

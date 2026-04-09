@@ -19,8 +19,8 @@ class TestSaleTrade:
     @pytest.mark.P4
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("经纪人创建二手案源-居间完成")
-    # @pytest.mark.parametrize("customer_sale_no",
-    #                          [{"phone": TRADE_PHONE}], indirect=True)
+    @pytest.mark.parametrize("customer_sale_no",
+                             [{"phone": TRADE_PHONE}], indirect=True)
     def test_create_ershou_anyuan(self,
                                   login,
                                   homePage,
@@ -29,12 +29,12 @@ class TestSaleTrade:
                                   customer,
                                   custSearch,
                                   proFlow,
-                                  # property_efftive_no,
-                                  # customer_sale_no,
+                                  property_efftive_no,
+                                  customer_sale_no,
                                   custEmployee: AgentInfo):
         with allure.step("1.经纪人创建二手案源"):
-            property_efftive_no = 'TWS2026013000011'
-            customer_sale_no = 'K0001406617'
+            # property_efftive_no = 'TWS2026013000011'
+            # customer_sale_no = 'K0001406617'
             agentLogin = login.agent_login(custEmployee.agentAcct, custEmployee.agentPwd, custEmployee.agentRole)
             custSearch.search_customer_byNo(customer_sale_no)
             customerDetailPage = custSearch.choice_first_customer(agentLogin, "agent")

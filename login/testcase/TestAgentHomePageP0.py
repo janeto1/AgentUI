@@ -3,11 +3,13 @@
 # @Author : ruanyf1
 import allure
 import pytest
+
+from base.BaseTestCase import BaseTestCase
 from conftest import SessionBundle
 
 
 @allure.feature("业务首页工作台")
-class TestAgentHomePageP0:
+class TestAgentHomePageP0(BaseTestCase):
 
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
@@ -20,7 +22,8 @@ class TestAgentHomePageP0:
         """
 
         with allure.step("- 初始化页面对象"):
-            loginPage = pro_agent.page  # 直接使用已登录的 page
+            loginPage = pro_agent.page
+            self.register_popup_cleanup(loginPage)
             login = pro_agent.login
             homePage = pro_agent.homePage
 
@@ -127,7 +130,8 @@ class TestAgentHomePageP0:
         :return:
         """
         with allure.step("- 初始化页面对象"):
-            loginPage = pro_agent.page  # 直接使用已登录的 page
+            loginPage = pro_agent.page
+            self.register_popup_cleanup(loginPage)
             login = pro_agent.login
             homePage = pro_agent.homePage
 
@@ -216,7 +220,8 @@ class TestAgentHomePageP0:
         """
 
         with allure.step("- 初始化页面对象"):
-            loginPage = pro_shop.page  # 直接使用已登录的 page
+            loginPage = pro_shop.page
+            self.register_popup_cleanup(loginPage)
             login = pro_shop.login
             homePage = pro_shop.homePage
 
@@ -329,7 +334,8 @@ class TestAgentHomePageP0:
         """
 
         with allure.step("- 初始化页面对象"):
-            loginPage = pro_shop.page  # 直接使用已登录的 page
+            loginPage = pro_shop.page
+            self.register_popup_cleanup(loginPage)
             login = pro_shop.login
             homePage = pro_shop.homePage
 
@@ -423,10 +429,12 @@ class TestAgentHomePageP0:
         """
 
         with allure.step("- 初始化页面对象"):
-            loginPage = pro_zj.page  # 直接使用已登录的 page
+            loginPage = pro_zj.page
+            self.register_popup_cleanup(loginPage)
             login = pro_zj.login
             homePage = pro_zj.homePage
-            homePage.manager_locator_home_page(loginPage)
+            role = pro_zj.role
+            homePage.manager_locator_home_page(loginPage, role)
 
         with allure.step("- 登录检查首次加载页面"):
             login.check_page(loginPage)
@@ -462,8 +470,8 @@ class TestAgentHomePageP0:
             login.check_page(loginPage)
 
         with allure.step("- 总监-店组下钻"):
-             homePage.home_group_board(loginPage)
-             login.check_page(loginPage)
+            homePage.home_group_board(loginPage)
+            login.check_page(loginPage)
 
         with allure.step("- 检查人资数据"):
             homePage.home_keyword_exact(loginPage, "人资数据")
@@ -535,10 +543,12 @@ class TestAgentHomePageP0:
         :return:
         """
         with allure.step("- 初始化页面对象"):
-            loginPage = pro_zj.page  # 直接使用已登录的 page
+            loginPage = pro_zj.page
+            self.register_popup_cleanup(loginPage)
             login = pro_zj.login
             homePage = pro_zj.homePage
-            homePage.manager_locator_home_page(loginPage)
+            role = pro_zj.role
+            homePage.manager_locator_home_page(loginPage, role)
 
         with allure.step("- 我的责任盘-总户数-总户数大于0-触发检查"):
             responsibilityloc = "//div[text()='总户数']/following-sibling::div"

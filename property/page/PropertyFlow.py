@@ -165,6 +165,10 @@ class PropertyFlow(FlowCenter):
         # newPage.locator(
         #     "xpath=//label[contains(text(),'开发类型：')]/following-sibling::div//input[@placeholder='请选择']").click()
         # newPage.get_by_text("前置报盘").click()
+        qianzhiLoc = "xpath=//label[contains(text(),'开发类型：')]/following-sibling::div//input[@placeholder='请选择']"
+        if newPage.locator(qianzhiLoc).first.is_visible():
+            newPage.locator(qianzhiLoc).click()
+            newPage.get_by_text("前置报盘").click()
 
     @UIlogging
     def flow_rent_vip_entrust_house(self, newPage: Page) -> None:

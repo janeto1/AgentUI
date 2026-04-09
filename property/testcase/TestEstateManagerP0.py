@@ -50,7 +50,6 @@ class TestEstateManagerP0:
             login.select_by_role(loginPage, "menuitem", "小区挂牌")
             login.check_page(loginPage)
 
-
         with allure.step("- 检查楼盘看板"):
             login.select_by_role(loginPage, "menuitem", "楼盘看板")
             login.check_page(loginPage)
@@ -67,9 +66,12 @@ class TestEstateManagerP0:
         with allure.step("- 初始化页面对象"):
             loginPage = pro_zj.page
             login = pro_zj.login
+            homePage = pro_zj.homePage
+            role = pro_zj.role
             estateMan = pro_zj.estateMan
 
         with allure.step("- 打开楼盘管理-全部楼盘"):
+            homePage.manager_locator_home_page(loginPage, role)
             estateMan.open_estate_manager()
             login.select_by_text(loginPage, "全部楼盘")
             login.check_page(loginPage)
@@ -149,8 +151,11 @@ class TestEstateManagerP0:
         with allure.step("- 初始化页面对象"):
             loginPage = pro_zj.page
             login = pro_zj.login
+            homePage = pro_zj.homePage
+            role = pro_zj.role
 
         with allure.step("- 检查丢盘述职"):
+            homePage.manager_locator_home_page(loginPage, role)
             login.select_by_text(loginPage, "房源管理")
             login.select_by_text(loginPage, "丢盘述职")
             login.check_page(loginPage)

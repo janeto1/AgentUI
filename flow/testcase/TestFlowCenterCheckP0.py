@@ -13,6 +13,7 @@ import time
 import allure
 import pytest
 
+from base.BaseTestCase import BaseTestCase
 from base.SessionPageFactory import SessionBundle
 from login.page.model import AgentInfo
 from utils.BaseTool import file_path
@@ -22,12 +23,11 @@ image_path = file_path('property', 'data', 'upload.png')
 
 
 @allure.feature("流程中心P0用例检查")
-class TestFlowCenterCheckP0:
+class TestFlowCenterCheckP0(BaseTestCase):
 
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("流程中心P0用例检查")
-    @pytest.mark.run(order=1)
     def test_zj_flow_center_check(self, pro_zj: SessionBundle) -> None:
         """
         检查流程中心P0用例
@@ -36,10 +36,14 @@ class TestFlowCenterCheckP0:
         """
         with allure.step("- 初始化页面对象"):
             loginPage = pro_zj.page
+            self.register_popup_cleanup(loginPage)
             login = pro_zj.login
+            homePage = pro_zj.homePage
+            role = pro_zj.role
             flowCenter = pro_zj.flowCenter
 
         with allure.step("- 打开流程中心检查-待我处理"):
+            homePage.manager_locator_home_page(loginPage, role)
             flowCenter.open_flow_menu(loginPage)
             login.select_by_text(loginPage, "待我处理")
             login.check_page(loginPage)
@@ -54,6 +58,7 @@ class TestFlowCenterCheckP0:
 
         with allure.step("- 检查流程中心-我已处理-打开第一条流程查看"):
             flowDetailPage = flowCenter.chocie_first_flow(loginPage, "委托申请")
+            self.register_page_cleanup(flowDetailPage)
             login.check_page(flowDetailPage)
             login.close_page(flowDetailPage)
 
@@ -73,7 +78,6 @@ class TestFlowCenterCheckP0:
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("发起流程检查-请假流程")
-    @pytest.mark.run(order=1)
     def test_qingjia_flow(self,
                           login,
                           flowCenter,
