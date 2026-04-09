@@ -722,7 +722,7 @@ class BasePage:
         :return:
         """
         with newPage.expect_popup() as page_info:
-            newPage.get_by_role(tab_name, name=button_name).click()
+            newPage.get_by_role(tab_name, name=button_name, exact=True).click()
         openNewPage = page_info.value
         return openNewPage
 

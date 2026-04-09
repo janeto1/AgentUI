@@ -392,11 +392,21 @@ class PropertyDetail(BasePage):
         :param newPage:
         :return:
         """
+        picLocFlag = False
         try:
-            picLoc = newPage.get_by_role("button", name='预约实勘')
-            picLoc.first.wait_for(state="visible", timeout=1000)
-            if picLoc.count() > 0:
-                return True
-            return False
+            if newPage.get_by_role("button", name='预约实勘', exact=True).first.is_enabled(timeout=1000):
+                picLocFlag = True
         except Exception as e:
-            return False
+            pass
+        finally:
+            return picLocFlag
+
+    @UIlogging
+    def close_survey_change_dialog(self, newPage: Page) -> None:
+        """
+        关闭实勘变更窗口
+        :param newPage:
+        :return:
+        """
+        newPage.get_by_role("dialog", name="请选择").get_by_label("Close").click()
+        newPage.get_by_label("实勘申请记录").get_by_label("Close").click()

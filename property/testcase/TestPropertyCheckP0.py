@@ -142,15 +142,16 @@ class TestPropertyCheckP0(BaseTestCase):
 
         with allure.step("- 检查二手-我的房源详情-房源维护-申请实勘"):
             login.select_by_text(proDetailPage, "实勘管理")
+            login.check_page(proDetailPage)
             has_pic = proDetail.property_survey_menu(proDetailPage)
             if has_pic:
                 shikanPage = login.open_newpage_by_role(proDetailPage, "button", "预约实勘")
                 login.check_page(shikanPage)
                 login.close_page(shikanPage)
             else:
-                # todo 等页面BUG修复好后调试
-                # login.select_by_role(proDetailPage, "button", "申请变更")
-                login.close_popup(proDetailPage, "Close")
+                login.select_by_role(proDetailPage, "button", "申请变更")
+                login.check_page(proDetailPage)
+                proDetail.close_survey_change_dialog(proDetailPage)
 
         if vipFlag:
             with allure.step("- 检查二手-我的房源详情-房源维护-房屋核验"):
