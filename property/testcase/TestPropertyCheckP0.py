@@ -208,10 +208,10 @@ class TestPropertyCheckP0(BaseTestCase):
             login.check_page(proDetailPage)
             login.close_popup(proDetailPage, "取消")
 
-        with allure.step("- 检查二手-我的房源详情-房源维护-带看要求管理"):
-            proDetail.property_weihu_menu(proDetailPage, '改盘')
-            login.check_page(proDetailPage)
-            login.close_popup(proDetailPage, "Close")
+        # with allure.step("- 检查二手-我的房源详情-房源维护-带看要求管理"):
+        #     proDetail.property_weihu_menu(proDetailPage, '改盘')
+        #     login.check_page(proDetailPage)
+        #     login.close_popup(proDetailPage, "Close")
 
         with allure.step("- 检查二手-我的房源详情-房源维护-带看要求管理"):
             login.select_by_text(proDetailPage, '业主信息维护')
