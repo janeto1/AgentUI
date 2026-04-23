@@ -40,7 +40,7 @@ class TestPropertyCheckP0(BaseTestCase):
             login.check_page(loginPage)
 
         with allure.step("- 检查房源任务"):
-            login.select_by_text(loginPage, "房源任务 NEW")
+            login.select_by_text(loginPage, "房源任务")
             login.select_by_role(loginPage, "menuitem", "任务跟踪")
             login.check_page(loginPage)
 
@@ -383,6 +383,10 @@ class TestPropertyCheckP0(BaseTestCase):
             login.select_by_role(proDetailPage, "radio", "委托")
             login.check_page(proDetailPage)
 
+        with allure.step("- 检查二手-我的房源详情TAB-维护记录-空看"):
+            login.select_by_role(proDetailPage, "radio", "空看")
+            login.check_page(proDetailPage)
+
         with allure.step("- 检查二手-我的房源详情TAB-维护记录-意向"):
             login.select_by_role(proDetailPage, "radio", "意向")
             login.check_page(proDetailPage)
@@ -624,6 +628,10 @@ class TestPropertyCheckP0(BaseTestCase):
 
         with allure.step("- 检查二手-我的房源详情TAB-维护记录-委托"):
             login.select_by_role(proDetailPage, "radio", "委托")
+            login.check_page(proDetailPage)
+
+        with allure.step("- 检查二手-我的房源详情TAB-维护记录-空看"):
+            login.select_by_role(proDetailPage, "radio", "空看")
             login.check_page(proDetailPage)
 
         with allure.step("- 检查二手-我的房源详情TAB-维护记录-意向"):

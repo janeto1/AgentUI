@@ -119,6 +119,10 @@ class TestEstateManagerP0:
             login.select_by_role(loginPage, "menuitem", "拜访管理")
             login.check_page(loginPage)
 
+        with allure.step("- 业务动作-空看管理"):
+            login.select_by_role(loginPage, "menuitem", "空看管理")
+            login.check_page(loginPage)
+
         with allure.step("- 业务动作-上架记录"):
             login.select_by_role(loginPage, "menuitem", "上架记录")
             login.check_page(loginPage)
@@ -127,9 +131,9 @@ class TestEstateManagerP0:
             login.select_by_role(loginPage, "menuitem", "改价记录")
             login.check_page(loginPage)
 
-        # with allure.step("- 业务动作-人员盘点"):
-        #     login.select_by_role(loginPage, "menuitem", "人员盘点")
-        #     login.check_page(loginPage)
+        with allure.step("- 业务动作-人员盘点"):
+            login.select_by_role(loginPage, "menuitem", "人员盘点")
+            login.check_page(loginPage)
 
         with allure.step("- 业务动作-丢盘述职"):
             login.select_by_role(loginPage, "menuitem", "丢盘述职")
@@ -187,4 +191,8 @@ class TestEstateManagerP0:
 
         with allure.step("- 检查动作管理-改价记录"):
             login.select_by_text(loginPage, "改价记录")
+            login.check_page(loginPage)
+
+        with allure.step("- 检查动作管理-空看记录"):
+            login.select_by_text(loginPage, "空看记录")
             login.check_page(loginPage)
