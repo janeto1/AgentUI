@@ -114,8 +114,8 @@ class TestTradeCheckP0(BaseTestCase):
             login.select_by_text(tradeDetail, "材料信息")
             login.check_page(tradeDetail)
 
-        with allure.step("- 检查二手交易详情TAB-资金托管"):
-            login.select_by_text(tradeDetail, "资金托管")
+        with allure.step("- 检查二手交易详情TAB-代收代付"):
+            login.select_by_text(tradeDetail, "代收代付")
             login.check_page(tradeDetail)
 
         with allure.step("- 检查二手交易详情TAB-收佣信息"):
@@ -182,8 +182,8 @@ class TestTradeCheckP0(BaseTestCase):
             login.select_by_text(tradeDetail, "材料信息")
             login.check_page(tradeDetail)
 
-        with allure.step("- 检查二手交易详情TAB-资金托管"):
-            login.select_by_text(tradeDetail, "资金托管")
+        with allure.step("- 检查二手交易详情TAB-代收代付"):
+            login.select_by_text(tradeDetail, "代收代付")
             login.check_page(tradeDetail)
 
         with allure.step("- 检查二手交易详情TAB-收佣信息"):
