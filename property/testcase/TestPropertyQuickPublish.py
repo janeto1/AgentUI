@@ -15,7 +15,7 @@ vedio_path = file_path('property', 'data', 'meeting_01_20240808190025200.mp4')
 @allure.feature("房源发布")
 class TestPropertyQuickPublish:
 
-    @pytest.mark.P3
+    @pytest.mark.P4
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("买卖二手房源快速发布外网")
     def test_property_quick_publish(self,

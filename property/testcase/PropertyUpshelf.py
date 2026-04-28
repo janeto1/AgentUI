@@ -46,12 +46,14 @@ class PropertyUpShelf:
         with allure.step("1.无效盘上架"):
             loginPage = self.login.agent_login(employee.agentAcct, employee.agentPwd, employee.agentRole)
             self.proSearch.select_by_text(loginPage, "房源管理")
+            # 统一处理房源弹框
+            self.login.close_popup(loginPage, "Close")
 
         with allure.step("2.完善号码信息"):
             self.proSearch.select_property_list(index=0, menu_name="全部房源")
             self.proSearch.select_invalid_property()
             newPage = self.proSearch.choice_first_property()
-            self.proDetail.property_phone_manage(newPage,PROPERTY_PHONE)
+            self.proDetail.property_phone_manage(newPage, PROPERTY_PHONE)
 
         with allure.step("3.经纪人提交上架百分百"):
             upShelfPage = self.proDetail.choice_property_upshelf("出售上架", newPage)
@@ -101,6 +103,9 @@ class PropertyUpShelf:
         with allure.step("1.无效盘上架"):
             loginPage = self.login.agent_login(employee.agentAcct, employee.agentPwd, employee.agentRole)
             self.proSearch.select_by_text(loginPage, '房源管理')
+            # 统一处理房源弹框
+            self.login.close_popup(loginPage, "Close")
+
             loginPage.wait_for_timeout(timeout=1000)
             self.proSearch.select_by_text(loginPage, '租赁房源')
 
@@ -151,7 +156,6 @@ class PropertyUpShelf:
         #     self.login.close_page(shopPageAudit)
         #     self.login.close_page(shopPage)
         return propertyEffectiveNo
-
 
 
 if __name__ == '__main__':

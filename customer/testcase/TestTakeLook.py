@@ -31,8 +31,9 @@ class TestTakeLook:
                               property_efftive_no,
                               custEmployee: AgentInfo):
         with allure.step("1.经纪人打开客源详情页面"):
-            # customer_sale_no = 'K0001406527'
-            agentLogin = login.agent_login(custEmployee.agentAcct, custEmployee.agentPwd,custEmployee.agentRole)
+            # customer_sale_no = 'K0001406699'
+            # property_efftive_no = 'TWS2026042800011'
+            agentLogin = login.agent_login(custEmployee.agentAcct, custEmployee.agentPwd, custEmployee.agentRole)
             custSearch.search_customer_byNo(customer_sale_no)
             customerDetailPage = custSearch.choice_first_customer(agentLogin, "agent")
 
@@ -78,7 +79,9 @@ class TestTakeLook:
                             property_rent_no,
                             custEmployee: AgentInfo):
         with allure.step("1.经纪人打开客源详情页面"):
-            # customer_rent_no = 'K0001406528'
+            # customer_rent_no = 'K0001406700'
+            # property_rent_no = 'TWZ2026042800002'
+
             agentLogin = login.agent_login(custEmployee.agentAcct, custEmployee.agentPwd, custEmployee.agentRole)
             custSearch.search_customer_byNo(customer_rent_no)
             customerDetailPage = custSearch.choice_first_customer(agentLogin, "agent")

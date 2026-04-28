@@ -213,9 +213,9 @@ class PropertyDetail(BasePage):
         newPage.wait_for_timeout(timeout=1000)
         newPage.get_by_role("tab", name="发布信息").click()
         newPage.get_by_text("编辑发布").click()
-        priceLoc = newPage.locator("div").filter(has_text=re.compile(r"^内网挂牌价：.*万元$")).get_by_role("textbox")
-        priceLoc.click()
-        priceLoc.fill("500")
+        # priceLoc = newPage.locator("div").filter(has_text=re.compile(r"^内网挂牌价：.*万元$")).get_by_role("textbox")
+        # priceLoc.click()
+        # priceLoc.fill("500")
         newPage.get_by_text("使用范文").click()
         # 页面改造去掉了，2025-12-11
         # newPage.locator("div").filter(has_text=re.compile(r"^发布标题：.* 使用范文$")).locator("span").nth(
@@ -238,9 +238,9 @@ class PropertyDetail(BasePage):
         newPage.wait_for_timeout(timeout=1000)
         newPage.get_by_role("tab", name="发布信息").click()
         newPage.get_by_text("编辑发布").click()
-        priceLoc = newPage.locator("div").filter(has_text=re.compile(r"^内网挂牌价：.*元$")).get_by_role("textbox")
-        priceLoc.click()
-        priceLoc.fill("5000")
+        # priceLoc = newPage.locator("div").filter(has_text=re.compile(r"^内网挂牌价：.*元$")).get_by_role("textbox")
+        # priceLoc.click()
+        # priceLoc.fill("5000")
         newPage.get_by_text("使用范文").click()
         newPage.get_by_role("button", name="保存提交").click()
 
@@ -303,7 +303,7 @@ class PropertyDetail(BasePage):
         return newPage.get_by_text(entrustName).first
 
     @UIlogging
-    def property_profit_tab(self, newPage: Page) -> str:
+    def property_profit_tab(self, newPage: Page, profit_name: str) -> str:
         """
         权益人Tab,返回权益人
         :param newPage:
@@ -311,7 +311,7 @@ class PropertyDetail(BasePage):
         """
         newPage.get_by_role("tab", name="权益人").click()
         newPage.wait_for_timeout(1000)
-        delegate_label = newPage.locator('label:has-text("委托方")')
+        delegate_label = newPage.locator(f'label:has-text("{profit_name}")')
         delegate_value = delegate_label.locator('xpath=following-sibling::span[1]')
         delegate_text = delegate_value.text_content().strip()
         return delegate_text

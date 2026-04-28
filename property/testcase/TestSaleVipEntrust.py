@@ -133,7 +133,7 @@ class TestSaleVipEntrust:
             assert topTitles.is_visible()
 
         with allure.step("4.打开权益人Tab，检查委托权益"):  # 租赁无权益人
-            profitName = proDetail.property_profit_tab(newPage)
+            profitName = proDetail.property_profit_tab(newPage, "VIP委托")
             assert proEmployee.agentName in profitName
 
         with allure.step("5.委托记录Tab,检查委托记录"):

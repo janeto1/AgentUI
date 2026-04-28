@@ -36,6 +36,9 @@ class TestPropertyCheckP0(BaseTestCase):
         with allure.step("- 检查上架房源"):
             # loginPage = login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, proEmployee.agentRole)
             login.select_by_text(loginPage, "房源管理")
+            # 统一处理房源弹框
+            login.close_popup(loginPage, "Close")
+
             login.select_by_role(loginPage, "menuitem", "上架房源")
             login.check_page(loginPage)
 
@@ -58,6 +61,8 @@ class TestPropertyCheckP0(BaseTestCase):
 
         with allure.step("- 检查二手-我的房源"):
             login.select_by_text(loginPage, "房源管理")
+            # 统一处理房源弹框
+            login.close_popup(loginPage, "Close")
             login.check_page(loginPage)
 
         with allure.step("- 检查二手-我的房源-列表跟进-拨打跟进"):
@@ -113,6 +118,8 @@ class TestPropertyCheckP0(BaseTestCase):
 
         with allure.step("- 检查二手-选择我的房源第一套房源"):
             login.select_by_text(loginPage, "房源管理")
+            # 统一处理房源弹框
+            login.close_popup(loginPage, "Close")
             proDetailPage = proSearch.choice_first_property()
             self.register_page_cleanup(proDetailPage)
             login.check_page(proDetailPage)
@@ -254,6 +261,8 @@ class TestPropertyCheckP0(BaseTestCase):
 
         with allure.step("- 检查租赁-选择我的房源第一套房源"):
             login.select_by_text(loginPage, "房源管理")
+            # 统一处理房源详情页弹框
+            login.close_popup(loginPage, "Close")
             login.wait_for_page(loginPage, timeout=1000)
             login.select_by_text(loginPage, "租赁房源")
             proSearch.select_rent_property_list(loginPage, 1, "我的房源")

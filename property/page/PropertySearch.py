@@ -91,6 +91,8 @@ class PropertySearch(BasePage):
         房源管理-二手房源-我的房源
         :return:
         """
+        # 统一处理房源详情页弹框
+        self.close_popup(self.page, "Close")
         self.page.get_by_text("房源管理").click()
         self.page.get_by_role("menuitem", name="我的房源").click()
 
@@ -109,12 +111,17 @@ class PropertySearch(BasePage):
         proManLoc.wait_for(state="visible", timeout=1000)
         proManLoc.click()
 
+        # 统一处理房源弹框
+        self.close_popup(self.page, "Close")
+
         if trade_type == "买卖":
             self.page.get_by_role("menuitem", name="我的房源").click()
         else:
             self.page.wait_for_timeout(timeout=1000)
             self.page.get_by_text("租赁房源").click()
             self.page.get_by_role("menuitem", name="我的房源").nth(1).click()
+
+
         self.page.get_by_placeholder("房源编号").click()
         self.page.get_by_placeholder("房源编号").fill(propertyEfftiveNo)
 
@@ -135,10 +142,7 @@ class PropertySearch(BasePage):
         properyDetailPage = newPage.value
 
         # 统一处理房源详情页弹框
-        try:
-            self.close_popup(properyDetailPage, "Close")
-        except Exception:
-            pass
+        self.close_popup(properyDetailPage, "Close")
 
         return properyDetailPage
 

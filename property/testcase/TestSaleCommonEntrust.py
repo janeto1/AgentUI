@@ -55,7 +55,7 @@ class TestSaleCommonEntrust:
         :return:
         """
 
-        # property_efftive_no = 'TWS2025090100004'
+        # property_efftive_no = 'TWS2026042800006'
 
         with allure.step("1.经纪人根据房源编号搜索，选择第一套房源"):
             login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd,proEmployee.agentRole)
@@ -123,7 +123,7 @@ class TestSaleCommonEntrust:
             assert topTitles.is_visible()
 
         with allure.step("4.打开权益人Tab，检查委托权益"):
-            profitName = proDetail.property_profit_tab(newPage)
+            profitName = proDetail.property_profit_tab(newPage,"委托方")
             assert proEmployee.agentName in profitName
 
         with allure.step("5.委托记录Tab,检查委托记录"):
