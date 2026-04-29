@@ -222,6 +222,7 @@ class TestPropertyCheckP0(BaseTestCase):
             login.select_by_text(proDetailPage, "房源维护")
             proDetail.property_weihu_menu(proDetailPage, 'PASS/放公')
             login.check_page(proDetailPage)
+            login.close_popup(proDetailPage, "Close")
 
         with allure.step("- 检查二手-我的房源详情-房源维护-官网账号权限"):
             proDetail.property_weihu_menu(proDetailPage, '官网账号权限')
@@ -236,7 +237,7 @@ class TestPropertyCheckP0(BaseTestCase):
         with allure.step("- 清理数据"):
             login.close_page(proDetailPage)
 
-    @pytest.mark.P4
+    @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("经纪人-租赁房源详情-房源维护")
     def test_agent_rent_detail(self, pro_agent: SessionBundle):
