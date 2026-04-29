@@ -227,9 +227,9 @@ class TestPropertyCheckP0(BaseTestCase):
 
         with allure.step("- 检查二手-我的房源详情-房源维护-放公"):
             login.select_by_text(proDetailPage, "房源维护")
-            fanggongPage = login.open_newpage_by_text(proDetailPage, "放公")
-            login.check_page(fanggongPage)
-            login.close_page(fanggongPage)
+            proDetail.property_weihu_menu(proDetailPage, 'PASS/放公')
+            login.check_page(proDetailPage)
+            login.close_popup(proDetailPage, "Close")
 
         with allure.step("- 检查二手-我的房源详情-房源维护-官网账号权限"):
             proDetail.property_weihu_menu(proDetailPage, '官网账号权限')
