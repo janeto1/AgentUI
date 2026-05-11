@@ -217,3 +217,15 @@ class PropertySearch(BasePage):
         self.page.wait_for_timeout(1000)
         self.page.mouse.click(600, 600)
         self.page.get_by_role("button", name="Close").click()
+
+    @UIlogging
+    def property_has_label(self, newPage: Page, labelName: str) -> bool:
+        """
+        检查房源列表，房源信息是否是否存在labelName标签
+        :return:
+        """
+        flag = False
+        newPage.wait_for_timeout(500)
+        if newPage.locator("#listWrapper section").first.get_by_text(labelName, exact=True).count() > 0:
+            flag = True
+        return flag

@@ -33,8 +33,8 @@ class TestSaleTrade:
                                   customer_sale_no,
                                   custEmployee: AgentInfo):
         with allure.step("1.经纪人创建二手案源"):
-            # property_efftive_no = 'TWS2026013000011'
-            # customer_sale_no = 'K0001406617'
+            # property_efftive_no = 'TWS2026042800011'
+            # customer_sale_no = 'K0001406732'
             agentLogin = login.agent_login(custEmployee.agentAcct, custEmployee.agentPwd, custEmployee.agentRole)
             custSearch.search_customer_byNo(customer_sale_no)
             customerDetailPage = custSearch.choice_first_customer(agentLogin, "agent")
