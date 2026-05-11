@@ -53,7 +53,7 @@ class TestSaleVipEntrust:
         :param property_efftive_no: 房源编号
         :return:
         """
-        # property_efftive_no = "TWS2026032500007"
+        # property_efftive_no = "TWS2026050800009"
         login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, proEmployee.agentRole)
         with allure.step("1.经纪人根据房源编号搜索，选择第一套房源"):
             proSearch.select_property_byNo(property_efftive_no, "买卖")

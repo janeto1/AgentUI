@@ -113,18 +113,17 @@ class TestPropertyCheckP0(BaseTestCase):
 
         with allure.step("- 检查二手-选择我的房源第一套房源"):
             login.select_by_text(loginPage, "房源管理")
+            # proSearch.select_property_byNo('TWS2026050700005', "买卖")
+            yanzhen = proSearch.property_has_label(loginPage, "已验真")
             proDetailPage = proSearch.choice_first_property()
             self.register_page_cleanup(proDetailPage)
             login.check_page(proDetailPage)
-
-        with allure.step("- 检查二手-房源是否为VIP"):
-            vipFlag = proDetail.property_top_title(proDetailPage, "VIP委托").is_visible()
 
         with allure.step("- 检查二手-我的房源详情-房源维护"):
             login.select_by_text(proDetailPage, "房源维护")
             login.check_page(proDetailPage)
 
-        if not vipFlag:
+        if not yanzhen:
             with allure.step("- 检查二手-我的房源详情-房源维护-申请验真"):
                 login.select_by_text(proDetailPage, "申请验真")
                 login.check_page(proDetailPage)
@@ -140,31 +139,44 @@ class TestPropertyCheckP0(BaseTestCase):
             login.check_page(proDetailPage)
             login.close_popup(proDetailPage, "Close")
 
-        with allure.step("- 检查二手-我的房源详情-房源维护-申请实勘"):
-            login.select_by_text(proDetailPage, "实勘管理")
-            login.check_page(proDetailPage)
-            has_pic = proDetail.property_survey_menu(proDetailPage)
-            if has_pic:
-                shikanPage = login.open_newpage_by_role(proDetailPage, "button", "预约实勘")
-                login.check_page(shikanPage)
-                login.close_page(shikanPage)
-            else:
-                login.select_by_role(proDetailPage, "button", "申请变更")
+        if not yanzhen:
+            with allure.step("- 检查二手-我的房源详情-房源维护-申请实勘"):
+                login.select_by_text(proDetailPage, "实勘管理")
                 login.check_page(proDetailPage)
-                proDetail.close_survey_change_dialog(proDetailPage)
+                has_pic = proDetail.property_survey_menu(proDetailPage)
+                if has_pic:
+                    login.select_by_role(proDetailPage, "button", "预约实勘")
+                    login.check_page(proDetailPage)
+                    login.close_popup(proDetailPage, "Close")
+                else:
+                    login.select_by_role(proDetailPage, "button", "申请变更")
+                    login.check_page(proDetailPage)
+                    login.close_popup(proDetailPage, "Close")
+        else:
+            with allure.step("- 检查二手-我的房源详情-房源维护-申请实勘"):
+                login.select_by_text(proDetailPage, "实勘管理")
+                login.check_page(proDetailPage)
+                has_pic = proDetail.property_survey_menu(proDetailPage)
+                if has_pic:
+                    shikanPage = login.open_newpage_by_role(proDetailPage, "button", "预约实勘")
+                    login.check_page(shikanPage)
+                    login.close_page(shikanPage)
+                else:
+                    login.select_by_role(proDetailPage, "button", "申请变更")
+                    login.check_page(proDetailPage)
+                    proDetail.close_survey_change_dialog(proDetailPage)
 
-        if vipFlag:
             with allure.step("- 检查二手-我的房源详情-房源维护-房屋核验"):
                 login.select_by_text(proDetailPage, "房源维护")
                 proDetail.property_weihu_menu(proDetailPage, "房屋核验")
                 login.check_page(proDetailPage)
                 login.close_popup(proDetailPage, "Close")
 
-        with allure.step("- 检查二手-我的房源详情-房源维护-钥匙管理"):
-            login.select_by_text(proDetailPage, "房源维护")
-            proDetail.property_weihu_menu(proDetailPage, '钥匙管理')
-            login.check_page(proDetailPage)
-            login.close_popup(proDetailPage, "Close")
+            with allure.step("- 检查二手-我的房源详情-房源维护-钥匙管理"):
+                login.select_by_text(proDetailPage, "房源维护")
+                proDetail.property_weihu_menu(proDetailPage, '钥匙管理')
+                login.check_page(proDetailPage)
+                login.close_popup(proDetailPage, "Close")
 
         with allure.step("- 检查二手-我的房源详情-房源维护-申请下架"):
             login.select_by_text(proDetailPage, "房源维护")
@@ -257,6 +269,7 @@ class TestPropertyCheckP0(BaseTestCase):
             login.wait_for_page(loginPage, timeout=1000)
             login.select_by_text(loginPage, "租赁房源")
             proSearch.select_rent_property_list(loginPage, 1, "我的房源")
+            yanzhen = proSearch.property_has_label(loginPage, "已验真")
             proDetailPage = proSearch.choice_first_property()
             self.register_page_cleanup(proDetailPage)
             login.check_page(proDetailPage)
@@ -265,10 +278,7 @@ class TestPropertyCheckP0(BaseTestCase):
             login.select_by_text(proDetailPage, "房源维护")
             login.check_page(proDetailPage)
 
-        with allure.step("- 检查二手-房源是否为VIP"):
-            vipFlag = proDetail.property_top_title(proDetailPage, "VIP委托").is_visible()
-
-        if not vipFlag:
+        if not yanzhen:
             with allure.step("- 检查租赁-我的房源详情-房源维护-申请验真"):
                 login.select_by_text(proDetailPage, "申请验真")
                 login.check_page(proDetailPage)
@@ -284,22 +294,23 @@ class TestPropertyCheckP0(BaseTestCase):
             login.check_page(proDetailPage)
             login.close_popup(proDetailPage, "Close")
 
-        with allure.step("- 检查租赁-我的房源详情-房源维护-照片管理"):
-            proDetail.property_weihu_menu(proDetailPage, "照片管理")
-            picturePage = login.open_newpage_by_role(proDetailPage, "button", "申请")
-            login.check_page(picturePage)
-            login.close_page(picturePage)
-            login.close_popup(proDetailPage, "Close")
-
         with allure.step("- 检查租赁-我的房源详情-房源维护-房屋核验"):
             proDetail.property_weihu_menu(proDetailPage, '房屋核验')
             login.check_page(proDetailPage)
             login.close_popup(proDetailPage, "关闭")
 
-        with allure.step("- 检查租赁-我的房源详情-房源维护-钥匙管理"):
-            proDetail.property_weihu_menu(proDetailPage, '钥匙管理')
-            login.check_page(proDetailPage)
-            login.close_popup(proDetailPage, "Close")
+        if yanzhen:
+            with allure.step("- 检查租赁-我的房源详情-房源维护-照片管理"):
+                proDetail.property_weihu_menu(proDetailPage, "照片管理")
+                picturePage = login.open_newpage_by_role(proDetailPage, "button", "申请")
+                login.check_page(picturePage)
+                login.close_page(picturePage)
+                login.close_popup(proDetailPage, "Close")
+
+            with allure.step("- 检查租赁-我的房源详情-房源维护-钥匙管理"):
+                proDetail.property_weihu_menu(proDetailPage, '钥匙管理')
+                login.check_page(proDetailPage)
+                login.close_popup(proDetailPage, "Close")
 
         with allure.step("- 检查租赁-我的房源详情-房源维护-申请下架"):
             login.select_by_text(proDetailPage, "房源维护")
@@ -334,9 +345,9 @@ class TestPropertyCheckP0(BaseTestCase):
 
         with allure.step("- 检查租赁-我的房源详情-房源维护-放公"):
             login.select_by_text(proDetailPage, "房源维护")
-            fanggongPage = login.open_newpage_by_text(proDetailPage, "放公")
-            login.check_page(fanggongPage)
-            login.close_page(fanggongPage)
+            proDetail.property_weihu_menu(proDetailPage, 'PASS/放公')
+            login.check_page(proDetailPage)
+            login.close_popup(proDetailPage, "Close")
 
         with allure.step("- 检查租赁-我的房源详情-房源维护-官网账号权限"):
             proDetail.property_weihu_menu(proDetailPage, '官网账号权限')
