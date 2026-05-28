@@ -160,7 +160,7 @@ class TestEstateManagerP0:
 
         with allure.step("- 检查丢盘述职"):
             homePage.manager_locator_home_page(loginPage, role)
-            login.select_by_text(loginPage, "房源管理")
+            login.select_by_text(loginPage, "房源管理", False)
             login.select_by_text(loginPage, "丢盘述职")
             login.check_page(loginPage)
 
