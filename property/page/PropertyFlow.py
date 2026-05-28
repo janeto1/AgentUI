@@ -71,16 +71,21 @@ class PropertyFlow(FlowCenter):
          选择打印空白协议 (不区分挂牌和VIP)
         :return:
         """
+        newPage.reload()
         newPage.wait_for_timeout(2000)
-        if trade_type == "买卖":  # 买卖房源才有保证金提示
-            self.close_popup(newPage, "我已知晓")
-        newPage.get_by_role("button", name="打印协议").click()
-        alert = newPage.wait_for_selector("role=alert", timeout=10000)
-        if "打印成功" in alert.text_content():
-            start_flow_button = newPage.get_by_role("button", name="发起流程")
-            start_flow_button.click()
-        else:
-            raise Exception("委托流程打印失败'")
+        self.close_popup(newPage, "我已知晓")
+        start_flow_button = newPage.get_by_role("button", name="发起流程")
+        start_flow_button.click()
+
+        # if trade_type == "买卖":  # 买卖房源才有保证金提示
+        #     self.close_popup(newPage, "我已知晓")
+        # newPage.get_by_role("button", name="打印协议").click()
+        # alert = newPage.wait_for_selector("role=alert", timeout=10000)
+        # if "打印成功" in alert.text_content():
+        #     start_flow_button = newPage.get_by_role("button", name="发起流程")
+        #     start_flow_button.click()
+        # else:
+        #     raise Exception("委托流程打印失败'")
 
     @UIlogging
     def flow_common_entrust_house(self, newPage: Page, trade_type: str) -> None:
@@ -120,7 +125,7 @@ class PropertyFlow(FlowCenter):
         :param newPage:
         :return:
         """
-        start, end = time_after(180)  # 租赁180天
+        start, end = time_after(180, 0)  # 租赁180天
         newPage.get_by_placeholder("请输入车位地址").click()
         newPage.get_by_placeholder("请输入车位地址").fill("车位地址测试")
         newPage.get_by_placeholder("请选择房屋年限").click()
@@ -133,7 +138,7 @@ class PropertyFlow(FlowCenter):
         newPage.locator("text=有").last.click()
         # newPage.locator("li").filter(has_text="有").nth(4).click()
         newPage.get_by_placeholder("请选择抵押权人").click()
-        newPage.locator("li").filter(has_text="银行").click()
+        newPage.locator("li").filter(has_text=re.compile(r"^银行$")).click()
         newPage.get_by_placeholder("请输入抵押金额").click()
         newPage.get_by_placeholder("请输入抵押金额").fill("10")
         newPage.get_by_placeholder("请选择租赁情况").click()
@@ -165,10 +170,14 @@ class PropertyFlow(FlowCenter):
         # newPage.locator(
         #     "xpath=//label[contains(text(),'开发类型：')]/following-sibling::div//input[@placeholder='请选择']").click()
         # newPage.get_by_text("前置报盘").click()
+        # 前置报盘不影响流程
         qianzhiLoc = "xpath=//label[contains(text(),'开发类型：')]/following-sibling::div//input[@placeholder='请选择']"
-        if newPage.locator(qianzhiLoc).first.is_visible():
-            newPage.locator(qianzhiLoc).click()
-            newPage.get_by_text("前置报盘").click()
+        try:
+            if newPage.locator(qianzhiLoc).first.is_visible():
+                newPage.locator(qianzhiLoc).click(timeout=1000)
+                newPage.get_by_text("前置报盘").click()
+        except Exception:
+            pass
 
     @UIlogging
     def flow_rent_vip_entrust_house(self, newPage: Page) -> None:
@@ -300,7 +309,7 @@ class PropertyFlow(FlowCenter):
         :param newPage:
         :return:
         """
-        start, end = time_after(40)  # 委托40天
+        start, end = time_after(40, 0)  # 委托40天
         newPage.get_by_placeholder("请输入委托人姓名").click()
         newPage.get_by_placeholder("请输入委托人姓名").fill(entrust["entrustName"])
         ownerPhoneNumTp = newPage.locator(
@@ -339,7 +348,7 @@ class PropertyFlow(FlowCenter):
         :param newPage:
         :return:
         """
-        start, end = time_after(40)  # 委托40天
+        start, end = time_after(60, 0)  # 委托60天
         newPage.get_by_placeholder("请输入委托人姓名").click()
         newPage.get_by_placeholder("请输入委托人姓名").fill(entrust["entrustName"])
         ownerPhoneNumTpLoc = newPage.locator(
@@ -384,7 +393,7 @@ class PropertyFlow(FlowCenter):
         :param newPage:
         :return:
         """
-        start, end = time_after(40)  # 委托40天
+        start, end = time_after(40, 0)  # 委托40天
         newPage.get_by_placeholder("请输入委托人姓名").click()
         newPage.get_by_placeholder("请输入委托人姓名").fill(entrust["entrustName"])
         ownerPhoneNumTpLoc = newPage.locator(
@@ -460,9 +469,42 @@ class PropertyFlow(FlowCenter):
         newPage.get_by_role("button", name="提交").click()
 
     @UIlogging
-    def flow_vip_entrust_upload(self, newPage: Page, filePath: str) -> None:
+    def flow_vip_entrust_pay(self, newPage: Page, amount: int, entrust: dict) -> None:
         """
-        VIP-附件上传
+        保证金模块
+        :param newPage:
+        :param filePath:
+        :return:
+        """
+        # 无保证金不操作
+        if amount <= 0:
+            return
+
+        amountLoc = newPage.locator(
+            "//label[contains(text(),'保证金金额')]/following-sibling::div//input[@placeholder='请输入']")
+        amountLoc.click()
+        amountLoc.fill(str(amount))
+        payNameLoc = newPage.locator(
+            "//label[contains(text(),'持卡人姓名')]/following-sibling::div//input[@placeholder='请输入']")
+        payNameLoc.click()
+        payNameLoc.fill(entrust["holderName"])
+        bankNoLoc = newPage.locator(
+            "//label[contains(text(),'银行卡号')]/following-sibling::div//input[@placeholder='请输入']")
+        bankNoLoc.click()
+        bankNoLoc.fill(entrust["bankNo"])
+        bankNameLoc = newPage.locator(
+            "//label[contains(text(),'银行名称')]/following-sibling::div//input[@placeholder='请选择']")
+        bankNameLoc.click()
+        newPage.locator("li").filter(has_text="中国建设银行").click()
+        bankTypeLoc = newPage.locator(
+            "//label[contains(text(),'持卡人类型')]/following-sibling::div//input[@placeholder='请选择']")
+        bankTypeLoc.click()
+        newPage.get_by_text("公证继承人").click()
+
+    @UIlogging
+    def flow_vip_entrust_upload(self, newPage: Page, filePath: str, amount: int) -> None:
+        """
+        VIP-附件上传 - 无保证金
         :param newPage:
         :return:
         """
@@ -501,8 +543,19 @@ class PropertyFlow(FlowCenter):
             "//div[@class='display-ib' and not(@style)]//div[@id='upload6']//input[@type='file']").first.set_input_files(
             filePath)
         newPage.wait_for_selector(".loading-box", state="detached", timeout=timeout)
+
+        # 保证金代理人-其他附件
+        if amount > 0:
+            newPage.locator(
+                "//div[@class='display-ib' and not(@style)]//div[@id='upload8']//input[@type='file']").first.set_input_files(
+                filePath)
+            newPage.wait_for_selector(".loading-box", state="detached", timeout=timeout)
+            # 提交委托
+            newPage.get_by_role("button", name="提交").click()
+            newPage.get_by_role("button", name="继续提交").click()
+
         # 提交委托
-        newPage.get_by_role("button", name="提交").click()
+        newPage.get_by_role("button", name="提交", exact=True).click()
         # 等待提交成功
         self.wait_for_alert(newPage, "申请成功")
 

@@ -36,7 +36,7 @@ class PropertyUpShelf:
         self.case_sale = yp.read_yaml(file_path('property', 'data', 'DataPropertyUpShelf.yaml'), 'propertyUpShelf')
         self.case_rent = yp.read_yaml(file_path('property', 'data', 'DataPropertyUpShelf.yaml'), 'rentUpShelf')
 
-    def sale_property_upshelf(self, employee: AgentInfo = None) -> str:
+    def sale_property_upshelf(self, employee: AgentInfo = None, responsbility: bool = False) -> str:
         """
         买卖房源上架
         :param employee:  支持函数调用、默认取配置值
@@ -51,7 +51,7 @@ class PropertyUpShelf:
 
         with allure.step("2.完善号码信息"):
             self.proSearch.select_property_list(index=0, menu_name="全部房源")
-            self.proSearch.select_invalid_property()
+            self.proSearch.select_invalid_property("买卖", responsbility)
             newPage = self.proSearch.choice_first_property()
             self.proDetail.property_phone_manage(newPage, PROPERTY_PHONE)
 
@@ -111,7 +111,7 @@ class PropertyUpShelf:
 
         with allure.step("2.完善号码信息"):
             self.proSearch.select_property_list(index=1, menu_name='全部房源')
-            self.proSearch.select_invalid_property()
+            self.proSearch.select_invalid_property("租赁")
             newPage = self.proSearch.choice_first_property()
             self.proDetail.property_phone_manage(newPage, PROPERTY_PHONE)
 
@@ -156,6 +156,38 @@ class PropertyUpShelf:
         #     self.login.close_page(shopPageAudit)
         #     self.login.close_page(shopPage)
         return propertyEffectiveNo
+
+    def batch_sale_property_upshelf(self, count: int, employee: AgentInfo = None, responsbility: bool = False) -> list:
+        """
+        批量创建买卖房源
+        :param count: 需要创建的房源数量
+        :param employee: 经纪人信息
+        :param responsbility: 是否责任盘
+        :return: 房源编号列表
+        """
+        property_nos = []
+        for i in range(count):
+            with allure.step(f"批量创建第{i + 1}/{count}个二手房源"):
+                property_no = self.sale_property_upshelf(employee, responsbility)
+                property_nos.append(property_no)
+                print(f"已创建第{i + 1}个房源，编号: {property_no}")
+        return property_nos
+
+    def batch_rent_property_upshelf(self, count: int, trade_type: str = '整租', employee: AgentInfo = None) -> list:
+        """
+        批量创建租赁房源
+        :param count: 需要创建的房源数量
+        :param trade_type: 租赁类型（整租/合租）
+        :param employee: 经纪人信息
+        :return: 房源编号列表
+        """
+        property_nos = []
+        for i in range(count):
+            with allure.step(f"批量创建第{i + 1}/{count}个租赁房源"):
+                property_no = self.rent_property_upshelf(trade_type, employee)
+                property_nos.append(property_no)
+                print(f"已创建第{i + 1}个房源，编号: {property_no}")
+        return property_nos
 
 
 if __name__ == '__main__':

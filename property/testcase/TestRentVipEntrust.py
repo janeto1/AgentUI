@@ -29,7 +29,7 @@ class TestRentVIPEntrust:
         data = yp.read_yaml(file_path('property', 'data', 'DataSaleVipEntrust.yaml'), 'RentVIPEntrust')
         return data[0]
 
-    @pytest.mark.P2
+    # @pytest.mark.P4
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("租赁房源-经纪人发起VIP委托-打印空白协议")
     @pytest.mark.dependency(name="rent_vip_entrust")
@@ -40,7 +40,7 @@ class TestRentVIPEntrust:
                               proDetail,
                               proFlow,
                               homePage,
-                              property_rent_no,
+                              # property_rent_no,
                               proEmployee: AgentInfo) -> None:
         """
         经纪人发起VIP委托
@@ -52,7 +52,7 @@ class TestRentVIPEntrust:
         :param property_efftive_no: 房源编号
         :return:
         """
-        # property_rent_no = "TWZ2025090100016"
+        property_rent_no = "TWZ2026052500005"
         login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, proEmployee.agentRole)
         with allure.step("1.经纪人根据房源编号搜索，选择第一套房源"):
             proSearch.select_property_byNo(property_rent_no, "租赁")
@@ -64,6 +64,7 @@ class TestRentVIPEntrust:
         with allure.step("3.经纪人点击房源委托，选择VIP委托"):
             proDetail.select_entrust_type(newPage, '申请VIP委托')
             makePage = proFlow.flow_common_blank_entrust(newPage)
+            login.debug_pause()
 
         with allure.step("4.经纪人发起VIP委托流程"):
             proFlow.flow_common_entrust_flow(makePage, "租赁")

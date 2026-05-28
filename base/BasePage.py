@@ -691,12 +691,12 @@ class BasePage:
         newPage.get_by_role(f"{type}", name=f"{content}").click()
 
     @UIlogging
-    def select_by_text(self, newPage: Page, menu: str) -> None:
+    def select_by_text(self, newPage: Page, menu: str, model: bool = True) -> None:
         """
         支持文本搜索，例如点击页面顶部
         :return:
         """
-        pageLoc = newPage.get_by_text(menu, exact=True).first
+        pageLoc = newPage.get_by_text(menu, exact=model).first
         pageLoc.wait_for(state="visible", timeout=2000)
         pageLoc.click()
 

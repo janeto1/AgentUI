@@ -175,9 +175,14 @@ class Login(BasePage):
         :return:
         """
         # 新首页管理后台登出
-        page.locator("header span").filter(has_text=re.compile(fr"^{login_name}$")).click()
-        page.get_by_text("安全退出").click()
+        # page.locator("header span").filter(has_text=re.compile(fr"^{login_name}$")).click()
+        # page.get_by_text("安全退出").click()
+        # page.get_by_role("button", name="确定").click()
+
+        page.locator("header").get_by_role("img").click()
+        page.get_by_text("安全退出", exact=True).click()
         page.get_by_role("button", name="确定").click()
+
         page.wait_for_timeout(1000)
 
     @UIlogging

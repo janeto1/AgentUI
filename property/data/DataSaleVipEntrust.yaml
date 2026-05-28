@@ -13,6 +13,8 @@ VIPEntrust:
     entrustNo: "420581200003130637"
     entrustPrice: "230"
     assertEntustName: "VIP委托"
+    holderName: "平平"
+    bankNo: "6228480000000000001"
 RentVIPEntrust:
   - desc: VIP委托
     flowSummary: 保证金

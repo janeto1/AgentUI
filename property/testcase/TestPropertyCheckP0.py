@@ -632,7 +632,7 @@ class TestPropertyCheckP0(BaseTestCase):
             homePage.manager_locator_home_page(loginPage, role)
             login.select_by_text(loginPage, "房源管理")
             login.select_by_role(loginPage, "menuitem", "房源列表")
-            proSearch.select_by_text(loginPage, "二手房源")
+            proSearch.select_by_text(loginPage, "二手房源", False)
             proSearch.select_sale_property_list(loginPage)
             proDetailPage = proSearch.choice_first_property()
             self.register_page_cleanup(proDetailPage)

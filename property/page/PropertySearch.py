@@ -37,11 +37,11 @@ class PropertySearch(BasePage):
         """
         if index == 0:
             newPage.get_by_text(text=menu_name).click()
-            newPage.get_by_role("button", name="共享池类型 ").click()
+            newPage.get_by_role("button", name="共享池类型").click()
             newPage.get_by_text("非共享池", exact=True).click()
         else:
             newPage.get_by_role("menuitem", name=menu_name).nth(index).click()
-        newPage.get_by_role("button", name="出租类型 ").click()
+        newPage.get_by_role("button", name="出租类型").click()
         newPage.get_by_role("menuitem", name="整租").click()
         newPage.wait_for_load_state("load")
         newPage.wait_for_timeout(timeout=500)
@@ -54,26 +54,38 @@ class PropertySearch(BasePage):
         :param newPage
         :return:
         """
-        newPage.get_by_role("button", name="共享池类型 ").click()
+        newPage.get_by_role("button", name="共享池类型").click()
         newPage.get_by_text("非共享池", exact=True).click()
         newPage.wait_for_load_state("load")
         newPage.wait_for_timeout(timeout=500)
         newPage.get_by_role("button", name="搜索").click()
 
     @UIlogging
-    def select_invalid_property(self, ) -> None:
+    def select_invalid_property(self, tradType: str = "买卖", reponsibilityFlag: bool = False) -> None:
         """
         二手筛选无效房源+划盘内+无电话
         :return:
         """
         self.page.wait_for_timeout(timeout=1000)
-        self.page.get_by_role("button", name="状态 ").click()
+        self.page.get_by_role("button", name="状态 ").click()
         self.page.locator("div").filter(has_text=re.compile(r"^无效$")).nth(2).click()
         self.page.get_by_text("范围：").click()
-        self.page.get_by_role("button", name="电话状态 ").click()
-        self.page.locator("div").filter(has_text=re.compile(r"^无号码$")).nth(2).click()
-        self.page.get_by_role("button", name="划盘情况 ").click()
+        self.page.get_by_role("button", name="划盘情况 ").click()
         self.page.get_by_text("划盘内").click()
+        self.page.get_by_role("button", name="电话状态 ").click()
+        self.page.get_by_text("无号码").click()
+
+        if reponsibilityFlag:
+            self.page.get_by_text("展开").click()
+            self.page.get_by_role("button", name="战略情况 ").click()
+            self.page.get_by_text("主营盘").click()
+            self.page.wait_for_timeout(timeout=500)
+            self.page.get_by_role("button", name="责任盘 ").click()
+            self.page.locator("div").filter(has_text=re.compile(r"^我的责任盘$")).nth(2).click()
+        elif tradType == "买卖":
+            self.page.get_by_text("展开").click()
+            self.page.get_by_role("button", name="战略情况 ").click()
+            self.page.get_by_text("非责非主").click()
 
         # self.page.get_by_placeholder("楼盘名称/地址").click()
         # self.page.get_by_placeholder("楼盘名称/地址").fill("英伦风尚")
@@ -108,19 +120,18 @@ class PropertySearch(BasePage):
         """
         self.page.wait_for_load_state("load")
         proManLoc = self.page.get_by_text("房源管理")
-        proManLoc.wait_for(state="visible", timeout=1000)
+        proManLoc.wait_for(state="visible", timeout=2000)
         proManLoc.click()
 
         # 统一处理房源弹框
         self.close_popup(self.page, "Close")
 
         if trade_type == "买卖":
-            self.page.get_by_role("menuitem", name="我的房源").click()
+            self.page.get_by_role("menuitem", name="部门房源").click()
         else:
             self.page.wait_for_timeout(timeout=1000)
             self.page.get_by_text("租赁房源").click()
-            self.page.get_by_role("menuitem", name="我的房源").nth(1).click()
-
+            self.page.get_by_role("menuitem", name="部门房源").nth(1).click()
 
         self.page.get_by_placeholder("房源编号").click()
         self.page.get_by_placeholder("房源编号").fill(propertyEfftiveNo)

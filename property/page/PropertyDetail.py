@@ -107,6 +107,7 @@ class PropertyDetail(BasePage):
             newPage.locator("li").filter(has_text="驻守").click()
             newPage.get_by_placeholder("请选择售房动机").click()
             newPage.get_by_text("急售-旅居国外").click()
+            newPage.wait_for_timeout(timeout=500)
             price_loc = newPage.get_by_placeholder("挂牌价格(6位以内正整数)")
             price_loc.click()
             price_loc.fill(listPrice)

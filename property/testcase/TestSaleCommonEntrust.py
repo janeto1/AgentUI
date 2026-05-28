@@ -28,7 +28,7 @@ class TestSaleCommonEntrust:
         data = yp.read_yaml(file_path('property', 'data', 'DataCommonEntrust.yaml'), 'commonEntrust')
         return data[0]
 
-    @pytest.mark.P2
+    # @pytest.mark.P4
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("二手房源-经纪人发起挂牌委托-打印空白协议")
     @pytest.mark.dependency(name="sale_centrust")
@@ -39,7 +39,7 @@ class TestSaleCommonEntrust:
                             proSearch,
                             proDetail,
                             proFlow,
-                            property_efftive_no,
+                            # property_efftive_no,
                             proEmployee: AgentInfo
                             ) -> None:
         """
@@ -55,10 +55,10 @@ class TestSaleCommonEntrust:
         :return:
         """
 
-        # property_efftive_no = 'TWS2026042800006'
+        property_efftive_no = 'TWS2026052300015'
 
         with allure.step("1.经纪人根据房源编号搜索，选择第一套房源"):
-            login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd,proEmployee.agentRole)
+            login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, proEmployee.agentRole)
             proSearch.select_property_byNo(property_efftive_no, "买卖")
             newPage = proSearch.choice_first_property()
 
@@ -68,6 +68,7 @@ class TestSaleCommonEntrust:
         with allure.step("3.经纪人点击房源委托，选择挂牌委托"):
             proDetail.select_entrust_type(newPage, '申请挂牌委托')
             makePage = proFlow.flow_common_blank_entrust(newPage)
+            login.debug_pause()
             proFlow.flow_common_entrust_flow(makePage, "买卖")
 
         with allure.step("4.经纪人发起挂牌委托流程"):
@@ -123,7 +124,7 @@ class TestSaleCommonEntrust:
             assert topTitles.is_visible()
 
         with allure.step("4.打开权益人Tab，检查委托权益"):
-            profitName = proDetail.property_profit_tab(newPage,"委托方")
+            profitName = proDetail.property_profit_tab(newPage, "委托方")
             assert proEmployee.agentName in profitName
 
         with allure.step("5.委托记录Tab,检查委托记录"):

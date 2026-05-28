@@ -164,10 +164,10 @@ def role_page(session,
         return GlobalSessionManager.get_session_bundle(role_page)
 
 
-@pytest.fixture(scope="class")
+@pytest.fixture(scope="session")
 def pro_agent(role_sessions) -> Generator[SessionBundle, Any, None]:
     """
-    房源方 - 经纪人登录控制
+    房源方 - 经纪人登录控制（session 级别，整个测试周期只登录一次）
     """
     employee = EmployeeCards()
     employee_info = employee.employee_cards(user=P_AGENT_ACCT, pwd=P_AGENT_PWD_ENTRY, empNo=P_AGENT_NO)
@@ -182,10 +182,10 @@ def pro_agent(role_sessions) -> Generator[SessionBundle, Any, None]:
     yield sessions
 
 
-@pytest.fixture(scope="class")
+@pytest.fixture(scope="session")
 def cust_agent(role_sessions) -> Generator[SessionBundle, Any, None]:
     """
-    客源方 - 经纪人登录控制，（session
+    客源方 - 经纪人登录控制（session 级别，整个测试周期只登录一次）
     """
     employee = EmployeeCards()
     employee_info = employee.employee_cards(user=C_AGENT_ACCT, pwd=C_AGENT_PWD_ENTRY, empNo=C_AGENT_NO)
@@ -201,10 +201,10 @@ def cust_agent(role_sessions) -> Generator[SessionBundle, Any, None]:
     yield sessions
 
 
-@pytest.fixture(scope="class")
+@pytest.fixture(scope="session")
 def pro_shop(role_sessions) -> Generator[SessionBundle, Any, None]:
     """
-    房源方 - 店长角色登录
+    房源方 - 店长角色登录（session 级别，整个测试周期只登录一次）
     """
     employee = EmployeeCards()
     employee_info = employee.employee_cards(user=P_AGENT_ACCT, pwd=P_AGENT_PWD_ENTRY, empNo=P_AGENT_NO)
@@ -219,10 +219,10 @@ def pro_shop(role_sessions) -> Generator[SessionBundle, Any, None]:
     yield sessions
 
 
-@pytest.fixture(scope="class")
+@pytest.fixture(scope="session")
 def cust_shop(role_sessions) -> Generator[SessionBundle, Any, None]:
     """
-    客源方 - 店长角色登录
+    客源方 - 店长角色登录（session 级别，整个测试周期只登录一次）
     """
     employee = EmployeeCards()
     employee_info = employee.employee_cards(user=C_AGENT_ACCT, pwd=C_AGENT_PWD_ENTRY, empNo=C_AGENT_NO)
@@ -237,10 +237,10 @@ def cust_shop(role_sessions) -> Generator[SessionBundle, Any, None]:
     yield sessions
 
 
-@pytest.fixture(scope="class")
+@pytest.fixture(scope="session")
 def pro_zj(role_sessions) -> Generator[SessionBundle, Any, None]:
     """
-    房源方 - 总监角色登录
+    房源方 - 总监角色登录（session 级别，整个测试周期只登录一次）
     """
     employee = EmployeeCards()
     employee_info = employee.employee_cards(user=P_AGENT_ACCT, pwd=P_AGENT_PWD_ENTRY, empNo=P_AGENT_NO)
@@ -255,19 +255,12 @@ def pro_zj(role_sessions) -> Generator[SessionBundle, Any, None]:
     yield sessions
 
 
-@pytest.fixture(scope="class")
+@pytest.fixture(scope="session")
 def cust_zj(role_sessions) -> Generator[SessionBundle, Any, None]:
     """
-    客源方 - 总监角色登录
-    fixture（class级别，但通过
-    GlobalSessionManager
-    实现
-    session
-    效果）
-    :param
-    role_sessions:
-    :return: SessionBundle - 包含
-    page, login, homePage, loginName
+    客源方 - 总监角色登录（session 级别，整个测试周期只登录一次）
+    :param role_sessions:
+    :return: SessionBundle - 包含 page, login, homePage, loginName
     """
     employee = EmployeeCards()
     employee_info = employee.employee_cards(user=C_AGENT_ACCT, pwd=C_AGENT_PWD_ENTRY, empNo=C_AGENT_NO)
@@ -366,7 +359,7 @@ def create_ziyuan_fixture(browser_chrome, employees, ziyuan_type, trade_type, sc
         if ziyuan_type == 'property':
             upshelf = PropertyUpShelf(page)
             if trade_type == 'sale':
-                property_no = upshelf.sale_property_upshelf(employees)
+                property_no = upshelf.sale_property_upshelf(employees, phone)
             elif trade_type == 'rent':
                 property_no = upshelf.rent_property_upshelf('整租', employees)
             else:
@@ -404,15 +397,16 @@ def create_ziyuan_fixture(browser_chrome, employees, ziyuan_type, trade_type, sc
 
 
 @pytest.fixture(scope="class")
-def property_efftive_no(browser_chrome, proEmployee):
+def property_efftive_no(browser_chrome, proEmployee, request):
     """
     前置生成二手房源编号
     :param
     browser_chrome:
     :return:
     """
-
-    yield from create_ziyuan_fixture(browser_chrome, proEmployee, 'property', 'sale', 'property_sale_no')
+    params = getattr(request, 'param', {})
+    responsbility = params.get('responsbility')
+    yield from create_ziyuan_fixture(browser_chrome, proEmployee, 'property', 'sale', 'property_sale_no', responsbility)
 
 
 @pytest.fixture(scope="class")
@@ -423,7 +417,6 @@ def property_rent_no(browser_chrome, proEmployee):
     browser_chrome:
     :return:
     """
-
     yield from create_ziyuan_fixture(browser_chrome, proEmployee, 'property', 'rent', 'property_rent_no')
 
 
@@ -435,7 +428,6 @@ def property_single_no(browser_chrome, proEmployee):
     browser_chrome:
     :return:
     """
-
     yield from create_ziyuan_fixture(browser_chrome, proEmployee, 'property', 'single', 'property_single_no')
 
 

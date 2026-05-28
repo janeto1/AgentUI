@@ -40,15 +40,22 @@ def time_before(days: int) -> tuple:
     return past_date.strftime("%Y-%m-%d"), today.strftime("%Y-%m-%d")
 
 
-def time_after(days: int) -> tuple:
+def time_after(days: int, cursor: int = 0) -> tuple:
     """
     当前时间加上days
-    :param days:
-    :return:返回结束时间，开始时间小，结束时间大
+    :param days: 天数间隔
+    :param cursor: 偏移量，正数表示未来，0表示当天，负数表示过去
+    :return:返回开始时间和结束时间，开始时间小，结束时间大
     """
     today = datetime.datetime.now()
-    past_date = today + datetime.timedelta(days=days)
-    return today.strftime("%Y-%m-%d"), past_date.strftime("%Y-%m-%d")
+    target_date = today + datetime.timedelta(days=cursor)
+    end_date = target_date + datetime.timedelta(days=days)
+    
+    # 确保返回的时间顺序正确（开始时间 <= 结束时间）
+    if target_date <= end_date:
+        return target_date.strftime("%Y-%m-%d"), end_date.strftime("%Y-%m-%d")
+    else:
+        return end_date.strftime("%Y-%m-%d"), target_date.strftime("%Y-%m-%d")
 
 
 def next_monday(fmt: str = "%Y-%m-%d") -> str:
@@ -129,6 +136,7 @@ def running_time(func):
 
     return wrapper
 
+
 def get_weekday() -> int:
     """
     获取当前星期几
@@ -136,12 +144,14 @@ def get_weekday() -> int:
     """
     return datetime.datetime.now().weekday()
 
+
 def is_tuesday() -> bool:
     """
     判断今天是否是周二
     :return: True表示今天是周二，False表示不是
     """
     return datetime.datetime.now().weekday() == 1
+
 
 if __name__ == '__main__':
     for i in range(1):

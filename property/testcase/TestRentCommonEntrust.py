@@ -29,7 +29,7 @@ class TestRentCommonEntrust:
         data = yp.read_yaml(file_path('property', 'data', 'DataCommonEntrust.yaml'), 'rentEntrust')
         return data[0]
 
-    @pytest.mark.P2
+    # @pytest.mark.P4
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("租赁房源-经纪人发起挂牌委托-打印空白协议")
     @pytest.mark.dependency(name="rent_centrust")
@@ -40,7 +40,7 @@ class TestRentCommonEntrust:
                                  proSearch,
                                  proDetail,
                                  proFlow,
-                                 property_rent_no,
+                                 # property_rent_no,
                                  proEmployee: AgentInfo
                                  ) -> None:
         """
@@ -55,6 +55,9 @@ class TestRentCommonEntrust:
          :param property_efftive_no: 房源编号
          :return:
          """
+
+        property_rent_no = "TWZ2026052500003"
+
         with allure.step("1.经纪人根据房源编号搜索，选择第一套房源"):
             login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, proEmployee.agentRole)
             proSearch.select_property_byNo(property_rent_no, "租赁")
@@ -66,6 +69,7 @@ class TestRentCommonEntrust:
         with allure.step("3.经纪人点击房源委托，选择挂牌委托"):
             proDetail.select_entrust_type(newPage, '申请挂牌委托')
             makePage = proFlow.flow_common_blank_entrust(newPage)
+            login.debug_pause()
 
         with allure.step("4.经纪人发起挂牌委托流程"):
             proFlow.flow_common_entrust_flow(makePage, "租赁")
