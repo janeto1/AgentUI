@@ -9,7 +9,6 @@ from playwright.sync_api import Page, Browser, Locator
 from setting import AGENT_HOME_URL, MANAGER_HOME_URL
 from utils.LoggerDecorator import UIlogging
 import logging
-
 from utils.TimeTool import is_tuesday
 
 logger = logging.getLogger(__name__)

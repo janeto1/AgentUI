@@ -1,5 +1,10 @@
 # base/BaseTestCase.py
 # -*- coding: utf-8 -*-
+import logging
+from utils.TimeTool import is_tuesday
+
+logger = logging.getLogger(__name__)
+
 
 class BaseTestCase:
     """
@@ -20,9 +25,9 @@ class BaseTestCase:
                 try:
                     if page:  # and not page.is_closed():
                         page.close()
-                        print(f"[Teardown] 已关闭页面: {page.url}")
+                        logger.info(f"[Teardown] 已关闭页面: {page.url}")
                 except Exception as e:
-                    print(f"[Teardown Warning] 关闭页面失败: {e}")
+                    logger.info(f"[Teardown Warning] 关闭页面失败: {e}")
 
         # 2. 关闭弹框
         if hasattr(self, 'popups_to_cleanup') and len(self.popups_to_cleanup) > 0:
@@ -31,9 +36,9 @@ class BaseTestCase:
                     from base.BasePage import BasePage
                     base_page = BasePage(page)
                     base_page.close_popup(page, popup_text)
-                    print(f"[Teardown] 已关闭弹框: {popup_text}")
+                    logger.info(f"[Teardown] 已关闭弹框: {popup_text}")
                 except Exception as e:
-                    print(f"[Teardown Warning] 关闭弹框失败: {e}")
+                    logger.info(f"[Teardown Warning] 关闭弹框失败: {e}")
 
         # 3. 清空列表，避免影响下一条用例
         if hasattr(self, 'pages_to_cleanup'):
