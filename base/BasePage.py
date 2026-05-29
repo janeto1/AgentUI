@@ -426,14 +426,8 @@ class BasePage:
     @UIlogging
     def check_page(self, newPage: Page = None):
         page_to_check = newPage if newPage else self.page
-
-        # 1. 等待网络空闲（对 AJAX 有效），最多等 8 秒
-        try:
-            page_to_check.wait_for_load_state("networkidle", timeout=8000)
-        except:
-            page_to_check.wait_for_timeout(2000)  # 超时后至少等 2 秒缓冲
-
-        # 2. 快速检查已存在的错误 Toast（不额外等待）
+        # 使用load状态替代networkidle以提高稳定性
+        page_to_check.wait_for_load_state("load")
         critical_errors = [
             "失败",
             "科技中心",
@@ -444,7 +438,7 @@ class BasePage:
             "出错了"
         ]
         try:
-            # page_to_check.wait_for_selector("div.el-message--error", timeout=1000)
+            page_to_check.wait_for_selector("div.el-message--error", timeout=1000)
             error_elements = page_to_check.locator("div.el-message--error .el-message__content")
             if error_elements.count() > 0:
                 for i in range(error_elements.count()):
