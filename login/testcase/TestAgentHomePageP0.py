@@ -119,7 +119,7 @@ class TestAgentHomePageP0(BaseTestCase):
 
         with allure.step("- 添加行程"):
             homePage.add_work_schedule(loginPage)
-            login.check_page(xinwen_page)
+            login.check_page(loginPage)
             login.close_popup(loginPage, "Close")
 
     @pytest.mark.P0

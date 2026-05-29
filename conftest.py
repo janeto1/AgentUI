@@ -24,6 +24,37 @@ from typing import Any, Generator
 logger = GlobalLoggingDriver.get_instance().get_logger()
 
 
+# ========== 新增：统一的上下文创建工具 ==========
+def _create_monitored_context(browser, set_response_monitor=True):
+    """
+    创建带响应监控的浏览器上下文
+    :param browser: browser_chrome fixture
+    :param set_response_monitor: 是否启用 500+ 响应监控
+    :return: (context, page)
+    """
+    context = browser.new_context(no_viewport=True)
+    page = context.new_page()
+
+    if set_response_monitor:
+        _add_response_monitor(context)
+
+    return context, page
+
+
+def _add_response_monitor(context):
+    """
+    为浏览器上下文添加 500+ HTTP 响应监控
+    监听 context 层面的 response 事件，覆盖该 context 下所有 page
+    """
+    context.on("response", lambda resp: (
+        logger.warning(f"[HTTP 服务器 4XX 请求错误 {resp.status}] {resp.url.split('?')[0]}")
+        if 400 <= resp.status < 500 else
+        logger.error(f"[HTTP 服务器  5XX 请求错误{resp.status}] {resp.url.split('?')[0]}")
+        if resp.status >= 500 else
+        None
+    ))
+
+
 @pytest.fixture(scope="session")
 def browser_chrome():
     p = sync_playwright().start()
@@ -40,8 +71,7 @@ def page(browser_chrome) -> None:
     :param browser_chrome:
     :return:
     """
-    context = browser_chrome.new_context(no_viewport=True)
-    page = context.new_page()
+    context, page = _create_monitored_context(browser_chrome)
     yield page
     page.close()
     context.close()
@@ -79,8 +109,7 @@ def role_sessions(browser_chrome):
             if role not in sessions:
                 logger.info(f"[懒加载] 首次创建角色 {role} 的会话...")
                 # 创建浏览器上下文和页面
-                context = browser_chrome.new_context(no_viewport=True)
-                page = context.new_page()
+                context, page = _create_monitored_context(browser_chrome)
                 # 注册到会话管理器
                 GlobalSessionManager.register_role(role, context, page)
                 # 保存到 sessions 字典

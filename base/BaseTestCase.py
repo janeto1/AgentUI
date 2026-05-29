@@ -1,8 +1,6 @@
 # base/BaseTestCase.py
 # -*- coding: utf-8 -*-
 import logging
-from utils.TimeTool import is_tuesday
-
 logger = logging.getLogger(__name__)
 
 

@@ -4,6 +4,7 @@
 import allure
 import pytest
 
+from base.BaseTestCase import BaseTestCase
 from base.SessionPageFactory import SessionBundle
 from login.page.model import AgentInfo
 
@@ -13,7 +14,7 @@ from login.page.model import AgentInfo
 
 
 @allure.feature("全部楼盘P0用例检查")
-class TestEstateManagerP0:
+class TestEstateManagerP0(BaseTestCase):
 
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
