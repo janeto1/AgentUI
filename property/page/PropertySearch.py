@@ -183,7 +183,7 @@ class PropertySearch(BasePage):
         newPage.get_by_placeholder("房源编号").click()
         newPage.get_by_placeholder("房源编号").fill(property_effective_no)
         newPage.locator("span").filter(has_text="展开").locator("i").click()
-        newPage.get_by_role("button", name="委托 ").click()
+        newPage.get_by_role("button", name="委托 ").click()
         newPage.get_by_role("tooltip").get_by_text(entrust_type.lower()).click()
         newPage.get_by_role("button", name="搜索").click()
         newPage.wait_for_timeout(2000)  # 等待数据标签回写

@@ -74,18 +74,13 @@ class PropertyFlow(FlowCenter):
         newPage.reload()
         newPage.wait_for_timeout(2000)
         self.close_popup(newPage, "我已知晓")
-        start_flow_button = newPage.get_by_role("button", name="发起流程")
-        start_flow_button.click()
-
-        # if trade_type == "买卖":  # 买卖房源才有保证金提示
-        #     self.close_popup(newPage, "我已知晓")
-        # newPage.get_by_role("button", name="打印协议").click()
-        # alert = newPage.wait_for_selector("role=alert", timeout=10000)
-        # if "打印成功" in alert.text_content():
-        #     start_flow_button = newPage.get_by_role("button", name="发起流程")
-        #     start_flow_button.click()
-        # else:
-        #     raise Exception("委托流程打印失败'")
+        newPage.get_by_role("button", name="打印协议").click()
+        alert = newPage.wait_for_selector("role=alert", timeout=10000)
+        if "打印成功" in alert.text_content():
+            start_flow_button = newPage.get_by_role("button", name="发起流程")
+            start_flow_button.click()
+        else:
+            raise Exception("委托流程打印失败'")
 
     @UIlogging
     def flow_common_entrust_house(self, newPage: Page, trade_type: str) -> None:
@@ -556,8 +551,6 @@ class PropertyFlow(FlowCenter):
 
         # 提交委托
         newPage.get_by_role("button", name="提交", exact=True).click()
-        # 等待提交成功
-        self.wait_for_alert(newPage, "申请成功")
 
     @UIlogging
     def image_vr_uplod(self, newPage: Page, filePath: str, cnt: int, typeName: str, ) -> None:
@@ -625,3 +618,43 @@ class PropertyFlow(FlowCenter):
             "input[type='file']").set_input_files(vedioPath)
         imagePage.wait_for_timeout(3000)
         imagePage.get_by_role("button", name="提交").click()
+
+    @UIlogging
+    def flow_agent_apply_print(self, newPage: Page, filePath: str) -> None:
+        """
+        经纪人申请打印1次
+        :param newPage:
+        :return:
+        """
+        self.close_popup(newPage, "我已知晓")
+        newPage.get_by_role("button", name="打印协议").click()
+        newPage.get_by_role("button", name="去申请").click()
+        newPage.get_by_placeholder("请输入打印纸质协议原因").click()
+        newPage.get_by_placeholder("请输入打印纸质协议原因").fill("申请打印纸质合同签署委托")
+        newPage.locator(
+            "//div[@class='display-ib' and not(@style)]//div[@id='upload1']//input[@type='file']").first.set_input_files(
+            filePath)
+        newPage.wait_for_timeout(1000)
+        newPage.get_by_role("button", name="提交").click()
+
+    @UIlogging
+    def flow_agent_operation(self, newPage: Page, property_effective_no: str, trade_type: str = "买卖") -> Page:
+        """
+        委托功能操作入口
+        :param newPage:
+        :return:
+        """
+        newPage.get_by_text("房源管理").click()
+        newPage.wait_for_timeout(timeout=500)
+        newPage.get_by_text("房源委托").click()
+        newPage.get_by_role("menuitem", name="委托管理", exact=True).click()
+        if trade_type != "买卖":
+            newPage.get_by_role("tab", name="出租").click()
+        newPage.get_by_role("textbox", name="请输入房源ID").click()
+        newPage.get_by_role("textbox", name="请输入房源ID").fill(property_effective_no)
+        newPage.get_by_role("button", name="查询").click()
+        with newPage.expect_popup() as page_info:
+            newPage.get_by_text("查看委托详情").first.click()
+        entrutyPage = page_info.value
+        entrutyPage.get_by_text("预览并打印").click()
+        return entrutyPage

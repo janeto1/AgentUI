@@ -327,7 +327,7 @@ class PropertyDetail(BasePage):
         newPage.get_by_role("tab", name="维护记录").click()
         newPage.get_by_role("radio", name="委托").click()
         newPage.wait_for_timeout(1000)
-        return newPage.locator("p").filter(has_text=entrustName)
+        return newPage.get_by_role("cell", name=entrustName).locator("div").first
 
     @UIlogging
     def properyty_detail_follow(self, newPage: Page):

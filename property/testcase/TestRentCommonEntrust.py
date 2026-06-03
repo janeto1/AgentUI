@@ -29,7 +29,7 @@ class TestRentCommonEntrust:
         data = yp.read_yaml(file_path('property', 'data', 'DataCommonEntrust.yaml'), 'rentEntrust')
         return data[0]
 
-    # @pytest.mark.P4
+    @pytest.mark.P2
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("租赁房源-经纪人发起挂牌委托-打印空白协议")
     @pytest.mark.dependency(name="rent_centrust")
@@ -40,7 +40,7 @@ class TestRentCommonEntrust:
                                  proSearch,
                                  proDetail,
                                  proFlow,
-                                 # property_rent_no,
+                                 property_rent_no,
                                  proEmployee: AgentInfo
                                  ) -> None:
         """
@@ -56,7 +56,7 @@ class TestRentCommonEntrust:
          :return:
          """
 
-        property_rent_no = "TWZ2026052500003"
+        # property_rent_no = "TWZ2026053000001"
 
         with allure.step("1.经纪人根据房源编号搜索，选择第一套房源"):
             login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, proEmployee.agentRole)
@@ -69,24 +69,38 @@ class TestRentCommonEntrust:
         with allure.step("3.经纪人点击房源委托，选择挂牌委托"):
             proDetail.select_entrust_type(newPage, '申请挂牌委托')
             makePage = proFlow.flow_common_blank_entrust(newPage)
-            login.debug_pause()
 
-        with allure.step("4.经纪人发起挂牌委托流程"):
-            proFlow.flow_common_entrust_flow(makePage, "租赁")
-            proFlow.flow_common_entrust_house(makePage, "租赁")
-            proFlow.flow_common_entrust_certificate(makePage, "租赁", caseData)
-            proFlow.flow_common_info_entrust(makePage, caseData)
-            proFlow.flow_common_entrust_upload(makePage, image_path)
+        with allure.step("4.经纪人发起申请打印流程"):
+            proFlow.flow_agent_apply_print(makePage, image_path)
             login.logout_agent(proEmployee.agentName, newPage)
             login.close_page(newPage)
 
-        with allure.step("5.店长审批挂牌委托流程"):
+        with allure.step("5.总监审批申请打印流程"):
+            ZJLoginPage = login.agent_login(proEmployee.zjAcct, proEmployee.zjPwd, proEmployee.zjRole)
+            proFlow.flow_center_mananger(ZJLoginPage)
+            flowAuditPage = proFlow.flow_center(ZJLoginPage, flow_type="房客源流程", key_word="房源委托打印申请")
+            proFlow.flow_center_audit_manager(flowAuditPage, "总监")
+            login.logout_manager(proEmployee.zjName, ZJLoginPage)
+
+        with allure.step("6.经纪人重新进入委托"):
+            loginPage = login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, proEmployee.agentRole)
+            newMakePage = proFlow.flow_agent_operation(loginPage, property_rent_no, "租赁")
+
+        with allure.step("7.经纪人发起挂牌委托流程"):
+            proFlow.flow_common_entrust_flow(newMakePage, "租赁")
+            proFlow.flow_common_entrust_house(newMakePage, "租赁")
+            proFlow.flow_common_entrust_certificate(newMakePage, "租赁", caseData)
+            proFlow.flow_common_info_entrust(newMakePage, caseData)
+            proFlow.flow_common_entrust_upload(newMakePage, image_path)
+            login.logout_agent(proEmployee.agentName, loginPage)
+
+        with allure.step("8.店长审批挂牌委托流程"):
             shopPage = login.agent_login(proEmployee.shopAcct, proEmployee.shopPwd, proEmployee.shopRole)
             flowSearchPage = homePage.open_flow_center(shopPage, "待我处理")
             flowAuditPage = proFlow.flow_center(flowSearchPage, flow_type="房客源流程", key_word="挂牌委托申请")
             proFlow.flow_center_audit_base(newPage=flowAuditPage, role="店长", key_word="租赁挂牌委托申请")
 
-        with allure.step("6.关闭业务操作窗口"):
+        with allure.step("9.关闭业务操作窗口"):
             login.close_page(flowSearchPage)
             login.logout_agent(proEmployee.shopName, shopPage)
 
@@ -108,6 +122,7 @@ class TestRentCommonEntrust:
         :param property_efftive_no: 房源编号
         :return:
         """
+        # property_rent_no='TWZ2026053000001'
         assertEntustName = '挂牌委托'
         with allure.step("1.经纪人打开我的房源"):
             agentLoginPage = login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, proEmployee.agentRole)
