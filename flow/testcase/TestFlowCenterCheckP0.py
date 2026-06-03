@@ -57,7 +57,7 @@ class TestFlowCenterCheckP0(BaseTestCase):
             login.check_page(loginPage)
 
         with allure.step("- 检查流程中心-我已处理-打开第一条流程查看"):
-            flowDetailPage = flowCenter.chocie_first_flow(loginPage, "委托申请")
+            flowDetailPage = flowCenter.chocie_first_flow(loginPage, "VIP委托申请")
             self.register_page_cleanup(flowDetailPage)
             login.check_page(flowDetailPage)
             login.close_page(flowDetailPage)

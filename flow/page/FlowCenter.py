@@ -137,6 +137,8 @@ class FlowCenter(BasePage):
         :return:
         """
         # 因iframe动态生成结构，所以默认按照文字匹配，当前默认关键字取年份
+        newPage.get_by_placeholder("可输入标题、摘要").fill(keyWord)
+        newPage.get_by_role("button", name="查询").click()
         newPage.wait_for_load_state(state="load")
         newPage.wait_for_timeout(1000)
         flowAuditPage = None

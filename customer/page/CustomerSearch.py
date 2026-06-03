@@ -29,6 +29,7 @@ class CustomerSearch(BasePage):
         custManLoc.wait_for(state="visible", timeout=2000)
         custManLoc.click()
         self.page.get_by_role("button", name="重置").click()
+        self.page.wait_for_timeout(timeout=500)
         self.page.get_by_placeholder("请输入客源ID").click()
         self.page.get_by_placeholder("请输入客源ID").fill(customerNo)
         self.page.get_by_role("button", name="搜索").click()
