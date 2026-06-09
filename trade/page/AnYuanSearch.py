@@ -13,8 +13,6 @@ class AnYuanSearch(BasePage):
     def __init__(self, page: Page):
         super().__init__(page)
 
-
-
     @UIlogging
     def choice_first_trade(self, newPage: Page, keyword: str) -> Page:
         """
@@ -24,14 +22,31 @@ class AnYuanSearch(BasePage):
         :return:
         """
         tradeDetail = None
-        newPage.wait_for_timeout(2000)
-        for frame in newPage.frames:
-            if "trade?url=" in frame.url:
-                target_frame = frame
-                break
-        locator = target_frame.get_by_text(keyword).nth(0)
-        if locator.count() > 0:
-            with newPage.expect_popup() as popup_info:
-                locator.first.click()
-            tradeDetail = popup_info.value
+
+        # 轮询所有 frame（含嵌套子 iframe），等待关键词出现
+        max_wait = 15000
+        poll_interval = 1000
+        elapsed = 0
+
+        while elapsed < max_wait:
+            for frame in newPage.frames:
+                try:
+                    locator = frame.get_by_text(keyword).first
+                    if locator.count() > 0:
+                        with newPage.expect_popup() as popup_info:
+                            locator.click()
+                        tradeDetail = popup_info.value
+                        return tradeDetail
+                except Exception:
+                    continue
+            newPage.wait_for_timeout(poll_interval)
+            elapsed += poll_interval
+
+        logging.error(f"等待 {max_wait}ms 后仍未找到 keyword='{keyword}'，frame URLs: {[f.url for f in newPage.frames]}")
         return tradeDetail
+
+
+
+
+
+

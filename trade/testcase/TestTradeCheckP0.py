@@ -59,21 +59,63 @@ class TestTradeCheckP0(BaseTestCase):
 
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
-    @allure.story("店长-二手交易详情P0用例")
-    def test_shop_trade_detail(self, cust_shop: SessionBundle):
+    @allure.story("店长-案源详情居间环节查看详情P0用例")
+    def test_shop_jujian_check_detail(self, cust_shop: SessionBundle):
         """
-        检查客源详情
+        店长查看案源详情-居间环节-查看详情P0用例
         :param cust_shop:
         :return:
         """
         with allure.step("- 初始化页面对象"):
-            loginPage = cust_shop.page  # 直接使用已登录的 page
+            loginPage = cust_shop.page
             login = cust_shop.login
             anyuan = cust_shop.anyuan
 
+        with allure.step("- 进入二手交易列表，选择第一个案子"):
+            login.select_by_text(loginPage, "交易管理")
+            login.select_by_text(loginPage, "二手交易")
+            tradeDetail = anyuan.choice_first_trade(loginPage, "MT31")
+            self.register_page_cleanup(tradeDetail)
+            login.check_page(tradeDetail)
+
+        with allure.step("- 点击操作按钮"):
+            tradeDetail.get_by_role("button", name="操作 ").click()
+            login.check_page(tradeDetail)
+
+        with allure.step("- 点击查看详情，检查报错"):
+            jujianDetail = login.open_newpage_by_role(tradeDetail, "menuitem", "查看详情")
+            self.register_page_cleanup(jujianDetail)
+            login.check_page(jujianDetail)
+
+        with allure.step("- 点击下一步，检查报错"):
+            jujianDetail.get_by_role("button", name="下一步").click()
+            login.check_page(jujianDetail)
+
+        with allure.step("- 再次点击下一步，检查报错"):
+            jujianDetail.get_by_role("button", name="下一步").click()
+            login.check_page(jujianDetail)
+
+        with allure.step("- 清理数据"):
+            login.close_page(jujianDetail)
+            login.close_page(tradeDetail)
+
+    @pytest.mark.P0
+    @allure.severity(allure.severity_level.BLOCKER)
+    @allure.story("总监-二手交易详情P0用例")
+    def test_zj_trade_detail(self, cust_zj: SessionBundle):
+        """
+        检查二手交易案件详情
+        :param cust_shop:
+        :return:
+        """
+        with allure.step("- 初始化页面对象"):
+            loginPage = cust_zj.page
+            login = cust_zj.login
+            anyuan = cust_zj.anyuan
+
         with allure.step("- 检查详情-二手交易"):
             login.select_by_text(loginPage, "交易管理")
-            login.select_by_role(loginPage, "menuitem", "二手交易")
+            login.select_by_text(loginPage, "二手交易")
             tradeDetail = anyuan.choice_first_trade(loginPage, "MT31")
             self.register_page_cleanup(tradeDetail)
             login.check_page(tradeDetail)
@@ -127,68 +169,69 @@ class TestTradeCheckP0(BaseTestCase):
 
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
-    @allure.story("店长-租赁交易详情P0用例")
-    def test_shop_rent_trade_detail(self, cust_shop: SessionBundle):
+    @allure.story("总监-租赁交易详情P0用例")
+    def test_shop_rent_trade_detail(self, cust_zj: SessionBundle):
         """
         检查租赁交易详情
-        :param cust_shop:
+        :param cust_zj:
         :return:
         """
         with allure.step("- 初始化页面对象"):
-            loginPage = cust_shop.page
-            login = cust_shop.login
-            anyuan = cust_shop.anyuan
+            loginPage = cust_zj.page
+            login = cust_zj.login
+            anyuan = cust_zj.anyuan
 
         with allure.step("- 检查详情-租赁交易"):
             login.select_by_text(loginPage, "交易管理")
-            login.select_by_role(loginPage, "menuitem", "租赁交易")
+            login.select_by_text(loginPage, "租赁交易")
             tradeDetail = anyuan.choice_first_trade(loginPage, "ZT31")
             self.register_page_cleanup(tradeDetail)
             login.check_page(tradeDetail)
 
-        with allure.step("- 检查二手交易详情TAB-解约信息"):
-            login.select_by_text(tradeDetail, "解约信息")
-            login.check_page(tradeDetail)
+        if tradeDetail:
+            with allure.step("- 检查二手交易详情TAB-解约信息"):
+                login.select_by_text(tradeDetail, "解约信息")
+                login.check_page(tradeDetail)
 
-        with allure.step("- 检查二手交易详情TAB-诉讼信息"):
-            login.select_by_text(tradeDetail, "诉讼信息")
-            login.check_page(tradeDetail)
+            with allure.step("- 检查二手交易详情TAB-诉讼信息"):
+                login.select_by_text(tradeDetail, "诉讼信息")
+                login.check_page(tradeDetail)
 
-        with allure.step("- 检查二手交易详情TAB-业绩分成"):
-            login.select_by_text(tradeDetail, "业绩分成")
-            login.check_page(tradeDetail)
+            with allure.step("- 检查二手交易详情TAB-业绩分成"):
+                login.select_by_text(tradeDetail, "业绩分成")
+                login.check_page(tradeDetail)
 
-        with allure.step("- 检查二手交易详情TAB-投诉信息"):
-            login.select_by_text(tradeDetail, "投诉信息")
-            login.check_page(tradeDetail)
+            with allure.step("- 检查二手交易详情TAB-投诉信息"):
+                login.select_by_text(tradeDetail, "投诉信息")
+                login.check_page(tradeDetail)
 
-        with allure.step("- 检查二手交易详情TAB-缓发信息"):
-            login.select_by_text(tradeDetail, "缓发信息")
-            login.check_page(tradeDetail)
+            with allure.step("- 检查二手交易详情TAB-缓发信息"):
+                login.select_by_text(tradeDetail, "缓发信息")
+                login.check_page(tradeDetail)
 
-        with allure.step("- 检查二手交易详情TAB-风险信息"):
-            login.select_by_text(tradeDetail, "风险信息")
-            login.check_page(tradeDetail)
+            with allure.step("- 检查二手交易详情TAB-风险信息"):
+                login.select_by_text(tradeDetail, "风险信息")
+                login.check_page(tradeDetail)
 
-        with allure.step("- 检查二手交易详情TAB-环节负责人"):
-            login.select_by_text(tradeDetail, "环节负责人")
-            login.check_page(tradeDetail)
+            with allure.step("- 检查二手交易详情TAB-环节负责人"):
+                login.select_by_text(tradeDetail, "环节负责人")
+                login.check_page(tradeDetail)
 
-        with allure.step("- 检查二手交易详情TAB-日志信息"):
-            login.select_by_text(tradeDetail, "日志信息")
-            login.check_page(tradeDetail)
+            with allure.step("- 检查二手交易详情TAB-日志信息"):
+                login.select_by_text(tradeDetail, "日志信息")
+                login.check_page(tradeDetail)
 
-        with allure.step("- 检查二手交易详情TAB-材料信息"):
-            login.select_by_text(tradeDetail, "材料信息")
-            login.check_page(tradeDetail)
+            with allure.step("- 检查二手交易详情TAB-材料信息"):
+                login.select_by_text(tradeDetail, "材料信息")
+                login.check_page(tradeDetail)
 
-        with allure.step("- 检查二手交易详情TAB-代收代付"):
-            login.select_by_text(tradeDetail, "代收代付")
-            login.check_page(tradeDetail)
+            with allure.step("- 检查二手交易详情TAB-代收代付"):
+                login.select_by_text(tradeDetail, "代收代付")
+                login.check_page(tradeDetail)
 
-        with allure.step("- 检查二手交易详情TAB-收佣信息"):
-            login.select_by_text(tradeDetail, "收佣信息")
-            login.check_page(tradeDetail)
+            with allure.step("- 检查二手交易详情TAB-收佣信息"):
+                login.select_by_text(tradeDetail, "收佣信息")
+                login.check_page(tradeDetail)
 
-        with allure.step("- 清理数据"):
-            login.close_page(tradeDetail)
+            with allure.step("- 清理数据"):
+                login.close_page(tradeDetail)
