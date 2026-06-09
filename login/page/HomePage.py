@@ -217,7 +217,8 @@ class HomePage(BasePage):
         :param newPage:
         :return:
         """
-        newPage.locator("span").filter(has_text=accountName).get_by_role("img").click()
+        newPage.locator(".el-avatar-header").click()
+        # newPage.locator("span").filter(has_text=accountName).get_by_role("img").click()
         # newPage.locator("div").filter(has_text=re.compile(rf"^{accountName}$")).first.click()
 
     @UIlogging
