@@ -45,8 +45,14 @@ class AnYuanSearch(BasePage):
         logging.error(f"等待 {max_wait}ms 后仍未找到 keyword='{keyword}'，frame URLs: {[f.url for f in newPage.frames]}")
         return tradeDetail
 
-
-
-
-
-
+    @UIlogging
+    def select_trade_condition(self, newPage: Page, tradeNo: str) -> Page:
+        """
+        根据条件筛选案源
+        :param newPage:
+        :param tradeNo:
+        :return:
+        """
+        newPage.get_by_label("案源：").click()
+        newPage.get_by_label("案源：").fill(tradeNo)
+        newPage.get_by_role("button", name="搜索").click()

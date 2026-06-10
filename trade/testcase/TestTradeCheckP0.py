@@ -74,12 +74,14 @@ class TestTradeCheckP0(BaseTestCase):
         with allure.step("- 进入二手交易列表，选择第一个案子"):
             login.select_by_text(loginPage, "交易管理")
             login.select_by_text(loginPage, "二手交易")
+            # anyuan.select_trade_condition(loginPage,"MT3100026060400002")
             tradeDetail = anyuan.choice_first_trade(loginPage, "MT31")
             self.register_page_cleanup(tradeDetail)
             login.check_page(tradeDetail)
 
         with allure.step("- 点击操作按钮"):
-            tradeDetail.get_by_role("button", name="操作 ").click()
+            login.debug_pause()
+            tradeDetail.get_by_role("button", name="操作 ").first.click()
             login.check_page(tradeDetail)
 
         with allure.step("- 点击查看详情，检查报错"):
