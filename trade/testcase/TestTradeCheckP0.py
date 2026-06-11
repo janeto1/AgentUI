@@ -80,7 +80,6 @@ class TestTradeCheckP0(BaseTestCase):
             login.check_page(tradeDetail)
 
         with allure.step("- 点击操作按钮"):
-            login.debug_pause()
             tradeDetail.get_by_role("button", name="操作 ").first.click()
             login.check_page(tradeDetail)
 
