@@ -149,9 +149,9 @@ class BasePage:
     @UIlogging
     def wait_and_click(self, locator, timeout=1000):
         """
-        控制首页登录弹框
-        :param locator:
-        :param timeout:
+        等待元素可见后点击，带异常保护（元素不存在时静默跳过）
+        :param locator: Playwright Locator 对象
+        :param timeout: 等待超时时间（毫秒），默认 1000ms
         :return:
         """
         try:
@@ -324,6 +324,15 @@ class BasePage:
                 handler(newPage)
             except Exception as e:
                 logger.warning(f"关闭弹框时出错 (handler={handler.__name__}): {e}")
+
+    @UIlogging
+    def close_logout_popup(self, newPage: Page):
+        """
+        登出弹框统一关闭控制
+        :param newPage:
+        :return:
+        """
+        self.wait_and_click(newPage.get_by_label("Close", exact=True))
 
     @UIlogging
     def close_login_popup(self, newPage: Page, name: str):

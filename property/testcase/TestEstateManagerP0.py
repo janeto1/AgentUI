@@ -5,7 +5,6 @@ import allure
 import pytest
 
 from base.BaseTestCase import BaseTestCase
-from base.SessionPageFactory import SessionBundle
 from login.page.model import AgentInfo
 
 """
@@ -19,16 +18,14 @@ class TestEstateManagerP0(BaseTestCase):
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("经纪人-全部楼盘P0用例检查")
-    def test_agent_estate_manager(self, pro_agent: SessionBundle) -> None:
+    def test_agent_estate_manager(self, login, estateMan, proEmployee: AgentInfo) -> None:
         """
         经纪人楼盘P0用例检查
         :param agent_session:
         :return:
         """
-        with allure.step("- 初始化页面对象"):
-            loginPage = pro_agent.page  # 直接使用已登录的 page
-            login = pro_agent.login
-            estateMan = pro_agent.estateMan
+        with allure.step("- 经纪人登录"):
+            loginPage = login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, proEmployee.agentRole)
 
         with allure.step("- 打开全部楼盘我的责任盘"):
             estateMan.my_responsibility()
@@ -55,21 +52,21 @@ class TestEstateManagerP0(BaseTestCase):
             login.select_by_role(loginPage, "menuitem", "楼盘看板")
             login.check_page(loginPage)
 
+        with allure.step("- 经纪人登出"):
+            login.logout_agent(proEmployee.agentName, loginPage)
+
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("总监-全部楼盘P0用例检查")
-    def test_zj_estate_manager(self, pro_zj: SessionBundle) -> None:
+    def test_zj_estate_manager(self, login, homePage, estateMan, proEmployee: AgentInfo) -> None:
         """
         总监全部楼盘P0用例检查
         :param zj_session:
         :return:
         """
-        with allure.step("- 初始化页面对象"):
-            loginPage = pro_zj.page
-            login = pro_zj.login
-            homePage = pro_zj.homePage
-            role = pro_zj.role
-            estateMan = pro_zj.estateMan
+        with allure.step("- 总监登录"):
+            loginPage = login.agent_login(proEmployee.zjAcct, proEmployee.zjPwd, proEmployee.zjRole)
+            role = proEmployee.zjRole
 
         with allure.step("- 打开楼盘管理-全部楼盘"):
             homePage.manager_locator_home_page(loginPage, role)
@@ -90,19 +87,21 @@ class TestEstateManagerP0(BaseTestCase):
             login.select_by_text(loginPage, "责任盘看板")
             login.check_page(loginPage)
 
+        with allure.step("- 总监登出"):
+            login.logout_manager(proEmployee.zjName, loginPage)
+
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("店长-业务动作P0用例")
-    def test_shop_action_page(self, cust_shop: SessionBundle):
+    def test_shop_action_page(self, login, custEmployee: AgentInfo):
         """
         业务动作P0用例
         :param login:
         :param custEmployee:
         :return:
         """
-        with allure.step("- 初始化页面对象"):
-            loginPage = cust_shop.page
-            login = cust_shop.login
+        with allure.step("- 店长登录"):
+            loginPage = login.agent_login(custEmployee.shopAcct, custEmployee.shopPwd, custEmployee.shopRole)
 
         with allure.step("- 业务动作-房源跟进"):
             login.select_by_text(loginPage, "业务动作")
@@ -144,20 +143,21 @@ class TestEstateManagerP0(BaseTestCase):
             login.select_by_role(loginPage, "menuitem", "向上向善")
             login.check_page(loginPage)
 
+        with allure.step("- 店长登出"):
+            login.logout_agent(custEmployee.shopName, loginPage)
+
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("总监-动作管理P0用例")
-    def test_zj_action_page(self, pro_zj: SessionBundle):
+    def test_zj_action_page(self, login, homePage, proEmployee: AgentInfo):
         """
         总监动作管理检查
         :param zj_session:
         :return:
         """
-        with allure.step("- 初始化页面对象"):
-            loginPage = pro_zj.page
-            login = pro_zj.login
-            homePage = pro_zj.homePage
-            role = pro_zj.role
+        with allure.step("- 总监登录"):
+            loginPage = login.agent_login(proEmployee.zjAcct, proEmployee.zjPwd, proEmployee.zjRole)
+            role = proEmployee.zjRole
 
         with allure.step("- 检查丢盘述职"):
             homePage.manager_locator_home_page(loginPage, role)
@@ -195,5 +195,11 @@ class TestEstateManagerP0(BaseTestCase):
             login.check_page(loginPage)
 
         with allure.step("- 检查动作管理-空看管理"):
-            login.select_by_text(loginPage, "空看管理")
+            if login.is_element_exists("text=空看管理"):
+                login.select_by_text(loginPage, "空看管理")
+            else:
+                login.select_by_text(loginPage, "空看记录")
             login.check_page(loginPage)
+
+        with allure.step("- 总监登出"):
+            login.logout_manager(proEmployee.zjName, loginPage)

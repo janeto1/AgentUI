@@ -83,6 +83,27 @@ class PropertyFlow(FlowCenter):
             raise Exception("委托流程打印失败'")
 
     @UIlogging
+    def flow_common_entrust_flow_unit(self, newPage: Page, trade_type: str) -> None:
+        """
+         选择打印空白协议 (不区分挂牌和VIP)
+        :return:
+        """
+        newPage.pause()
+        newPage.reload()
+        newPage.wait_for_timeout(2000)
+        self.close_popup(newPage, "我已知晓")
+        start_flow_button = newPage.get_by_role("button", name="发起流程")
+        start_flow_button.click()
+
+        # newPage.get_by_role("button", name="打印协议").click()
+        # alert = newPage.wait_for_selector("role=alert", timeout=10000)
+        # if "打印成功" in alert.text_content():
+        #     start_flow_button = newPage.get_by_role("button", name="发起流程")
+        #     start_flow_button.click()
+        # else:
+        #     raise Exception("委托流程打印失败'")
+
+    @UIlogging
     def flow_common_entrust_house(self, newPage: Page, trade_type: str) -> None:
         """
         一般委托-房屋信息填写
@@ -337,13 +358,13 @@ class PropertyFlow(FlowCenter):
         newPage.get_by_placeholder("结束日期").fill(end)
 
     @UIlogging
-    def flow_vip_entrust(self, newPage: Page, entrust: dict) -> None:
+    def flow_vip_entrust(self, newPage: Page, entrust: dict, cursor: int = 0) -> None:
         """
         VIP-委托信息填写(买卖公用)
         :param newPage:
         :return:
         """
-        start, end = time_after(60, 0)  # 委托60天
+        start, end = time_after(60, cursor)  # 委托60天
         newPage.get_by_placeholder("请输入委托人姓名").click()
         newPage.get_by_placeholder("请输入委托人姓名").fill(entrust["entrustName"])
         ownerPhoneNumTpLoc = newPage.locator(

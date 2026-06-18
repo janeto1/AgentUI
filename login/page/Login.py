@@ -23,6 +23,7 @@ class Login(BasePage):
         """
         self.page.goto(url, wait_until="commit", timeout=1000)
         # 存在未登出情况，再次退出重新登录
+        self.close_logout_popup(self.page)
         # 老总部首页
         logout_buttons = self.page.locator("//span/img[@class='avatar-img']")
         self.logout_home(url, logout_buttons)

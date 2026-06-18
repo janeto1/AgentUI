@@ -5,8 +5,6 @@ import allure
 import pytest
 
 from base.BaseTestCase import BaseTestCase
-from base.SessionPageFactory import SessionBundle
-from conftest import homePage
 from login.page.model import AgentInfo
 import re
 
@@ -27,17 +25,18 @@ class TestCustomerCheckP0(BaseTestCase):
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("经纪人-客源列表P0用例")
-    def test_agent_customer_search(self, cust_agent: SessionBundle):
+    def test_agent_customer_search(self,
+                                   login,
+                                   custSearch,
+                                   custEmployee: AgentInfo):
         """
         检查客源搜索
         :param cust_agent:
         :return:
         """
-        with allure.step("- 初始化页面对象"):
-            loginPage = cust_agent.page
+        with allure.step("- 经纪人登录"):
+            loginPage = login.agent_login(custEmployee.agentAcct, custEmployee.agentPwd, custEmployee.agentRole)
             self.register_popup_cleanup(loginPage)
-            login = cust_agent.login
-            custSearch = cust_agent.custSearch
 
         with allure.step("- 检查录入客源"):
             login.select_by_text(loginPage, "客源管理")
@@ -65,20 +64,20 @@ class TestCustomerCheckP0(BaseTestCase):
             login.select_by_role(loginPage, "menuitem", "官网用户")
             login.check_page(loginPage)
 
+        with allure.step("- 经纪人登出"):
+            login.logout_agent(custEmployee.agentName, loginPage)
+
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("店长-客源详情P0用例")
-    def test_shop_customer_detail(self, cust_shop: SessionBundle):
+    def test_shop_customer_detail(self, login, custSearch, custDetail, custEmployee: AgentInfo):
         """
         客源详情P0用例
         :param cust_shop:
         :return:
         """
-        with allure.step("- 初始化页面对象"):
-            loginPage = cust_shop.page
-            login = cust_shop.login
-            custSearch = cust_shop.custSearch
-            custDetail = cust_shop.custDetail
+        with allure.step("- 店长登录"):
+            loginPage = login.agent_login(custEmployee.shopAcct, custEmployee.shopPwd, custEmployee.shopRole)
 
         with allure.step("- 登录打开客源详情页面"):
             login.select_by_text(loginPage, "客源管理")
@@ -145,20 +144,20 @@ class TestCustomerCheckP0(BaseTestCase):
         with allure.step("- 清理登录数据"):
             login.close_page(customerDetail)
 
+        with allure.step("- 店长登出"):
+            login.logout_agent(custEmployee.shopName, loginPage)
+
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("总监-客源列表")
-    def test_zj_customer_search(self, cust_zj: SessionBundle):
+    def test_zj_customer_search(self, login, homePage, custSearch, custEmployee: AgentInfo):
         """
         总监-客源列表P0用例
         :param cust_zj:
         """
-        with allure.step("- 初始化页面对象"):
-            loginPage = cust_zj.page
-            homePage = cust_zj.homePage
-            role = cust_zj.role
-            login = cust_zj.login
-            custSearch = cust_zj.custSearch
+        with allure.step("- 总监登录"):
+            loginPage = login.agent_login(custEmployee.zjAcct, custEmployee.zjPwd, custEmployee.zjRole)
+            role = custEmployee.zjRole
             self.register_popup_cleanup(loginPage)
 
         with allure.step("- 登录打开总监-客源列表页面"):
@@ -184,22 +183,21 @@ class TestCustomerCheckP0(BaseTestCase):
             login.select_by_text(loginPage, "官网用户")
             login.check_page(loginPage)
 
+        with allure.step("- 总监登出"):
+            login.logout_manager(custEmployee.zjName, loginPage)
+
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("总监-客源详情P0用例")
-    def test_zj_customer_detail(self, cust_zj: SessionBundle):
+    def test_zj_customer_detail(self, login, homePage, custSearch, custDetail, custEmployee: AgentInfo):
         """
         客源详情P0用例
         :param cust_zj:
         :return:
         """
-        with allure.step("- 初始化页面对象"):
-            loginPage = cust_zj.page
-            login = cust_zj.login
-            homePage = cust_zj.homePage
-            role = cust_zj.role
-            custSearch = cust_zj.custSearch
-            custDetail = cust_zj.custDetail
+        with allure.step("- 总监登录"):
+            loginPage = login.agent_login(custEmployee.zjAcct, custEmployee.zjPwd, custEmployee.zjRole)
+            role = custEmployee.zjRole
 
         with allure.step("- 登录打开客源详情页面"):
             homePage.manager_locator_home_page(homePage, role)
@@ -269,3 +267,6 @@ class TestCustomerCheckP0(BaseTestCase):
 
         with allure.step("- 清理登录数据"):
             login.close_page(customerDetail)
+
+        with allure.step("- 总监登出"):
+            login.logout_manager(custEmployee.zjName, loginPage)

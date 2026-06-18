@@ -308,3 +308,15 @@ class HomePage(BasePage):
             self.close_home_popup_by_role(newPage, role)
         except Exception as e:
             pass
+
+    @UIlogging
+    def close_flow_popup(self, newPage: Page) -> None:
+        """
+        关闭待办流程提示框
+        :param newPage:
+        :param role:
+        :return:
+        """
+        flowLoc = newPage.locator("div").filter(has_text=re.compile(r"^您有\d{1,2}条流程待处理去处理$")).locator("i")
+        if flowLoc.count() > 0:
+            flowLoc.click()

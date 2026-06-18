@@ -5,7 +5,7 @@ import allure
 import pytest
 
 from base.BaseTestCase import BaseTestCase
-from conftest import SessionBundle
+from login.page.model import AgentInfo
 
 
 @allure.feature("业务首页工作台")
@@ -14,19 +14,17 @@ class TestAgentHomePageP0(BaseTestCase):
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("经纪人 - 首页中间模块检查")
-    def test_agent_home_middle_module(self, pro_agent: SessionBundle) -> None:
+    def test_agent_home_middle_module(self, login, homePage, proEmployee: AgentInfo) -> None:
         """
         包含：白板、人资数据、商机、权益、消息、人员分、积分、业绩排名、考勤、行程、团队战报、聚焦好房、必看好房
         :param pro_agent: 经纪人会话
         :return:
         """
 
-        with allure.step("- 初始化页面对象"):
-            loginPage = pro_agent.page
+        with allure.step("- 经纪人登录"):
+            loginPage = login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, proEmployee.agentRole)
             self.register_popup_cleanup(loginPage)
-            login = pro_agent.login
-            role = pro_agent.role
-            homePage = pro_agent.homePage
+            role = proEmployee.agentRole
 
         with allure.step("- 登录检查首次加载页面"):
             homePage.agent_locator_home_page(loginPage, role)
@@ -100,7 +98,7 @@ class TestAgentHomePageP0(BaseTestCase):
             login.close_popup(loginPage, "Close")
 
         with allure.step("- 检查考勤"):
-            homePage.get_text_by_index(loginPage, pro_agent.loginName)
+            homePage.get_text_by_index(loginPage, proEmployee.agentName)
             attendance_page = homePage.home_newpage(loginPage, "考勤")
             login.check_page(attendance_page)
             login.close_page(attendance_page)
@@ -122,21 +120,22 @@ class TestAgentHomePageP0(BaseTestCase):
             login.check_page(loginPage)
             login.close_popup(loginPage, "Close")
 
+        with allure.step("- 经纪人登出"):
+            login.logout_agent(proEmployee.agentName, loginPage)
+
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("经纪人-首页左侧模块检查")
-    def test_agent_home_left_module(self, pro_agent: SessionBundle) -> None:
+    def test_agent_home_left_module(self, login, homePage, proEmployee: AgentInfo) -> None:
         """
         包含：我的责任盘、资源漏斗、小区挂牌、成交分析、3D
         :param pro_agent:
         :return:
         """
-        with allure.step("- 初始化页面对象"):
-            loginPage = pro_agent.page
+        with allure.step("- 经纪人登录"):
+            loginPage = login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, proEmployee.agentRole)
             self.register_popup_cleanup(loginPage)
-            login = pro_agent.login
-            role = pro_agent.role
-            homePage = pro_agent.homePage
+            role = proEmployee.agentRole
 
         with allure.step("- 我的责任盘-责任户数-责任户数大于0-触发检查"):
             homePage.agent_locator_home_page(loginPage, role)
@@ -188,6 +187,7 @@ class TestAgentHomePageP0(BaseTestCase):
             map3D2Dloc = "//div[@class='card-border display-if']/div[1]/div[1]"
             map3D2Dlocflag = homePage.is_element_visible(map3D2Dloc)
             if map3D2Dlocflag:
+                homePage.close_flow_popup(loginPage)
                 homePage.home_locator(loginPage, map3D2Dloc)
                 login.check_page(loginPage)
 
@@ -213,22 +213,23 @@ class TestAgentHomePageP0(BaseTestCase):
                 login.check_page(loginPage)
                 homePage.home_keyword_exact(loginPage, "返回")
 
+        with allure.step("- 经纪人登出"):
+            login.logout_agent(proEmployee.agentName, loginPage)
+
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("店长-首页中间模块检查")
-    def test_shop_home_middle_module(self, pro_shop: SessionBundle) -> None:
+    def test_shop_home_middle_module(self, login, homePage, proEmployee: AgentInfo) -> None:
         """
         包含：白板、人资数据、商机、权益、消息、业绩排名、考勤、行程、团队数据、盘点、团队战报、聚焦好房、必看好房
         :param pro_shop:
         :return:
         """
 
-        with allure.step("- 初始化页面对象"):
-            loginPage = pro_shop.page
+        with allure.step("- 店长登录"):
+            loginPage = login.agent_login(proEmployee.shopAcct, proEmployee.shopPwd, proEmployee.shopRole)
             self.register_popup_cleanup(loginPage)
-            login = pro_shop.login
-            role = pro_shop.role
-            homePage = pro_shop.homePage
+            role = proEmployee.shopRole
 
         with allure.step("- 登录检查首次加载页面"):
             homePage.agent_locator_home_page(loginPage, role)
@@ -312,7 +313,7 @@ class TestAgentHomePageP0(BaseTestCase):
             login.close_popup(loginPage, "Close")
 
         with allure.step("- 检查考勤"):
-            homePage.get_text_by_index(loginPage, pro_shop.loginName)
+            homePage.get_text_by_index(loginPage, proEmployee.shopName)
             attendance_page = homePage.home_newpage(loginPage, "考勤")
             login.check_page(attendance_page)
             login.close_page(attendance_page)
@@ -329,22 +330,23 @@ class TestAgentHomePageP0(BaseTestCase):
             login.check_page(xinwen_page)
             login.close_page(xinwen_page)
 
+        with allure.step("- 店长登出"):
+            login.logout_agent(proEmployee.shopName, loginPage)
+
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("店长-首页左侧模块检查")
-    def test_shop_home_left_module(self, pro_shop: SessionBundle) -> None:
+    def test_shop_home_left_module(self, login, homePage, proEmployee: AgentInfo) -> None:
         """
         包含：我的责任盘、资源漏斗、小区挂牌、成交分析、3D
         :param pro_shop:
         :return:
         """
 
-        with allure.step("- 初始化页面对象"):
-            loginPage = pro_shop.page
+        with allure.step("- 店长登录"):
+            loginPage = login.agent_login(proEmployee.shopAcct, proEmployee.shopPwd, proEmployee.shopRole)
             self.register_popup_cleanup(loginPage)
-            login = pro_shop.login
-            role = pro_shop.role
-            homePage = pro_shop.homePage
+            role = proEmployee.shopRole
 
         with allure.step("- 我的责任盘-总户数-总户数大于0-触发检查"):
             homePage.agent_locator_home_page(loginPage, role)
@@ -396,6 +398,7 @@ class TestAgentHomePageP0(BaseTestCase):
             map3D2Dloc = "//div[@class='card-border display-if']/div[1]/div[1]"
             map3D2Dlocflag = homePage.is_element_visible(map3D2Dloc)
             if map3D2Dlocflag:
+                homePage.close_flow_popup(loginPage)
                 homePage.home_locator(loginPage, map3D2Dloc)
                 login.check_page(loginPage)
 
@@ -426,22 +429,23 @@ class TestAgentHomePageP0(BaseTestCase):
                 login.check_page(loginPage)
                 homePage.home_keyword_exact(loginPage, "返回")
 
+        with allure.step("- 店长登出"):
+            login.logout_agent(proEmployee.shopName, loginPage)
+
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("总监-首页中间模块检查")
-    def test_zj_home_middle_module(self, pro_zj: SessionBundle) -> None:
+    def test_zj_home_middle_module(self, login, homePage, proEmployee: AgentInfo) -> None:
         """
         包含：白板、人资数据、消息、业绩排名、考勤、行程、团队数据、盘点、团队战报、聚焦好房、必看好房
         :param pro_zj:
         :return:
         """
 
-        with allure.step("- 初始化页面对象"):
-            loginPage = pro_zj.page
+        with allure.step("- 总监登录"):
+            loginPage = login.agent_login(proEmployee.zjAcct, proEmployee.zjPwd, proEmployee.zjRole)
             self.register_popup_cleanup(loginPage)
-            login = pro_zj.login
-            homePage = pro_zj.homePage
-            role = pro_zj.role
+            role = proEmployee.zjRole
             homePage.manager_locator_home_page(loginPage, role)
 
         with allure.step("- 登录检查首次加载页面"):
@@ -524,7 +528,7 @@ class TestAgentHomePageP0(BaseTestCase):
             login.close_popup(loginPage, "Close")
 
         with allure.step("- 检查考勤"):
-            homePage.get_personal_information(loginPage, pro_zj.loginName)
+            homePage.get_personal_information(loginPage, proEmployee.zjName)
             attendance_page = homePage.home_newpage(loginPage, "考勤")
             login.check_page(attendance_page)
             login.close_page(attendance_page)
@@ -541,22 +545,24 @@ class TestAgentHomePageP0(BaseTestCase):
             login.check_page(xinwen_page)
             login.close_page(xinwen_page)
 
+        with allure.step("- 总监登出"):
+            login.logout_manager(proEmployee.zjName, loginPage)
+
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("总监-首页左侧模块检查")
-    def test_zj_home_left_module(self, pro_zj: SessionBundle) -> None:
+    def test_zj_home_left_module(self, login, homePage, proEmployee: AgentInfo) -> None:
         """
         包含：我的责任盘、资源漏斗、小区挂牌、成交分析、3D
         :param pro_zj:
         :return:
         """
-        with allure.step("- 初始化页面对象"):
-            loginPage = pro_zj.page
+        with allure.step("- 总监登录"):
+            loginPage = login.agent_login(proEmployee.zjAcct, proEmployee.zjPwd, proEmployee.zjRole)
             self.register_popup_cleanup(loginPage)
-            login = pro_zj.login
-            homePage = pro_zj.homePage
-            role = pro_zj.role
+            role = proEmployee.zjRole
             homePage.manager_locator_home_page(loginPage, role)
+
 
         with allure.step("- 我的责任盘-总户数-总户数大于0-触发检查"):
             responsibilityloc = "//div[text()='总户数']/following-sibling::div"
@@ -617,6 +623,7 @@ class TestAgentHomePageP0(BaseTestCase):
             map3D2Dloc = "//div[@class='card-border display-if']/div[1]/div[1]"
             map3D2Dlocflag = homePage.is_element_visible(map3D2Dloc)
             if map3D2Dlocflag:
+                homePage.close_flow_popup(loginPage)
                 homePage.home_locator(loginPage, map3D2Dloc)
                 login.check_page(loginPage)
 
@@ -645,3 +652,6 @@ class TestAgentHomePageP0(BaseTestCase):
                 login.wait_for_page_load(loginPage, "load")
                 login.check_page(loginPage)
                 homePage.home_keyword_exact(loginPage, "返回")
+
+        with allure.step("- 总监登出"):
+            login.logout_manager(proEmployee.zjName, loginPage)

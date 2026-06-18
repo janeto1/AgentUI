@@ -7,8 +7,7 @@ import allure
 import pytest
 
 from base.BaseTestCase import BaseTestCase
-from base.SessionPageFactory import SessionBundle
-from conftest import homePage
+from login.page.model import AgentInfo
 
 """
 房源P0检查
@@ -21,17 +20,15 @@ class TestPropertyCheckP0(BaseTestCase):
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("经纪人-二手房源列表P0用例")
-    def test_agent_property_search(self, pro_agent: SessionBundle):
+    def test_agent_property_search(self, login, proSearch, proEmployee: AgentInfo):
         """
         二手房源P0用例检查
         :param pro_agent:
         :return:
         """
-        with allure.step("- 初始化页面对象"):
-            loginPage = pro_agent.page
+        with allure.step("- 经纪人登录"):
+            loginPage = login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, proEmployee.agentRole)
             self.register_popup_cleanup(loginPage)
-            login = pro_agent.login
-            proSearch = pro_agent.proSearch
 
         with allure.step("- 检查上架房源"):
             # loginPage = login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, proEmployee.agentRole)
@@ -101,20 +98,20 @@ class TestPropertyCheckP0(BaseTestCase):
             proSearch.select_property_list(1, "共享池")
             login.check_page(loginPage)
 
+        with allure.step("- 经纪人登出"):
+            login.logout_agent(proEmployee.agentName, loginPage)
+
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("经纪人-二手房源详情-房源维护")
-    def test_agent_property_detail(self, pro_agent: SessionBundle):
+    def test_agent_property_detail(self, login, proSearch, proDetail, proEmployee: AgentInfo):
         """
         二手房源P0用例检查
         :param pro_agent:
         :return:
         """
-        with allure.step("- 初始化页面对象"):
-            loginPage = pro_agent.page
-            login = pro_agent.login
-            proSearch = pro_agent.proSearch
-            proDetail = pro_agent.proDetail
+        with allure.step("- 经纪人登录"):
+            loginPage = login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, proEmployee.agentRole)
 
         with allure.step("- 检查二手-选择我的房源第一套房源"):
             login.select_by_text(loginPage, "房源管理")
@@ -243,12 +240,13 @@ class TestPropertyCheckP0(BaseTestCase):
             login.check_page(proDetailPage)
             login.close_popup(proDetailPage, "Close")
 
-        with allure.step("- 检查二手-我的房源详情-房源维护-官网账号权限"):
-            proDetail.property_weihu_menu(proDetailPage, '官网账号权限')
+        with allure.step("- 检查二手-我的房源详情-房源维护-太屋网业主权限"):
+            proDetail.select_by_text(proDetailPage, '太屋网业主权限')
             login.check_page(proDetailPage)
             login.close_popup(proDetailPage, "Close")
 
         with allure.step("- 检查二手-我的房源详情-房源维护-必看好房"):
+            login.select_by_text(proDetailPage, "房源维护")
             proDetail.property_weihu_menu(proDetailPage, '必看好房')
             login.check_page(proDetailPage)
             login.close_popup(proDetailPage, "Close")
@@ -256,20 +254,20 @@ class TestPropertyCheckP0(BaseTestCase):
         with allure.step("- 清理数据"):
             login.close_page(proDetailPage)
 
+        with allure.step("- 经纪人登出"):
+            login.logout_agent(proEmployee.agentName, loginPage)
+
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("经纪人-租赁房源详情-房源维护")
-    def test_agent_rent_detail(self, pro_agent: SessionBundle):
+    def test_agent_rent_detail(self, login, proSearch, proDetail, proEmployee: AgentInfo):
         """
         租赁房源P0用例检查
         :param pro_agent:
         :return:
         """
-        with allure.step("- 初始化页面对象"):
-            loginPage = pro_agent.page  # 直接使用已登录的 page
-            login = pro_agent.login
-            proSearch = pro_agent.proSearch
-            proDetail = pro_agent.proDetail
+        with allure.step("- 经纪人登录"):
+            loginPage = login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, proEmployee.agentRole)
 
         with allure.step("- 检查租赁-选择我的房源第一套房源"):
             login.select_by_text(loginPage, "房源管理")
@@ -359,27 +357,27 @@ class TestPropertyCheckP0(BaseTestCase):
             login.close_popup(proDetailPage, "Close")
 
         with allure.step("- 检查租赁-我的房源详情-房源维护-官网账号权限"):
-            proDetail.property_weihu_menu(proDetailPage, '官网账号权限')
+            proDetail.select_by_text(proDetailPage, '太屋网业主权限')
             login.check_page(proDetailPage)
             login.close_popup(proDetailPage, "Close")
 
         with allure.step("- 清理数据"):
             login.close_page(proDetailPage)
 
+        with allure.step("- 经纪人登出"):
+            login.logout_agent(proEmployee.agentName, loginPage)
+
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("店长-二手房源详情P0用例")
-    def test_shop_ershou_property_detail(self, pro_shop: SessionBundle):
+    def test_shop_ershou_property_detail(self, login, proSearch, proDetail, proEmployee: AgentInfo):
         """
         二手房源P0用例检查
         :param pro_agent:
         :return:
         """
-        with allure.step("- 初始化页面对象"):
-            loginPage = pro_shop.page  # 直接使用已登录的 page
-            login = pro_shop.login
-            proSearch = pro_shop.proSearch
-            proDetail = pro_shop.proDetail
+        with allure.step("- 店长登录"):
+            loginPage = login.agent_login(proEmployee.shopAcct, proEmployee.shopPwd, proEmployee.shopRole)
 
         with allure.step("- 检查二手-选择我的房源第一套房源"):
             login.select_by_text(loginPage, "房源管理")
@@ -481,20 +479,20 @@ class TestPropertyCheckP0(BaseTestCase):
         with allure.step("- 清理数据"):
             login.close_page(proDetailPage)
 
+        with allure.step("- 店长登出"):
+            login.logout_agent(proEmployee.shopName, loginPage)
+
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("店长-租赁房源详情P0用例")
-    def test_shop_rent_property_detail(self, pro_shop: SessionBundle):
+    def test_shop_rent_property_detail(self, login, proSearch, proDetail, proEmployee: AgentInfo):
         """
         二手房源P0用例检查
         :param pro_shop:      
         :return:
         """
-        with allure.step("- 初始化页面对象"):
-            loginPage = pro_shop.page  # 直接使用已登录的 page
-            login = pro_shop.login
-            proSearch = pro_shop.proSearch
-            proDetail = pro_shop.proDetail
+        with allure.step("- 店长登录"):
+            loginPage = login.agent_login(proEmployee.shopAcct, proEmployee.shopPwd, proEmployee.shopRole)
 
         with allure.step("- 检查租赁-选择我的房源第一套房源"):
             login.select_by_text(loginPage, "房源管理")
@@ -578,21 +576,21 @@ class TestPropertyCheckP0(BaseTestCase):
         with allure.step("- 清理数据"):
             login.close_page(proDetailPage)
 
+        with allure.step("- 店长登出"):
+            login.logout_agent(proEmployee.shopName, loginPage)
+
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("总监-二手房源列表P0用例")
-    def test_zj_property_search(self, pro_zj: SessionBundle):
+    def test_zj_property_search(self, login, homePage, proSearch, proEmployee: AgentInfo):
         """
         总监二手房源P0用例检查
         :param pro_zj:
         :return:
         """
-        with allure.step("- 初始化页面对象"):
-            loginPage = pro_zj.page  # 直接使用已登录的 page
-            login = pro_zj.login
-            proSearch = pro_zj.proSearch
-            homePage = pro_zj.homePage
-            role = pro_zj.role
+        with allure.step("- 总监登录"):
+            loginPage = login.agent_login(proEmployee.zjAcct, proEmployee.zjPwd, proEmployee.zjRole)
+            role = proEmployee.zjRole
             self.register_popup_cleanup(loginPage)
 
         with allure.step("- 检查二手房源列表"):
@@ -611,22 +609,21 @@ class TestPropertyCheckP0(BaseTestCase):
         with allure.step("- 检查租赁房源列表-列表跟进-拨打跟进"):
             proSearch.property_search_follow_manager()
 
+        with allure.step("- 总监登出"):
+            login.logout_manager(proEmployee.zjName, loginPage)
+
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("总监-二手房源详情P0用例")
-    def test_zj_ershou_property_detail(self, pro_zj: SessionBundle):
+    def test_zj_ershou_property_detail(self, login, homePage, proSearch, proDetail, proEmployee: AgentInfo):
         """
         二手房源P0用例检查
         :param pro_zj:
         :return:
         """
-        with allure.step("- 初始化页面对象"):
-            loginPage = pro_zj.page  # 直接使用已登录的 page
-            login = pro_zj.login
-            homePage = pro_zj.homePage
-            role = pro_zj.role
-            proSearch = pro_zj.proSearch
-            proDetail = pro_zj.proDetail
+        with allure.step("- 总监登录"):
+            loginPage = login.agent_login(proEmployee.zjAcct, proEmployee.zjPwd, proEmployee.zjRole)
+            role = proEmployee.zjRole
 
         with allure.step("- 检查二手-选择我的房源第一套房源"):
             homePage.manager_locator_home_page(loginPage, role)
@@ -736,22 +733,22 @@ class TestPropertyCheckP0(BaseTestCase):
         with allure.step("- 清理数据"):
             login.close_page(proDetailPage)
 
+        with allure.step("- 总监登出"):
+            login.logout_manager(proEmployee.zjName, loginPage)
+
+
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("总监-租赁房源详情P0用例")
-    def test_zj_rent_property_detail(self, pro_zj: SessionBundle):
+    def test_zj_rent_property_detail(self, login, homePage, proSearch, proDetail, proEmployee: AgentInfo):
         """
         二手房源P0用例检查
         :param pro_zj:
         :return:
         """
-        with allure.step("- 初始化页面对象"):
-            loginPage = pro_zj.page  # 直接使用已登录的 page
-            login = pro_zj.login
-            homePage = pro_zj.homePage
-            role = pro_zj.role
-            proSearch = pro_zj.proSearch
-            proDetail = pro_zj.proDetail
+        with allure.step("- 总监登录"):
+            loginPage = login.agent_login(proEmployee.zjAcct, proEmployee.zjPwd, proEmployee.zjRole)
+            role = proEmployee.zjRole
 
         with allure.step("- 检查租赁-选择我的房源第一套房源"):
             homePage.manager_locator_home_page(loginPage, role)
@@ -839,3 +836,6 @@ class TestPropertyCheckP0(BaseTestCase):
 
         with allure.step("- 清理数据"):
             login.close_page(proDetailPage)
+
+        with allure.step("- 总监登出"):
+            login.logout_manager(proEmployee.zjName, loginPage)

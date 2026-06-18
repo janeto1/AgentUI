@@ -14,7 +14,6 @@ import allure
 import pytest
 
 from base.BaseTestCase import BaseTestCase
-from base.SessionPageFactory import SessionBundle
 from login.page.model import AgentInfo
 from utils.BaseTool import file_path
 
@@ -28,19 +27,16 @@ class TestFlowCenterCheckP0(BaseTestCase):
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("流程中心P0用例检查")
-    def test_zj_flow_center_check(self, pro_zj: SessionBundle) -> None:
+    def test_zj_flow_center_check(self, login, homePage, flowCenter, proEmployee: AgentInfo) -> None:
         """
         检查流程中心P0用例
         :param pro_zj:
         :return:
         """
-        with allure.step("- 初始化页面对象"):
-            loginPage = pro_zj.page
+        with allure.step("- 总监登录"):
+            loginPage = login.agent_login(proEmployee.zjAcct, proEmployee.zjPwd, proEmployee.zjRole)
             self.register_popup_cleanup(loginPage)
-            login = pro_zj.login
-            homePage = pro_zj.homePage
-            role = pro_zj.role
-            flowCenter = pro_zj.flowCenter
+            role = proEmployee.zjRole
 
         with allure.step("- 打开流程中心检查-待我处理"):
             homePage.manager_locator_home_page(loginPage, role)
@@ -74,6 +70,8 @@ class TestFlowCenterCheckP0(BaseTestCase):
             login.select_by_text(loginPage, "发起流程")
             login.check_page(loginPage)
 
+        with allure.step("- 总监登出"):
+            login.logout_manager(proEmployee.zjName, loginPage)
 
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
