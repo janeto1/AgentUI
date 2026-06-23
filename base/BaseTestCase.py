@@ -38,6 +38,11 @@ class BaseTestCase:
         if hasattr(self, 'logout_cleanups') and len(self.logout_cleanups) > 0:
             for login_obj, page, user_name, logout_type in self.logout_cleanups:
                 try:
+                    # 快速检查是否已处于登录页（已登出则跳过，避免重复登出耗时~30s）
+                    if page.get_by_role("button", name="登 录").count() > 0:
+                        logger.info(f"[Teardown] 用户 {user_name} 已登出，跳过")
+                        continue
+
                     if logout_type == "manager":
                         login_obj.logout_manager(user_name, page)
                     else:
