@@ -29,6 +29,7 @@ class TestPropertyCheckP0(BaseTestCase):
         with allure.step("- 经纪人登录"):
             loginPage = login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, proEmployee.agentRole)
             self.register_popup_cleanup(loginPage)
+            self.register_logout_cleanup(login, loginPage, proEmployee.agentName, proEmployee.agentRole)
 
         with allure.step("- 检查上架房源"):
             # loginPage = login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, proEmployee.agentRole)
@@ -112,6 +113,7 @@ class TestPropertyCheckP0(BaseTestCase):
         """
         with allure.step("- 经纪人登录"):
             loginPage = login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, proEmployee.agentRole)
+            self.register_logout_cleanup(login, loginPage, proEmployee.agentName, proEmployee.agentRole)
 
         with allure.step("- 检查二手-选择我的房源第一套房源"):
             login.select_by_text(loginPage, "房源管理")
@@ -268,6 +270,7 @@ class TestPropertyCheckP0(BaseTestCase):
         """
         with allure.step("- 经纪人登录"):
             loginPage = login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, proEmployee.agentRole)
+            self.register_logout_cleanup(login, loginPage, proEmployee.agentName, proEmployee.agentRole)
 
         with allure.step("- 检查租赁-选择我的房源第一套房源"):
             login.select_by_text(loginPage, "房源管理")
@@ -378,6 +381,7 @@ class TestPropertyCheckP0(BaseTestCase):
         """
         with allure.step("- 店长登录"):
             loginPage = login.agent_login(proEmployee.shopAcct, proEmployee.shopPwd, proEmployee.shopRole)
+            self.register_logout_cleanup(login, loginPage, proEmployee.shopName, proEmployee.shopRole)
 
         with allure.step("- 检查二手-选择我的房源第一套房源"):
             login.select_by_text(loginPage, "房源管理")
@@ -493,6 +497,7 @@ class TestPropertyCheckP0(BaseTestCase):
         """
         with allure.step("- 店长登录"):
             loginPage = login.agent_login(proEmployee.shopAcct, proEmployee.shopPwd, proEmployee.shopRole)
+            self.register_logout_cleanup(login, loginPage, proEmployee.shopName, proEmployee.shopRole)
 
         with allure.step("- 检查租赁-选择我的房源第一套房源"):
             login.select_by_text(loginPage, "房源管理")
@@ -592,6 +597,7 @@ class TestPropertyCheckP0(BaseTestCase):
             loginPage = login.agent_login(proEmployee.zjAcct, proEmployee.zjPwd, proEmployee.zjRole)
             role = proEmployee.zjRole
             self.register_popup_cleanup(loginPage)
+            self.register_logout_cleanup(login, loginPage, proEmployee.zjName, proEmployee.zjRole)
 
         with allure.step("- 检查二手房源列表"):
             homePage.manager_locator_home_page(loginPage, role)
@@ -624,6 +630,7 @@ class TestPropertyCheckP0(BaseTestCase):
         with allure.step("- 总监登录"):
             loginPage = login.agent_login(proEmployee.zjAcct, proEmployee.zjPwd, proEmployee.zjRole)
             role = proEmployee.zjRole
+            self.register_logout_cleanup(login, loginPage, proEmployee.zjName, proEmployee.zjRole)
 
         with allure.step("- 检查二手-选择我的房源第一套房源"):
             homePage.manager_locator_home_page(loginPage, role)
@@ -749,6 +756,7 @@ class TestPropertyCheckP0(BaseTestCase):
         with allure.step("- 总监登录"):
             loginPage = login.agent_login(proEmployee.zjAcct, proEmployee.zjPwd, proEmployee.zjRole)
             role = proEmployee.zjRole
+            self.register_logout_cleanup(login, loginPage, proEmployee.zjName, proEmployee.zjRole)
 
         with allure.step("- 检查租赁-选择我的房源第一套房源"):
             homePage.manager_locator_home_page(loginPage, role)

@@ -29,6 +29,7 @@ class TestTradeCheckP0(BaseTestCase):
         """
         with allure.step("- 店长登录"):
             loginPage = login.agent_login(custEmployee.shopAcct, custEmployee.shopPwd, custEmployee.shopRole)
+            self.register_logout_cleanup(login, loginPage, custEmployee.shopName, custEmployee.shopRole)
 
         with allure.step("- 检查列表-二手交易"):
             login.select_by_text(loginPage, "交易管理")
@@ -69,6 +70,7 @@ class TestTradeCheckP0(BaseTestCase):
         """
         with allure.step("- 店长登录"):
             loginPage = login.agent_login(custEmployee.shopAcct, custEmployee.shopPwd, custEmployee.shopRole)
+            self.register_logout_cleanup(login, loginPage, custEmployee.shopName, custEmployee.shopRole)
 
         with allure.step("- 进入二手交易列表，选择第一个案子"):
             login.select_by_text(loginPage, "交易管理")
@@ -119,6 +121,7 @@ class TestTradeCheckP0(BaseTestCase):
         """
         with allure.step("- 总监登录"):
             loginPage = login.agent_login(custEmployee.zjAcct, custEmployee.zjPwd, custEmployee.zjRole)
+            self.register_logout_cleanup(login, loginPage, custEmployee.zjName, custEmployee.zjRole)
 
         with allure.step("- 检查详情-二手交易"):
             login.select_by_text(loginPage, "交易管理")
@@ -188,6 +191,7 @@ class TestTradeCheckP0(BaseTestCase):
         """
         with allure.step("- 总监登录"):
             loginPage = login.agent_login(custEmployee.zjAcct, custEmployee.zjPwd, custEmployee.zjRole)
+            self.register_logout_cleanup(login, loginPage, custEmployee.zjName, custEmployee.zjRole)
 
         with allure.step("- 检查详情-租赁交易"):
             login.select_by_text(loginPage, "交易管理")

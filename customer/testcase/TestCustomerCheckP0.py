@@ -37,6 +37,7 @@ class TestCustomerCheckP0(BaseTestCase):
         with allure.step("- 经纪人登录"):
             loginPage = login.agent_login(custEmployee.agentAcct, custEmployee.agentPwd, custEmployee.agentRole)
             self.register_popup_cleanup(loginPage)
+            self.register_logout_cleanup(login, loginPage, custEmployee.agentName, custEmployee.agentRole)
 
         with allure.step("- 检查录入客源"):
             login.select_by_text(loginPage, "客源管理")
@@ -78,6 +79,7 @@ class TestCustomerCheckP0(BaseTestCase):
         """
         with allure.step("- 店长登录"):
             loginPage = login.agent_login(custEmployee.shopAcct, custEmployee.shopPwd, custEmployee.shopRole)
+            self.register_logout_cleanup(login, loginPage, custEmployee.shopName, custEmployee.shopRole)
 
         with allure.step("- 登录打开客源详情页面"):
             login.select_by_text(loginPage, "客源管理")
@@ -159,6 +161,7 @@ class TestCustomerCheckP0(BaseTestCase):
             loginPage = login.agent_login(custEmployee.zjAcct, custEmployee.zjPwd, custEmployee.zjRole)
             role = custEmployee.zjRole
             self.register_popup_cleanup(loginPage)
+            self.register_logout_cleanup(login, loginPage, custEmployee.zjName, custEmployee.zjRole)
 
         with allure.step("- 登录打开总监-客源列表页面"):
             homePage.manager_locator_home_page(homePage, role)
@@ -198,6 +201,7 @@ class TestCustomerCheckP0(BaseTestCase):
         with allure.step("- 总监登录"):
             loginPage = login.agent_login(custEmployee.zjAcct, custEmployee.zjPwd, custEmployee.zjRole)
             role = custEmployee.zjRole
+            self.register_logout_cleanup(login, loginPage, custEmployee.zjName, custEmployee.zjRole)
 
         with allure.step("- 登录打开客源详情页面"):
             homePage.manager_locator_home_page(homePage, role)

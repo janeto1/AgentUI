@@ -37,6 +37,7 @@ class TestFlowCenterCheckP0(BaseTestCase):
             loginPage = login.agent_login(proEmployee.zjAcct, proEmployee.zjPwd, proEmployee.zjRole)
             self.register_popup_cleanup(loginPage)
             role = proEmployee.zjRole
+            self.register_logout_cleanup(login, loginPage, proEmployee.zjName, proEmployee.zjRole)
 
         with allure.step("- 打开流程中心检查-待我处理"):
             homePage.manager_locator_home_page(loginPage, role)
@@ -90,6 +91,7 @@ class TestFlowCenterCheckP0(BaseTestCase):
 
         with allure.step("- 幕僚登录管理系统"):
             loginPage = login.agent_login(proEmployee.mlAcct, proEmployee.mlPwd, proEmployee.mlRole)
+            self.register_logout_cleanup(login, loginPage, proEmployee.mlName, proEmployee.mlRole)
 
         with allure.step("- 流程检查-发起请假流程"):
             flowCenter.apply_qingjia_flow(loginPage, image_path)

@@ -196,20 +196,24 @@ class PropertySearch(BasePage):
         :return:
         """
         self.page.get_by_role("button", name="跟进").first.click()
-        self.page.get_by_text("号码管理").click()
-        self.page.get_by_role("button", name="关闭").click()
-        self.page.get_by_text("真实号码").first.click(timeout=1000)
+        phoneNum = ""
+        try:
+            self.page.get_by_text("号码管理").click()
+            self.page.get_by_role("button", name="关闭").click()
+            self.page.get_by_text("真实号码").first.click(timeout=1000)
 
-        # 等待文本内容更新
-        phoneLoc = self.page.locator("xpath=//div[1]/dd/span[1]")
-        self.page.wait_for_timeout(500)
-        current_text = phoneLoc.first.text_content(timeout=1000)
-        phoneNum = current_text
+            # 等待文本内容更新
+            phoneLoc = self.page.locator("xpath=//div[1]/dd/span[1]")
+            self.page.wait_for_timeout(500)
+            current_text = phoneLoc.first.text_content(timeout=1000)
+            phoneNum = current_text
 
-        self.page.locator("label").filter(has_text="理盘").click()
-        self.page.locator(".tw-phone-icon").first.click()
-        self.page.wait_for_timeout(1000)
-        self.page.get_by_role("button", name="Close").click()
+            self.page.locator("label").filter(has_text="理盘").click()
+            self.page.locator(".tw-phone-icon").first.click()
+            self.page.wait_for_timeout(1000)
+        finally:
+            # 确保关闭所有弹框，避免因异常中断导致后续用例失败
+            self.close_popup(self.page, "Close")
         return phoneNum
 
     @UIlogging
@@ -219,15 +223,18 @@ class PropertySearch(BasePage):
         :return:
         """
         self.page.get_by_role("button", name="跟进").first.click()
-        self.page.get_by_text("号码管理").click()
-        self.page.get_by_role("button", name="关闭").click()
-        self.page.get_by_text("真实号码").first.click(timeout=1000)
+        try:
+            self.page.get_by_text("号码管理").click()
+            self.page.get_by_role("button", name="关闭").click()
+            self.page.get_by_text("真实号码").first.click(timeout=1000)
 
-        self.page.locator("label").filter(has_text="理盘").click()
-        self.page.locator(".tw-phone-icon").first.click()
-        self.page.wait_for_timeout(1000)
-        self.page.mouse.click(600, 600)
-        self.page.get_by_role("button", name="Close").click()
+            self.page.locator("label").filter(has_text="理盘").click()
+            self.page.locator(".tw-phone-icon").first.click()
+            self.page.wait_for_timeout(1000)
+            self.page.mouse.click(600, 600)
+        finally:
+            # 确保关闭所有弹框，避免因异常中断导致后续用例失败
+            self.close_popup(self.page, "Close")
 
     @UIlogging
     def property_has_label(self, newPage: Page, labelName: str) -> bool:

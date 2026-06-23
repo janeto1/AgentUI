@@ -25,8 +25,7 @@ class TestAgentHomePageP0(BaseTestCase):
             loginPage = login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, proEmployee.agentRole)
             self.register_popup_cleanup(loginPage)
             role = proEmployee.agentRole
-
-        with allure.step("- 登录检查首次加载页面"):
+            self.register_logout_cleanup(login, loginPage, proEmployee.agentName, proEmployee.agentRole)
             homePage.agent_locator_home_page(loginPage, role)
             login.check_page(loginPage)
 
@@ -136,8 +135,7 @@ class TestAgentHomePageP0(BaseTestCase):
             loginPage = login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, proEmployee.agentRole)
             self.register_popup_cleanup(loginPage)
             role = proEmployee.agentRole
-
-        with allure.step("- 我的责任盘-责任户数-责任户数大于0-触发检查"):
+            self.register_logout_cleanup(login, loginPage, proEmployee.agentName, proEmployee.agentRole)
             homePage.agent_locator_home_page(loginPage, role)
             responsibilityloc = "//div[text()='责任户数']/following-sibling::div"
             roomcnt = homePage.home_locator_count(loginPage, responsibilityloc)
@@ -230,8 +228,7 @@ class TestAgentHomePageP0(BaseTestCase):
             loginPage = login.agent_login(proEmployee.shopAcct, proEmployee.shopPwd, proEmployee.shopRole)
             self.register_popup_cleanup(loginPage)
             role = proEmployee.shopRole
-
-        with allure.step("- 登录检查首次加载页面"):
+            self.register_logout_cleanup(login, loginPage, proEmployee.shopName, proEmployee.shopRole)
             homePage.agent_locator_home_page(loginPage, role)
             login.check_page(loginPage)
 
@@ -347,8 +344,7 @@ class TestAgentHomePageP0(BaseTestCase):
             loginPage = login.agent_login(proEmployee.shopAcct, proEmployee.shopPwd, proEmployee.shopRole)
             self.register_popup_cleanup(loginPage)
             role = proEmployee.shopRole
-
-        with allure.step("- 我的责任盘-总户数-总户数大于0-触发检查"):
+            self.register_logout_cleanup(login, loginPage, proEmployee.shopName, proEmployee.shopRole)
             homePage.agent_locator_home_page(loginPage, role)
             responsibilityloc = "//div[text()='总户数']/following-sibling::div"
             roomcnt = homePage.home_locator_count(loginPage, responsibilityloc)
@@ -446,6 +442,7 @@ class TestAgentHomePageP0(BaseTestCase):
             loginPage = login.agent_login(proEmployee.zjAcct, proEmployee.zjPwd, proEmployee.zjRole)
             self.register_popup_cleanup(loginPage)
             role = proEmployee.zjRole
+            self.register_logout_cleanup(login, loginPage, proEmployee.zjName, proEmployee.zjRole)
             homePage.manager_locator_home_page(loginPage, role)
 
         with allure.step("- 登录检查首次加载页面"):
@@ -561,8 +558,8 @@ class TestAgentHomePageP0(BaseTestCase):
             loginPage = login.agent_login(proEmployee.zjAcct, proEmployee.zjPwd, proEmployee.zjRole)
             self.register_popup_cleanup(loginPage)
             role = proEmployee.zjRole
+            self.register_logout_cleanup(login, loginPage, proEmployee.zjName, proEmployee.zjRole)
             homePage.manager_locator_home_page(loginPage, role)
-
 
         with allure.step("- 我的责任盘-总户数-总户数大于0-触发检查"):
             responsibilityloc = "//div[text()='总户数']/following-sibling::div"

@@ -26,6 +26,7 @@ class TestEstateManagerP0(BaseTestCase):
         """
         with allure.step("- 经纪人登录"):
             loginPage = login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, proEmployee.agentRole)
+            self.register_logout_cleanup(login, loginPage, proEmployee.agentName, proEmployee.agentRole)
 
         with allure.step("- 打开全部楼盘我的责任盘"):
             estateMan.my_responsibility()
@@ -67,6 +68,7 @@ class TestEstateManagerP0(BaseTestCase):
         with allure.step("- 总监登录"):
             loginPage = login.agent_login(proEmployee.zjAcct, proEmployee.zjPwd, proEmployee.zjRole)
             role = proEmployee.zjRole
+            self.register_logout_cleanup(login, loginPage, proEmployee.zjName, proEmployee.zjRole)
 
         with allure.step("- 打开楼盘管理-全部楼盘"):
             homePage.manager_locator_home_page(loginPage, role)
@@ -102,6 +104,7 @@ class TestEstateManagerP0(BaseTestCase):
         """
         with allure.step("- 店长登录"):
             loginPage = login.agent_login(custEmployee.shopAcct, custEmployee.shopPwd, custEmployee.shopRole)
+            self.register_logout_cleanup(login, loginPage, custEmployee.shopName, custEmployee.shopRole)
 
         with allure.step("- 业务动作-房源跟进"):
             login.select_by_text(loginPage, "业务动作")
@@ -158,6 +161,7 @@ class TestEstateManagerP0(BaseTestCase):
         with allure.step("- 总监登录"):
             loginPage = login.agent_login(proEmployee.zjAcct, proEmployee.zjPwd, proEmployee.zjRole)
             role = proEmployee.zjRole
+            self.register_logout_cleanup(login, loginPage, proEmployee.zjName, proEmployee.zjRole)
 
         with allure.step("- 检查丢盘述职"):
             homePage.manager_locator_home_page(loginPage, role)
