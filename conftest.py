@@ -69,6 +69,7 @@ def page(browser_chrome) -> None:
     :return:
     """
     context, page = _create_monitored_context(browser_chrome)
+    page.set_default_timeout(10000)  # 全局默认超时设置
     yield page
     page.close()
     context.close()
@@ -82,7 +83,6 @@ def login(page):
     :return:
     """
     return Login(page)
-
 
 
 @pytest.fixture(scope="class")
