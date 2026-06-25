@@ -205,9 +205,7 @@ class TestCustomerCheckP0(BaseTestCase):
 
         with allure.step("- 登录打开客源详情页面"):
             homePage.manager_locator_home_page(homePage, role)
-            kygl = login.is_element_visible("text=客源管理")
-            if not kygl:
-                login.select_by_text(loginPage, "客源管理")
+            login.select_by_text(loginPage, "客源管理")
             login.select_by_role(loginPage, "menuitem", "客源列表")
             login.select_by_role(loginPage, "tab", "客源列表")
             customerDetail = custSearch.search_customer_byType(loginPage, "manager")
