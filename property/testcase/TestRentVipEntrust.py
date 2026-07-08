@@ -52,7 +52,7 @@ class TestRentVIPEntrust:
         :param property_efftive_no: 房源编号
         :return:
         """
-        # property_rent_no = "TWZ2026053000002"
+        # property_rent_no = "TWZ2026070700003"
         login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, proEmployee.agentRole)
         with allure.step("1.经纪人根据房源编号搜索，选择第一套房源"):
             proSearch.select_property_byNo(property_rent_no, "租赁")
@@ -124,7 +124,7 @@ class TestRentVIPEntrust:
         :param property_efftive_no: 房源编号
         :return:
         """
-        # property_rent_no = "TWZ2026053000002"
+        # property_rent_no = "TWZ2026070700003"
         assertEntustName = "VIP委托"
         with allure.step("1.经纪人打开我的房源"):
             agentLoginPage = login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, proEmployee.agentRole)
@@ -139,9 +139,10 @@ class TestRentVIPEntrust:
             topTitles = proDetail.property_top_title(newPage, assertEntustName)
             assert topTitles.is_visible()
 
-        with allure.step("4.经纪人房源详情，打开权益人Tab，检查委托权益"):
-            profitName = proDetail.property_profit_tab(newPage, "VIP委托")
-            assert proEmployee.agentName in profitName
+        # 租赁去掉了权益人 20260708
+        # with allure.step("4.经纪人房源详情，打开权益人Tab，检查委托权益"):
+        #     profitName = proDetail.property_profit_tab(newPage, "VIP委托")
+        #     assert proEmployee.agentName in profitName
 
         with allure.step("5.经纪人房源详情，打开委托记录Tab,检查委托记录"):
             entrustInfo = proDetail.property_entrust_tab(newPage, assertEntustName)
