@@ -70,27 +70,43 @@ class CustomerDetail(BasePage):
             return typeName
 
     @UIlogging
-    def take_look_tab_select(self, newPage: Page) -> str:
+    def take_look_tab_select(self, newPage: Page) -> None:
         """
         带看记录状态查询
+        若此前通过"直接预约带看"进入（有历史带看记录），会残留"预约带看"弹框，
+        需在列表检查前关闭。close_popup 抓不到按钮会自动 pass，故无需判断场景。
         :param newPage:
         :return:
         """
+        # 关闭可能残留的"预约带看"弹框（场景2才有，场景1无则自动跳过）
+        self.close_popup(newPage, "Close")
         newPage.get_by_role("tab", name="带看记录").click()
+        newPage.wait_for_timeout(timeout=500)
         newPage.get_by_text("已反馈(待判定)").click()
-        dkNumLoc = newPage.locator('span:has-text("带看编号：")').first
-        dkNumContent = dkNumLoc.text_content().strip()
-        dkNum = dkNumContent.split("：")[-1].strip()
-        return dkNum
+        # dkNumLoc = newPage.locator('span:has-text("带看编号：")').first
+        # dkNumContent = dkNumLoc.text_content().strip()
+        # dkNum = dkNumContent.split("：")[-1].strip()
+        # return dkNum
 
     @UIlogging
     def take_look_tab_feedback(self, newPage: Page):
         """
-        带看记录状态查询
+        带看记录反馈页面，并从反馈页 URL 中解析带看编号返回
+        URL 示例：.../InitiateTakeLook?customerId=6896445&tradeType=1&takeLookNo=DKS2026070800008
         :param newPage:
-        :return:
+        :return: (feedbackPage, takeLookNo)
         """
+        from urllib.parse import urlparse, parse_qs
         with newPage.expect_popup() as page_info:
             newPage.get_by_role("button", name="查看反馈").first.click()
         feedbackPage = page_info.value
-        return feedbackPage
+        # 从反馈页 URL 中解析 takeLookNo
+        takeLookNo = ""
+        try:
+            feedbackPage.wait_for_load_state("load")
+            url = feedbackPage.url
+            qs = parse_qs(urlparse(url).query)
+            takeLookNo = (qs.get("takeLookNo") or [""])[0]
+        except Exception:
+            pass
+        return feedbackPage, takeLookNo

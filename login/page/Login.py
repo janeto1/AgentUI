@@ -21,7 +21,22 @@ class Login(BasePage):
         :param url:
         :return:
         """
-        self.page.goto(url, wait_until="commit", timeout=1000)
+        # 清除登录态，确保下次访问进入登录页而非被自动重定向
+        try:
+            self.page.context.clear_cookies()
+            self.page.evaluate("localStorage.clear()")
+            self.page.evaluate("sessionStorage.clear()")
+        except Exception:
+            pass
+
+        # 先跳转到空白页，卸载旧页面的 ServiceWorker/WebSocket/JS 状态，再导航到目标 URL
+        # 避免多次登录后跨域导航卡死
+        try:
+            self.page.goto("about:blank", wait_until="domcontentloaded", timeout=5000)
+        except Exception:
+            pass
+
+        self.page.goto(url, wait_until="domcontentloaded", timeout=5000)
         # 存在未登出情况，再次退出重新登录
         self.close_logout_popup(self.page)
         # 老总部首页
@@ -164,7 +179,7 @@ class Login(BasePage):
             if locator.is_enabled() and locator.count() > 0:
                 locator.first.click()
                 self.page.get_by_text("退出登录").click()
-                self.page.goto(url, wait_until="commit", timeout=1000)
+                self.page.goto(url, wait_until="domcontentloaded", timeout=60000)
         except Exception:
             # 元素不存在或超时，说明没有未登出情况，继续正常流程
             pass

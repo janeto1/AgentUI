@@ -666,7 +666,7 @@ class PropertyFlow(FlowCenter):
         :return:
         """
         newPage.get_by_text("房源管理").click()
-        newPage.wait_for_timeout(timeout=500)
+        newPage.wait_for_timeout(timeout=1000)
         newPage.get_by_text("房源委托").click()
         newPage.get_by_role("menuitem", name="委托管理", exact=True).click()
         if trade_type != "买卖":

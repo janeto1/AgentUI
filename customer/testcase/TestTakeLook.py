@@ -30,9 +30,10 @@ class TestTakeLook:
                               customer_sale_no,
                               property_efftive_no,
                               custEmployee: AgentInfo):
+
         with allure.step("1.经纪人打开客源详情页面"):
-            # customer_sale_no = 'K0001406699'
-            # property_efftive_no = 'TWS2026042800011'
+            # customer_sale_no = 'K0001406940'
+            # property_efftive_no = 'TWS2026070600005'
             agentLogin = login.agent_login(custEmployee.agentAcct, custEmployee.agentPwd, custEmployee.agentRole)
             custSearch.search_customer_byNo(customer_sale_no)
             customerDetailPage = custSearch.choice_first_customer(agentLogin, "agent")
@@ -45,11 +46,11 @@ class TestTakeLook:
             login.close_page(yuekanPage)
 
         with allure.step("4.经纪人检查带看记录"):
-            dkNum = custDetail.take_look_tab_select(customerDetailPage)
+            custDetail.take_look_tab_select(customerDetailPage)
             login.check_page(customerDetailPage)
 
         with allure.step("5.经纪人检查带看反馈"):
-            feedbackPage = custDetail.take_look_tab_feedback(customerDetailPage)
+            feedbackPage, dkNum = custDetail.take_look_tab_feedback(customerDetailPage)
             login.check_page(customerDetailPage)
             login.close_page(feedbackPage)
 
@@ -78,9 +79,10 @@ class TestTakeLook:
                             customer_rent_no,
                             property_rent_no,
                             custEmployee: AgentInfo):
+
         with allure.step("1.经纪人打开客源详情页面"):
-            # customer_rent_no = 'K0001406700'
-            # property_rent_no = 'TWZ2026042800002'
+            # customer_rent_no = 'K0001406941'
+            # property_rent_no = 'TWZ2026070700004'
 
             agentLogin = login.agent_login(custEmployee.agentAcct, custEmployee.agentPwd, custEmployee.agentRole)
             custSearch.search_customer_byNo(customer_rent_no)
@@ -98,7 +100,7 @@ class TestTakeLook:
             login.check_page(customerDetailPage)
 
         with allure.step("5.经纪人检查带看反馈"):
-            feedbackPage = custDetail.take_look_tab_feedback(customerDetailPage)
+            feedbackPage, dkNum = custDetail.take_look_tab_feedback(customerDetailPage)
             login.check_page(customerDetailPage)
             login.close_page(feedbackPage)
 

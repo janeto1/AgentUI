@@ -73,9 +73,10 @@ class PropertyUpShelf:
             assert len(propertyList) == 1  # 断言新增房源成功
 
         with allure.step("5.关闭操作页面"):
-            self.login.close_page(newPage)
+            self.login.close_popup(upShelfPage, "Close")
             self.login.logout_agent(employee.agentName, upShelfPage)
             self.login.close_page(upShelfPage)
+            self.login.close_page(newPage)
 
             # with allure.step("5.店长审核"):
             #     shopPage = self.login.agent_login(employee.shopAcct, employee.shopPwd, employee.shopRole)
@@ -135,9 +136,10 @@ class PropertyUpShelf:
             assert len(propertyList) == 1  # 断言新增房源成功
 
         with allure.step("4.关闭操作页面"):
-            self.login.close_page(newPage)
+            self.login.close_popup(upShelfPage, "Close")
             self.login.logout_agent(employee.agentName, upShelfPage)
             self.login.close_page(upShelfPage)
+            self.login.close_page(newPage)
 
         # with allure.step("5.店长审核"):
         #     shopPage = self.login.agent_login(employee.shopAcct, employee.shopPwd, employee.shopRole)
