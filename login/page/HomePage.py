@@ -160,15 +160,22 @@ class HomePage(BasePage):
         return homeNewPage
 
     @UIlogging
-    def home_group_board(self, newPage: Page) -> None:
+    def home_group_board(self, newPage: Page) -> int:
         """
         管理后台- 店组下钻
         :return:
         """
-        # 总监肯定会存在组，如果没有组可直接报错
+        # uat调试数据
+        # newPage.pause()
+        # newPage.get_by_role("textbox", name="选择日期").click()
+        # newPage.get_by_role("button", name="7 月").click()
+        # newPage.get_by_text("二月", exact=True).click()
+        # newPage.get_by_text("3", exact=True).first.click()
         groupLoc = newPage.get_by_role("cell", name=re.compile(r".*）人$")).locator("div")
         groupLoc.first.wait_for(state="visible", timeout=2000)
+        groupCnt = groupLoc.count()
         groupLoc.first.click()
+        return groupCnt
 
     @UIlogging
     def home_locator(self, newPage: Page, locatorStr: str = None) -> None:

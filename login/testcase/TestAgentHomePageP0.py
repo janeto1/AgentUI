@@ -479,7 +479,7 @@ class TestAgentHomePageP0(BaseTestCase):
             login.check_page(loginPage)
 
         with allure.step("- 总监-店组下钻"):
-            homePage.home_group_board(loginPage)
+            groupcnt = homePage.home_group_board(loginPage)
             login.check_page(loginPage)
 
         with allure.step("- 检查人资数据"):
@@ -541,6 +541,9 @@ class TestAgentHomePageP0(BaseTestCase):
             xinwen_page = homePage.home_newpage(loginPage, "查看全部")
             login.check_page(xinwen_page)
             login.close_page(xinwen_page)
+
+        with allure.step("- 检查核心数统计"):
+            assert groupcnt > 2, f"总监白板店组当前只有{groupcnt},不足2个!"
 
         with allure.step("- 总监登出"):
             login.logout_manager(proEmployee.zjName, loginPage)
