@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 # @Time : 2025/9/5
 # @Author : ruanyf1
+import re
+
 import allure
 import pytest
 
@@ -152,16 +154,16 @@ class TestEstateManagerP0(BaseTestCase):
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("总监-动作管理P0用例")
-    def test_zj_action_page(self, login, homePage, proEmployee: AgentInfo):
+    def test_zj_action_page(self, login, homePage, estateMan, custEmployee: AgentInfo):
         """
         总监动作管理检查
         :param zj_session:
         :return:
         """
         with allure.step("- 总监登录"):
-            loginPage = login.agent_login(proEmployee.zjAcct, proEmployee.zjPwd, proEmployee.zjRole)
-            role = proEmployee.zjRole
-            self.register_logout_cleanup(login, loginPage, proEmployee.zjName, proEmployee.zjRole)
+            loginPage = login.agent_login(custEmployee.zjAcct, custEmployee.zjPwd, custEmployee.zjRole)
+            role = custEmployee.zjRole
+            self.register_logout_cleanup(login, loginPage, custEmployee.zjName, custEmployee.zjRole)
 
         with allure.step("- 检查丢盘述职"):
             homePage.manager_locator_home_page(loginPage, role)
@@ -181,6 +183,22 @@ class TestEstateManagerP0(BaseTestCase):
         with allure.step("- 检查动作管理-带看管理"):
             login.select_by_text(loginPage, "带看管理")
             login.check_page(loginPage)
+            feedbackPage, takeLookNo = estateMan.check_take_look_feedback(loginPage)
+            if feedbackPage:
+                # 一级校验：反馈页无错误关键字
+                login.check_page(feedbackPage)
+                # 校验带看房源关键信息（动态数字用正则断言）
+                assert feedbackPage.get_by_text(
+                    re.compile(r"万元.*\d+室\d+厅")
+                ).first.is_visible(timeout=5000), (
+                    f"带看编号[{takeLookNo}]反馈页未匹配到带看房源格式（万元...N室N厅），需检查带看数据"
+                )
+                assert feedbackPage.get_by_text(
+                    re.compile(r"共计.*\d+.*套带看房源")
+                ).first.is_visible(timeout=5000), (
+                    f"带看编号[{takeLookNo}]反馈页未匹配到带看房源统计（共计 N 套带看房源）,需检查带看数据"
+                )
+                login.close_page(feedbackPage)
 
         # with allure.step("5.检查动作管理-上架记录"):
         #     login.select_by_text(loginPage, "上架记录")
@@ -206,4 +224,4 @@ class TestEstateManagerP0(BaseTestCase):
             login.check_page(loginPage)
 
         with allure.step("- 总监登出"):
-            login.logout_manager(proEmployee.zjName, loginPage)
+            login.logout_manager(custEmployee.zjName, loginPage)

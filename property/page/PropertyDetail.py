@@ -119,8 +119,9 @@ class PropertyDetail(BasePage):
             self.fill_price_reason_if_exists(newPage)
 
         newPage.wait_for_timeout(timeout=1000)
-        newPage.locator("//input[@type='file']").first.set_input_files(image_path)
-        newPage.wait_for_timeout(timeout=1000)
+        # 买卖去除附件上传 20260716
+        # newPage.locator("//input[@type='file']").first.set_input_files(image_path)
+        # newPage.wait_for_timeout(timeout=1000)
         newPage.get_by_role("button", name="提交").click()
         # newPage.get_by_role("button", name="我已知晓，继续").click()
 
