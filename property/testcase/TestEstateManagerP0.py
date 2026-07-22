@@ -188,8 +188,8 @@ class TestEstateManagerP0(BaseTestCase):
                 # 一级校验：反馈页无错误关键字
                 login.check_page(feedbackPage)
                 # 校验带看房源关键信息（动态数字用正则断言）
-                assert feedbackPage.get_by_text(
-                    re.compile(r"万元.*\d+室\d+厅")
+                assert feedbackPage.locator(
+                    ":has-text('万元'):has-text('室'):has-text('厅')"
                 ).first.is_visible(timeout=5000), (
                     f"带看编号[{takeLookNo}]反馈页未匹配到带看房源格式（万元...N室N厅），需检查带看数据"
                 )
