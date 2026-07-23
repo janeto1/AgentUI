@@ -6,7 +6,7 @@ from login.page.model import AgentInfo
 
 
 @allure.feature("业务首页工作台")
-class TestAgentHomePageP0(BaseTestCase):
+class TestHomeUnit(BaseTestCase):
 
     # @pytest.mark.P4
     @allure.severity(allure.severity_level.BLOCKER)
