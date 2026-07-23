@@ -22,10 +22,10 @@ FOLLOW_CONTENT = "经纪人-客源管理-我的私客-客源列表-跟进-邀约
 @allure.feature("客源跟进用例")
 class TestCustomerFollow(BaseTestCase):
 
-    @pytest.mark.P4
+    @pytest.mark.P1
     @allure.severity(allure.severity_level.CRITICAL)
     @allure.story("经纪人-客源列表-跟进（邀约带看+附件）")
-    def test_agent_customer_follow(self, login, custSearch, custDetail, custEmployee: AgentInfo):
+    def test_agent_customer_follow(self, login, customer_sale_no, custSearch, custDetail, custEmployee: AgentInfo):
         """
         经纪人客源列表跟进（邀约带看+附件），并进入客源详情校验跟进记录
         :param login:
@@ -34,14 +34,14 @@ class TestCustomerFollow(BaseTestCase):
         :param custEmployee:
         :return:
         """
-        customer_no = "K0001406941"
+        # customer_no = "K0001406941"
 
         with allure.step("- 经纪人登录"):
             loginPage = login.agent_login(custEmployee.agentAcct, custEmployee.agentPwd, custEmployee.agentRole)
             self.register_logout_cleanup(login, loginPage, custEmployee.agentName, custEmployee.agentRole)
 
         with allure.step("- 客源管理-搜索客源"):
-            custSearch.search_customer_byNo(customer_no)
+            custSearch.search_customer_byNo(customer_sale_no)
 
         with allure.step("- 客源列表-发起跟进（邀约带看+附件）"):
             custSearch.customer_search_follow_with_attachment(loginPage, FOLLOW_CONTENT, image_path)

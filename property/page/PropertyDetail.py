@@ -450,3 +450,100 @@ class PropertyDetail(BasePage):
         :return:
         """
         newPage.locator(".el-image-viewer__btn > .el-icon-close").click()
+
+    @UIlogging
+    def start_visit(self, newPage: Page) -> Page:
+        """
+        房源详情-发起拜访
+        关闭初始弹框 → 发起行程 → 拜访 → 判断是否需要创建新拜访
+        :param newPage: 房源详情页
+        :return: 拜访表单页面
+        """
+        # 发起行程 → 拜访
+        newPage.get_by_text("发起行程").click()
+
+        # 点击拜访，判断是直接打开新页面还是弹出确认框
+        try:
+            with newPage.expect_popup(timeout=3000) as page_info:
+                newPage.get_by_text("拜访").click()
+            # 无历史拜访记录，点击拜访直接打开新页面
+            return page_info.value
+        except Exception:
+            # 有历史拜访记录，弹出确认框，点击"否，要创建新拜访"打开新页面
+            with newPage.expect_popup(timeout=3000) as page_info:
+                newPage.get_by_role("button", name="否，要创建新拜访").click()
+            return page_info.value
+
+    @UIlogging
+    def fill_visit_form(self, visitPage: Page, address: str = "经纪人发起拜访地点") -> None:
+        """
+        填写拜访表单并提交
+        :param visitPage: 拜访表单页面
+        :param address: 拜访地址
+        :return:
+        """
+        visitPage.get_by_placeholder("请选择").click()
+        try:
+            visitPage.get_by_role("listitem").click(timeout=2000)
+        except Exception:
+            # 兜底：下拉列表项未命中，通过模糊匹配选择(测试号码)
+            visitPage.get_by_text("测*").click()
+        visitPage.get_by_placeholder("请输入", exact=True).click()
+        visitPage.get_by_placeholder("请输入", exact=True).fill(address)
+        visitPage.locator("label").filter(
+            has_text="确认知晓以上注意事项，且所有信息填写无误"
+        ).locator("span").nth(1).click()
+        visitPage.get_by_role("button", name="确认").click()
+
+    @UIlogging
+    def start_visit_verify(self, visitPage: Page) -> None:
+        """
+        发起拜访验证
+        :param visitPage:
+        :return:
+        """
+        visitPage.get_by_role("button", name="发起验证").click()
+
+    @UIlogging
+    def close_visit_verify_dialog(self, visitPage: Page) -> None:
+        """
+        关闭拜访验证弹框
+        :param visitPage:
+        :return:
+        """
+        visitPage.get_by_role("button", name="Close").click()
+
+    @UIlogging
+    def modify_visit_appointment(self, visitPage: Page) -> None:
+        """
+        修改拜访预约
+        :param visitPage:
+        :return:
+        """
+        visitPage.get_by_role("button", name="修改预约").click()
+        visitPage.locator("label").filter(
+            has_text="确认知晓以上注意事项，且所有信息填写无误"
+        ).locator("span").nth(1).click()
+        visitPage.get_by_role("button", name="确认").click()
+
+    @UIlogging
+    def open_visit_record_tab(self, detailPage: Page) -> None:
+        """
+        房源详情-维护记录-切换到拜访记录
+        :param detailPage: 房源详情页
+        :return:
+        """
+        detailPage.get_by_role("tab", name="维护记录").click()
+        detailPage.get_by_role("radio", name="拜访").click()
+        detailPage.wait_for_timeout(timeout=500)
+
+    @UIlogging
+    def open_visit_detail(self, detailPage: Page) -> Page:
+        """
+        房源详情-维护记录-点击查看打开拜访详情页
+        :param detailPage: 房源详情页
+        :return: 拜访详情页
+        """
+        with detailPage.expect_popup() as page_info:
+            detailPage.get_by_text("查看", exact=True).nth(1).click()
+        return page_info.value

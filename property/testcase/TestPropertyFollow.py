@@ -22,7 +22,7 @@ FOLLOW_CONTENT = "房源管理-二手房源-我的房源-房源列表-跟进-理
 @allure.feature("房源跟进用例")
 class TestPropertyFollow(BaseTestCase):
 
-    @pytest.mark.P2
+    @pytest.mark.P1
     @allure.severity(allure.severity_level.CRITICAL)
     @allure.story("经纪人-二手房源列表-跟进（理盘+附件）")
     def test_agent_property_follow(self, login, property_efftive_no, proSearch, proDetail, proEmployee: AgentInfo):
@@ -41,8 +41,6 @@ class TestPropertyFollow(BaseTestCase):
             self.register_logout_cleanup(login, loginPage, proEmployee.agentName, proEmployee.agentRole)
 
         with allure.step("- 房源管理-搜索房源"):
-            login.select_by_text(loginPage, "房源管理")
-            login.close_popup(loginPage, "Close")
             proSearch.select_property_byNo(property_efftive_no, "买卖")
 
         with allure.step("- 房源列表-发起跟进（理盘+附件）"):
