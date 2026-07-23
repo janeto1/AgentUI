@@ -126,3 +126,29 @@ class CustomerSearch(BasePage):
         self.page.wait_for_timeout(1000)
         self.page.get_by_role("button", name="Close").click()
         return phoneNum
+
+    @UIlogging
+    def customer_search_follow_with_attachment(self, newPage: Page, content: str, image_path: str) -> None:
+        """
+        客源列表-跟进（邀约带看+附件）
+        :param newPage:
+        :param content: 跟进内容（10~500字）
+        :param image_path: 附件图片路径
+        :return:
+        """
+        # 点击列表跟进按钮
+        newPage.get_by_role("button", name="跟进", exact=True).click()
+
+        try:
+            # 填写跟进内容
+            newPage.get_by_placeholder("请输入10~500").click()
+            newPage.get_by_placeholder("请输入10~500").fill(content)
+            # 选择邀约带看
+            newPage.locator("label").filter(has_text="邀约带看").click()
+            # 上传附件
+            self.upload_file(newPage, image_path)
+            # 提交
+            newPage.get_by_role("button", name="提交").click()
+        finally:
+            # 确保关闭所有弹框，避免异常中断
+            self.close_popup(newPage, "Close")

@@ -688,6 +688,30 @@ class BasePage:
             return None
 
     @UIlogging
+    def upload_file(self, newPage: Page, file_path: str, locator_str: str = "input[type='file']",
+                    wait_before: int = 1000, wait_after: int = 1000) -> None:
+        """
+        通用文件上传方法
+        :param newPage: 页面对象
+        :param file_path: 文件路径
+        :param locator_str: file input 定位器，默认 input[type='file']
+        :param wait_before: 上传前等待时间（毫秒），避免点击太快
+        :param wait_after: 上传后等待时间（毫秒），确保上传完成
+        :return:
+        """
+        # 上传前等待，避免点击太快导致 input 未就绪
+        if wait_before > 0:
+            newPage.wait_for_timeout(wait_before)
+        # 等待 file input 存在
+        file_input = newPage.locator(locator_str)
+        file_input.first.wait_for(state="attached", timeout=5000)
+        # 上传文件
+        file_input.set_input_files(file_path)
+        # 上传后等待，确保上传完成
+        if wait_after > 0:
+            newPage.wait_for_timeout(wait_after)
+
+    @UIlogging
     def select_by_role(self, newPage: Page, type: str, content: str):
         """
         支持role筛选，例如点击页面左侧菜单

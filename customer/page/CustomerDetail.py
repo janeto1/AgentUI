@@ -89,6 +89,43 @@ class CustomerDetail(BasePage):
         # return dkNum
 
     @UIlogging
+    def open_follow_record_tab(self, newPage: Page) -> None:
+        """
+        客源详情-切换到跟进记录tab
+        :param newPage:
+        :return:
+        """
+        newPage.get_by_role("tab", name="跟进记录").click()
+
+    @UIlogging
+    def open_follow_attachment_preview(self, newPage: Page) -> None:
+        """
+        客源详情-跟进记录-点击附件（1个）打开图片预览
+        :param newPage:
+        :return:
+        """
+        newPage.get_by_text("1个", exact=True).first.click()
+
+    @UIlogging
+    def is_attachment_preview_open(self, newPage: Page, timeout: int = 5000) -> bool:
+        """
+        客源详情-跟进记录-判断附件预览窗口是否打开
+        :param newPage:
+        :param timeout:
+        :return: 预览窗口打开返回 True，否则 False
+        """
+        return newPage.locator(".el-image-viewer__btn > .el-icon-close").is_visible(timeout=timeout)
+
+    @UIlogging
+    def close_follow_attachment_preview(self, newPage: Page) -> None:
+        """
+        客源详情-跟进记录-关闭图片预览
+        :param newPage:
+        :return:
+        """
+        newPage.locator(".el-image-viewer__btn > .el-icon-close").click()
+
+    @UIlogging
     def take_look_tab_feedback(self, newPage: Page):
         """
         带看记录反馈页面，并从反馈页 URL 中解析带看编号返回

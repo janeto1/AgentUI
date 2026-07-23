@@ -247,3 +247,29 @@ class PropertySearch(BasePage):
         if newPage.locator("#listWrapper section").first.get_by_text(labelName, exact=True).count() > 0:
             flag = True
         return flag
+
+    @UIlogging
+    def property_search_follow_with_attachment(self, newPage: Page, content: str, image_path: str) -> None:
+        """
+        房源列表-跟进（理盘+附件）
+        :param newPage:
+        :param content: 跟进内容（10~500字）
+        :param image_path: 附件图片路径
+        :return:
+        """
+        # 点击列表跟进按钮
+        newPage.get_by_role("button", name="跟进").first.click()
+
+        try:
+            # 填写跟进内容
+            newPage.get_by_placeholder("请输入10~500").click()
+            newPage.get_by_placeholder("请输入10~500").fill(content)
+            # 选择理盘
+            newPage.locator("label").filter(has_text="理盘").click()
+            # 上传附件（调用 BasePage 通用上传方法）
+            self.upload_file(newPage, image_path, "input[type='file']", 1000, 1000)
+            # 提交
+            newPage.get_by_role("button", name="提交").click()
+        finally:
+            # 确保关闭所有弹框，避免异常中断
+            self.close_popup(newPage, "Close")
