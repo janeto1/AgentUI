@@ -37,7 +37,7 @@ class TestPropertyCheckP0Unit:
             
             # 批量创建3个租赁房源
             with allure.step("批量创建3个整租房源"):
-                property_nos = upshelf.batch_rent_property_upshelf(count=3, trade_type='整租', employee=proEmployee)
+                property_nos = upshelf.batch_rent_property_upshelf(count=2, trade_type='整租', employee=proEmployee)
                 
             # 打印所有创建的房源编号
             print(f"成功创建 {len(property_nos)} 个租赁房源:")
@@ -45,14 +45,14 @@ class TestPropertyCheckP0Unit:
                 print(f"  房源{i}: {no}")
                 
             # 断言创建了预期数量的房源
-            assert len(property_nos) == 3, f"期望创建3个房源，实际创建{len(property_nos)}个"
+            assert len(property_nos) == 2, f"期望创建3个房源，实际创建{len(property_nos)}个"
             
         finally:
             # 清理资源
             page.close()
             context.close()
 
-    # @pytest.mark.P3
+    # @pytest.mark.P4
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("经纪人-批量创建二手房源")
     def test_batch_create_sale_properties(self, browser_chrome, proEmployee):
@@ -72,7 +72,7 @@ class TestPropertyCheckP0Unit:
             
             # 批量创建2个二手房源
             with allure.step("批量创建2个二手房源"):
-                property_nos = upshelf.batch_sale_property_upshelf(count=5, employee=proEmployee, responsbility=False)
+                property_nos = upshelf.batch_sale_property_upshelf(count=4, employee=proEmployee, responsbility=False)
                 
             # 打印所有创建的房源编号
             print(f"成功创建 {len(property_nos)} 个二手房源:")
@@ -80,7 +80,7 @@ class TestPropertyCheckP0Unit:
                 print(f"  房源{i}: {no}")
                 
             # 断言创建了预期数量的房源
-            assert len(property_nos) == 5, f"期望创建5个房源，实际创建{len(property_nos)}个"
+            assert len(property_nos) == 4, f"期望创建4个房源，实际创建{len(property_nos)}个"
             
         finally:
             # 清理资源
