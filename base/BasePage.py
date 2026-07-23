@@ -712,7 +712,7 @@ class BasePage:
             newPage.wait_for_timeout(wait_after)
 
     @UIlogging
-    def select_by_role(self, newPage: Page, type: str, content: str):
+    def select_by_role(self, newPage: Page, type: str, content: str, exact=False):
         """
         支持role筛选，例如点击页面左侧菜单
         :param newPage:
@@ -720,7 +720,7 @@ class BasePage:
         :param content:
         :return:
         """
-        newPage.get_by_role(f"{type}", name=f"{content}").click()
+        newPage.get_by_role(f"{type}", name=f"{content}", exact=exact).click()
 
     @UIlogging
     def select_by_text(self, newPage: Page, menu: str, model: bool = True) -> None:

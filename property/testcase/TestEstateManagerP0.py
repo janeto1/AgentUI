@@ -225,3 +225,49 @@ class TestEstateManagerP0(BaseTestCase):
 
         with allure.step("- 总监登出"):
             login.logout_manager(custEmployee.zjName, loginPage)
+
+    @pytest.mark.P0
+    @allure.severity(allure.severity_level.BLOCKER)
+    @allure.story("店长-房源委托P0用例")
+    def test_shop_property_entrust(self, login, proEmployee: AgentInfo):
+        """
+        店长房源委托目录页面检查
+        :param login:
+        :param proEmployee:
+        :return:
+        """
+        with allure.step("- 店长登录"):
+            loginPage = login.agent_login(proEmployee.shopAcct, proEmployee.shopPwd, proEmployee.shopRole)
+            self.register_logout_cleanup(login, loginPage, proEmployee.shopName, proEmployee.shopRole)
+
+        with allure.step("- 房源管理-房源委托"):
+            login.select_by_text(loginPage, "房源管理")
+            login.select_by_text(loginPage, "房源委托")
+            login.check_page(loginPage)
+
+        with allure.step("- 房源委托-委托管理"):
+            login.select_by_role(loginPage, "menuitem", "委托管理", True)
+            login.check_page(loginPage)
+
+        with allure.step("- 房源委托-委托管理-出租"):
+            login.select_by_role(loginPage, "tab", "出租")
+            login.check_page(loginPage)
+
+        with allure.step("- 房源委托-保证金管理"):
+            login.select_by_role(loginPage, "menuitem", "保证金管理")
+            login.check_page(loginPage)
+
+        with allure.step("- 房源委托-保证金管理-保证金回款"):
+            login.select_by_role(loginPage, "tab", "保证金回款")
+            login.check_page(loginPage)
+
+        with allure.step("- 房源委托-钥匙管理"):
+            login.select_by_role(loginPage, "menuitem", "钥匙管理")
+            login.check_page(loginPage)
+
+        with allure.step("- 房源委托-业主委托管理"):
+            login.select_by_role(loginPage, "menuitem", "业主委托管理")
+            login.check_page(loginPage)
+
+        with allure.step("- 店长登出"):
+            login.logout_agent(proEmployee.shopName, loginPage)
