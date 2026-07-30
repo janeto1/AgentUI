@@ -35,6 +35,7 @@ class ReadMysql():
             self.cursor = self.conn.cursor(cursor=pymysql.cursors.DictCursor)
         except Exception as e:
             print('Mysql connection fail', e)
+            raise  # 连接失败直接向上抛，让调用方处理
 
     def __del__(self):
         try:
