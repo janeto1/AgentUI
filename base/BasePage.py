@@ -163,6 +163,17 @@ class BasePage:
             logger.debug(f"首页弹框-未找到或无法点击元素: {locator}, 错误: {e}")
 
     @UIlogging
+    def _handle_port_reminder(self, newPage: Page):
+        """
+        端口续费提醒弹框 - 仅经纪人
+        适用范围：经纪人
+        :param newPage:
+        :return:
+        """
+        port_close = newPage.get_by_label("端口续费提醒").get_by_label("Close")
+        self.wait_and_click(port_close)
+
+    @UIlogging
     def _handle_new_year(self, newPage: Page):
         """
         经纪人新年激励
@@ -304,7 +315,7 @@ class BasePage:
         # }
 
         ROLE_HANDLERS = {
-            'agent': [self._handle_all, self._handle_good_property, self._handle_new_feature],
+            'agent': [self._handle_port_reminder, self._handle_all, self._handle_good_property, self._handle_new_feature],
             'shop': [self._handle_all, self._handle_good_property, self._handle_new_feature, self._handle_zhouer],
             'zj': [self._handle_all, self._handle_new_feature, self._handle_zhouer],
             'fz': [self._handle_manager_uper, self._handle_all, self._handle_new_feature,
