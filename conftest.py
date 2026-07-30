@@ -275,6 +275,30 @@ def customer_rent_no(browser_chrome, custEmployee, request):
     yield from create_ziyuan_fixture(browser_chrome, custEmployee, 'customer', 'rent', 'customer_rent_no', phone)
 
 
+@pytest.fixture(scope="session", autouse=True)
+def clean_customer_data_before_run():
+    """
+    UAT环境在用例执行前清理客源重复数据（仅非P0用例）
+    生产环境（prod）跳过，避免误删线上数据
+    """
+    logger.info(f"[CleanCustomerData] 当前环境 CONFIG_NAME={CONFIG_NAME}")
+    if CONFIG_NAME not in ('uat', 'debug'):
+        logger.info("[CleanCustomerData] 非UAT环境，跳过清理")
+        return
+
+    from customer.page.CleanCustomerData import CleanCustomerData
+    try:
+        cleaner = CleanCustomerData()
+        count = cleaner.clean()
+        if count > 0:
+            logger.info(f"[CleanCustomerData] UAT环境清理完成，共删除 {count} 条客源数据")
+        else:
+            logger.info("[CleanCustomerData] 无需清理，无匹配的客源数据")
+        cleaner.close()
+    except Exception as e:
+        logger.warning(f"[CleanCustomerData] 清理失败（不影响用例执行）: {e}")
+
+
 @pytest.hookimpl(hookwrapper=True)
 def pytest_sessionstart():
     """
