@@ -4,7 +4,7 @@
 import allure
 import pytest
 from login.page.model import AgentInfo
-from setting import CUST_PHONE, TRADE_PHONE
+from setting import TRADE_PHONE
 from utils.BaseTool import file_path
 
 # 附件图片

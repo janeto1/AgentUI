@@ -4,7 +4,7 @@
 import allure
 import pytest
 from login.page.model import AgentInfo
-from setting import CUST_PHONE
+from setting import CUST_PHONE_TAKE_LOOK_SALE, CUST_PHONE_TAKE_LOOK_RENT
 from utils.BaseTool import file_path
 
 """
@@ -21,7 +21,7 @@ class TestTakeLook:
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("经纪人买卖带看")
     @pytest.mark.parametrize("customer_sale_no",
-                             [{"phone": CUST_PHONE}], indirect=True)
+                             [{"phone": CUST_PHONE_TAKE_LOOK_SALE}], indirect=True)
     def test_ershou_take_look(self,
                               login,
                               takeLook,
@@ -70,7 +70,7 @@ class TestTakeLook:
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("经纪人租赁带看")
     @pytest.mark.parametrize("customer_rent_no",
-                             [{"phone": CUST_PHONE}], indirect=True)
+                             [{"phone": CUST_PHONE_TAKE_LOOK_RENT}], indirect=True)
     def test_rent_take_look(self,
                             login,
                             takeLook,

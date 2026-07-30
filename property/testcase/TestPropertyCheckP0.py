@@ -64,7 +64,13 @@ class TestPropertyCheckP0(BaseTestCase):
             login.check_page(loginPage)
 
         with allure.step("- 检查二手-我的房源-列表跟进-拨打跟进"):
-            proSearch.property_search_follow()
+            phoneNum, times_exhausted = proSearch.property_search_follow()
+            if times_exhausted:
+                # 真实号码次数用尽，页面仅展示脱敏号码，无法校验明文，仅确认脱敏格式
+                assert re.search(r'\d{3}\*{4}\d{4}', phoneNum.strip()), f"次数用尽时未返回脱敏号码: {phoneNum}"
+            else:
+                # 正常获取明文号码，进行功能验证
+                assert re.search(r'\d{7,15}', phoneNum.strip()), f"真实号码未正常获取（非明文）: {phoneNum}"
 
         with allure.step("- 检查二手-部门房源"):
             proSearch.select_property_list(0, "部门房源")
@@ -84,8 +90,13 @@ class TestPropertyCheckP0(BaseTestCase):
             login.check_page(loginPage)
 
         with allure.step("- 检查租赁-我的房源-列表跟进-拨打跟进"):
-            phoneNum = proSearch.property_search_follow()
-            assert re.search(r'\d{7,15}', phoneNum.strip()), f"电话号码格式无效: {phoneNum}"
+            phoneNum, times_exhausted = proSearch.property_search_follow()
+            if times_exhausted:
+                # 真实号码次数用尽，页面仅展示脱敏号码，无法校验明文，仅确认脱敏格式
+                assert re.search(r'\d{3}\*{4}\d{4}', phoneNum.strip()), f"次数用尽时未返回脱敏号码: {phoneNum}"
+            else:
+                # 正常获取明文号码，进行功能验证
+                assert re.search(r'\d{7,15}', phoneNum.strip()), f"真实号码未正常获取（非明文）: {phoneNum}"
 
         with allure.step("- 检查租赁-部门房源"):
             proSearch.select_property_list(1, "部门房源")
@@ -484,8 +495,13 @@ class TestPropertyCheckP0(BaseTestCase):
             login.close_popup(proDetailPage, "Close")
 
         with allure.step("- 检查二手-房源详情-拨打跟进"):
-            phoneNum = proDetail.properyty_detail_follow(proDetailPage)
-            assert re.search(r'\d{7,15}', phoneNum.strip()), f"电话号码格式无效: {phoneNum}"
+            phoneNum, times_exhausted = proDetail.properyty_detail_follow(proDetailPage)
+            if times_exhausted:
+                # 真实号码次数用尽，页面仅展示脱敏号码，无法校验明文，仅确认脱敏格式
+                assert re.search(r'\d{3}\*{4}\d{4}', phoneNum.strip()), f"次数用尽时未返回脱敏号码: {phoneNum}"
+            else:
+                # 正常获取明文号码，进行功能验证
+                assert re.search(r'\d{7,15}', phoneNum.strip()), f"真实号码未正常获取（非明文）: {phoneNum}"
 
         with allure.step("- 检查二手-我的房源详情-下一套"):
             login.select_by_text(proDetailPage, "下一套")
@@ -582,8 +598,13 @@ class TestPropertyCheckP0(BaseTestCase):
             login.close_popup(proDetailPage, "Close")
 
         with allure.step("- 检查租赁-房源详情-拨打跟进"):
-            phoneNum = proDetail.properyty_detail_follow(proDetailPage)
-            assert re.search(r'\d{7,15}', phoneNum.strip()), f"电话号码格式无效: {phoneNum}"
+            phoneNum, times_exhausted = proDetail.properyty_detail_follow(proDetailPage)
+            if times_exhausted:
+                # 真实号码次数用尽，页面仅展示脱敏号码，无法校验明文，仅确认脱敏格式
+                assert re.search(r'\d{3}\*{4}\d{4}', phoneNum.strip()), f"次数用尽时未返回脱敏号码: {phoneNum}"
+            else:
+                # 正常获取明文号码，进行功能验证
+                assert re.search(r'\d{7,15}', phoneNum.strip()), f"真实号码未正常获取（非明文）: {phoneNum}"
 
         with allure.step("- 检查租赁-我的房源详情-下一套"):
             login.select_by_text(proDetailPage, "下一套")
@@ -741,8 +762,13 @@ class TestPropertyCheckP0(BaseTestCase):
             login.close_popup(proDetailPage, "Close")
 
         with allure.step("- 检查二手-房源详情-拨打跟进"):
-            phoneNum = proDetail.manager_properyty_detail_follow(proDetailPage)
-            assert re.search(r'\d{7,15}', phoneNum.strip()), f"电话号码格式无效: {phoneNum}"
+            phoneNum, times_exhausted = proDetail.manager_properyty_detail_follow(proDetailPage)
+            if times_exhausted:
+                # 真实号码次数用尽，页面仅展示脱敏号码，无法校验明文，仅确认脱敏格式
+                assert re.search(r'\d{3}\*{4}\d{4}', phoneNum.strip()), f"次数用尽时未返回脱敏号码: {phoneNum}"
+            else:
+                # 正常获取明文号码，进行功能验证
+                assert re.search(r'\d{7,15}', phoneNum.strip()), f"真实号码未正常获取（非明文）: {phoneNum}"
 
         with allure.step("- 检查二手-我的房源详情-下一套"):
             login.select_by_text(proDetailPage, "下一套")
@@ -845,8 +871,13 @@ class TestPropertyCheckP0(BaseTestCase):
             login.close_popup(proDetailPage, "Close")
 
         with allure.step("- 检查租赁-房源详情-拨打跟进"):
-            phoneNum = proDetail.manager_properyty_detail_follow(proDetailPage)
-            assert re.search(r'\d{7,15}', phoneNum.strip()), f"电话号码格式无效: {phoneNum}"
+            phoneNum, times_exhausted = proDetail.manager_properyty_detail_follow(proDetailPage)
+            if times_exhausted:
+                # 真实号码次数用尽，页面仅展示脱敏号码，无法校验明文，仅确认脱敏格式
+                assert re.search(r'\d{3}\*{4}\d{4}', phoneNum.strip()), f"次数用尽时未返回脱敏号码: {phoneNum}"
+            else:
+                # 正常获取明文号码，进行功能验证
+                assert re.search(r'\d{7,15}', phoneNum.strip()), f"真实号码未正常获取（非明文）: {phoneNum}"
 
         with allure.step("- 检查租赁-我的房源详情-下一套"):
             login.select_by_text(proDetailPage, "下一套")

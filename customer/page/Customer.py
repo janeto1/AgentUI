@@ -135,11 +135,12 @@ class Customer(BasePage):
         :param role:
         :return:
         """
-        newPage.get_by_text("客源百分百").click()
+        newPage.get_by_text("百分百").click()
         newPage.wait_for_timeout(1000)
         newPage.get_by_role("button", name="%回访").click()
-        newPage.locator("div").filter(has_text=re.compile(r"^即将呼叫.*$")).first.click()
-        newPage.get_by_placeholder("请填写跟进记录").fill("店长可以百分百审核通过")
+        self.close_popup(newPage, "Close")
+        # newPage.locator("div").filter(has_text=re.compile(r"^即将呼叫.*$")).first.click()
+        newPage.get_by_placeholder("请输入10~500").fill("店长可以百分百审核通过")
         newPage.get_by_role("radio", name="有效").click()
         newPage.get_by_role("button", name="确认").click()
         customerNoLoc = newPage.locator("xpath=//div/span/span[contains(text(),'客源编号：')]/following-sibling::span")

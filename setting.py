@@ -29,12 +29,16 @@ MANAGER_PHOTOGRAPHER = ""
 MANAGER_PHOTOGRAPHER_PWD = ""
 MANAGER_PHOTOGRAPHER_NAME = ""
 WEBHOOK = None
-CUST_PHONE = ""
+CUST_PHONE_TAKE_LOOK_SALE = ""
+CUST_PHONE_TAKE_LOOK_RENT = ""
+CUST_PHONE_ADD_SALE = ""
+CUST_PHONE_ADD_RENT = ""
+CUST_PHONE_FOLLOW = ""
 PROPERTY_PHONE = ""
 ENTRUST_PHONE = ""
-TRADE_PHONE=""
-AGENT_HOME_URL=""
-MANAGER_HOME_URL=""
+TRADE_PHONE = ""
+AGENT_HOME_URL = ""
+MANAGER_HOME_URL = ""
 
 
 def init(config_name="uat", run_type=0):
@@ -46,9 +50,11 @@ def init(config_name="uat", run_type=0):
     global LOG_PATH, DATA_PATH, REPORT_PATH
     global MANAGER_PHOTOGRAPHER, MANAGER_PHOTOGRAPHER_PWD, MANAGER_PHOTOGRAPHER_NAME
     global WEBHOOK
-    global CUST_PHONE, PROPERTY_PHONE, ENTRUST_PHONE,TRADE_PHONE
+    global CUST_PHONE_TAKE_LOOK_SALE, CUST_PHONE_TAKE_LOOK_RENT, CUST_PHONE_ADD_SALE, CUST_PHONE_ADD_RENT, CUST_PHONE_FOLLOW
+    global PROPERTY_PHONE, ENTRUST_PHONE, TRADE_PHONE
 
     # 加载配置
+    CONFIG_NAME = config_name
     config = load_config(config_name)
 
     # 项目名称
@@ -103,11 +109,16 @@ def init(config_name="uat", run_type=0):
     WEBHOOK = config.get("WEBHOOK")
 
     # 号码管理
-    # 客源号码
-    CUST_PHONE = config.get("PHONE_MANAGER")["CUST_PHONE"]
+    phone_mgr = config.get("PHONE_MANAGER", {})
+    # 客源号码-按场景独立
+    CUST_PHONE_TAKE_LOOK_SALE = phone_mgr.get("CUST_PHONE_TAKE_LOOK_SALE", "")
+    CUST_PHONE_TAKE_LOOK_RENT = phone_mgr.get("CUST_PHONE_TAKE_LOOK_RENT", "")
+    CUST_PHONE_ADD_SALE = phone_mgr.get("CUST_PHONE_ADD_SALE", "")
+    CUST_PHONE_ADD_RENT = phone_mgr.get("CUST_PHONE_ADD_RENT", "")
+    CUST_PHONE_FOLLOW = phone_mgr.get("CUST_PHONE_FOLLOW", "")
     # 房源号码
-    PROPERTY_PHONE = config.get("PHONE_MANAGER")["PROPERTY_PHONE"]
+    PROPERTY_PHONE = phone_mgr.get("PROPERTY_PHONE", "")
     # 委托号码
-    ENTRUST_PHONE = config.get("PHONE_MANAGER")["ENTRUST_PHONE"]
+    ENTRUST_PHONE = phone_mgr.get("ENTRUST_PHONE", "")
     # 交易号码
-    TRADE_PHONE = config.get("PHONE_MANAGER")["TRADE_PHONE"]
+    TRADE_PHONE = phone_mgr.get("TRADE_PHONE", "")

@@ -38,12 +38,15 @@ class ReadMysql():
 
     def __del__(self):
         try:
-            # 关闭游标
-            self.cursor.close()
-            # 关闭连接
-            self.conn.close()
-        except Exception as e:
-            print('Mysql close fail', e)
+            if hasattr(self, 'cursor') and self.cursor:
+                self.cursor.close()
+        except Exception:
+            pass
+        try:
+            if hasattr(self, 'conn') and self.conn:
+                self.conn.close()
+        except Exception:
+            pass
 
     def query(self, sql: str, state="all"):
         """
@@ -119,12 +122,18 @@ class ReadMysql():
         return re
 
     def close_db(self):
-        if self.cursor:
-            self.cursor.close
-            self.cursor = None
-        if self.conn:
-            self.conn.close
-            self.conn = None
+        try:
+            if hasattr(self, 'cursor') and self.cursor:
+                self.cursor.close()
+                self.cursor = None
+        except Exception:
+            pass
+        try:
+            if hasattr(self, 'conn') and self.conn:
+                self.conn.close()
+                self.conn = None
+        except Exception:
+            pass
 
     def count(self, sql):
         data, col = self.excute_sql(sql)

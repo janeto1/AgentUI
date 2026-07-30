@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 # @Time : 2024/5/14 11:02
 # @Author : ruanyf1
+import logging
 import re
 from playwright.async_api import Page
 from playwright.sync_api import Locator
@@ -190,31 +191,42 @@ class PropertySearch(BasePage):
         return newPage.locator("#listWrapper section").get_by_text(entrust_type, exact=True)
 
     @UIlogging
-    def property_search_follow(self, ) -> str:
+    def property_search_follow(self, ) -> tuple:
         """
         房源列表跟进
-        :return:
+        :return: (电话号码, 是否真实号码次数用尽脱敏) 元组
         """
-        self.page.get_by_role("button", name="跟进").first.click()
         phoneNum = ""
+        times_exhausted = False
+        self.page.get_by_role("button", name="跟进").first.click()
         try:
             self.page.get_by_text("号码管理").click()
             self.page.get_by_role("button", name="关闭").click()
-            self.page.get_by_text("真实号码").first.click(timeout=1000)
+            self.page.get_by_text("真实号码", exact=True).first.dispatch_event("click")
+            self.page.wait_for_timeout(300)
+
+            # 检测是否真实号码次数用尽（el-message--error 提示，会自动消失）
+            # 次数用尽时无法查看全号，页面仅展示脱敏号码（如 177****3663）
+            times_exhausted = self.page.get_by_text(
+                "您今天的查看次数已经用尽，请明天再试。"
+            ).first.is_visible()
+            if times_exhausted:
+                logging.info(f"[property_search_follow] 真实号码次数用尽，返回脱敏号码: {phoneNum}")
 
             # 等待文本内容更新
             phoneLoc = self.page.locator("xpath=//div[1]/dd/span[1]")
             self.page.wait_for_timeout(500)
             current_text = phoneLoc.first.text_content(timeout=1000)
-            phoneNum = current_text
-
+            phoneNum = current_text.strip() if current_text else ""
             self.page.locator("label").filter(has_text="理盘").click()
-            self.page.locator(".tw-phone-icon").first.click()
+
+            # 跟进改了交互
+            # self.page.locator(".tw-phone-icon").first.click()
             self.page.wait_for_timeout(1000)
         finally:
             # 确保关闭所有弹框，避免因异常中断导致后续用例失败
             self.close_popup(self.page, "Close")
-        return phoneNum
+        return phoneNum, times_exhausted
 
     @UIlogging
     def property_search_follow_manager(self, ):
@@ -229,7 +241,8 @@ class PropertySearch(BasePage):
             self.page.get_by_text("真实号码").first.click(timeout=1000)
 
             self.page.locator("label").filter(has_text="理盘").click()
-            self.page.locator(".tw-phone-icon").first.click()
+            # 跟进模块改动，不再需要点击号码按钮拨打
+            # self.page.locator(".tw-phone-icon").first.click()
             self.page.wait_for_timeout(1000)
             self.page.mouse.click(600, 600)
         finally:

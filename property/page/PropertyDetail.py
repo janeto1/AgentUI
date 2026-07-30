@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 # @Time : 2024/4/16 22:04
 # @Author : ruanyf1
+import logging
 import re
 import time
 from asyncio import timeout
@@ -335,48 +336,71 @@ class PropertyDetail(BasePage):
         """
         房源详情跟进
         :param newPage:
-        :return:
+        :return: (电话号码, 是否真实号码次数用尽脱敏) 元组
         """
         newPage.get_by_text("添加跟进").click()
         newPage.get_by_text("号码管理").click()
         newPage.get_by_role("button", name="关闭").click()
-        newPage.get_by_text("真实号码").first.click(timeout=1000)
+        # 真实号码 span 被内部 details-dialog 遮罩拦截 hit-target，使用 dispatch_event 绕过
+        newPage.get_by_text("真实号码").first.dispatch_event("click")
+        newPage.wait_for_timeout(300)
+
+        # 检测是否真实号码次数用尽（el-message--error 提示，会自动消失）
+        # 次数用尽时无法查看全号，页面仅展示脱敏号码（如 177****3663）
+        times_exhausted = newPage.get_by_text(
+            "您今天的查看次数已经用尽，请明天再试。"
+        ).first.is_visible()
 
         # 等待文本内容更新
         phoneLoc = newPage.locator("xpath=//dd/span[1]")
         newPage.wait_for_timeout(500)
         current_text = phoneLoc.first.text_content(timeout=1000)
-        phoneNum = current_text
+        phoneNum = current_text.strip() if current_text else ""
+
+        if times_exhausted:
+            logging.info(f"[properyty_detail_follow] 真实号码次数用尽，返回脱敏号码: {phoneNum}")
 
         newPage.locator("label").filter(has_text="理盘").click()
-        newPage.locator(".tw-phone-icon").first.click()
+        # 跟进模块改动，不再需要点击号码按钮拨打
+        # newPage.locator(".tw-phone-icon").first.click()
         newPage.wait_for_timeout(1000)
         newPage.get_by_role("button", name="取消").click()
-        return phoneNum
+        return phoneNum, times_exhausted
 
     @UIlogging
     def manager_properyty_detail_follow(self, newPage: Page) -> str:
         """
         房源详情跟进
         :param newPage:
-        :return:
+        :return: (电话号码, 是否真实号码次数用尽脱敏) 元组
         """
         newPage.locator("li").filter(has_text="添加跟进").locator("span").click()
         newPage.get_by_text("号码管理").click()
         newPage.get_by_role("button", name="关闭").click()
-        newPage.get_by_text("真实号码").first.click(timeout=1000)
+        newPage.get_by_text("真实号码", exact=True).first.click()
+        newPage.wait_for_timeout(300)
+
+        # 检测是否真实号码次数用尽（el-message--error 提示，会自动消失）
+        # 次数用尽时无法查看全号，页面仅展示脱敏号码（如 177****3663）
+        times_exhausted = newPage.get_by_text(
+            "您今天的查看次数已经用尽，请明天再试。"
+        ).first.is_visible()
 
         # 等待文本内容更新
         phoneLoc = newPage.locator("xpath=//dd/span[1]")
         newPage.wait_for_timeout(500)
         current_text = phoneLoc.first.text_content(timeout=1000)
-        phoneNum = current_text
+        phoneNum = current_text.strip() if current_text else ""
+
+        if times_exhausted:
+            logging.info(f"[manager_properyty_detail_follow] 真实号码次数用尽，返回脱敏号码: {phoneNum}")
 
         newPage.locator("label").filter(has_text="理盘").click()
-        newPage.locator(".tw-phone-icon").first.click()
+        # 跟进模块改动，不再需要点击号码按钮拨打
+        # newPage.locator(".tw-phone-icon").first.click()
         newPage.wait_for_timeout(1000)
         newPage.get_by_role("button", name="取消").click()
-        return phoneNum
+        return phoneNum, times_exhausted
 
     @UIlogging
     def property_weihu_menu(self, newPage: Page, menuName: str) -> None:

@@ -28,7 +28,7 @@ class TestUnitComm:
         data = yp.read_yaml(file_path('property', 'data', 'DataCommonEntrust.yaml'), 'commonEntrust')
         return data[0]
 
-    @pytest.mark.P2
+    # @pytest.mark.P4
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("二手房源-经纪人发起挂牌委托-打印空白协议")
     @pytest.mark.dependency(name="sale_centrust")

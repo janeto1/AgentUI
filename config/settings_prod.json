@@ -11,7 +11,11 @@
     "MANAGER_HOME_URL": "https://manager.taiwu.com/Homepage/index"
   },
   "PHONE_MANAGER": {
-    "CUST_PHONE": "15821495276",
+    "CUST_PHONE_TAKE_LOOK_SALE": "15821495276",
+    "CUST_PHONE_TAKE_LOOK_RENT": "15821495276",
+    "CUST_PHONE_ADD_SALE": "15821495276",
+    "CUST_PHONE_ADD_RENT": "15821495276",
+    "CUST_PHONE_FOLLOW": "15821495276",
     "PROPERTY_PHONE": "15821495276",
     "ENTRUST_PHONE": "15821495276",
     "TRADE_PHONE": "15821495276"
@@ -24,23 +28,23 @@
     "ACCT": "gaoyan",
     "NO": "1000992"
   },
-  "DEFAULT_PWD": "FbX89xhNju8l2AfXHXeD",
-  "PWD_ENTRY": "Vc2WB0N01CFxpdelIpFg4/KFhtKypWH6kModGl9xxOENX8eWznM3a3lW1zXr0+JQfn42P8nzYO0k/tlcNFNQWRjUcnsSn9AAVe6OhDS533fN7p9rNFW/qYBxh9o30hPGQdDdXhglSQd3rTRwzpjaZBV1h8OzpIDsL7x3Eu1mQqy0x61V37b6SPpmQAnfy84s9jiknvAY7cscaZ8pN7V3986ockMWwyH0PNswM8dGPC7ArpK4u4wCfzUMpElFto49hY6C5d6zWmyNGAx+InB33sDOMCUaVyuOEVslp8bxflybfcVBhDHm1CT9ON4a+8zwZhwLnN079CKtA6Q2u8gtdA==",
+  "DEFAULT_PWD": "Tw654321",
+  "PWD_ENTRY": "y3KpO34x734vPmC26f1ljbZ2zi4JBUPZ3LVzwnr19N0VICcBrouxLevk6AhXuVo9w0GOlw1HisLzrsLQCWC8TF99O3e/wazj6aQRchuxc+yBWwFIPdtpfvhaiv2UCFcYlAr8tsPcYhyU2MIZh47wm29wR5A6PVGW9ewnYf2cq3D6LBbJr7JHsWVsfUsafUEfq9bZu7xqvdNqr/d5YF2qFHHCtel1Kfo96M5ZfH1DaBOye9x88S5KKXFtxchNTn8DC0QWYEVza/xNdqenMuYxJtC790baqpnxUg2/LI/PquQXahJWOPSB5pjoMhRK5fV4WuE8Zmz8+UVGQ/JnaLQX1g==",
   "AGENT_INFO": {
-    "agentAcct": "wangcc39",
+    "agentAcct": "sunhw4",
     "agentEmpNo": "1132130",
-    "agentName": "王聪聪",
-    "agentPwd": "tw.416991",
+    "agentName": "孙宏伟",
+    "agentPwd": "tw.828273",
     "agentRole": "agent",
     "shopAcct": "liqy18",
     "shopEmpNo": "1103360",
     "shopName": "李青玉",
     "shopPwd": "tw.771158",
     "shopRole": "shop",
-    "zjAcct": "wangyl4",
-    "zjEmpNo": "1019287",
-    "zjName": "王亚立",
-    "zjPwd": "wyl.168188",
+    "zjAcct": "duanhf1",
+    "zjEmpNo": "1089183",
+    "zjName": "段洪飞",
+    "zjPwd": "5211314.guagua",
     "zjRole": "zj",
     "fzAcct": "dengchuan",
     "fzEmpNo": "1021693",
@@ -62,12 +66,12 @@
     "mlAcct": "ruanyf1",
     "mlEmpNo": "1117792",
     "mlName": "阮燕飞",
-    "mlPwd": "TW12345678",
+    "mlPwd": "6Nqg0jkt",
     "mlRole": "ml"
   },
   "PHOTOGRAPHER": {
     "ACCT": "liaoly",
-    "PWD": "test.1234",
+    "PWD": "6Nqg0jkt",
     "NAME": "廖丽艳"
   },
   "PATHS": {

@@ -55,7 +55,7 @@ class CustomerSearch(BasePage):
         newPage.get_by_text("客源管理").click()
         newPage.get_by_placeholder("请输入手机号").click()
         newPage.get_by_placeholder("请输入手机号").fill(custPhone)
-        newPage.get_by_role("button", name="标签 ").click()
+        newPage.get_by_role("button", name="标签 ").click()
         newPage.locator("//div[@class='tw-select']//div[text()='待确认']").click()
         newPage.get_by_role("button", name="搜索").click()
 

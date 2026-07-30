@@ -6,6 +6,7 @@ import pytest
 
 from base.BaseTestCase import BaseTestCase
 from login.page.model import AgentInfo
+from setting import CUST_PHONE_FOLLOW
 from utils.BaseTool import file_path
 
 """
@@ -22,9 +23,11 @@ FOLLOW_CONTENT = "经纪人-客源管理-我的私客-客源列表-跟进-邀约
 @allure.feature("客源跟进用例")
 class TestCustomerFollow(BaseTestCase):
 
-    @pytest.mark.P1
+    @pytest.mark.P2
     @allure.severity(allure.severity_level.CRITICAL)
     @allure.story("经纪人-客源列表-跟进（邀约带看+附件）")
+    @pytest.mark.parametrize("customer_sale_no",
+                             [{"phone": CUST_PHONE_FOLLOW}], indirect=True)
     def test_agent_customer_follow(self, login, customer_sale_no, custSearch, custDetail, custEmployee: AgentInfo):
         """
         经纪人客源列表跟进（邀约带看+附件），并进入客源详情校验跟进记录
