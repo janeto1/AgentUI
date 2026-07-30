@@ -32,7 +32,7 @@ class CustomerDetail(BasePage):
         phoneNum = phoneNumLoc.first.text_content()
 
         newPage.locator("label").filter(has_text="剖析客需").click()
-        newPage.locator("dl i").nth(1).click()
+        # newPage.locator("dl i").nth(1).click()
 
         newPage.wait_for_timeout(1000)
         newPage.get_by_role("button", name="取消").click()

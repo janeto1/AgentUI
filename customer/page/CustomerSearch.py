@@ -120,8 +120,8 @@ class CustomerSearch(BasePage):
         phoneNum = current_text
 
         self.page.locator("label").filter(has_text="剖析客需").click()
-        callIconLoc = self.page.locator("xpath=//i[@class='tw-phone-icon ing']")
-        callIconLoc.first.click()
+        # callIconLoc = self.page.locator("xpath=//i[@class='tw-phone-icon ing']")
+        # callIconLoc.first.click()
 
         self.page.wait_for_timeout(1000)
         self.page.get_by_role("button", name="Close").click()
