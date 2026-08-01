@@ -137,8 +137,8 @@ class Customer(BasePage):
         """
         newPage.get_by_text("百分百").click()
         newPage.wait_for_timeout(1000)
-        newPage.get_by_role("button", name="%回访").click()
-        self.close_popup(newPage, "Close")
+        # newPage.get_by_role("button", name="%回访").click()
+        # self.close_popup(newPage, "Close")
         # newPage.locator("div").filter(has_text=re.compile(r"^即将呼叫.*$")).first.click()
         newPage.get_by_placeholder("请输入10~500").fill("店长可以百分百审核通过")
         newPage.get_by_role("radio", name="有效").click()
