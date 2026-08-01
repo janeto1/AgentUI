@@ -5,7 +5,6 @@ import allure
 import pytest
 
 from login.page.model import AgentInfo
-from setting import *
 from utils.BaseTool import file_path
 from utils.YamlParse import YamlParse as yp
 
@@ -39,7 +38,7 @@ class TestSaleVipEntrust:
                          proDetail,
                          proFlow,
                          homePage,
-                         # property_efftive_no,
+                         property_efftive_no,
                          proEmployee: AgentInfo
                          ) -> None:
         """
@@ -53,7 +52,7 @@ class TestSaleVipEntrust:
         :param property_efftive_no: 房源编号
         :return:
         """
-        property_efftive_no = "TWS2026053000003"
+        # property_efftive_no = "TWS2026053000003"
         amount = 0
 
         with allure.step("1.经纪人根据房源编号搜索，选择第一套房源"):
@@ -135,7 +134,7 @@ class TestSaleVipEntrust:
         :param property_efftive_no: 房源编号
         :return:
         """
-        property_efftive_no = "TWS2026053000003"
+        # property_efftive_no = "TWS2026053000003"
         assertEntustName = 'VIP委托'
         with allure.step("1.经纪人打开我的房源"):
             agentLoginPage = login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, proEmployee.agentRole)

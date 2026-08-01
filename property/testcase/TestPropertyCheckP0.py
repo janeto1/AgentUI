@@ -32,11 +32,7 @@ class TestPropertyCheckP0(BaseTestCase):
             self.register_logout_cleanup(login, loginPage, proEmployee.agentName, proEmployee.agentRole)
 
         with allure.step("- 检查上架房源"):
-            # loginPage = login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, proEmployee.agentRole)
-            login.select_by_text(loginPage, "房源管理")
-            # 统一处理房源弹框
-            login.close_popup(loginPage, "Close")
-
+            proSearch.navigate_to_property_management(loginPage)
             login.select_by_role(loginPage, "menuitem", "上架房源")
             login.check_page(loginPage)
 
@@ -58,9 +54,7 @@ class TestPropertyCheckP0(BaseTestCase):
             login.check_page(loginPage)
 
         with allure.step("- 检查二手-我的房源"):
-            login.select_by_text(loginPage, "房源管理")
-            # 统一处理房源弹框
-            login.close_popup(loginPage, "Close")
+            proSearch.navigate_to_property_management(loginPage)
             login.check_page(loginPage)
 
         with allure.step("- 检查二手-我的房源-列表跟进-拨打跟进"):
@@ -127,9 +121,7 @@ class TestPropertyCheckP0(BaseTestCase):
             self.register_logout_cleanup(login, loginPage, proEmployee.agentName, proEmployee.agentRole)
 
         with allure.step("- 检查二手-选择我的房源第一套房源"):
-            login.select_by_text(loginPage, "房源管理")
-            # 统一处理房源弹框
-            login.close_popup(loginPage, "Close")
+            proSearch.navigate_to_property_management(loginPage)
             # proSearch.select_property_byNo('TWS2026072100017', "买卖")
             yanzhen = proSearch.property_has_label(loginPage, "已验真")
             proDetailPage = proSearch.choice_first_property()
@@ -298,9 +290,7 @@ class TestPropertyCheckP0(BaseTestCase):
             self.register_logout_cleanup(login, loginPage, proEmployee.agentName, proEmployee.agentRole)
 
         with allure.step("- 检查租赁-选择我的房源第一套房源"):
-            login.select_by_text(loginPage, "房源管理")
-            # 统一处理房源详情页弹框
-            login.close_popup(loginPage, "Close")
+            proSearch.navigate_to_property_management(loginPage)
             login.wait_for_page(loginPage, timeout=1000)
             login.select_by_text(loginPage, "租赁房源")
             proSearch.select_rent_property_list(loginPage, 1, "我的房源")
@@ -410,7 +400,7 @@ class TestPropertyCheckP0(BaseTestCase):
             self.register_logout_cleanup(login, loginPage, proEmployee.shopName, proEmployee.shopRole)
 
         with allure.step("- 检查二手-选择我的房源第一套房源"):
-            login.select_by_text(loginPage, "房源管理")
+            proSearch.navigate_to_property_management(loginPage)
             proDetailPage = proSearch.choice_first_property()
             self.register_page_cleanup(proDetailPage)
             login.check_page(proDetailPage)
@@ -531,7 +521,7 @@ class TestPropertyCheckP0(BaseTestCase):
             self.register_logout_cleanup(login, loginPage, proEmployee.shopName, proEmployee.shopRole)
 
         with allure.step("- 检查租赁-选择我的房源第一套房源"):
-            login.select_by_text(loginPage, "房源管理")
+            proSearch.navigate_to_property_management(loginPage)
             login.wait_for_page(loginPage, timeout=1000)
             login.select_by_text(loginPage, "租赁房源")
             proSearch.select_rent_property_list(loginPage, 1, "我的房源")
@@ -637,7 +627,7 @@ class TestPropertyCheckP0(BaseTestCase):
 
         with allure.step("- 检查二手房源列表"):
             homePage.manager_locator_home_page(loginPage, role)
-            login.select_by_text(loginPage, "房源管理", False)
+            proSearch.navigate_to_property_management(loginPage, exact=False)
             login.select_by_role(loginPage, "menuitem", "房源列表")
             login.check_page(loginPage)
 
@@ -670,7 +660,7 @@ class TestPropertyCheckP0(BaseTestCase):
 
         with allure.step("- 检查二手-选择我的房源第一套房源"):
             homePage.manager_locator_home_page(loginPage, role)
-            login.select_by_text(loginPage, "房源管理", False)
+            proSearch.navigate_to_property_management(loginPage, exact=False)
             login.select_by_role(loginPage, "menuitem", "房源列表")
             proSearch.select_by_text(loginPage, "二手房源", False)
             proSearch.select_sale_property_list(loginPage)
@@ -800,7 +790,7 @@ class TestPropertyCheckP0(BaseTestCase):
 
         with allure.step("- 检查租赁-选择我的房源第一套房源"):
             homePage.manager_locator_home_page(loginPage, role)
-            login.select_by_text(loginPage, "房源管理")
+            proSearch.navigate_to_property_management(loginPage)
             login.select_by_role(loginPage, "menuitem", "房源列表")
             proSearch.select_rent_property_list(loginPage, 0, "租赁房源")
             login.wait_for_page(loginPage, timeout=1000)

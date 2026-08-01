@@ -149,6 +149,8 @@ class CustomerSearch(BasePage):
             self.upload_file(newPage, image_path)
             # 提交
             newPage.get_by_role("button", name="提交").click()
+            # 等待跟进数据回写（后端/ES 异步写入，避免立即进详情查不到）
+            newPage.wait_for_timeout(2000)
         finally:
             # 确保关闭所有弹框，避免异常中断
             self.close_popup(newPage, "Close")

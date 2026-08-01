@@ -317,11 +317,12 @@ def pytest_sessionstart():
 @pytest.hookimpl(tryfirst=True, hookwrapper=True)
 def pytest_runtest_makereport(item, call):
     """
-    失败截图报告
-    :param
-    item:
-    :param
-    call:
+    失败截图报告（钩子方式，无需在每个断言处编写）
+    当 call 阶段失败（即测试方法中 assert 失败）时，自动对所有仍处于打开状态的页面对象截图，
+    并附加到 allure 报告中。这样能精确捕获失败现场页面（如房源详情页），
+    而不会因 teardown 关闭子页面后只截到主列表页。
+    :param item: 测试用例对象
+    :param call: 测试阶段（setup / call / teardown）
     :return:
     """
 
@@ -334,58 +335,54 @@ def pytest_runtest_makereport(item, call):
     outcome = yield
     report = outcome.get_result()
 
-    # 检查测试是否失败
-    if report.when == "call" and report.failed:
-        # 尝试多种方式获取页面对象
-        page = None
-        page_names = ["page", "agentLogin", "shopPage", "auditPage", "newPage", "proDetailPage", "customerDetail"]
+    # 仅在测试用例主体（call）失败时截图；此时 teardown 尚未执行，所有子页面仍在
+    if report.when != "call" or not report.failed:
+        return
 
-        # 遍历所有可能的页面对象名称
-        for page_name in page_names:
-            page = item.funcargs.get(page_name)
-            if page:
-                break
+    test_name = report.nodeid.split("::")[-1].replace("()", "")
+    current_time = now_str(fmt='%Y-%m-%d_%H-%M-%S')
 
-        # 如果还获取不到，尝试从对象属性中获取
-        if not page:
-            for arg_name, arg_value in item.funcargs.items():
-                # 检查对象是否有 page 属性
-                if hasattr(arg_value, 'page'):
-                    page = getattr(arg_value, 'page', None)
-                    if page:
-                        break
-                # 检查对象本身是否是 Page 类型
-                elif isinstance(arg_value, Page):
-                    page = arg_value
-                    break
+    # 1. 收集所有页面对象：遍历 funcargs，找出所有 Playwright Page 实例（含主页面与子页面）
+    pages = []
+    seen = set()
+    for arg_name, arg_value in item.funcargs.items():
+        candidates = []
+        # 直接是 Page 类型
+        if isinstance(arg_value, Page):
+            candidates.append(arg_value)
+        # 对象持有 .page 属性（如各种 Page Object）
+        elif hasattr(arg_value, 'page') and isinstance(getattr(arg_value, 'page', None), Page):
+            candidates.append(getattr(arg_value, 'page'))
 
-        # 如果仍然没有获取到页面对象，尝试从 fixture 中获取
-        if not page:
-            # 检查是否有 fixture 返回了 Page 对象
-            for arg_name, arg_value in item.funcargs.items():
-                if isinstance(arg_value, Page):
-                    page = arg_value
-                    break
+        for p in candidates:
+            # 去重（同一 page 可能被多个 funcarg 引用）
+            if id(p) in seen:
+                continue
+            seen.add(id(p))
+            pages.append((arg_name, p))
 
-        if page:
-            # 生成截图逻辑...
-            test_name = report.nodeid.split("::")[-1].replace("()", "")
-            current_time = now_str(fmt='%Y-%m-%d_%H-%M-%S')
-            screenshot_file_name = f"{test_name}-{current_time}-failed.png"
-            screenshot_file_path = os.path.join(report_dir, screenshot_file_name)
+    if not pages:
+        print("未能获取到任何页面对象，无法截图")
+        return
 
-            try:
-                print("截图时页面 URL:", page.url)
-                page.wait_for_load_state("load", timeout=5000)
-                page.screenshot(path=screenshot_file_path, full_page=True)
-                with open(screenshot_file_path, "rb") as image_file:
-                    allure.attach(
-                        image_file.read(),
-                        name=f"{test_name} failed at {current_time} screenshot",
-                        attachment_type=allure.attachment_type.PNG
-                    )
-                print(f"失败截图已保存: {screenshot_file_path}")
-            except Exception as e:
-                print(f"保存失败截图时发生异常: {str(e)}")
-        else:
-            print("未能获取到页面对象，无法截图")
+    # 2. 对每个仍打开的页面截图并 attach 到 allure
+    for arg_name, p in pages:
+        try:
+            if p.is_closed():
+                print(f"[截图跳过] 页面 {arg_name} 已关闭")
+                continue
+            print(f"截图时页面 {arg_name} URL:", p.url)
+            p.wait_for_load_state("load", timeout=5000)
+            screenshot_bytes = p.screenshot(full_page=True)
+            allure.attach(
+                screenshot_bytes,
+                name=f"{test_name}-{arg_name}-failed-{current_time}",
+                attachment_type=allure.attachment_type.PNG
+            )
+            # 同时落盘一份，方便本地排查
+            screenshot_file_path = os.path.join(report_dir, f"{test_name}-{arg_name}-{current_time}-failed.png")
+            with open(screenshot_file_path, "wb") as f:
+                f.write(screenshot_bytes)
+            print(f"失败截图已保存: {screenshot_file_path}")
+        except Exception as e:
+            print(f"保存页面 {arg_name} 失败截图时发生异常: {str(e)}")

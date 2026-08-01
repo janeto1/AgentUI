@@ -67,8 +67,7 @@ class TestAddProperty:
         with allure.step("关闭业务操作窗口"):
             login.close_page(flowSearchPage)
             login.logout_agent(proEmployee.shopName, shopPage)
-            login.close_page(shopPage)
-            login.close_page(agentLoginPage)
+            # login.close_page(shopPage)  主页面不能关闭
 
     @pytest.mark.P1
     @allure.story("经纪人-录入求租房源")

@@ -461,6 +461,7 @@ class PropertyDetail(BasePage):
         :return:
         """
         newPage.get_by_text("个").first.click()
+        newPage.wait_for_timeout(timeout=1000)
 
     @UIlogging
     def is_attachment_preview_open(self, newPage: Page, timeout: int = 5000) -> bool:
@@ -524,6 +525,8 @@ class PropertyDetail(BasePage):
             has_text="确认知晓以上注意事项，且所有信息填写无误"
         ).locator("span").nth(1).click()
         visitPage.get_by_role("button", name="确认").click()
+        # 等待拜访记录回写（后端异步写入，避免立即进详情查不到状态）
+        visitPage.wait_for_timeout(2000)
 
     @UIlogging
     def start_visit_verify(self, visitPage: Page) -> None:
@@ -555,6 +558,10 @@ class PropertyDetail(BasePage):
             has_text="确认知晓以上注意事项，且所有信息填写无误"
         ).locator("span").nth(1).click()
         visitPage.get_by_role("button", name="确认").click()
+        # 等待拜访记录回写（后端异步写入，避免立即进详情查不到状态）
+        visitPage.wait_for_timeout(2000)
+        # 等待拜访记录回写（后端异步写入，避免立即进详情查不到状态）
+        visitPage.wait_for_timeout(2000)
 
     @UIlogging
     def open_visit_record_tab(self, detailPage: Page) -> None:

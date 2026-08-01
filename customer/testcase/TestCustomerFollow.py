@@ -28,7 +28,11 @@ class TestCustomerFollow(BaseTestCase):
     @allure.story("经纪人-客源列表-跟进（邀约带看+附件）")
     @pytest.mark.parametrize("customer_sale_no",
                              [{"phone": CUST_PHONE_FOLLOW}], indirect=True)
-    def test_agent_customer_follow(self, login, customer_sale_no, custSearch, custDetail, custEmployee: AgentInfo):
+    def test_agent_customer_follow(self, login,
+                                   customer_sale_no,
+                                   custSearch,
+                                   custDetail,
+                                   custEmployee: AgentInfo):
         """
         经纪人客源列表跟进（邀约带看+附件），并进入客源详情校验跟进记录
         :param login:
@@ -56,9 +60,12 @@ class TestCustomerFollow(BaseTestCase):
 
         with allure.step("- 校验跟进内容和邀约带看目的"):
             custDetail.open_follow_record_tab(detailPage)
-            assert detailPage.get_by_text(FOLLOW_CONTENT).first.is_visible(timeout=5000), (
-                f"跟进记录中未找到跟进内容：{FOLLOW_CONTENT}"
-            )
+            # 跟进数据异步回写，轮询等待跟进记录中出现跟进内容（最多约 15s）
+            follow_content_loc = detailPage.get_by_text(FOLLOW_CONTENT).first
+            try:
+                follow_content_loc.wait_for(state="visible", timeout=15000)
+            except Exception:
+                assert False, f"跟进记录中未找到跟进内容：{FOLLOW_CONTENT}"
             assert detailPage.get_by_text("目的：邀约带看").first.is_visible(timeout=5000), (
                 "跟进记录中未找到邀约带看目的"
             )

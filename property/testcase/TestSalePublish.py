@@ -93,7 +93,7 @@ class TestSalePublish:
         image_path = file_path('property', 'data', 'upload.png')
         with allure.step("经纪人空间：经纪人我的房源列表，根据房源编号搜索，选择第一套房源"):
             loginPage = login.agent_login_resbility('AGENT_ACCT', 'AGENT_PWD', HOME_ENV_URL)
-            proSearch.select_by_text(loginPage, '房源管理')
+            proSearch.navigate_to_property_management(loginPage)
             proSearch.select_my_property()
             proSearch.select_property_byNo(property_efftive_no)
             newPage = proSearch.choice_first_property()
@@ -126,7 +126,7 @@ class TestSalePublish:
 
         with allure.step("经纪人空间：编辑房源发布条件"):
             loginPage = login.agent_login_resbility('AGENT_ACCT', 'AGENT_PWD', HOME_ENV_URL)
-            proSearch.select_by_text(loginPage, '房源管理')
+            proSearch.navigate_to_property_management(loginPage)
             proSearch.select_my_property()
             proSearch.select_property_byNo(property_efftive_no)
             newPage = proSearch.choice_first_property()

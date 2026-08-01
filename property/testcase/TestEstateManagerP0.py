@@ -167,7 +167,7 @@ class TestEstateManagerP0(BaseTestCase):
 
         with allure.step("- 检查丢盘述职"):
             homePage.manager_locator_home_page(loginPage, role)
-            login.select_by_text(loginPage, "房源管理", False)
+            proSearch.navigate_to_property_management(loginPage, exact=False)
             login.select_by_text(loginPage, "丢盘述职")
             login.check_page(loginPage)
 
@@ -241,7 +241,7 @@ class TestEstateManagerP0(BaseTestCase):
             self.register_logout_cleanup(login, loginPage, proEmployee.shopName, proEmployee.shopRole)
 
         with allure.step("- 房源管理-房源委托"):
-            login.select_by_text(loginPage, "房源管理")
+            proSearch.navigate_to_property_management(loginPage)
             login.select_by_text(loginPage, "房源委托")
             login.check_page(loginPage)
 

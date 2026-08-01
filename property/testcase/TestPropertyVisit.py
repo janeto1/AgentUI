@@ -61,7 +61,12 @@ class TestPropertyVisit(BaseTestCase):
 
         with allure.step("- 校验拜访记录"):
             proDetail.open_visit_record_tab(detailPage)
-            assert detailPage.get_by_text("待认定").nth(1).is_visible(timeout=5000), "拜访记录中未找到'待认定'状态"
+            # 拜访记录异步回写，轮询等待"待认定"状态出现（最多约 15s）
+            visit_status_loc = detailPage.get_by_text("待认定").nth(1)
+            try:
+                visit_status_loc.wait_for(state="visible", timeout=15000)
+            except Exception:
+                assert False, "拜访记录中未找到'待认定'状态"
             visitDetailPage = proDetail.open_visit_detail(detailPage)
             self.register_page_cleanup(visitDetailPage)
             login.check_page(visitDetailPage)

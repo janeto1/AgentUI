@@ -19,6 +19,21 @@ class PropertySearch(BasePage):
         super().__init__(page)
 
     @UIlogging
+    def navigate_to_property_management(self, newPage: Page = None, exact: bool = True) -> Page:
+        """
+        统一入口：点击"房源管理"菜单，并自动关闭弹出的提示弹框（如"您有X条新房源"）。
+        所有需要进入房源管理的 testcase 应统一调用此方法，避免分散处理弹框导致遗漏。
+        :param newPage: 目标页面（不传则使用 self.page）
+        :param exact: 是否精确匹配文本（默认 True）
+        :return: 操作后的页面引用
+        """
+        page = newPage if newPage else self.page
+        self.select_by_text(page, "房源管理", exact)
+        # 点击房源管理后会异步弹出提示弹框，统一在此关闭
+        self.close_popup(page, "Close")
+        return page
+
+    @UIlogging
     def select_property_list(self, index: int, menu_name: str) -> None:
         """
         选择全部房源菜单
@@ -113,9 +128,7 @@ class PropertySearch(BasePage):
         房源管理-二手房源-我的房源
         :return:
         """
-        # 统一处理房源详情页弹框
-        self.close_popup(self.page, "Close")
-        self.page.get_by_text("房源管理").click()
+        self.navigate_to_property_management()
         self.page.get_by_role("menuitem", name="我的房源").click()
 
     @UIlogging
@@ -128,13 +141,11 @@ class PropertySearch(BasePage):
         :param trade_type  租赁 、 买卖
         :return:
         """
-        self.page.wait_for_load_state("load")
-        proManLoc = self.page.get_by_text("房源管理")
-        proManLoc.wait_for(state="visible", timeout=2000)
-        proManLoc.click()
 
-        # 统一处理房源弹框
-        self.close_popup(self.page, "Close")
+        self.navigate_to_property_management()
+
+        # 页面加载缓冲
+        self.page.wait_for_timeout(timeout=2000)
 
         if trade_type == "买卖":
             self.page.get_by_role("menuitem", name="部门房源").click()
@@ -143,19 +154,11 @@ class PropertySearch(BasePage):
             self.page.get_by_text("租赁房源").click()
             self.page.get_by_role("menuitem", name="部门房源").nth(1).click()
 
-        # 统一处理房源弹框
-        self.close_popup(self.page, "Close")
-
         self.page.get_by_placeholder("房源编号").click()
         self.page.get_by_placeholder("房源编号").fill(propertyEfftiveNo)
 
         if (status):
             self.page.locator("li").filter(has_text=re.compile(r"^上架$")).locator("i").click()
-            # self.page.pause()
-            # self.page.wait_for_timeout(timeout=1500)
-            # self.page.get_by_role("button", name="状态 ").click()
-            # self.page.get_by_role("button", name="状态 ").click()
-            # self.page.get_by_text(status, exact=True).click()
         self.page.get_by_role("button", name="搜索").click()
 
     @UIlogging
@@ -298,6 +301,8 @@ class PropertySearch(BasePage):
             self.upload_file(newPage, image_path, "input[type='file']", 1000, 1000)
             # 提交
             newPage.get_by_role("button", name="提交").click()
+            # 等待跟进数据回写（后端/ES 异步写入，避免立即进详情查不到）
+            newPage.wait_for_timeout(2000)
         finally:
             # 确保关闭所有弹框，避免异常中断
             self.close_popup(newPage, "Close")

@@ -30,7 +30,7 @@ class TestUnitCaseP0(BaseTestCase):
 
         with allure.step("- 检查二手-选择我的房源第一套房源"):
             homePage.manager_locator_home_page(loginPage, role)
-            login.select_by_text(loginPage, "房源管理", False)
+            proSearch.navigate_to_property_management(loginPage, exact=False)
             login.select_by_role(loginPage, "menuitem", "房源列表")
             proSearch.select_by_text(loginPage, "二手房源", False)
             proSearch.select_sale_property_list(loginPage)

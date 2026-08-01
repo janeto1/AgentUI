@@ -25,7 +25,11 @@ class TestPropertyFollow(BaseTestCase):
     @pytest.mark.P2
     @allure.severity(allure.severity_level.CRITICAL)
     @allure.story("经纪人-二手房源列表-跟进（理盘+附件）")
-    def test_agent_property_follow(self, login, property_efftive_no, proSearch, proDetail, proEmployee: AgentInfo):
+    def test_agent_property_follow(self, login,
+                                   property_efftive_no,
+                                   proSearch,
+                                   proDetail,
+                                   proEmployee: AgentInfo):
         """
         经纪人二手房源列表跟进（理盘+附件），并进入房源详情校验维护记录
         :param login:
@@ -34,7 +38,7 @@ class TestPropertyFollow(BaseTestCase):
         :param proEmployee:
         :return:
         """
-        # property_no = "TWS2026072100004"
+        # property_efftive_no = "TWS2026080100010"
 
         with allure.step("- 经纪人登录"):
             loginPage = login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, proEmployee.agentRole)
@@ -53,9 +57,12 @@ class TestPropertyFollow(BaseTestCase):
 
         with allure.step("- 校验跟进内容和理盘目的"):
             proDetail.open_follow_record_tab(detailPage)
-            assert detailPage.get_by_text(FOLLOW_CONTENT).first.is_visible(timeout=5000), (
-                f"维护记录中未找到跟进内容：{FOLLOW_CONTENT}"
-            )
+            # 跟进数据异步回写，轮询等待维护记录中出现跟进内容（最多约 15s）
+            follow_content_loc = detailPage.get_by_text(FOLLOW_CONTENT).first
+            try:
+                follow_content_loc.wait_for(state="visible", timeout=15000)
+            except Exception:
+                assert False, f"维护记录中未找到跟进内容：{FOLLOW_CONTENT}"
             assert detailPage.get_by_text("目的：理盘").first.is_visible(timeout=5000), (
                 "维护记录中未找到理盘目的"
             )

@@ -105,6 +105,7 @@ class CustomerDetail(BasePage):
         :return:
         """
         newPage.get_by_text("1个", exact=True).first.click()
+        newPage.wait_for_timeout(timeout=1000)
 
     @UIlogging
     def is_attachment_preview_open(self, newPage: Page, timeout: int = 5000) -> bool:

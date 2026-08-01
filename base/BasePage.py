@@ -315,7 +315,8 @@ class BasePage:
         # }
 
         ROLE_HANDLERS = {
-            'agent': [self._handle_port_reminder, self._handle_all, self._handle_good_property, self._handle_new_feature],
+            'agent': [self._handle_port_reminder, self._handle_all, self._handle_good_property,
+                      self._handle_new_feature],
             'shop': [self._handle_all, self._handle_good_property, self._handle_new_feature, self._handle_zhouer],
             'zj': [self._handle_all, self._handle_new_feature, self._handle_zhouer],
             'fz': [self._handle_manager_uper, self._handle_all, self._handle_new_feature,
@@ -426,22 +427,47 @@ class BasePage:
     @UIlogging
     def close_popup(self, newPage: Page, name: str):
         """
-        通用：根据name直接关闭页面弹框，超时不等待
+        通用：根据name关闭页面弹框。
+        采用轮询方式反复尝试关闭，直到弹框确实消失或达到最大尝试次数，
+        避免弹框因异步渲染/动画延迟导致一次点击关不掉、进而静默失败。
         :param newPage:
+        :param name: 关闭按钮的 name（如 "Close"）
         :return:
         """
         try:
             # 等待页面基本加载完成
             newPage.wait_for_load_state("load")
-
-            # 给弹窗一些出现的时间，但使用更短的固定等待
             newPage.wait_for_timeout(1000)
-
-            close_button = newPage.get_by_role("button", name=name)
-            if close_button.count() > 0:
-                close_button.click()
         except:
             pass
+
+        close_button = newPage.get_by_role("button", name=name)
+        max_attempts = 5
+        for attempt in range(max_attempts):
+            try:
+                # 等待关闭按钮出现（最多等 1.5s），不出现说明弹框已关/未弹
+                if close_button.count() == 0:
+                    if attempt == 0:
+                        # 首次未出现，给弹框一次异步弹出的时间后再判断
+                        newPage.wait_for_timeout(800)
+                        if close_button.count() == 0:
+                            break
+                    else:
+                        break
+
+                # 点击关闭，强制等待弹框消失；若仍可见则继续下一轮
+                close_button.first.click(timeout=2000)
+                try:
+                    close_button.first.wait_for(state="hidden", timeout=1000)
+                except:
+                    pass
+                # 再确认一次是否还有该按钮，没有则真正关闭完成
+                if close_button.count() == 0:
+                    break
+                newPage.wait_for_timeout(500)
+            except:
+                # 点击失败（如被遮挡/动画中），稍后重试
+                newPage.wait_for_timeout(500)
 
     @UIlogging
     def check_page(self, newPage: Page = None):
