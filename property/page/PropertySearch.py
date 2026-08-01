@@ -95,8 +95,17 @@ class PropertySearch(BasePage):
         # self.page.get_by_placeholder("楼号").fill("7")
         # self.page.get_by_text("号（涞坊路1033弄7号）").click()
 
-        self.page.wait_for_timeout(timeout=1000)
-        self.page.get_by_role("button", name="搜索").click()
+        # UAT 环境不稳定，为保证多次查询能查到数据，循环搜索
+        # 未达到次数上限前，一旦发现列表有结果元素，就停止继续点击搜索
+        max_attempts = 5
+        result_loc = self.page.locator("css=#listWrapper section").get_by_role("img").first
+        for i in range(max_attempts):
+            self.page.get_by_role("button", name="搜索").click()
+            self.page.wait_for_timeout(timeout=500)
+            if result_loc.count() > 0:
+                break
+            if i < max_attempts - 1:
+                self.page.wait_for_timeout(timeout=500)
 
     @UIlogging
     def select_my_property(self, ) -> None:
@@ -134,13 +143,19 @@ class PropertySearch(BasePage):
             self.page.get_by_text("租赁房源").click()
             self.page.get_by_role("menuitem", name="部门房源").nth(1).click()
 
+        # 统一处理房源弹框
+        self.close_popup(self.page, "Close")
+
         self.page.get_by_placeholder("房源编号").click()
         self.page.get_by_placeholder("房源编号").fill(propertyEfftiveNo)
 
         if (status):
-            self.page.wait_for_timeout(timeout=1500)
-            self.page.get_by_role("button", name="状态 ").click()
-            self.page.get_by_text(status, exact=True).click()
+            self.page.locator("li").filter(has_text=re.compile(r"^上架$")).locator("i").click()
+            # self.page.pause()
+            # self.page.wait_for_timeout(timeout=1500)
+            # self.page.get_by_role("button", name="状态 ").click()
+            # self.page.get_by_role("button", name="状态 ").click()
+            # self.page.get_by_text(status, exact=True).click()
         self.page.get_by_role("button", name="搜索").click()
 
     @UIlogging

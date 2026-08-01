@@ -102,6 +102,7 @@ class PropertyDetail(BasePage):
         :param image_path:
         :return:
         """
+        # 房源上架
         if type == "上架":
             newPage.wait_for_timeout(timeout=1000)
             newPage.get_by_placeholder("请选择来源").click()
@@ -118,8 +119,13 @@ class PropertyDetail(BasePage):
             # 均价监测，没有不影响上架
             newPage.wait_for_timeout(timeout=1000)
             self.fill_price_reason_if_exists(newPage)
+            newPage.wait_for_timeout(timeout=1000)
+        else:
+            # 重新上架页面需要加载
+            newPage.wait_for_load_state("load")
+            newPage.wait_for_timeout(timeout=2000)
 
-        newPage.wait_for_timeout(timeout=1000)
+        # 上架 + 重新上架 公用逻辑
         # 买卖去除附件上传 20260716
         # newPage.locator("//input[@type='file']").first.set_input_files(image_path)
         # newPage.wait_for_timeout(timeout=1000)

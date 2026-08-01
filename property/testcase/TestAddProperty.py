@@ -43,7 +43,7 @@ class TestAddProperty:
         :param property_efftive_no: 房源编号
         :return:
         """
-        # property_efftive_no="TWS2026020400001"
+        # property_efftive_no="TWS2026073100003"
         with allure.step("1.查询下架房源"):
             agentLoginPage = login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, proEmployee.agentRole)
             proSearch.select_property_byNo(property_efftive_no, "买卖")
@@ -67,6 +67,8 @@ class TestAddProperty:
         with allure.step("关闭业务操作窗口"):
             login.close_page(flowSearchPage)
             login.logout_agent(proEmployee.shopName, shopPage)
+            login.close_page(shopPage)
+            login.close_page(agentLoginPage)
 
     @pytest.mark.P1
     @allure.story("经纪人-录入求租房源")
@@ -102,7 +104,7 @@ class TestAddProperty:
         :param proEmployee:
         :return:
         """
-        # property_efftive_no = "TWS2026020400001"
+        # property_efftive_no = "TWS2026071700014"
         with allure.step("1.查询房源"):
             agentLoginPage = login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, proEmployee.agentRole)
             proSearch.select_property_byNo(property_efftive_no, "买卖", "下架")
@@ -116,23 +118,26 @@ class TestAddProperty:
             propertyEffectiveNo = match_url_value(pattern, currUrl)
             DataHandler.write_data_to_file('property', propertyEffectiveNo, '二手房重新上架')
 
-        with allure.step("3.关闭操作页面"):
-            login.close_page(newPage)
-            login.logout_agent(proEmployee.agentName, upShelfPage)
-            login.close_page(upShelfPage)
-
-        with allure.step("4.店长审核"):
-            shopPage = login.agent_login(proEmployee.shopAcct, proEmployee.shopPwd, proEmployee.shopRole)
-            proSearch.select_property_byNo(property_efftive_no, "买卖", "待确认")
-            shopPage = proSearch.choice_first_property()
-            proDetail.audit_property(shopPage, "重新上架")
-            headers = login.api_headers(shopPage, "agent")
-            time.sleep(2)  # 等待数据回写至ES
-
-        with allure.step("5.检查房源"):
+        with allure.step("3.检查房源"):
+            headers = login.api_headers(newPage, "agent")
             propertyList = proSearch.api_property_search(headers=headers,
                                                          propertyEffectiveNo=property_efftive_no,
                                                          tradeType=1)
             assert len(propertyList) == 1  # 断言新增房源成功
-            login.logout_agent(proEmployee.shopName, shopPage)
-            login.close_page(shopPage)
+
+        with allure.step("4.关闭操作页面"):
+            login.close_page(newPage)
+            login.logout_agent(proEmployee.agentName, upShelfPage)
+            login.close_page(upShelfPage)
+
+        # 重新上架不需要百分百审核 20260801
+        # with allure.step("4.店长审核"):
+        #     shopPage = login.agent_login(proEmployee.shopAcct, proEmployee.shopPwd, proEmployee.shopRole)
+        #     proSearch.select_property_byNo(property_efftive_no, "买卖", "待确认")
+        #     shopPage = proSearch.choice_first_property()
+        #     proDetail.audit_property(shopPage, "重新上架")
+        #     headers = login.api_headers(shopPage, "agent")
+        #     time.sleep(2)  # 等待数据回写至ES
+        # login.logout_agent(proEmployee.shopName, shopPage)
+        # login.close_page(shopPage)
+        # login.close_page(agentLoginPage)

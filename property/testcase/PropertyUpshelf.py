@@ -77,6 +77,7 @@ class PropertyUpShelf:
             self.login.logout_agent(employee.agentName, upShelfPage)
             self.login.close_page(upShelfPage)
             self.login.close_page(newPage)
+            self.login.close_page(loginPage)
 
             # with allure.step("5.店长审核"):
             #     shopPage = self.login.agent_login(employee.shopAcct, employee.shopPwd, employee.shopRole)
@@ -140,6 +141,7 @@ class PropertyUpShelf:
             self.login.logout_agent(employee.agentName, upShelfPage)
             self.login.close_page(upShelfPage)
             self.login.close_page(newPage)
+            self.login.close_page(loginPage)
 
         # with allure.step("5.店长审核"):
         #     shopPage = self.login.agent_login(employee.shopAcct, employee.shopPwd, employee.shopRole)
