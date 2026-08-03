@@ -214,16 +214,16 @@ class BasePage:
         :param newPage:
         :return:
         """
-        # close_buttons = newPage.get_by_role("button", name="Close")
-        # while close_buttons.count() > 0:
-        #     self.wait_and_click(close_buttons.first)
-        #     newPage.wait_for_timeout(500)  # 等待按钮点击生效
+        # 注意：不要前置 wait_for(visible) 硬等——若弹框尚未渲染会直接抛异常被吞掉而一个都不关。
+        # 改为直接判断 count()，存在即点击，循环直到无 Close 按钮；点击后短暂等待动画消失。
         try:
             close_buttons = newPage.get_by_role("button", name="Close")
-            close_buttons.first.wait_for(state="visible", timeout=1000)
-            while close_buttons.count() > 0:
-                close_buttons.first.click()
-                newPage.wait_for_timeout(500)  # 等待按钮点击生效
+            # 最多轮询若干次，避免极端情况下死循环
+            for _ in range(10):
+                if close_buttons.count() == 0:
+                    break
+                close_buttons.first.click(timeout=1000)
+                newPage.wait_for_timeout(400)  # 等待按钮点击生效/弹框关闭
         except:
             pass
 
@@ -299,20 +299,6 @@ class BasePage:
             logger.info(f"角色 {role} 重新加载页面：{target_url}")
             newPage.goto(target_url)
 
-        # ROLE_HANDLERS = {
-        #     'agent': [self._handle_vedio_personal, self._handle_new_year, self._handle_all, self._handle_good_property,
-        #               self._handle_new_feature],
-        #     'shop': [self._handle_vedio_personal, self._handle_shop_uper, self._handle_all, self._handle_good_property,
-        #              self._handle_new_feature,
-        #              self._handle_zhouer],
-        #     'zj': [self._handle_vedio_personal, self._handle_manager_uper, self._handle_all, self._handle_new_feature,
-        #            self._handle_zhouer],
-        #     'fz': [self._handle_vedio_personal, self._handle_manager_uper, self._handle_all, self._handle_new_feature,
-        #            self._handle_zhouer],
-        #     'syz': [self._handle_vedio_personal, self._handle_manager_uper, self._handle_all, self._handle_new_feature,
-        #             self._handle_zhouer],
-        #     'ml': [],
-        # }
 
         ROLE_HANDLERS = {
             'agent': [self._handle_port_reminder, self._handle_all, self._handle_good_property,
@@ -332,19 +318,33 @@ class BasePage:
 
         handlers = ROLE_HANDLERS.get(role, [])
 
-        # 登录后弹框通常是一次性同时打开的（不会关掉 A 才触发 B），
-        # 每种类型固定轮询 2 轮即可稳定关闭，避免按类型数动态轮询拖累登录性能；
-        # 若后续出现弹框漏关问题集中爆发，再针对性增加轮数或扩展 handler。
-        # 每类型处理完留 300ms 给异步弹框渲染，再处理下一类型。
-        rounds_per_type = 2
+        def _no_close_popup() -> bool:
+            """弹框已清空判据：页面已无 name="Close" 的弹框按钮（可靠信号）"""
+            try:
+                return newPage.get_by_role("button", name="Close").count() == 0
+            except Exception:
+                return False
+
+        # 1) 顺序跑完一轮所有 handler（每种类型 1 次）
         for handler in handlers:
-            for _ in range(rounds_per_type):
-                try:
-                    handler(newPage)
-                except Exception as e:
-                    logger.warning(f"关闭弹框时出错 (handler={handler.__name__}): {e}")
-            # 一轮该类型处理完，给异步弹框渲染时间后再处理下一类型
-            newPage.wait_for_timeout(300)
+            try:
+                handler(newPage)
+            except Exception as e:
+                logger.warning(f"关闭弹框时出错 (handler={handler.__name__}): {e}")
+
+        # 2) 兜底：_handle_all 内部已实现循环关闭所有 Close 按钮，这里只需执行一次。
+        #    执行后无 Close 弹框即视为清空退出（唯一可靠信号），不无限耗时。
+        if not _no_close_popup():
+            try:
+                self._handle_all(newPage)
+            except Exception as e:
+                logger.warning(f"兜底关闭弹框时出错 (handler=_handle_all): {e}")
+            newPage.wait_for_timeout(300)  # 给异步弹框渲染时间
+
+        if _no_close_popup():
+            logger.info("弹框已清空（无 Close 按钮），结束关闭流程")
+        else:
+            logger.warning("弹框未完全清空（仍存在 Close 按钮），关闭流程结束")
 
     @UIlogging
     def close_logout_popup(self, newPage: Page):
