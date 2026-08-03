@@ -9,7 +9,7 @@ from playwright.sync_api import Page, Browser, Locator
 from setting import AGENT_HOME_URL, MANAGER_HOME_URL
 from utils.LoggerDecorator import UIlogging
 import logging
-from utils.TimeTool import is_tuesday
+import datetime
 
 logger = logging.getLogger(__name__)
 
@@ -252,12 +252,12 @@ class BasePage:
     @UIlogging
     def _handle_zhouer(self, newPage: Page):
         """
-        周二弹框
-        适用范围：店长及以上管理刚，只在周二
+        周一弹框
+        适用范围：店长及以上管理岗，只在周一
         :param newPage:
         :return:
         """
-        if not is_tuesday():
+        if datetime.datetime.now().weekday() != 0:
             return
 
         zhouer_button = newPage.locator(
