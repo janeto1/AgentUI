@@ -18,20 +18,8 @@ class PropertySearch(BasePage):
     def __init__(self, page: Page):
         super().__init__(page)
 
-    @UIlogging
-    def navigate_to_property_management(self, newPage: Page = None, exact: bool = True) -> Page:
-        """
-        统一入口：点击"房源管理"菜单，并自动关闭弹出的提示弹框（如"您有X条新房源"）。
-        所有需要进入房源管理的 testcase 应统一调用此方法，避免分散处理弹框导致遗漏。
-        :param newPage: 目标页面（不传则使用 self.page）
-        :param exact: 是否精确匹配文本（默认 True）
-        :return: 操作后的页面引用
-        """
-        page = newPage if newPage else self.page
-        self.select_by_text(page, "房源管理", exact)
-        # 点击房源管理后会异步弹出提示弹框，统一在此关闭
-        self.close_popup(page, "Close")
-        return page
+
+
 
     @UIlogging
     def select_property_list(self, index: int, menu_name: str) -> None:

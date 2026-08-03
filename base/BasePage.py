@@ -331,11 +331,20 @@ class BasePage:
         newPage.wait_for_timeout(2000)
 
         handlers = ROLE_HANDLERS.get(role, [])
+
+        # 登录后弹框通常是一次性同时打开的（不会关掉 A 才触发 B），
+        # 每种类型固定轮询 2 轮即可稳定关闭，避免按类型数动态轮询拖累登录性能；
+        # 若后续出现弹框漏关问题集中爆发，再针对性增加轮数或扩展 handler。
+        # 每类型处理完留 300ms 给异步弹框渲染，再处理下一类型。
+        rounds_per_type = 2
         for handler in handlers:
-            try:
-                handler(newPage)
-            except Exception as e:
-                logger.warning(f"关闭弹框时出错 (handler={handler.__name__}): {e}")
+            for _ in range(rounds_per_type):
+                try:
+                    handler(newPage)
+                except Exception as e:
+                    logger.warning(f"关闭弹框时出错 (handler={handler.__name__}): {e}")
+            # 一轮该类型处理完，给异步弹框渲染时间后再处理下一类型
+            newPage.wait_for_timeout(300)
 
     @UIlogging
     def close_logout_popup(self, newPage: Page):
@@ -768,6 +777,21 @@ class BasePage:
         pageLoc = newPage.get_by_text(menu, exact=model).first
         pageLoc.wait_for(state="visible", timeout=2000)
         pageLoc.click()
+
+    @UIlogging
+    def navigate_to_property_management(self, newPage: Page = None, exact: bool = True) -> Page:
+        """
+        统一入口：点击"房源管理"菜单，并自动关闭弹出的提示弹框（如"您有X条新房源"）。
+        所有需要进入房源管理的 page object 应统一调用此方法，避免分散处理弹框导致遗漏。
+        :param newPage: 目标页面（不传则使用 self.page）
+        :param exact: 是否精确匹配文本（默认 True）
+        :return: 操作后的页面引用
+        """
+        page = newPage if newPage else self.page
+        self.select_by_text(page, "房源管理", exact)
+        # 点击房源管理后会异步弹出提示弹框，统一在此关闭
+        self.close_popup(page, "Close")
+        return page
 
     @UIlogging
     def open_newpage_by_text(self, newPage: Page, tab_name: str):

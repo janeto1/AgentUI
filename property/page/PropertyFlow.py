@@ -665,8 +665,8 @@ class PropertyFlow(FlowCenter):
         :param newPage:
         :return:
         """
-        newPage.get_by_text("房源管理").click()
-        newPage.wait_for_timeout(timeout=1000)
+        # 统一处理：点击房源管理 + 关闭弹框（避免弹框遮挡后续操作）
+        self.navigate_to_property_management(newPage)
         newPage.get_by_text("房源委托").click()
         newPage.get_by_role("menuitem", name="委托管理", exact=True).click()
         if trade_type != "买卖":

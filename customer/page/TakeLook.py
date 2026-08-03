@@ -138,8 +138,7 @@ class TakeLook(BasePage):
         auditPage.locator("li").filter(has_text="动作").click()
         auditPage.locator("xpath=//input[@class='el-upload__input']").set_input_files(file_path)
         auditPage.wait_for_timeout(timeout=1000)
-        remarkLoc = auditPage.locator("div").filter(has_text=re.compile(r"^0/500$")).get_by_placeholder(
-            "请输入反馈总结（至少10字）")
+        remarkLoc = auditPage.get_by_placeholder("请输入10~500")
         remarkLoc.click()
         remarkLoc.fill("店长审核通过，这个是一条有效的带看。自动化测试审批通过。")
 
