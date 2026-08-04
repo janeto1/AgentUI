@@ -127,8 +127,8 @@ pipeline {
                 }
 
                 // 3. 报告地址（带构建编号，定位到本次构建的 allure 报告）
-                def jobName = "${env.APP_TITLE}-WIN-${env.TEST_LEVEL}"
-                def reportUrl = "${env.JENKINS_BASE}/job/${jobName}/${env.BUILD_NUMBER}/allure/"
+                // 直接用 env.JOB_NAME 拿当前任务名，避免硬编码拼错（如 UAT-AgentUI-WIN-P0）
+                def reportUrl = "${env.JENKINS_BASE}/job/${env.JOB_NAME}/${env.BUILD_NUMBER}/allure/"
 
                 // 4. 企微 webhook 推送
                 def webhook = "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=d07fad25-c83d-4e24-a24c-944c073c75c7"
