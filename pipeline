@@ -1,0 +1,161 @@
+pipeline {
+    agent { label 'UITestingWIN123' }
+
+    environment {
+        APP_TITLE       = 'AgentUI'
+        TEST_LEVEL      = 'P1'   // ? 区分测试等级
+        GITLAB_URL      = 'http://gitlab.tpyfw.com/automation/agentui.git'
+        GIT_BRANCH      = 'master'
+        CREDENTIALS_ID  = 'taiwu'
+        REMOTE_DIR      = 'C:\\autoTesting\\AgentUI'
+        PYTHON_SCRIPT   = 'AgentUIRunner.bat'
+        TIMESTAMP       = "${new Date().format('yyyyMMddHHmmss')}"
+        ALLURE_RESULTS  = "C:\\autoTesting\\report\\${env.APP_TITLE}-allure-results_${env.TIMESTAMP}"
+        REPORT_PATH     = "C:\\autoTesting\\report\\${env.APP_TITLE}-allure-report_${env.TIMESTAMP}"
+        WORKSPACE_RESULTS = "${env.WORKSPACE}\\allure-results"
+        GIT_TOOL_NAME   = 'Git-Win'
+        CONFIG_DIR      = "C:\\autoTesting\\config" // 配置文件路径
+        JENKINS_BASE    = 'http://10.55.11.79:81'   // Allure 服务基址（域名:端口）
+    }
+
+    stages {
+	    // ------------------- 验证阶段 -------------------
+		stage('验证配置文件') {
+            steps {
+                script {
+                    def configFile = "${env.CONFIG_DIR}\\settings_${params.RUN_ENV}.json"
+                    if (!fileExists(configFile)) {
+                        error "配置文件不存在: ${configFile}\n请确保该路径下存在正确的 settings_{env}.json 文件"
+                    }
+                    echo "使用配置文件: ${configFile}"
+                }
+            }
+        }
+		// ------------------- 拉取代码 -------------------
+        stage('更新代码') {
+            steps {
+                script {
+                    def gitTool = tool "${env.GIT_TOOL_NAME}"
+                    env.PATH = "${gitTool};${env.PATH}"
+
+                    checkout([
+                        $class: 'GitSCM',
+                        branches: [[name: "${env.GIT_BRANCH}"]],
+                        userRemoteConfigs: [[url: "${env.GITLAB_URL}", credentialsId: "${env.CREDENTIALS_ID}"]],
+                        gitTool: "${env.GIT_TOOL_NAME}"
+                    ])
+                }
+            }
+        }
+		// ------------------- 执行测试 -------------------
+        stage('执行 P0 自动化测试') {
+            steps {
+                script {
+                    catchError(buildResult: 'SUCCESS', stageResult: 'FAILURE') {
+                        bat """
+                        cd /d "${env.WORKSPACE}"
+                        call ${env.PYTHON_SCRIPT} ${params.RUN_ENV} ${params.RUN_TYPE} ${env.TEST_LEVEL} ${env.TIMESTAMP}
+                        """
+                    }
+                }
+            }
+        }
+       // ------------------- 等待 & 复制结果 -------------------
+        stage('处理 Allure 结果') {
+                steps {
+                    script {
+                        bat """
+                        @echo off
+                        chcp 65001 >nul
+                        setlocal
+
+                        echo Waiting for Allure results to be generated...
+                        set RETRIES=6
+                        set WAIT_SECONDS=20
+                        set FOUND=0
+
+                        for /L %%i in (1,1,%RETRIES%) do (
+                            if exist "${env.ALLURE_RESULTS}\\*.json" (
+                                set FOUND=1
+                                goto :found
+                            )
+                            echo Attempt %%i: Allure results not found yet, waiting %WAIT_SECONDS% seconds...
+                            timeout /t %WAIT_SECONDS% /nobreak >nul
+                        )
+
+                        :found
+                        if %FOUND%==0 (
+                            echo Allure results directory or JSON files not found!
+                            exit /b 1
+                        )
+
+                        echo Allure results found, starting to copy...
+                        if exist "${env.WORKSPACE_RESULTS}" (
+                            rmdir /s /q "${env.WORKSPACE_RESULTS}"
+                        )
+                        mkdir "${env.WORKSPACE_RESULTS}"
+
+                        xcopy "${env.ALLURE_RESULTS}\\*" "${env.WORKSPACE_RESULTS}\\" /s /y /i
+
+                        endlocal
+                        """
+                    }
+                }
+            }
+        // ------------------- 发布报告 -------------------
+        stage('发布 Allure 报告') {
+            steps {
+                allure results: [[path: "${env.WORKSPACE_RESULTS}"]], report: "${env.REPORT_PATH}"
+            }
+        }
+    }
+	post {
+        always {
+            script {
+                // 1. 读取 Python 生成的统计 summary.json（由 main.py 写入 ALLURE_RESULTS）
+                def summaryFile = "${env.ALLURE_RESULTS}\\summary.json"
+                def total = 0, failed = 0, warned = 0, passed = 0, skipped = 0
+                if (fileExists(summaryFile)) {
+                    def s = readJSON file: summaryFile
+                    total  = s.total ?: 0
+                    failed = s.failed ?: 0
+                    warned = s.warned ?: 0
+                    passed = s.passed ?: 0
+                    skipped = s.skipped ?: 0
+                } else {
+                    echo "未找到 summary.json，企微通知将显示 0（请确认 main.py 已写入 ALLURE_RESULTS 目录）"
+                }
+
+                // 2. 报告地址（全部用 Jenkins 参数拼接：基址 + 任务名 AgentUI-WIN-P1 + /allure/）
+                def jobName = "${env.APP_TITLE}-WIN-${env.TEST_LEVEL}"
+                def reportUrl = "${env.JENKINS_BASE}/job/${jobName}/allure/"
+
+                // 3. 组装模板（P 指等级，取自 TEST_LEVEL）
+                def content = """执行结论通知（AgentUI-${env.TEST_LEVEL}）
+                                累计执行：${total}个
+                                ${env.TEST_LEVEL}执行失败：${failed}个
+                                ${env.TEST_LEVEL}执行警告：${warned}个
+                                ${env.TEST_LEVEL}执行成功：${passed}个
+                                ${env.TEST_LEVEL}执行跳过：${skipped}个
+                                测试报告地址：${reportUrl}"""
+
+                // 4. 企微 webhook 推送
+                def webhook = "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=d07fad25-c83d-4e24-a24c-944c073c75c7"
+                def body = "{\"msgtype\":\"text\",\"content\":{\"content\":" + JsonOutput.toJson(content) + "}}"
+                httpRequest(
+                    acceptType: 'APPLICATION_JSON',
+                    contentType: 'application/json',
+                    httpMode: 'POST',
+                    url: webhook,
+                    requestBody: body,
+                    ignoreSslErrors: true,
+                    timeout: 10
+                )
+            }
+            echo "测试完成，报告地址: ${env.ALLURE_REPORT}"
+        }
+        failure {
+            echo "测试失败，请检查日志和报告"
+        }
+    }
+}
