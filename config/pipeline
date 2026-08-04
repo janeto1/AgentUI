@@ -3,7 +3,7 @@ pipeline {
 
     environment {
         APP_TITLE       = 'AgentUI'
-        TEST_LEVEL      = 'P1'   // ? 区分测试等级
+        TEST_LEVEL      = 'P1'   // 区分测试等级
         GITLAB_URL      = 'http://gitlab.tpyfw.com/automation/agentui.git'
         GIT_BRANCH      = 'master'
         CREDENTIALS_ID  = 'taiwu'
