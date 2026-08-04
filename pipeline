@@ -126,30 +126,25 @@ pipeline {
                     echo "未找到 summary.json，企微通知将显示 0（请确认 main.py 已写入 ALLURE_RESULTS 目录）"
                 }
 
-                // 2. 报告地址（全部用 Jenkins 参数拼接：基址 + 任务名 AgentUI-WIN-P1 + /allure/）
+                // 3. 报告地址（带构建编号，定位到本次构建的 allure 报告）
                 def jobName = "${env.APP_TITLE}-WIN-${env.TEST_LEVEL}"
-                def reportUrl = "${env.JENKINS_BASE}/job/${jobName}/allure/"
+                def reportUrl = "${env.JENKINS_BASE}/job/${jobName}/${env.BUILD_NUMBER}/allure/"
 
-                // 3. 组装模板（P 指等级，取自 TEST_LEVEL）
-                def content = """执行结论通知（AgentUI-${env.TEST_LEVEL}）
-                                累计执行：${total}个
-                                ${env.TEST_LEVEL}执行失败：${failed}个
-                                ${env.TEST_LEVEL}执行警告：${warned}个
-                                ${env.TEST_LEVEL}执行成功：${passed}个
-                                ${env.TEST_LEVEL}执行跳过：${skipped}个
-                                测试报告地址：${reportUrl}"""
-
-                // 4. 企微 webhook 推送（用命名 stage 在 Stage View 中显示为"发送企微通知"）
+                // 4. 企微 webhook 推送
                 def webhook = "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=d07fad25-c83d-4e24-a24c-944c073c75c7"
                 stage('发送企微通知') {
                     try {
-                        // 用 writeJSON 生成合法 JSON（自动转义换行/引号），避免裸用 JsonOutput 在沙箱报错
-                        def payloadFile = "${env.WORKSPACE}/wechat_payload.json"
-                        writeJSON file: payloadFile, json: [msgtype: 'text', content: [content: content]]
-                        def body = readFile file: payloadFile
+                        // 组装消息文本：换行用 \\n（JSON 转义序列）
+                        def text = "执行结论通知（AgentUI-${env.TEST_LEVEL}）\\n" +
+                                   "累计执行：${total}个\\n" +
+                                   "${env.TEST_LEVEL}执行失败：${failed}个\\n" +
+                                   "${env.TEST_LEVEL}执行警告：${warned}个\\n" +
+                                   "${env.TEST_LEVEL}执行成功：${passed}个\\n" +
+                                   "${env.TEST_LEVEL}执行跳过：${skipped}个\\n" +
+                                   "测试报告地址：${reportUrl}"
+                        def body = """{"msgtype":"text","text":{"content":"${text}"}}"""
                         httpRequest(
-                            acceptType: 'APPLICATION_JSON',
-                            contentType: 'application/json',
+                            contentType: 'APPLICATION_JSON',
                             httpMode: 'POST',
                             url: webhook,
                             requestBody: body,
