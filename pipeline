@@ -139,18 +139,27 @@ pipeline {
                                 ${env.TEST_LEVEL}执行跳过：${skipped}个
                                 测试报告地址：${reportUrl}"""
 
-                // 4. 企微 webhook 推送
+                // 4. 企微 webhook 推送（用命名 stage 在 Stage View 中显示为"发送企微通知"）
                 def webhook = "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=d07fad25-c83d-4e24-a24c-944c073c75c7"
-                def body = "{\"msgtype\":\"text\",\"content\":{\"content\":" + JsonOutput.toJson(content) + "}}"
-                httpRequest(
-                    acceptType: 'APPLICATION_JSON',
-                    contentType: 'application/json',
-                    httpMode: 'POST',
-                    url: webhook,
-                    requestBody: body,
-                    ignoreSslErrors: true,
-                    timeout: 10
-                )
+                stage('发送企微通知') {
+                    try {
+                        // 用 writeJSON 生成合法 JSON（自动转义换行/引号），避免裸用 JsonOutput 在沙箱报错
+                        def payloadFile = "${env.WORKSPACE}/wechat_payload.json"
+                        writeJSON file: payloadFile, json: [msgtype: 'text', content: [content: content]]
+                        def body = readFile file: payloadFile
+                        httpRequest(
+                            acceptType: 'APPLICATION_JSON',
+                            contentType: 'application/json',
+                            httpMode: 'POST',
+                            url: webhook,
+                            requestBody: body,
+                            ignoreSslErrors: true,
+                            timeout: 10
+                        )
+                    } catch (Exception e) {
+                        echo "[企微通知失败] ${e.message}"
+                    }
+                }
             }
             echo "测试完成，报告地址: ${env.ALLURE_REPORT}"
         }

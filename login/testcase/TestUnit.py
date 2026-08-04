@@ -8,7 +8,7 @@ from login.page.model import AgentInfo
 @allure.feature("业务首页工作台")
 class TestHomeUnit(BaseTestCase):
 
-    # @pytest.mark.P4
+    @pytest.mark.P3
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("总监-首页中间模块检查")
     def test_zj_home_middle_module(self, login, homePage, proEmployee: AgentInfo) -> None:
