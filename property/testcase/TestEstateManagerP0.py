@@ -154,7 +154,7 @@ class TestEstateManagerP0(BaseTestCase):
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("总监-动作管理P0用例")
-    def test_zj_action_page(self, login, homePage, estateMan, custEmployee: AgentInfo):
+    def test_zj_action_page(self, login, homePage, proSearch, estateMan, custEmployee: AgentInfo):
         """
         总监动作管理检查
         :param zj_session:
@@ -229,7 +229,7 @@ class TestEstateManagerP0(BaseTestCase):
     @pytest.mark.P0
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("店长-房源委托P0用例")
-    def test_shop_property_entrust(self, login, proEmployee: AgentInfo):
+    def test_shop_property_entrust(self, login, proSearch, proEmployee: AgentInfo):
         """
         店长房源委托目录页面检查
         :param login:
