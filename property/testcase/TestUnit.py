@@ -17,7 +17,7 @@ class TestPropertyCheckP0Unit:
 
 
 
-    # @pytest.mark.P4
+    @pytest.mark.P4
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("经纪人-批量创建租赁房源")
     def test_batch_create_rent_properties(self, browser_chrome, proEmployee):
@@ -36,8 +36,8 @@ class TestPropertyCheckP0Unit:
             upshelf = PropertyUpShelf(page)
             
             # 批量创建3个租赁房源
-            with allure.step("批量创建3个整租房源"):
-                property_nos = upshelf.batch_rent_property_upshelf(count=2, trade_type='整租', employee=proEmployee)
+            with allure.step("批量创建3个租赁房源"):
+                property_nos = upshelf.batch_rent_property_upshelf(count=2, trade_type='合租', employee=proEmployee)
                 
             # 打印所有创建的房源编号
             print(f"成功创建 {len(property_nos)} 个租赁房源:")

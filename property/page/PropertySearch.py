@@ -18,9 +18,6 @@ class PropertySearch(BasePage):
     def __init__(self, page: Page):
         super().__init__(page)
 
-
-
-
     @UIlogging
     def select_property_list(self, index: int, menu_name: str) -> None:
         """
@@ -68,6 +65,8 @@ class PropertySearch(BasePage):
     def select_invalid_property(self, tradType: str = "买卖", reponsibilityFlag: bool = False) -> None:
         """
         二手筛选无效房源+划盘内+无电话
+        @tradType 买卖 整租 合租
+        @reponsibilityFlag 是否是责任盘
         :return:
         """
         self.page.wait_for_timeout(timeout=1000)
@@ -90,6 +89,14 @@ class PropertySearch(BasePage):
             self.page.get_by_text("展开").click()
             self.page.get_by_role("button", name="战略情况 ").click()
             self.page.get_by_text("非责非主").click()
+        elif tradType == "合租":
+            self.page.get_by_role("button", name="户型 ").click()
+            self.page.locator("div").filter(has_text=re.compile(r"^一室$")).nth(2).click()
+            self.page.get_by_text("二室").click()
+            self.page.get_by_text("三室").click()
+            self.page.locator("div").filter(has_text=re.compile(r"^四室$")).nth(2).click()
+            self.page.locator("div").filter(has_text=re.compile(r"^五室$")).nth(2).click()
+            self.page.locator("div").filter(has_text=re.compile(r"^五室以上$")).nth(2).click()
 
         # self.page.get_by_placeholder("楼盘名称/地址").click()
         # self.page.get_by_placeholder("楼盘名称/地址").fill("英伦风尚")

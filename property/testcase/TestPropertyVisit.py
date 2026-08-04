@@ -15,7 +15,7 @@ from login.page.model import AgentInfo
 @allure.feature("房源拜访用例")
 class TestPropertyVisit(BaseTestCase):
 
-    @pytest.mark.P2
+    @pytest.mark.P1
     @allure.severity(allure.severity_level.CRITICAL)
     @allure.story("经纪人-房源详情-发起拜访")
     def test_agent_property_visit(self, login, property_efftive_no, proSearch, proDetail, proEmployee: AgentInfo):

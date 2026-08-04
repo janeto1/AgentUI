@@ -16,7 +16,7 @@ image_path = file_path('property', 'data', 'upload.png')
 @allure.feature("制作二手居间合同")
 class TestSaleTrade:
 
-    @pytest.mark.P3
+    @pytest.mark.P1
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("经纪人创建二手案源-居间完成")
     @pytest.mark.parametrize("customer_sale_no",

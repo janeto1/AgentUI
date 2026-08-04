@@ -14,7 +14,7 @@ from login.page.model import AgentInfo
 @allure.feature("二手房源发起实勘")
 class TestSurvey:
 
-    @pytest.mark.P2
+    @pytest.mark.P1
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("经纪人二手房源发起实勘")
     def test_agent_apply_survey(self,

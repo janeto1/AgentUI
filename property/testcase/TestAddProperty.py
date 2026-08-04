@@ -70,14 +70,14 @@ class TestAddProperty:
             # login.close_page(shopPage)  主页面不能关闭
 
     @pytest.mark.P1
-    @allure.story("经纪人-录入求租房源")
+    @allure.story("经纪人-录入求租-合租房源")
     @allure.severity(allure.severity_level.BLOCKER)
-    def test_add_rent_property(self, property_rent_no):
+    def test_add_rent_property(self, property_single_no):
         """
         录入求租房源
         :return:
         """
-        with allure.step("执行房源录入"):
+        with allure.step("执行合租房源录入"):
             pass
 
     @pytest.mark.P1

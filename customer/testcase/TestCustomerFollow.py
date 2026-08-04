@@ -23,7 +23,7 @@ FOLLOW_CONTENT = "经纪人-客源管理-我的私客-客源列表-跟进-邀约
 @allure.feature("客源跟进用例")
 class TestCustomerFollow(BaseTestCase):
 
-    @pytest.mark.P2
+    @pytest.mark.P1
     @allure.severity(allure.severity_level.CRITICAL)
     @allure.story("经纪人-客源列表-跟进（邀约带看+附件）")
     @pytest.mark.parametrize("customer_sale_no",

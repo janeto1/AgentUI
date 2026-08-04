@@ -28,7 +28,7 @@ class TestSaleCommonEntrust:
         data = yp.read_yaml(file_path('property', 'data', 'DataCommonEntrust.yaml'), 'commonEntrust')
         return data[0]
 
-    @pytest.mark.P2
+    @pytest.mark.P1
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("二手房源-经纪人发起挂牌委托-打印空白协议")
     @pytest.mark.dependency(name="sale_centrust")
@@ -104,7 +104,7 @@ class TestSaleCommonEntrust:
             login.close_page(flowSearchPage)
             login.logout_agent(proEmployee.shopName, shopPage)
 
-    @pytest.mark.P2
+    @pytest.mark.P1
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("挂牌委托数据检查")
     @pytest.mark.dependency(depends=["sale_centrust"])

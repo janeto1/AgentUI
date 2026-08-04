@@ -19,6 +19,6 @@ class TestHomeUnit(BaseTestCase):
         """
 
         with allure.step("- 总监登录"):
-            loginPage = login.agent_login(proEmployee.zjAcct, proEmployee.zjPwd, proEmployee.zjRole)
+            loginPage = login.agent_login(proEmployee.shopAcct, proEmployee.shopPwd, proEmployee.shopRole)
         with allure.step("- 总监登出"):
-            login.logout_manager(proEmployee.zjName, loginPage)
+            login.logout_agent(proEmployee.shopName, loginPage)

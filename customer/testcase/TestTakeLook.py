@@ -17,7 +17,7 @@ image_path = file_path('property', 'data', 'upload.png')
 @allure.feature("客源发起约带看")
 class TestTakeLook:
 
-    @pytest.mark.P2
+    @pytest.mark.P1
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("经纪人买卖带看")
     @pytest.mark.parametrize("customer_sale_no",
@@ -58,7 +58,7 @@ class TestTakeLook:
             login.close_page(customerDetailPage)
             login.logout_agent(custEmployee.agentName, agentLogin)
 
-        with allure.step("7.店长审批挂牌委托流程"):
+        with allure.step("7.店长审批带看"):
             shopPage = login.agent_login(custEmployee.shopAcct, custEmployee.shopPwd, custEmployee.shopRole)
             auditPage = takeLook.take_look_audit(shopPage, dkNum, image_path)
 
@@ -66,7 +66,7 @@ class TestTakeLook:
             login.close_page(auditPage)
             login.logout_agent(custEmployee.shopName, shopPage)
 
-    @pytest.mark.P2
+    @pytest.mark.P1
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("经纪人租赁带看")
     @pytest.mark.parametrize("customer_rent_no",
@@ -108,7 +108,7 @@ class TestTakeLook:
             login.close_page(customerDetailPage)
             login.logout_agent(custEmployee.agentName, agentLogin)
 
-        with allure.step("7.店长审批挂牌委托流程"):
+        with allure.step("7.店长审批挂带看"):
             shopPage = login.agent_login(custEmployee.shopAcct, custEmployee.shopPwd, custEmployee.shopRole)
             auditPage = takeLook.take_look_audit(shopPage, dkNum, image_path)
 

@@ -29,7 +29,7 @@ class TestRentVIPEntrust:
         data = yp.read_yaml(file_path('property', 'data', 'DataSaleVipEntrust.yaml'), 'RentVIPEntrust')
         return data[0]
 
-    @pytest.mark.P2
+    @pytest.mark.P1
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("租赁房源-经纪人发起VIP委托-打印空白协议")
     @pytest.mark.dependency(name="rent_vip_entrust")
@@ -104,7 +104,7 @@ class TestRentVIPEntrust:
             proFlow.flow_center_audit_manager(flowAuditPage, "总监")
             login.logout_manager(proEmployee.zjName, ZJLoginPage)
 
-    @pytest.mark.P2
+    @pytest.mark.P1
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("VIP委托数据检查")
     @pytest.mark.dependency(depends=["rent_vip_entrust"])

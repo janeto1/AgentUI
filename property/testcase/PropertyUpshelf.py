@@ -109,7 +109,7 @@ class PropertyUpShelf:
 
         with allure.step("2.完善号码信息"):
             self.proSearch.select_property_list(index=1, menu_name='全部房源')
-            self.proSearch.select_invalid_property("租赁")
+            self.proSearch.select_invalid_property(trade_type)
             newPage = self.proSearch.choice_first_property()
             self.proDetail.property_phone_manage(newPage, PROPERTY_PHONE)
 
