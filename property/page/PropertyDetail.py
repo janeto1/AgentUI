@@ -416,6 +416,7 @@ class PropertyDetail(BasePage):
         :return:
         """
         newPage.locator("dd").filter(has_text=menuName).click()
+        newPage.wait_for_timeout(timeout=500)
 
     @UIlogging
     def property_survey_menu(self, newPage: Page) -> bool:

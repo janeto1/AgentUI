@@ -44,7 +44,9 @@ class EstateManager(BasePage):
         """
         import re
         from urllib.parse import urlparse, parse_qs
-
+        # 选择求购类型
+        page.locator("div").filter(has_text=re.compile(r"^交易类型求购求租$")).get_by_placeholder("请选择").click()
+        page.locator("li").filter(has_text="求购").click()
         # 清除带看时间默认值
         page.locator("div").filter(has_text=re.compile(r"^带看时间至$")).locator("i").nth(1).click()
         page.get_by_role("button", name="搜索").click()
@@ -95,5 +97,3 @@ class EstateManager(BasePage):
             estateLoc.first.click()
         estatePage = page_info.value
         return estatePage
-
-

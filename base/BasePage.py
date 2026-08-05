@@ -333,18 +333,24 @@ class BasePage:
                 logger.warning(f"关闭弹框时出错 (handler={handler.__name__}): {e}")
 
         # 2) 兜底：_handle_all 内部已实现循环关闭所有 Close 按钮，这里只需执行一次。
-        #    执行后无 Close 弹框即视为清空退出（唯一可靠信号），不无限耗时。
-        if not _no_close_popup():
+        max_poll = 3
+        poll_interval = 300  # 每轮等待 500ms
+        for i in range(max_poll):
+            if _no_close_popup():
+                logger.info("弹框已清空（无 Close 按钮），结束关闭流程")
+                return
+            # 还有 Close 按钮：先尝试兜底关闭一次
             try:
                 self._handle_all(newPage)
             except Exception as e:
                 logger.warning(f"兜底关闭弹框时出错 (handler=_handle_all): {e}")
-            newPage.wait_for_timeout(300)  # 给异步弹框渲染时间
+            newPage.wait_for_timeout(poll_interval)  # 给异步弹框渲染时间
 
+        # 轮询结束仍有关闭按钮，记 warning
         if _no_close_popup():
             logger.info("弹框已清空（无 Close 按钮），结束关闭流程")
         else:
-            logger.warning("弹框未完全清空（仍存在 Close 按钮），关闭流程结束")
+            logger.warning(f"弹框未完全清空（仍存在 Close 按钮），已轮询 {max_poll} 次关闭流程结束")
 
     @UIlogging
     def close_logout_popup(self, newPage: Page):
