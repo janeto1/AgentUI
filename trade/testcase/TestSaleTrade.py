@@ -12,7 +12,6 @@ from utils.BaseTool import file_path
 # 附件图片
 image_path = file_path('property', 'data', 'upload.png')
 
-
 @allure.feature("制作二手居间合同")
 class TestSaleTrade:
 
@@ -33,8 +32,8 @@ class TestSaleTrade:
                                   customer_sale_no,
                                   custEmployee: AgentInfo):
         with allure.step("1.经纪人创建二手案源"):
-            # property_efftive_no = 'TWS2026042800011'
-            # customer_sale_no = 'K0001406732'
+            # property_efftive_no = 'TWS2026080600009'
+            # customer_sale_no = 'K0001406978'
             agentLogin = login.agent_login(custEmployee.agentAcct, custEmployee.agentPwd, custEmployee.agentRole)
             custSearch.search_customer_byNo(customer_sale_no)
             customerDetailPage = custSearch.choice_first_customer(agentLogin, "agent")

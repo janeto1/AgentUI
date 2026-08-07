@@ -38,7 +38,7 @@ class TestPropertyFollow(BaseTestCase):
         :param proEmployee:
         :return:
         """
-        # property_efftive_no = "TWS2026080100010"
+        # property_efftive_no = "TWS2026080600003"
 
         with allure.step("- 经纪人登录"):
             loginPage = login.agent_login(proEmployee.agentAcct, proEmployee.agentPwd, proEmployee.agentRole)

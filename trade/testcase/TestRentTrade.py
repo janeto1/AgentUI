@@ -31,8 +31,8 @@ class TestRentTrade:
                                   customer_rent_no,
                                   custEmployee: AgentInfo):
         with allure.step("1.经纪人创建租赁合同"):
-            # property_rent_no='TWZ2026042800005'
-            # customer_rent_no='K0001406700'
+            # property_rent_no='TWZ2026072800001'
+            # customer_rent_no='K0001406818'
             agentLogin = login.agent_login(custEmployee.agentAcct, custEmployee.agentPwd, custEmployee.agentRole)
             custSearch.search_customer_byNo(customer_rent_no)
             customerDetailPage = custSearch.choice_first_customer(agentLogin, "agent")

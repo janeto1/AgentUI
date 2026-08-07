@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 # @Time : 2025/9/26
 # @Author : ruanyf1
+import logging
 import re
 
 from playwright.async_api import Page
@@ -9,6 +10,7 @@ from utils.BaseTool import match_url_value
 from utils.DataHanding import DataHandler
 from utils.LoggerDecorator import UIlogging
 from utils.TimeTool import now_str, time_after
+logger = logging.getLogger(__name__)
 
 
 class AnYuanDetail(BasePage):
@@ -258,18 +260,33 @@ class AnYuanDetail(BasePage):
         newPage.get_by_role("button", name="确认").click()
         newPage.wait_for_timeout(1000)
 
-        newPage.get_by_role("button", name="打印签约合同").click()
-        newPage.get_by_text("我已了解以下内容").click()
-        newPage.get_by_role("button", name="下一步").click()
-        newPage.get_by_text("当前本机可以连接打印机、正常打印").click()
-        newPage.get_by_text("打印机纸张充足").click()
-        newPage.get_by_role("button", name="确认打印").click()
-        newPage.wait_for_timeout(1500)
+        # 打印签约合同后页面可能未及时响应，"上传签字合同"tab 未渲染出来。
+        # 最多尝试 3 次（首次 + 重试 2 次），每次重新走打印流程+reload+等load，再检查 tab 是否可见。
+        upload_tab = newPage.get_by_role("tab", name="上传签字合同")
+        max_attempts = 3
+        for attempt in range(1, max_attempts + 1):
+            try:
+                newPage.get_by_role("button", name="打印签约合同").click()
+                newPage.get_by_text("我已了解以下内容").click()
+                newPage.get_by_role("button", name="下一步").click()
+                newPage.get_by_text("当前本机可以连接打印机、正常打印").click()
+                newPage.get_by_text("打印机纸张充足").click()
+                newPage.get_by_role("button", name="确认打印").click()
+                newPage.wait_for_timeout(1500)
+                # 签字页上传
+                newPage.reload()
+                newPage.wait_for_load_state(state="load")
+                upload_tab.wait_for(state="visible", timeout=3000)
+                break  # tab 已可见，跳出重试
+            except Exception as e:
+                if attempt < max_attempts:
+                    logger.warning(f"第 {attempt} 次打印签约合同后未出现'上传签字合同'tab，将重试: {e}")
+                else:
+                    logger.error(f"已重试 {max_attempts} 次仍未出现'上传签字合同'tab: {e}")
+                    raise
+        upload_tab.click()
 
-        # 签字页上传
-        newPage.reload()
-        newPage.wait_for_load_state(state="load")
-        newPage.get_by_role("tab", name="上传签字合同").click()
+        # 上传签字合同
         newPage.get_by_placeholder("请选择日期").click()
         newPage.get_by_placeholder("请选择日期").fill(now)
         newPage.keyboard.press("Enter")
@@ -370,18 +387,27 @@ class AnYuanDetail(BasePage):
         newPage.get_by_role("button", name="确认").click()
 
         newPage.wait_for_load_state(state="load")
-        newPage.get_by_role("button", name="打印").click()
-        newPage.wait_for_timeout(1000)
-        newPage.get_by_role("menuitem", name="打印居间合同").click()
-        newPage.wait_for_timeout(1500)
-        newPage.reload()
-        newPage.wait_for_load_state(state="load")
-        newPage.get_by_role("tab", name="上传签字合同").click()
-        # alert = newPage.wait_for_selector("role=alert", timeout=60000)
-        # if "打印成功" in alert.text_content():
-        #     newPage.get_by_role("tab", name="上传签字合同").click()
-        # else:
-        #     raise Exception("居间合同打印失败'")
+        # 点击"打印居间合同"后页面可能未及时响应，"上传签字合同"tab 未渲染出来。
+        # 最多尝试 3 次（首次 + 重试 2 次），每次重新点打印+打印居间+reload+等load，再检查 tab 是否可见。
+        upload_tab = newPage.get_by_role("tab", name="上传签字合同")
+        max_attempts = 3
+        for attempt in range(1, max_attempts + 1):
+            try:
+                newPage.get_by_role("button", name="打印").click()
+                newPage.wait_for_timeout(1000)
+                newPage.get_by_role("menuitem", name="打印居间合同").click()
+                newPage.wait_for_timeout(1000)
+                newPage.reload()
+                newPage.wait_for_load_state(state="load")
+                upload_tab.wait_for(state="visible", timeout=3000)
+                break  # tab 已可见，跳出重试
+            except Exception as e:
+                if attempt < max_attempts:
+                    logger.warning(f"第 {attempt} 次打印居间合同后未出现'上传签字合同'tab，将重试: {e}")
+                else:
+                    logger.error(f"已重试 {max_attempts} 次仍未出现'上传签字合同'tab: {e}")
+                    raise
+        upload_tab.click()
 
         newPage.get_by_placeholder("请选择日期").click()
         newPage.get_by_placeholder("请选择日期").fill(now_str("%Y-%m-%d"))
