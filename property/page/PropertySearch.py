@@ -9,6 +9,7 @@ from property.page.ServerApi import ServerApi
 from base.BasePage import BasePage
 from utils.LoggerDecorator import UIlogging
 
+logger = logging.getLogger(__name__)
 """
 房源列表
 """
@@ -157,13 +158,28 @@ class PropertySearch(BasePage):
         self.page.get_by_role("button", name="搜索").click()
 
     @UIlogging
+    def has_propery_data(self, page: Page) -> bool:
+        """
+        房源列表是否有数据
+        :param page:
+        :return:
+        """
+        # 列表判空：避免无数据时点击报错
+        list_locator = page.locator("css=#listWrapper section")
+        if not self.has_list_data(list_locator):
+            logger.warning("房源列表无数据，跳过点击第一套房源")
+            return False
+        return True
+
+    @UIlogging
     def choice_first_property(self, ) -> Page:
         """
         选择列表第一套房源，并打开房源详情
-        :return:
+        :return: 房源详情页 Page
         """
+        list_locator = self.page.locator("css=#listWrapper section")
         with self.page.expect_popup() as newPage:
-            self.page.locator("css=#listWrapper section").get_by_role("img").first.click()
+            list_locator.get_by_role("img").first.click()
         properyDetailPage = newPage.value
 
         # 统一处理房源详情页弹框

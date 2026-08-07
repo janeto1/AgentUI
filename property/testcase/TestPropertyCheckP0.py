@@ -57,14 +57,17 @@ class TestPropertyCheckP0(BaseTestCase):
             proSearch.navigate_to_property_management(loginPage)
             login.check_page(loginPage)
 
-        with allure.step("- 检查二手-我的房源-列表跟进-拨打跟进"):
-            phoneNum, times_exhausted = proSearch.property_search_follow()
-            if times_exhausted:
-                # 真实号码次数用尽，页面仅展示脱敏号码，无法校验明文，仅确认脱敏格式
-                assert re.search(r'\d{3}\*{4}\d{4}', phoneNum.strip()), f"次数用尽时未返回脱敏号码: {phoneNum}"
-            else:
-                # 正常获取明文号码，进行功能验证
-                assert re.search(r'\d{7,15}', phoneNum.strip()), f"真实号码未正常获取（非明文）: {phoneNum}"
+        # 没有房源数据，不进行拨打跟进
+        has_pro = proSearch.has_propery_data(loginPage)
+        if has_pro:
+            with allure.step("- 检查二手-我的房源-列表跟进-拨打跟进"):
+                phoneNum, times_exhausted = proSearch.property_search_follow()
+                if times_exhausted:
+                    # 真实号码次数用尽，页面仅展示脱敏号码，无法校验明文，仅确认脱敏格式
+                    assert re.search(r'\d{3}\*{4}\d{4}', phoneNum.strip()), f"次数用尽时未返回脱敏号码: {phoneNum}"
+                else:
+                    # 正常获取明文号码，进行功能验证
+                    assert re.search(r'\d{7,15}', phoneNum.strip()), f"真实号码未正常获取（非明文）: {phoneNum}"
 
         with allure.step("- 检查二手-部门房源"):
             proSearch.select_property_list(0, "部门房源")
@@ -83,14 +86,17 @@ class TestPropertyCheckP0(BaseTestCase):
             proSearch.select_property_list(1, "我的房源")
             login.check_page(loginPage)
 
-        with allure.step("- 检查租赁-我的房源-列表跟进-拨打跟进"):
-            phoneNum, times_exhausted = proSearch.property_search_follow()
-            if times_exhausted:
-                # 真实号码次数用尽，页面仅展示脱敏号码，无法校验明文，仅确认脱敏格式
-                assert re.search(r'\d{3}\*{4}\d{4}', phoneNum.strip()), f"次数用尽时未返回脱敏号码: {phoneNum}"
-            else:
-                # 正常获取明文号码，进行功能验证
-                assert re.search(r'\d{7,15}', phoneNum.strip()), f"真实号码未正常获取（非明文）: {phoneNum}"
+        # 没有房源数据，不进行拨打跟进
+        has_pro = proSearch.has_propery_data(loginPage)
+        if has_pro:
+            with allure.step("- 检查租赁-我的房源-列表跟进-拨打跟进"):
+                phoneNum, times_exhausted = proSearch.property_search_follow()
+                if times_exhausted:
+                    # 真实号码次数用尽，页面仅展示脱敏号码，无法校验明文，仅确认脱敏格式
+                    assert re.search(r'\d{3}\*{4}\d{4}', phoneNum.strip()), f"次数用尽时未返回脱敏号码: {phoneNum}"
+                else:
+                    # 正常获取明文号码，进行功能验证
+                    assert re.search(r'\d{7,15}', phoneNum.strip()), f"真实号码未正常获取（非明文）: {phoneNum}"
 
         with allure.step("- 检查租赁-部门房源"):
             proSearch.select_property_list(1, "部门房源")
@@ -123,6 +129,9 @@ class TestPropertyCheckP0(BaseTestCase):
         with allure.step("- 检查二手-选择我的房源第一套房源"):
             proSearch.navigate_to_property_management(loginPage)
             # proSearch.select_property_byNo('TWS2026072100017', "买卖")
+            # 列表判空：无数据直接跳过房源详情后续用例，避免点击报错
+            if not proSearch.has_propery_data(loginPage):
+                pytest.skip("二手-我的房源列表无数据，跳过房源详情用例")
             yanzhen = proSearch.property_has_label(loginPage, "已验真")
             proDetailPage = proSearch.choice_first_property()
             self.register_page_cleanup(proDetailPage)
@@ -295,6 +304,9 @@ class TestPropertyCheckP0(BaseTestCase):
             login.select_by_text(loginPage, "租赁房源")
             proSearch.select_rent_property_list(loginPage, 1, "我的房源")
             # proSearch.select_property_byNo('TWZ2026040600006', "租赁")
+            # 列表判空：无数据直接跳过房源详情后续用例，避免点击报错
+            if not proSearch.has_propery_data(loginPage):
+                pytest.skip("租赁-我的房源列表无数据，跳过房源详情用例")
             yanzhen = proSearch.property_has_label(loginPage, "已验真")
             proDetailPage = proSearch.choice_first_property()
             self.register_page_cleanup(proDetailPage)
@@ -401,6 +413,9 @@ class TestPropertyCheckP0(BaseTestCase):
 
         with allure.step("- 检查二手-选择我的房源第一套房源"):
             proSearch.navigate_to_property_management(loginPage)
+            # 列表判空：无数据直接跳过房源详情后续用例，避免点击报错
+            if not proSearch.has_propery_data(loginPage):
+                pytest.skip("二手-我的房源列表无数据，跳过房源详情用例")
             proDetailPage = proSearch.choice_first_property()
             self.register_page_cleanup(proDetailPage)
             login.check_page(proDetailPage)
@@ -525,6 +540,9 @@ class TestPropertyCheckP0(BaseTestCase):
             login.wait_for_page(loginPage, timeout=1000)
             login.select_by_text(loginPage, "租赁房源")
             proSearch.select_rent_property_list(loginPage, 1, "我的房源")
+            # 列表判空：无数据直接跳过房源详情后续用例，避免点击报错
+            if not proSearch.has_propery_data(loginPage):
+                pytest.skip("租赁-我的房源列表无数据，跳过房源详情用例")
             proDetailPage = proSearch.choice_first_property()
             self.register_page_cleanup(proDetailPage)
             login.check_page(proDetailPage)

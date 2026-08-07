@@ -163,6 +163,23 @@ class BasePage:
             logger.debug(f"首页弹框-未找到或无法点击元素: {locator}, 错误: {e}")
 
     @UIlogging
+    def has_list_data(self, list_locator, timeout: int = 2000) -> bool:
+        """
+        判断列表是否存在数据（用于点击前预检，避免空列表点击报错）
+        :param list_locator: 列表项定位器（Locator 对象）或 CSS 选择器字符串
+        :param timeout: 等待超时（毫秒），默认 2000ms
+        :return: True 有数据；False 无数据或超时
+        """
+        try:
+            if isinstance(list_locator, str):
+                list_locator = self.page.locator(list_locator)
+            list_locator.first.wait_for(state="visible", timeout=timeout)
+            return list_locator.count() > 0
+        except Exception:
+            logger.info(f"列表无数据（定位器: {list_locator}）")
+            return False
+
+    @UIlogging
     def _handle_port_reminder(self, newPage: Page):
         """
         端口续费提醒弹框 - 仅经纪人

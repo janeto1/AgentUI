@@ -135,7 +135,8 @@ pipeline {
                 stage('发送企微通知') {
                     try {
                         // 组装消息文本：换行用 \\n（JSON 转义序列）
-                        def text = "执行结论通知（${params.RUN_ENV}环境 - AgentUI-${env.TEST_LEVEL}）\\n" +
+                        // 标题用 env.JOB_NAME 自动跟随任务名
+                        def text = "执行结论通知（${params.RUN_ENV}环境 - ${env.JOB_NAME}）\\n" +
                                    "累计执行：${total}个\\n" +
                                    "${env.TEST_LEVEL}执行失败：${failed}个\\n" +
                                    "${env.TEST_LEVEL}执行警告：${warned}个\\n" +
