@@ -258,6 +258,7 @@ class AnYuanDetail(BasePage):
         # 打印
         newPage.get_by_role("button", name="完成").click()
         newPage.get_by_role("button", name="确认").click()
+        newPage.get_by_role("button", name="我知道了").click()
         newPage.wait_for_timeout(1000)
 
         # 打印签约合同后页面可能未及时响应，"上传签字合同"tab 未渲染出来。
