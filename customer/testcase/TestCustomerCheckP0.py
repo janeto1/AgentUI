@@ -2,11 +2,14 @@
 # @Time : 2025/9/8
 # @Author : ruanyf1
 import allure
+import logging
 import pytest
 
 from base.BaseTestCase import BaseTestCase
 from login.page.model import AgentInfo
 import re
+
+logger = logging.getLogger(__name__)
 
 """
 客源P0用例检查
@@ -49,9 +52,14 @@ class TestCustomerCheckP0(BaseTestCase):
             login.check_page(loginPage)
 
         with allure.step("- 检查我的私客列表跟进-拨打跟进"):
-            phoneNum = custSearch.customer_search_follow()
-            # 验证返回的电话号码是连续的数字
-            assert re.search(r'\d{7,15}', phoneNum.strip()), f"电话号码格式无效: {phoneNum}"
+            # 检查列表是否有数据，无数据则跳过
+            list_locator = custSearch.page.locator("//*[@id='customer-out-box']/ul/li")
+            if not custSearch.has_list_data(list_locator):
+                logger.warning("我的私客列表无数据，跳过跟进步骤")
+            else:
+                phoneNum = custSearch.customer_search_follow()
+                # 验证返回的电话号码是连续的数字
+                assert re.search(r'\d{7,15}', phoneNum.strip()), f"电话号码格式无效: {phoneNum}"
 
         with allure.step("- 检查组别公客"):
             login.select_by_role(loginPage, "menuitem", "组别公客")

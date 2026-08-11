@@ -345,6 +345,19 @@ def pytest_runtest_makereport(item, call):
     # 1. 收集所有页面对象：遍历 funcargs，找出所有 Playwright Page 实例（含主页面与子页面）
     pages = []
     seen = set()
+
+    # 优先读取 item.instance.pages_to_cleanup
+    test_instance = getattr(item, "instance", None)
+    if test_instance and hasattr(test_instance, "pages_to_cleanup"):
+        page_list = test_instance.pages_to_cleanup
+        if isinstance(page_list, list) and len(page_list) > 0:
+            latest_page = page_list[-1]  # 只取最后一个实例的页面
+            if isinstance(latest_page, Page):
+                page_id = id(latest_page)
+                if page_id not in seen:
+                    seen.add(page_id)
+                    pages.append(("biz_latest_page", latest_page))
+
     for arg_name, arg_value in item.funcargs.items():
         candidates = []
         # 直接是 Page 类型
@@ -355,10 +368,11 @@ def pytest_runtest_makereport(item, call):
             candidates.append(getattr(arg_value, 'page'))
 
         for p in candidates:
-            # 去重（同一 page 可能被多个 funcarg 引用）
-            if id(p) in seen:
+            page_id = id(p)
+            # 去重，跳过已经从pages_to_cleanup收集过的页面
+            if page_id in seen:
                 continue
-            seen.add(id(p))
+            seen.add(page_id)
             pages.append((arg_name, p))
 
     if not pages:
@@ -371,7 +385,8 @@ def pytest_runtest_makereport(item, call):
             if p.is_closed():
                 print(f"[截图跳过] 页面 {arg_name} 已关闭")
                 continue
-            print(f"截图时页面 {arg_name} URL:", p.url)
+            # 打印真实页面URL用于调试校验
+            print(f"【{arg_name}】截图时页面URL:", p.url)
             p.wait_for_load_state("load", timeout=5000)
             screenshot_bytes = p.screenshot(full_page=True)
             allure.attach(

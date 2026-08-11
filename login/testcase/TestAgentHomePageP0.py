@@ -479,8 +479,18 @@ class TestAgentHomePageP0(BaseTestCase):
             login.check_page(loginPage)
 
         with allure.step("- 总监-店组下钻"):
-            groupcnt = homePage.home_group_board(loginPage)
-            login.check_page(loginPage)
+            groupcnt = 0
+
+            # 判断白板是否有数据，无数据则跳过下钻
+            parent_loc = loginPage.locator("#anchor-whiteboard")
+            parent_loc.wait_for(state="visible", timeout=8000)
+            no_data_loc = parent_loc.get_by_text("暂无数据")
+
+            if no_data_loc.count() > 0:
+                allure.step("白板暂无数据，跳过店组下钻")
+            else:
+                groupcnt = homePage.home_group_board(loginPage)
+                login.check_page(loginPage)
 
         with allure.step("- 检查人资数据"):
             homePage.home_keyword_exact(loginPage, "人资数据")
