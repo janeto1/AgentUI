@@ -3,7 +3,7 @@ pipeline {
 
     environment {
         APP_TITLE       = 'AgentUI'
-        TEST_LEVEL      = 'P1'   // ï¿½ï¿½ï¿½Ö²ï¿½ï¿½ÔµÈ¼ï¿½
+        TEST_LEVEL      = 'P1'   // Çø·Ö²âÊÔµÈ¼¶
         GITLAB_URL      = 'http://gitlab.tpyfw.com/automation/agentui.git'
         GIT_BRANCH      = 'master'
         CREDENTIALS_ID  = 'taiwu'
@@ -14,25 +14,25 @@ pipeline {
         REPORT_PATH     = "C:\\autoTesting\\report\\${env.APP_TITLE}-allure-report_${env.TIMESTAMP}"
         WORKSPACE_RESULTS = "${env.WORKSPACE}\\allure-results"
         GIT_TOOL_NAME   = 'Git-Win'
-        CONFIG_DIR      = "C:\\autoTesting\\config" // ï¿½ï¿½ï¿½ï¿½ï¿½Ä¼ï¿½Â·ï¿½ï¿½
-        JENKINS_BASE    = 'http://10.55.11.79:81'   // Allure ï¿½ï¿½ï¿½ï¿½ï¿½Ö·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½:ï¿½Ë¿Ú£ï¿½
+        CONFIG_DIR      = "C:\\autoTesting\\config" // ÅäÖÃÎÄ¼þÂ·¾¶
+        JENKINS_BASE    = 'http://10.55.11.79:81'   // Allure ·þÎñ»ùÖ·£¨ÓòÃû:¶Ë¿Ú£©
     }
 
     stages {
-	    // ------------------- ï¿½ï¿½Ö¤ï¿½×¶ï¿½ -------------------
-		stage('ï¿½ï¿½Ö¤ï¿½ï¿½ï¿½ï¿½ï¿½Ä¼ï¿½') {
+	    // ------------------- ÑéÖ¤½×¶Î -------------------
+		stage('ÑéÖ¤ÅäÖÃÎÄ¼þ') {
             steps {
                 script {
                     def configFile = "${env.CONFIG_DIR}\\settings_${params.RUN_ENV}.json"
                     if (!fileExists(configFile)) {
-                        error "ï¿½ï¿½ï¿½ï¿½ï¿½Ä¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½: ${configFile}\nï¿½ï¿½È·ï¿½ï¿½ï¿½ï¿½Â·ï¿½ï¿½ï¿½Â´ï¿½ï¿½ï¿½ï¿½ï¿½È·ï¿½ï¿½ settings_{env}.json ï¿½Ä¼ï¿½"
+                        error "ÅäÖÃÎÄ¼þ²»´æÔÚ: ${configFile}\nÇëÈ·±£¸ÃÂ·¾¶ÏÂ´æÔÚÕýÈ·µÄ settings_{env}.json ÎÄ¼þ"
                     }
-                    echo "Ê¹ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä¼ï¿½: ${configFile}"
+                    echo "Ê¹ÓÃÅäÖÃÎÄ¼þ: ${configFile}"
                 }
             }
         }
-		// ------------------- ï¿½ï¿½È¡ï¿½ï¿½ï¿½ï¿½ -------------------
-        stage('ï¿½ï¿½ï¿½Â´ï¿½ï¿½ï¿½') {
+		// ------------------- À­È¡´úÂë -------------------
+        stage('¸üÐÂ´úÂë') {
             steps {
                 script {
                     def gitTool = tool "${env.GIT_TOOL_NAME}"
@@ -47,8 +47,8 @@ pipeline {
                 }
             }
         }
-		// ------------------- Ö´ï¿½Ð²ï¿½ï¿½ï¿½ -------------------
-        stage('Ö´ï¿½ï¿½ P0 ï¿½Ô¶ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½') {
+		// ------------------- Ö´ÐÐ²âÊÔ -------------------
+        stage('Ö´ÐÐ P0 ×Ô¶¯»¯²âÊÔ') {
             steps {
                 script {
                     catchError(buildResult: 'SUCCESS', stageResult: 'FAILURE') {
@@ -60,8 +60,8 @@ pipeline {
                 }
             }
         }
-       // ------------------- ï¿½È´ï¿½ & ï¿½ï¿½ï¿½Æ½ï¿½ï¿½ -------------------
-        stage('ï¿½ï¿½ï¿½ï¿½ Allure ï¿½ï¿½ï¿½') {
+       // ------------------- µÈ´ý & ¸´ÖÆ½á¹û -------------------
+        stage('´¦Àí Allure ½á¹û') {
                 steps {
                     script {
                         bat """
@@ -102,8 +102,8 @@ pipeline {
                     }
                 }
             }
-        // ------------------- ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ -------------------
-        stage('ï¿½ï¿½ï¿½ï¿½ Allure ï¿½ï¿½ï¿½ï¿½') {
+        // ------------------- ·¢²¼±¨¸æ -------------------
+        stage('·¢²¼ Allure ±¨¸æ') {
             steps {
                 allure results: [[path: "${env.WORKSPACE_RESULTS}"]], report: "${env.REPORT_PATH}"
             }
@@ -112,7 +112,7 @@ pipeline {
 	post {
         always {
             script {
-                // 1. ï¿½ï¿½È¡ Python ï¿½ï¿½ï¿½Éµï¿½Í³ï¿½ï¿½ summary.jsonï¿½ï¿½ï¿½ï¿½ main.py Ð´ï¿½ï¿½ ALLURE_RESULTSï¿½ï¿½
+                // 1. ¶ÁÈ¡ Python Éú³ÉµÄÍ³¼Æ summary.json£¨ÓÉ main.py Ð´Èë ALLURE_RESULTS£©
                 def summaryFile = "${env.ALLURE_RESULTS}\\summary.json"
                 def total = 0, failed = 0, warned = 0, passed = 0, skipped = 0
                 if (fileExists(summaryFile)) {
@@ -123,26 +123,26 @@ pipeline {
                     passed = s.passed ?: 0
                     skipped = s.skipped ?: 0
                 } else {
-                    echo "Î´ï¿½Òµï¿½ summary.jsonï¿½ï¿½ï¿½ï¿½Î¢Í¨Öªï¿½ï¿½ï¿½ï¿½Ê¾ 0ï¿½ï¿½ï¿½ï¿½È·ï¿½ï¿½ main.py ï¿½ï¿½Ð´ï¿½ï¿½ ALLURE_RESULTS Ä¿Â¼ï¿½ï¿½"
+                    echo "Î´ÕÒµ½ summary.json£¬ÆóÎ¢Í¨Öª½«ÏÔÊ¾ 0£¨ÇëÈ·ÈÏ main.py ÒÑÐ´Èë ALLURE_RESULTS Ä¿Â¼£©"
                 }
 
-                // 3. ï¿½ï¿½ï¿½ï¿½ï¿½Ö·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Å£ï¿½ï¿½ï¿½Î»ï¿½ï¿½ï¿½ï¿½ï¿½Î¹ï¿½ï¿½ï¿½ï¿½ï¿½ allure ï¿½ï¿½ï¿½æ£©
-                // Ö±ï¿½ï¿½ï¿½ï¿½ env.JOB_NAME ï¿½Ãµï¿½Ç°ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ó²ï¿½ï¿½ï¿½ï¿½Æ´ï¿½ï¿½ï¿½ï¿½ UAT-AgentUI-WIN-P0ï¿½ï¿½
+                // 3. ±¨¸æµØÖ·£¨´ø¹¹½¨±àºÅ£¬¶¨Î»µ½±¾´Î¹¹½¨µÄ allure ±¨¸æ£©
+                // Ö±½ÓÓÃ env.JOB_NAME ÄÃµ±Ç°ÈÎÎñÃû£¬±ÜÃâÓ²±àÂëÆ´´í£¨Èç UAT-AgentUI-WIN-P0£©
                 def reportUrl = "${env.JENKINS_BASE}/job/${env.JOB_NAME}/${env.BUILD_NUMBER}/allure/"
 
-                // 4. ï¿½ï¿½Î¢ webhook ï¿½ï¿½ï¿½ï¿½
+                // 4. ÆóÎ¢ webhook ÍÆËÍ
                 def webhook = "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=d07fad25-c83d-4e24-a24c-944c073c75c7"
-                stage('ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Î¢Í¨Öª') {
+                stage('·¢ËÍÆóÎ¢Í¨Öª') {
                     try {
-                        // ï¿½ï¿½×°ï¿½ï¿½Ï¢ï¿½Ä±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ \\nï¿½ï¿½JSON ×ªï¿½ï¿½ï¿½ï¿½ï¿½Ð£ï¿½
-                        // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ env.JOB_NAME ï¿½Ô¶ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
-                        def text = "Ö´ï¿½Ð½ï¿½ï¿½ï¿½Í¨Öªï¿½ï¿½${params.RUN_ENV}ï¿½ï¿½ï¿½ï¿½ - ${env.JOB_NAME}ï¿½ï¿½\\n" +
-                                   "ï¿½Û¼ï¿½Ö´ï¿½Ð£ï¿½${total}ï¿½ï¿½\\n" +
-                                   "${env.TEST_LEVEL}Ö´ï¿½ï¿½Ê§ï¿½Ü£ï¿½${failed}ï¿½ï¿½\\n" +
-                                   "${env.TEST_LEVEL}Ö´ï¿½Ð¾ï¿½ï¿½æ£º${warned}ï¿½ï¿½\\n" +
-                                   "${env.TEST_LEVEL}Ö´ï¿½Ð³É¹ï¿½ï¿½ï¿½${passed}ï¿½ï¿½\\n" +
-                                   "${env.TEST_LEVEL}Ö´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½${skipped}ï¿½ï¿½\\n" +
-                                   "ï¿½ï¿½ï¿½Ô±ï¿½ï¿½ï¿½ï¿½Ö·ï¿½ï¿½${reportUrl}"
+                        // ×é×°ÏûÏ¢ÎÄ±¾£º»»ÐÐÓÃ \\n£¨JSON ×ªÒåÐòÁÐ£©
+                        // ±êÌâÓÃ env.JOB_NAME ×Ô¶¯¸úËæÈÎÎñÃû
+                        def text = "Ö´ÐÐ½áÂÛÍ¨Öª£¨${params.RUN_ENV}»·¾³ - ${env.JOB_NAME}£©\\n" +
+                                   "ÀÛ¼ÆÖ´ÐÐ£º${total}¸ö\\n" +
+                                   "${env.TEST_LEVEL}Ö´ÐÐÊ§°Ü£º${failed}¸ö\\n" +
+                                   "${env.TEST_LEVEL}Ö´ÐÐ¾¯¸æ£º${warned}¸ö\\n" +
+                                   "${env.TEST_LEVEL}Ö´ÐÐ³É¹¦£º${passed}¸ö\\n" +
+                                   "${env.TEST_LEVEL}Ö´ÐÐÌø¹ý£º${skipped}¸ö\\n" +
+                                   "²âÊÔ±¨¸æµØÖ·£º${reportUrl}"
                         def body = """{"msgtype":"text","text":{"content":"${text}"}}"""
                         httpRequest(
                             contentType: 'APPLICATION_JSON',
@@ -153,14 +153,14 @@ pipeline {
                             timeout: 10
                         )
                     } catch (Exception e) {
-                        echo "[ï¿½ï¿½Î¢Í¨ÖªÊ§ï¿½ï¿½] ${e.message}"
+                        echo "[ÆóÎ¢Í¨ÖªÊ§°Ü] ${e.message}"
                     }
                 }
             }
-            echo "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½É£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö·: ${env.ALLURE_REPORT}"
+            echo "²âÊÔÍê³É£¬±¨¸æµØÖ·: ${env.ALLURE_REPORT}"
         }
         failure {
-            echo "ï¿½ï¿½ï¿½ï¿½Ê§ï¿½Ü£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö¾ï¿½Í±ï¿½ï¿½ï¿½"
+            echo "²âÊÔÊ§°Ü£¬Çë¼ì²éÈÕÖ¾ºÍ±¨¸æ"
         }
     }
 }
