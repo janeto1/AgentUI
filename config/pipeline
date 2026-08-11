@@ -1,0 +1,166 @@
+pipeline {
+    agent { label 'UITestingWIN123' }
+
+    environment {
+        APP_TITLE       = 'AgentUI'
+        TEST_LEVEL      = 'P1'   // ���ֲ��Եȼ�
+        GITLAB_URL      = 'http://gitlab.tpyfw.com/automation/agentui.git'
+        GIT_BRANCH      = 'master'
+        CREDENTIALS_ID  = 'taiwu'
+        REMOTE_DIR      = 'C:\\autoTesting\\AgentUI'
+        PYTHON_SCRIPT   = 'AgentUIRunner.bat'
+        TIMESTAMP       = "${new Date().format('yyyyMMddHHmmss')}"
+        ALLURE_RESULTS  = "C:\\autoTesting\\report\\${env.APP_TITLE}-allure-results_${env.TIMESTAMP}"
+        REPORT_PATH     = "C:\\autoTesting\\report\\${env.APP_TITLE}-allure-report_${env.TIMESTAMP}"
+        WORKSPACE_RESULTS = "${env.WORKSPACE}\\allure-results"
+        GIT_TOOL_NAME   = 'Git-Win'
+        CONFIG_DIR      = "C:\\autoTesting\\config" // �����ļ�·��
+        JENKINS_BASE    = 'http://10.55.11.79:81'   // Allure �����ַ������:�˿ڣ�
+    }
+
+    stages {
+	    // ------------------- ��֤�׶� -------------------
+		stage('��֤�����ļ�') {
+            steps {
+                script {
+                    def configFile = "${env.CONFIG_DIR}\\settings_${params.RUN_ENV}.json"
+                    if (!fileExists(configFile)) {
+                        error "�����ļ�������: ${configFile}\n��ȷ����·���´�����ȷ�� settings_{env}.json �ļ�"
+                    }
+                    echo "ʹ�������ļ�: ${configFile}"
+                }
+            }
+        }
+		// ------------------- ��ȡ���� -------------------
+        stage('���´���') {
+            steps {
+                script {
+                    def gitTool = tool "${env.GIT_TOOL_NAME}"
+                    env.PATH = "${gitTool};${env.PATH}"
+
+                    checkout([
+                        $class: 'GitSCM',
+                        branches: [[name: "${env.GIT_BRANCH}"]],
+                        userRemoteConfigs: [[url: "${env.GITLAB_URL}", credentialsId: "${env.CREDENTIALS_ID}"]],
+                        gitTool: "${env.GIT_TOOL_NAME}"
+                    ])
+                }
+            }
+        }
+		// ------------------- ִ�в��� -------------------
+        stage('ִ�� P0 �Զ�������') {
+            steps {
+                script {
+                    catchError(buildResult: 'SUCCESS', stageResult: 'FAILURE') {
+                        bat """
+                        cd /d "${env.WORKSPACE}"
+                        call ${env.PYTHON_SCRIPT} ${params.RUN_ENV} ${params.RUN_TYPE} ${env.TEST_LEVEL} ${env.TIMESTAMP}
+                        """
+                    }
+                }
+            }
+        }
+       // ------------------- �ȴ� & ���ƽ�� -------------------
+        stage('���� Allure ���') {
+                steps {
+                    script {
+                        bat """
+                        @echo off
+                        chcp 65001 >nul
+                        setlocal
+
+                        echo Waiting for Allure results to be generated...
+                        set RETRIES=6
+                        set WAIT_SECONDS=20
+                        set FOUND=0
+
+                        for /L %%i in (1,1,%RETRIES%) do (
+                            if exist "${env.ALLURE_RESULTS}\\*.json" (
+                                set FOUND=1
+                                goto :found
+                            )
+                            echo Attempt %%i: Allure results not found yet, waiting %WAIT_SECONDS% seconds...
+                            timeout /t %WAIT_SECONDS% /nobreak >nul
+                        )
+
+                        :found
+                        if %FOUND%==0 (
+                            echo Allure results directory or JSON files not found!
+                            exit /b 1
+                        )
+
+                        echo Allure results found, starting to copy...
+                        if exist "${env.WORKSPACE_RESULTS}" (
+                            rmdir /s /q "${env.WORKSPACE_RESULTS}"
+                        )
+                        mkdir "${env.WORKSPACE_RESULTS}"
+
+                        xcopy "${env.ALLURE_RESULTS}\\*" "${env.WORKSPACE_RESULTS}\\" /s /y /i
+
+                        endlocal
+                        """
+                    }
+                }
+            }
+        // ------------------- �������� -------------------
+        stage('���� Allure ����') {
+            steps {
+                allure results: [[path: "${env.WORKSPACE_RESULTS}"]], report: "${env.REPORT_PATH}"
+            }
+        }
+    }
+	post {
+        always {
+            script {
+                // 1. ��ȡ Python ���ɵ�ͳ�� summary.json���� main.py д�� ALLURE_RESULTS��
+                def summaryFile = "${env.ALLURE_RESULTS}\\summary.json"
+                def total = 0, failed = 0, warned = 0, passed = 0, skipped = 0
+                if (fileExists(summaryFile)) {
+                    def s = readJSON file: summaryFile
+                    total  = s.total ?: 0
+                    failed = s.failed ?: 0
+                    warned = s.warned ?: 0
+                    passed = s.passed ?: 0
+                    skipped = s.skipped ?: 0
+                } else {
+                    echo "δ�ҵ� summary.json����΢֪ͨ����ʾ 0����ȷ�� main.py ��д�� ALLURE_RESULTS Ŀ¼��"
+                }
+
+                // 3. �����ַ����������ţ���λ�����ι����� allure ���棩
+                // ֱ���� env.JOB_NAME �õ�ǰ������������Ӳ����ƴ���� UAT-AgentUI-WIN-P0��
+                def reportUrl = "${env.JENKINS_BASE}/job/${env.JOB_NAME}/${env.BUILD_NUMBER}/allure/"
+
+                // 4. ��΢ webhook ����
+                def webhook = "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=d07fad25-c83d-4e24-a24c-944c073c75c7"
+                stage('������΢֪ͨ') {
+                    try {
+                        // ��װ��Ϣ�ı��������� \\n��JSON ת�����У�
+                        // ������ env.JOB_NAME �Զ�����������
+                        def text = "ִ�н���֪ͨ��${params.RUN_ENV}���� - ${env.JOB_NAME}��\\n" +
+                                   "�ۼ�ִ�У�${total}��\\n" +
+                                   "${env.TEST_LEVEL}ִ��ʧ�ܣ�${failed}��\\n" +
+                                   "${env.TEST_LEVEL}ִ�о��棺${warned}��\\n" +
+                                   "${env.TEST_LEVEL}ִ�гɹ���${passed}��\\n" +
+                                   "${env.TEST_LEVEL}ִ��������${skipped}��\\n" +
+                                   "���Ա����ַ��${reportUrl}"
+                        def body = """{"msgtype":"text","text":{"content":"${text}"}}"""
+                        httpRequest(
+                            contentType: 'APPLICATION_JSON',
+                            httpMode: 'POST',
+                            url: webhook,
+                            requestBody: body,
+                            ignoreSslErrors: true,
+                            timeout: 10
+                        )
+                    } catch (Exception e) {
+                        echo "[��΢֪ͨʧ��] ${e.message}"
+                    }
+                }
+            }
+            echo "������ɣ������ַ: ${env.ALLURE_REPORT}"
+        }
+        failure {
+            echo "����ʧ�ܣ�������־�ͱ���"
+        }
+    }
+}
