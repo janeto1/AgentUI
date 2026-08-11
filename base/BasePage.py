@@ -256,6 +256,21 @@ class BasePage:
         self.wait_and_click(recommend_button)
 
     @UIlogging
+    def _handle_look_bottom(self, newPage: Page):
+        """
+        向下看底弹框 - 优先级最高
+        适用范围：所有角色
+        :param newPage:
+        :return:
+        """
+        button1 = newPage.get_by_role("button", name="向下看底")
+        self.wait_and_click(button1)
+        # 等待 button2 从置灰变为可点击状态
+        newPage.wait_for_timeout(1500)
+        button2 = newPage.get_by_role("button", name="我已知晓全部责任条款")
+        self.wait_and_click(button2)
+
+    @UIlogging
     def _handle_new_feature(self, newPage: Page):
         """
         新功能推广弹框
@@ -318,15 +333,16 @@ class BasePage:
 
 
         ROLE_HANDLERS = {
-            'agent': [self._handle_port_reminder, self._handle_all, self._handle_good_property,
-                      self._handle_new_feature],
-            'shop': [self._handle_all, self._handle_good_property, self._handle_new_feature, self._handle_zhouer],
-            'zj': [self._handle_all, self._handle_new_feature, self._handle_zhouer],
-            'fz': [self._handle_manager_uper, self._handle_all, self._handle_new_feature,
-                   self._handle_zhouer],
-            'syz': [self._handle_manager_uper, self._handle_all, self._handle_new_feature,
-                    self._handle_zhouer],
-            'ml': [],
+            'agent': [self._handle_look_bottom, self._handle_port_reminder, self._handle_all,
+                      self._handle_good_property, self._handle_new_feature],
+            'shop': [self._handle_look_bottom, self._handle_all, self._handle_good_property,
+                     self._handle_new_feature, self._handle_zhouer],
+            'zj': [self._handle_look_bottom, self._handle_all, self._handle_new_feature, self._handle_zhouer],
+            'fz': [self._handle_look_bottom, self._handle_manager_uper, self._handle_all,
+                   self._handle_new_feature, self._handle_zhouer],
+            'syz': [self._handle_look_bottom, self._handle_manager_uper, self._handle_all,
+                    self._handle_new_feature, self._handle_zhouer],
+            'ml': [self._handle_look_bottom],
         }
 
         # 给弹窗一些出现的时间，但使用更短的固定等待
