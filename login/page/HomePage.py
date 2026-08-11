@@ -107,7 +107,10 @@ class HomePage(BasePage):
         :param tab_name:
         :return:
         """
-        newPage.get_by_text(tab_name, exact=True).first.click()
+        tab_loc = newPage.get_by_text(tab_name, exact=True).first
+        # 主动等待元素可见，10秒超时
+        tab_loc.wait_for(state="visible", timeout=10000)
+        tab_loc.click()
 
     @UIlogging
     def home_keyword_match(self, newPage: Page, tab_name: str) -> None:
