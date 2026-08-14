@@ -484,9 +484,9 @@ class TestAgentHomePageP0(BaseTestCase):
             # 判断白板是否有数据，无数据则跳过下钻
             parent_loc = loginPage.locator("#anchor-whiteboard")
             parent_loc.wait_for(state="visible", timeout=8000)
-            no_data_loc = parent_loc.get_by_text("暂无数据")
-
-            if no_data_loc.count() > 0:
+            no_data_loc = parent_loc.get_by_text("暂无数据", exact=True)
+            visible_num = sum(1 for item in no_data_loc.all() if item.is_visible())
+            if visible_num > 0:
                 allure.step("白板暂无数据，跳过店组下钻")
             else:
                 groupcnt = homePage.home_group_board(loginPage)

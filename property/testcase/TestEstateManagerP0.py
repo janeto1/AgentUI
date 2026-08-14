@@ -188,21 +188,18 @@ class TestEstateManagerP0(BaseTestCase):
                 # 一级校验：反馈页无错误关键字
                 login.check_page(feedbackPage)
                 # 校验带看房源关键信息（动态数字用正则断言）
-                assert feedbackPage.locator(
-                    ":has-text('万元'):has-text('室'):has-text('厅')"
-                ).first.is_visible(timeout=5000), (
-                    f"带看编号[{takeLookNo}]反馈页未匹配到带看房源格式（万元...N室N厅），需检查带看数据"
-                )
-                assert feedbackPage.get_by_text(
-                    re.compile(r"共计.*\d+.*套带看房源")
-                ).first.is_visible(timeout=5000), (
-                    f"带看编号[{takeLookNo}]反馈页未匹配到带看房源统计（共计 N 套带看房源）,需检查带看数据"
-                )
-                login.close_page(feedbackPage)
+                loc_check1 = feedbackPage.locator(":has-text('万元'):has-text('室'):has-text('厅')").first
+                loc_check2 = feedbackPage.get_by_text(re.compile(r"共计.*\d+.*套带看房源")).first
 
-        # with allure.step("5.检查动作管理-上架记录"):
-        #     login.select_by_text(loginPage, "上架记录")
-        #     login.check_page(loginPage)
+                try:
+                    loc_check1.wait_for(state="visible", timeout=5000)
+                    loc_check2.wait_for(state="visible", timeout=5000)
+                except TimeoutError:
+                    if not loc_check1.is_visible():
+                        assert False, f"带看编号[{takeLookNo}]反馈页未匹配到带看房源格式（万元...N室N厅），需检查带看数据"
+                    if not loc_check2.is_visible():
+                        assert False, f"带看编号[{takeLookNo}]反馈页未匹配到带看房源统计（共计 N 套带看房源）,需检查带看数据"
+                login.close_page(feedbackPage)
 
         with allure.step("- 检查动作管理-向上向善"):
             login.select_by_text(loginPage, "向上向善")
