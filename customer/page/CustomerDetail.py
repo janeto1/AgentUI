@@ -91,16 +91,17 @@ class CustomerDetail(BasePage):
     @UIlogging
     def open_follow_record_tab(self, newPage: Page) -> None:
         """
-        客源详情-切换到跟进记录tab
+        客源详情-切换到维护记录tab（UI 优化后，跟进记录在维护记录下默认展示）
         :param newPage:
         :return:
         """
-        newPage.get_by_role("tab", name="跟进记录").click()
+        newPage.get_by_role("tab", name="维护记录").click()
+        newPage.wait_for_timeout(timeout=500)
 
     @UIlogging
     def open_follow_attachment_preview(self, newPage: Page) -> None:
         """
-        客源详情-跟进记录-点击附件（1个）打开图片预览
+        客源详情-维护记录-点击附件（1个）打开图片预览
         :param newPage:
         :return:
         """
@@ -110,7 +111,7 @@ class CustomerDetail(BasePage):
     @UIlogging
     def is_attachment_preview_open(self, newPage: Page, timeout: int = 5000) -> bool:
         """
-        客源详情-跟进记录-判断附件预览窗口是否打开
+        客源详情-维护记录-判断附件预览窗口是否打开
         :param newPage:
         :param timeout:
         :return: 预览窗口打开返回 True，否则 False
@@ -120,7 +121,7 @@ class CustomerDetail(BasePage):
     @UIlogging
     def close_follow_attachment_preview(self, newPage: Page) -> None:
         """
-        客源详情-跟进记录-关闭图片预览
+        客源详情-维护记录-关闭图片预览
         :param newPage:
         :return:
         """
