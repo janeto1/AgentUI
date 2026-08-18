@@ -80,7 +80,8 @@ class CustomerDetail(BasePage):
         """
         # 关闭可能残留的"预约带看"弹框（场景2才有，场景1无则自动跳过）
         self.close_popup(newPage, "Close")
-        newPage.get_by_role("tab", name="带看记录").click()
+        newPage.get_by_role("tab", name="维护记录").click()
+        newPage.get_by_role("radio", name="带看").click()
         newPage.wait_for_timeout(timeout=500)
         newPage.get_by_text("已反馈(待判定)").click()
         # dkNumLoc = newPage.locator('span:has-text("带看编号：")').first
