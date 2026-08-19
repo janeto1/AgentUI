@@ -3,8 +3,9 @@
 # @Author : ruanyf1
 import os
 import re
+import time
 from functools import wraps
-from playwright.sync_api import Page, Browser, Locator
+from playwright.sync_api import Page, Browser, Locator, Frame
 
 from setting import AGENT_HOME_URL, MANAGER_HOME_URL
 from utils.LoggerDecorator import UIlogging
@@ -17,6 +18,51 @@ logger = logging.getLogger(__name__)
 class BasePage:
     def __init__(self, page: Page):
         self.page = page
+
+    @UIlogging
+    def find_frame_contains_text(self, newPage: Page, text: str, timeout: int = 5000) -> Frame:
+        """
+        在无界等微前端生成的 iframe 中查找包含指定文本的 frame。
+        遍历 newPage.frames（含子 iframe），返回第一个包含该文本的 frame。
+        :param newPage: 主页面 Page 对象
+        :param text: 用于匹配的元素文本
+        :param timeout: 超时时间（毫秒）
+        :return: 包含文本的 Frame
+        :raises TimeoutError: 超时未找到
+        """
+        start = time.time()
+        while (time.time() - start) * 1000 < timeout:
+            for frame in newPage.frames:
+                try:
+                    if frame.get_by_text(text).count() > 0:
+                        return frame
+                except Exception:
+                    continue
+            newPage.wait_for_timeout(500)
+        raise TimeoutError(f"在 {timeout}ms 内未找到包含文本 '{text}' 的 iframe")
+
+    @UIlogging
+    def remove_extra_persons_in_frame(self, frame: Frame, timeout: int = 10000) -> None:
+        """
+        在指定 frame 内删除多余的人员信息，只保留第一个。
+        从最后一个"删除"按钮开始点击，避免索引变化导致失败。
+        :param frame: 目标 Frame 对象
+        :param timeout: 删除操作的总体超时时间（毫秒）
+        """
+        start = time.time()
+        while (time.time() - start) * 1000 < timeout:
+            try:
+                delete_btns = frame.get_by_text("删除")
+                count = delete_btns.count()
+                if count <= 1:
+                    break
+                btn = delete_btns.last
+                btn.wait_for(state="visible", timeout=2000)
+                btn.click()
+                frame.wait_for_timeout(500)
+            except Exception:
+                frame.wait_for_timeout(500)
+                continue
 
     @UIlogging
     def get_curr_url(self, newPage: Page):

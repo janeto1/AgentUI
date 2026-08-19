@@ -17,33 +17,51 @@ image_path = file_path('property', 'data', 'upload.png')
 @allure.feature("测试")
 class TestUnit:
 
-    def test_check(self, login, anyuan, custEmployee: AgentInfo) -> None:
-        """
-        单元测试
-        """
-        loginPage = login.agent_login(custEmployee.agentAcct, custEmployee.agentPwd, custEmployee.agentRole)
-        loginPage.get_by_text("交易管理").click()
-        with loginPage.expect_popup() as page1_info:
-            loginPage.get_by_text("MT3100025092600023").click()
-        page1 = page1_info.value
-        page1.get_by_role("button", name="操作").click()
-        with page1.expect_popup() as page2_info:
-            page1.get_by_role("menuitem", name="上传签字合同").click()
-        newPage = page2_info.value
-        newPage.wait_for_timeout(2000)
-        newPage.get_by_placeholder("请选择日期").click()
-        newPage.get_by_placeholder("请选择日期").fill("2025-09-26")
-        newPage.pause()
-        newPage.get_by_text("材料编号：").click()
-        newPage.locator("input[type='file']").set_input_files(image_path)
+    @pytest.mark.P4
+    @allure.severity(allure.severity_level.BLOCKER)
+    @allure.story("经纪人创建二手案源-居间完成")
+    def test_create_ershou_anyuan_unit(self,
+                                  login,
+                                  homePage,
+                                  anyuan,
+                                  anyuanDetail,
+                                  customer,
+                                  custSearch,
+                                  proFlow,
+                                  custEmployee: AgentInfo):
+        with allure.step("1.经纪人创建二手案源"):
+            property_efftive_no = 'TWS2026081700013'
+            customer_sale_no = 'K0001406857'
+            agentLogin = login.agent_login(custEmployee.agentAcct, custEmployee.agentPwd, custEmployee.agentRole)
+            custSearch.search_customer_byNo(customer_sale_no)
+            customerDetailPage = custSearch.choice_first_customer(agentLogin, "agent")
+            anyuanPopPage = anyuanDetail.create_anyuan(customerDetailPage, "创建二手案源")
+            jujianPage = anyuanDetail.edit_anyuan(anyuanPopPage, property_efftive_no)
 
-        material_text = newPage.locator("div.upload-item-name").text_content()
-        material_number = material_text.split("：")[-1].strip()
+        with allure.step("2.经纪人制作合同-房源已签约信息"):
+            anyuanDetail.make_contact_step1(jujianPage)
 
-        newPage.get_by_text("输入材料编号上传").click()
-        newPage.get_by_placeholder("请输入材料编号").click()
-        newPage.get_by_placeholder("请输入材料编号").fill(material_number)
-        newPage.get_by_role("dialog", name="输入材料编号上传").locator("input[type='file']").set_input_files(image_path)
-        newPage.get_by_role("button", name="确认上传").click()
-        newPage.get_by_role("button", name="发起签字审批").click()
-        newPage.get_by_role("button", name="确认").click()
+        with allure.step("3.经纪人制作合同-交易与贷款信息"):
+            anyuanDetail.make_contact_step2(jujianPage)
+
+        with allure.step("4.经纪人制作合同-补充、违约及其他条款"):
+            anyuanDetail.make_contact_step3(jujianPage, image_path)
+            login.close_page(jujianPage)
+            login.close_page(anyuanPopPage)
+            login.close_page(customerDetailPage)
+            login.logout_agent(custEmployee.agentName, agentLogin)
+
+        with allure.step("5.店长审核签字合同"):
+            shopPage = login.agent_login(custEmployee.shopAcct, custEmployee.shopPwd, custEmployee.shopRole)
+            flowSearchPage = homePage.open_flow_center(shopPage, "待我处理")
+            flowAuditPage = proFlow.flow_center(flowSearchPage, flow_type="交易流程", key_word="居间签字合同审批")
+            proFlow.flow_center_trade_audit_base(newPage=flowAuditPage, role="店长", key_word="居间签字合同审批")
+            login.close_page(flowSearchPage)
+            login.logout_agent(custEmployee.shopName, shopPage)
+
+        with allure.step("6.总监审核签字合同"):
+            zjLoginPage = login.agent_login(custEmployee.zjAcct, custEmployee.zjPwd, custEmployee.zjRole)
+            proFlow.flow_center_mananger(zjLoginPage)
+            flowAuditPage = proFlow.flow_center(zjLoginPage, flow_type="交易流程", key_word="居间签字合同审批")
+            proFlow.flow_center_trade_audit_manager(flowAuditPage, "总监")
+            login.logout_manager(custEmployee.zjName, zjLoginPage)

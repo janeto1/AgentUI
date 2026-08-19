@@ -122,11 +122,11 @@ class AnYuanDetail(BasePage):
         inputIdLoc1.click()
         inputIdLoc1.fill("HZ0001")
 
-        # 删除过多的人员信息
-        delete_count = self.get_element_count(newPage, "text=删除")
-        if delete_count > 1:
-            for i in range(1, delete_count):
-                newPage.get_by_text("删除").nth(1).click()
+        # 无界 iframe 内定位"不满五"、"不唯一"并删除多余人员信息
+        trade_frame = self.find_frame_contains_text(newPage, "不满五")
+        trade_frame.locator("label").filter(has_text="不满五").locator("span").nth(1).click()
+        trade_frame.locator("label").filter(has_text="不唯一").locator("span").nth(1).click()
+        self.remove_extra_persons_in_frame(trade_frame)
 
         # 乙方（买售人）信息
         newPage.wait_for_timeout(500)
@@ -193,11 +193,9 @@ class AnYuanDetail(BasePage):
         newPage.get_by_placeholder("请选择开户银行").click()
         newPage.get_by_text("中国农业银行").click()
 
-        # 删除过多的人员信息
-        delete_count = self.get_element_count(newPage, "text=删除")
-        if delete_count > 1:
-            for i in range(1, delete_count):
-                newPage.get_by_text("删除").nth(1).click()
+        # 删除过多的人员信息（在无界 iframe 中操作）
+        rent_frame = self.find_frame_contains_text(newPage, "删除")
+        self.remove_extra_persons_in_frame(rent_frame)
 
         # 乙方（承租人）信息
         newPage.wait_for_timeout(500)
@@ -333,16 +331,23 @@ class AnYuanDetail(BasePage):
         newPage.get_by_placeholder("请输入剩余定金支付约定").fill("1")
 
         newPage.wait_for_timeout(500)
-        wq_input = newPage.get_by_label("网签签约后:").locator("input").first
-        # 确保元素可见并可交互
-        wq_input.wait_for(state="visible", timeout=1000)
+        # 网签签约后输入框在无界 iframe 内，el-id 动态生成，且为普通 el-input（无 placeholder、非 spinbutton）
+        # DOM 结构：label[网签签约后:] -> 父 .el-form-item -> .el-form-item__content -> input.el-input__inner
+        step2_frame = self.find_frame_contains_text(newPage, "网签签约后")
+        wq_form_item = step2_frame.get_by_text("网签签约后:", exact=False).locator("xpath=..")
+        wq_input = wq_form_item.locator(".el-form-item__content input.el-input__inner").first
+        wq_input.wait_for(state="visible", timeout=3000)
         wq_input.scroll_into_view_if_needed()
         wq_input.click(timeout=1000)
         wq_input.fill("1")
 
         newPage.wait_for_timeout(500)
-        newPage.get_by_label("内支付金额").click()
-        newPage.get_by_label("内支付金额").fill("5000000")
+        # 内支付金额也在同一 iframe 中，用 placeholder 定位
+        pay_input = step2_frame.get_by_placeholder("请输入支付房款").first
+        pay_input.wait_for(state="visible", timeout=3000)
+        pay_input.scroll_into_view_if_needed()
+        pay_input.click(timeout=1000)
+        pay_input.fill("5000000")
         newPage.locator("label").filter(has_text="一次性付款").locator("span").nth(1).click()
         # 逻辑变更 2025-12-11
         # newPage.get_by_label("过户手续：于").click()
@@ -397,7 +402,7 @@ class AnYuanDetail(BasePage):
                 newPage.get_by_role("button", name="打印").click()
                 newPage.wait_for_timeout(1000)
                 newPage.get_by_role("menuitem", name="打印居间合同").click()
-                newPage.wait_for_timeout(1000)
+                newPage.wait_for_timeout(2000)
                 newPage.reload()
                 newPage.wait_for_load_state(state="load")
                 upload_tab.wait_for(state="visible", timeout=3000)
