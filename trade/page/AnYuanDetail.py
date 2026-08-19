@@ -194,8 +194,9 @@ class AnYuanDetail(BasePage):
         newPage.get_by_text("中国农业银行").click()
 
         # 删除过多的人员信息（在无界 iframe 中操作）
-        rent_frame = self.find_frame_contains_text(newPage, "删除")
-        self.remove_extra_persons_in_frame(rent_frame)
+        rent_frame = self.find_frame_contains_text(newPage, "删除", raise_on_missing=False)
+        if rent_frame is not None:
+            self.remove_extra_persons_in_frame(rent_frame)
 
         # 乙方（承租人）信息
         newPage.wait_for_timeout(500)

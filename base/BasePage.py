@@ -20,15 +20,16 @@ class BasePage:
         self.page = page
 
     @UIlogging
-    def find_frame_contains_text(self, newPage: Page, text: str, timeout: int = 5000) -> Frame:
+    def find_frame_contains_text(self, newPage: Page, text: str, timeout: int = 5000, raise_on_missing: bool = True):
         """
         在无界等微前端生成的 iframe 中查找包含指定文本的 frame。
         遍历 newPage.frames（含子 iframe），返回第一个包含该文本的 frame。
         :param newPage: 主页面 Page 对象
         :param text: 用于匹配的元素文本
         :param timeout: 超时时间（毫秒）
-        :return: 包含文本的 Frame
-        :raises TimeoutError: 超时未找到
+        :param raise_on_missing: 为 True 时找不到抛 TimeoutError；为 False 时返回 None
+        :return: 包含文本的 Frame；未找到且 raise_on_missing=False 时返回 None
+        :raises TimeoutError: raise_on_missing=True 且超时未找到时抛出
         """
         start = time.time()
         while (time.time() - start) * 1000 < timeout:
@@ -39,7 +40,9 @@ class BasePage:
                 except Exception:
                     continue
             newPage.wait_for_timeout(500)
-        raise TimeoutError(f"在 {timeout}ms 内未找到包含文本 '{text}' 的 iframe")
+        if raise_on_missing:
+            raise TimeoutError(f"在 {timeout}ms 内未找到包含文本 '{text}' 的 iframe")
+        return None
 
     @UIlogging
     def remove_extra_persons_in_frame(self, frame: Frame, timeout: int = 10000) -> None:
