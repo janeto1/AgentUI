@@ -5,6 +5,7 @@
 import allure
 from login.page.model import AgentInfo
 from utils.BaseTool import file_path
+import pytest
 
 image_path = file_path('property', 'data', 'upload.png')
 
@@ -26,8 +27,8 @@ class TestUnitRentTrade:
                                   # customer_rent_no,
                                   custEmployee: AgentInfo):
         with allure.step("1.经纪人创建租赁合同"):
-            property_rent_no = "TWZ2025111100001"
-            customer_rent_no = "K0001406472"
+            property_rent_no = "TWZ2026081800005"
+            customer_rent_no = "K0001407073"
             agentLogin = login.agent_login(custEmployee.agentAcct, custEmployee.agentPwd, custEmployee.agentRole)
             custSearch.search_customer_byNo(customer_rent_no)
             customerDetailPage = custSearch.choice_first_customer(agentLogin, "agent")

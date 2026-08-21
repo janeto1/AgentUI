@@ -17,7 +17,7 @@ image_path = file_path('property', 'data', 'upload.png')
 @allure.feature("测试")
 class TestUnit:
 
-    @pytest.mark.P4
+    # @pytest.mark.P4
     @allure.severity(allure.severity_level.BLOCKER)
     @allure.story("经纪人创建二手案源-居间完成")
     def test_create_ershou_anyuan_unit(self,

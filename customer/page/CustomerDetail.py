@@ -92,11 +92,30 @@ class CustomerDetail(BasePage):
     @UIlogging
     def open_follow_record_tab(self, newPage: Page) -> None:
         """
-        客源详情-切换到维护记录tab（UI 优化后，跟进记录在维护记录下默认展示）
+        客源详情-切换到维护记录tab，并选中"跟进"radio（UI 优化后，跟进记录在维护记录下展示）
         :param newPage:
         :return:
         """
         newPage.get_by_role("tab", name="维护记录").click()
+        newPage.wait_for_timeout(timeout=500)
+        newPage.get_by_role("radio", name="跟进", exact=True).click()
+        newPage.wait_for_timeout(timeout=500)
+
+    @UIlogging
+    def select_maintain_record_sub_tab(self, newPage: Page, sub_tab_name: str) -> None:
+        """
+        客源详情-维护记录tab下切换子类型（跟进/带看/面谈/意向/交易/操作日志）
+        :param newPage:
+        :param sub_tab_name: 子类型名称
+        :return:
+        """
+        newPage.get_by_role("tab", name="维护记录").click()
+        newPage.wait_for_timeout(timeout=500)
+        # "跟进"radio 与其他文案容易混淆，使用精确匹配
+        if sub_tab_name == "跟进":
+            newPage.get_by_role("radio", name=sub_tab_name, exact=True).click()
+        else:
+            newPage.get_by_role("radio", name=sub_tab_name).click()
         newPage.wait_for_timeout(timeout=500)
 
     @UIlogging

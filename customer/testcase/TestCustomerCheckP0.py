@@ -97,7 +97,7 @@ class TestCustomerCheckP0(BaseTestCase):
             login.check_page(customerDetail)
 
         with allure.step("- 检查客源详情TAB-跟进记录"):
-            login.select_by_role(customerDetail, "tab", "跟进记录")
+            custDetail.select_maintain_record_sub_tab(customerDetail, "跟进")
             login.check_page(customerDetail)
 
         with allure.step("- 检查客源详情TAB-配房单"):
@@ -105,19 +105,23 @@ class TestCustomerCheckP0(BaseTestCase):
             login.check_page(customerDetail)
 
         with allure.step("- 检查客源详情TAB-带看记录"):
-            login.select_by_role(customerDetail, "tab", "带看记录")
+            custDetail.select_maintain_record_sub_tab(customerDetail, "带看")
+            login.check_page(customerDetail)
+
+        with allure.step("- 检查客源详情TAB-面谈记录"):
+            custDetail.select_maintain_record_sub_tab(customerDetail, "面谈")
             login.check_page(customerDetail)
 
         with allure.step("- 检查客源详情TAB-意向记录"):
             tradeType = custDetail.which_type_for_customer(customerDetail)
             if tradeType == "求购":
-                login.select_by_role(customerDetail, "tab", "意向记录")
+                custDetail.select_maintain_record_sub_tab(customerDetail, "意向")
                 login.check_page(customerDetail)
             else:
                 pass
 
         with allure.step("- 检查客源详情TAB-交易记录"):
-            login.select_by_role(customerDetail, "tab", "交易记录")
+            custDetail.select_maintain_record_sub_tab(customerDetail, "交易")
             login.check_page(customerDetail)
 
         with allure.step("- 检查客源详情TAB-客户需求"):
@@ -133,7 +137,7 @@ class TestCustomerCheckP0(BaseTestCase):
             login.check_page(customerDetail)
 
         with allure.step("- 检查客源详情TAB-操作日志"):
-            login.select_by_role(customerDetail, "tab", "操作日志")
+            custDetail.select_maintain_record_sub_tab(customerDetail, "操作日志")
             login.check_page(customerDetail)
 
         with allure.step("- 检查客源详情-客源跟进-拨打跟进"):
@@ -221,7 +225,7 @@ class TestCustomerCheckP0(BaseTestCase):
             login.check_page(customerDetail)
 
         with allure.step("- 检查客源详情TAB-跟进记录"):
-            login.select_by_role(customerDetail, "tab", "跟进记录")
+            custDetail.select_maintain_record_sub_tab(customerDetail, "跟进")
             login.check_page(customerDetail)
 
         with allure.step("- 检查客源详情TAB-配房单"):
@@ -229,13 +233,17 @@ class TestCustomerCheckP0(BaseTestCase):
             login.check_page(customerDetail)
 
         with allure.step("- 检查客源详情TAB-带看记录"):
-            login.select_by_role(customerDetail, "tab", "带看记录")
+            custDetail.select_maintain_record_sub_tab(customerDetail, "带看")
+            login.check_page(customerDetail)
+
+        with allure.step("- 检查客源详情TAB-面谈记录"):
+            custDetail.select_maintain_record_sub_tab(customerDetail, "面谈")
             login.check_page(customerDetail)
 
         with allure.step("- 检查客源详情TAB-意向记录"):
             tradeType = custDetail.which_type_for_customer(customerDetail)
             if tradeType == "求购":
-                login.select_by_role(customerDetail, "tab", "意向记录")
+                custDetail.select_maintain_record_sub_tab(customerDetail, "意向")
                 login.check_page(customerDetail)
             else:
                 pass
@@ -249,7 +257,7 @@ class TestCustomerCheckP0(BaseTestCase):
             login.check_page(customerDetail)
 
         with allure.step("- 检查客源详情TAB-交易记录"):
-            login.select_by_role(customerDetail, "tab", "交易记录")
+            custDetail.select_maintain_record_sub_tab(customerDetail, "交易")
             login.check_page(customerDetail)
 
         with allure.step("- 检查客源详情TAB-客户需求"):
@@ -257,7 +265,7 @@ class TestCustomerCheckP0(BaseTestCase):
             login.check_page(customerDetail)
 
         with allure.step("- 检查客源详情TAB-操作日志"):
-            login.select_by_role(customerDetail, "tab", "操作日志")
+            custDetail.select_maintain_record_sub_tab(customerDetail, "操作日志")
             login.check_page(customerDetail)
 
         with allure.step("- 检查客源详情-客源跟进-拨打跟进"):
